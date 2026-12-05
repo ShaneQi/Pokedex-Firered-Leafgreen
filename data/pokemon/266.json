@@ -47,5 +47,20 @@
  ],
  "eggCycles": 15,
  "heldItems": [],
- "safariFleeRate": 0
+ "safariFleeRate": 0,
+ "moves": {
+  "levelUp": [
+   [
+    1,
+    "harden"
+   ],
+   [
+    7,
+    "harden"
+   ]
+  ],
+  "tmhm": [],
+  "tutor": [],
+  "egg": []
+ }
 }

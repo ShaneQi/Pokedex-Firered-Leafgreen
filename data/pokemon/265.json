@@ -47,5 +47,24 @@
  ],
  "eggCycles": 15,
  "heldItems": [],
- "safariFleeRate": 0
+ "safariFleeRate": 0,
+ "moves": {
+  "levelUp": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "string-shot"
+   ],
+   [
+    5,
+    "poison-sting"
+   ]
+  ],
+  "tmhm": [],
+  "tutor": [],
+  "egg": []
+ }
 }

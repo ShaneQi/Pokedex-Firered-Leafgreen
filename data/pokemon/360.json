@@ -47,5 +47,40 @@
  ],
  "eggCycles": 20,
  "heldItems": [],
- "safariFleeRate": 0
+ "safariFleeRate": 0,
+ "moves": {
+  "levelUp": [
+   [
+    1,
+    "splash"
+   ],
+   [
+    1,
+    "charm"
+   ],
+   [
+    1,
+    "encore"
+   ],
+   [
+    15,
+    "counter"
+   ],
+   [
+    15,
+    "mirror-coat"
+   ],
+   [
+    15,
+    "safeguard"
+   ],
+   [
+    15,
+    "destiny-bond"
+   ]
+  ],
+  "tmhm": [],
+  "tutor": [],
+  "egg": []
+ }
 }

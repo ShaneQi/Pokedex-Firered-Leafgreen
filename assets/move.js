@@ -1,0 +1,84 @@
+(async function () {
+  const { esc, pad } = Dex;
+  const root = document.getElementById("detail");
+  const id = new URLSearchParams(location.search).get("id");
+
+  const [moves, learners, list] = await Promise.all([
+    Dex.json("data/moves.json"), Dex.json("data/move-learners.json"), Dex.json("data/pokemon.json"),
+  ]);
+  const m = moves[id];
+  if (!m) {
+    root.innerHTML = `<p class="empty">No move with that name. <a href="moves.html">See all moves</a>.</p>`;
+    return;
+  }
+  document.title = `${m.name} · FireRed & LeafGreen Pokédex`;
+  const mons = Object.fromEntries(list.map((p) => [p.id, p]));
+  const who = learners[m.id];
+
+  const row = (label, value) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`;
+  const priority = m.priority > 0 ? `+${m.priority}` : String(m.priority);
+
+  root.innerHTML = `
+    <a class="back-link" href="moves.html">← All moves</a>
+    <section class="move-hero">
+      <h1>${esc(m.name)}</h1>
+      <div class="pills">${Dex.typePill(m.type)} ${Dex.category(m.category)}</div>
+      <p class="move-desc">${esc(m.description)}</p>
+    </section>
+    <div class="panels move-details">
+      <section class="panel">
+        <h2>Details</h2>
+        <table class="facts">
+          ${row("Power", m.power > 1 ? m.power : m.power === 1 ? "Varies" : "—")}
+          ${row("Accuracy", m.accuracy ? `${m.accuracy}%` : "—")}
+          ${row("PP", `${m.pp} <span class="muted">(max ${Math.floor(m.pp * 1.6)} with PP Ups)</span>`)}
+          ${m.effectChance ? row("Effect chance", `${m.effectChance}%`) : ""}
+          ${row("Priority", priority)}
+          ${row("Target", esc(m.target))}
+          ${row("Makes contact", m.contact ? "Yes" : "No")}
+        </table>
+        <p class="muted note">${m.category === "Status" ? "Status moves deal no direct damage."
+          : `In FireRed and LeafGreen every ${m.type}-type move is ${m.category.toLowerCase()}: it uses ${m.category === "Physical" ? "Attack and Defense" : "Sp. Atk and Sp. Def"}.`}</p>
+      </section>
+    </div>
+    <section class="panel learners">
+      <div class="threats-head">
+        <h2>Pokémon that learn it</h2>
+        <div class="dex-toggle small" role="group" aria-label="Which Pokémon to list">
+          <button type="button" data-dex="kanto">Kanto</button>
+          <button type="button" data-dex="national">National</button>
+        </div>
+      </div>
+      <div id="groups"></div>
+    </section>`;
+
+  const groups = [
+    ["By level up", who.levelUp.map(([id, lv]) => [id, `Lv. ${lv}`]).sort((a, b) => a[0] - b[0])],
+    ["By TM/HM", who.tmhm.map(([id, label]) => [id, label])],
+    ["By move tutor", who.tutor.map((id) => [id, ""])],
+    ["As an egg move", who.egg.map((id) => [id, ""])],
+  ];
+  const box = document.getElementById("groups");
+  const buttons = document.querySelectorAll(".learners .dex-toggle button");
+  let dex = Dex.getDex();
+
+  function draw() {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
+    let any = false;
+    box.innerHTML = groups.map(([title, entries]) => {
+      // One card per Pokémon; level-up moves learned at several levels list them all.
+      const byId = new Map();
+      for (const [id, note] of entries) {
+        if (dex === "kanto" && !mons[id].kanto) continue;
+        byId.set(id, byId.has(id) && note ? `${byId.get(id)}, ${note.replace("Lv. ", "")}` : note);
+      }
+      if (!byId.size) return "";
+      any = true;
+      return `<h3>${title} <span class="muted">(${byId.size})</span></h3>
+        <ul class="threats">${[...byId].map(([id, note]) => Dex.monCard(mons[id], esc(note))).join("")}</ul>`;
+    }).join("");
+    if (!any) box.innerHTML = `<p class="muted">No ${dex === "kanto" ? "Kanto " : ""}Pokémon learn it.</p>`;
+  }
+  buttons.forEach((b) => b.addEventListener("click", () => { dex = b.dataset.dex; Dex.setDex(dex); draw(); }));
+  draw();
+})();

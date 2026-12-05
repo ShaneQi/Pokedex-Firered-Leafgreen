@@ -8,11 +8,16 @@ no framework. All game data is pre-extracted and committed.
 | Path | What it is |
 | --- | --- |
 | `index.html`, `assets/app.js` | Grid page: Kanto/National filter, search |
-| `pokemon.html`, `assets/pokemon.js` | Detail page, `pokemon.html?id=N` |
-| `assets/styles.css` | Styles for both pages |
+| `pokemon.html`, `assets/pokemon.js` | Pokémon page, `pokemon.html?id=N` |
+| `moves.html`, `assets/moves.js` | Moves index: search, type/category filters, sorting |
+| `move.html`, `assets/move.js` | Move page, `move.html?id=<slug>` (e.g. `thunder-punch`) |
+| `assets/common.js` | Helpers shared by every page (move rows, Kanto/National choice…) |
+| `assets/styles.css` | Styles for every page |
 | `data/pokemon.json` | Grid list in National Dex order (generated) |
 | `data/pokemon/NNN.json` | Per-species details (generated) |
 | `data/matchups.json` | Type chart and each species' strongest move of each type (generated) |
+| `data/moves.json` | Every move's details, keyed by slug (generated) |
+| `data/move-learners.json` | Which species learn each move, and how (generated) |
 | `sprites/front/NNN.png`, `sprites/shiny/NNN.png` | Front sprites, normal and shiny palettes (generated) |
 | `scripts/build_data.py` | Extracts `data/` and `sprites/` from pokefirered |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
@@ -51,8 +56,13 @@ Sources in pokefirered:
 - `src/data/items.json`: item names
 - `src/battle_main.c` (`gTypeEffectiveness`): Gen III type chart
 - `src/data/battle_moves.h`, `src/data/text/move_names.h`: move type, power, effect, names
+- `src/move_descriptions.c`: move descriptions
 - `src/data/pokemon/level_up_learnsets.h` (+ `_pointers.h`), `tmhm_learnsets.h`,
-  `tutor_learnsets.h`: who learns what (egg moves are not used)
+  `tutor_learnsets.h`, `egg_moves.h`: who learns what
+- `src/data/pokemon/evolution.h`: used to pass egg moves down evolution lines (egg
+  moves are only listed for the base species, e.g. Pichu for Pikachu)
+- `src/field_specials.c` (`CapeBrinkGetMoveToTeachLeadPokemon`): the Cape Brink tutor
+  (Frenzy Plant / Blast Burn / Hydro Cannon), added by hand as it isn't in the tutor table
 - `graphics/pokemon/*/front.png` + `normal.pal` / `shiny.pal`: sprites, palette index 0 transparent
 
 Text conventions:
@@ -72,7 +82,13 @@ Special cases handled by the script:
 - **Castform:** uses `castform/normal/`.
 - **Unown:** uses `unown/a/`.
 
-Weaknesses section (detail page):
+Moves:
+
+- Category is Physical/Special by the move's type (Gen III rule), Status if power is 0.
+- Power 1 in the game data means variable or fixed damage (Seismic Toss, Low Kick…) and
+  is shown as "—".
+
+Weaknesses section (Pokémon page):
 
 - Defensive multipliers come from the type chart. Levitate, Flash Fire, Volt Absorb,
   Water Absorb, Thick Fat and Wonder Guard are applied when they are the Pokémon's only
@@ -81,7 +97,7 @@ Weaknesses section (detail page):
   physical/special by move type) × 1.5 for same-type moves.
 - Left out: moves whose damage ignores type (Seismic Toss, Dragon Rage, Super Fang…),
   one-hit KOs, Hidden Power, Dream Eater, Snore, and variable-power moves listed with
-  power 1 (Low Kick, Return…). Multi-hit moves count their typical total; charge/recharge
+  power 1 (Low Kick, Return…), and egg moves. Multi-hit moves count their typical total; charge/recharge
   moves and Focus Punch count at half power.
 
 ## Deployment

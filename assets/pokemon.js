@@ -11,10 +11,11 @@
     return;
   }
 
-  const [p, list, matchups] = await Promise.all([
+  const [p, list, matchups, moves] = await Promise.all([
     fetch(`data/pokemon/${pad(id)}.json`).then((r) => r.json()),
     fetch("data/pokemon.json").then((r) => r.json()),
     fetch("data/matchups.json").then((r) => r.json()),
+    fetch("data/moves.json").then((r) => r.json()),
   ]);
 
   document.title = `#${pad(p.id)} ${p.name} · FireRed & LeafGreen Pokédex`;
@@ -143,6 +144,11 @@
       <p class="muted note">Strongest first: move power × weakness × the attacker's Attack or Sp. Atk (Gen III splits these by move type), with a ×1.5 same-type bonus. Two-turn moves and Focus Punch count at half power. Counts moves learned by level-up, TM/HM or tutor.</p>
       <ul id="threats" class="threats"></ul>
       <button id="threats-more" type="button" class="more" hidden></button>
+    </section>
+
+    <section class="panel moves-panel">
+      <h2>Moves</h2>
+      ${moveTables(p.moves)}
     </section>`;
 
   renderMatchups(p, list, matchups);
@@ -155,6 +161,21 @@
     shiny.setAttribute("aria-pressed", String(on));
     sprite.src = `sprites/${on ? "shiny" : "front"}/${pad(p.id)}.png`;
   });
+
+  function moveTables(learn) {
+    const table = (title, lead, rows, note = "") => !rows.length ? "" : `
+      <h3>${title}</h3>${note}
+      <div class="scroll"><table class="moves-table">${Dex.moveHead(lead)}<tbody>${rows.join("")}</tbody></table></div>`;
+    const tutorNote = learn.tutor.some(([, n]) => n)
+      ? `<p class="muted note">Cape Brink tutor: only for a fully evolved Kanto starter with maximum friendship.</p>` : "";
+    const html =
+      table("By level up", "Lv.", learn.levelUp.map(([lv, mv]) => Dex.moveRow(moves[mv], lv))) +
+      table("By TM/HM", "TM", learn.tmhm.map(([label, mv]) => Dex.moveRow(moves[mv], label))) +
+      table("By move tutor", undefined, learn.tutor.map(([mv]) => Dex.moveRow(moves[mv])), tutorNote) +
+      table("Egg moves", undefined, learn.egg.map((mv) => Dex.moveRow(moves[mv])),
+        `<p class="muted note">Passed down by breeding at the Four Island Day Care.</p>`);
+    return html || `<p class="muted">It can't learn any moves.</p>`;
+  }
 
   function renderMatchups(p, list, { typeChart, species }) {
     const TYPES = ["Normal", "Fire", "Water", "Grass", "Electric", "Ice", "Fighting", "Poison", "Ground",
@@ -249,7 +270,7 @@
       more.hidden = shown.length <= SHOW;
       more.textContent = expanded ? "Show fewer" : `Show all ${shown.length}`;
     }
-    buttons.forEach((b) => b.addEventListener("click", () => { dex = b.dataset.dex; draw(); }));
+    buttons.forEach((b) => b.addEventListener("click", () => { dex = b.dataset.dex; Dex.setDex(dex); draw(); }));
     more.addEventListener("click", () => { expanded = !expanded; draw(); });
     draw();
   }

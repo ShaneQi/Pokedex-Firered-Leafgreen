@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moves · FireRed &amp; LeafGreen Pokédex</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="./">FireRed &amp; LeafGreen Pokédex</a>
+    <nav class="site-nav">
+      <a href="./" data-nav="pokemon">Pokémon</a>
+      <a href="moves.html" data-nav="moves" aria-current="page">Moves</a>
+    </nav>
+  </header>
+  <header class="top">
+    <h1>Moves</h1>
+    <div class="controls">
+      <select id="type" aria-label="Filter by type"><option value="">All types</option></select>
+      <select id="cat" aria-label="Filter by category">
+        <option value="">All categories</option><option>Physical</option><option>Special</option><option>Status</option>
+      </select>
+      <input id="search" type="search" placeholder="Search moves" aria-label="Search moves" autocomplete="off">
+    </div>
+  </header>
+  <main>
+    <div class="scroll">
+      <table class="moves-table sortable" id="moves">
+        <thead><tr>
+          <th data-sort="name">Move</th><th data-sort="type">Type</th><th data-sort="category">Cat.</th>
+          <th class="num" data-sort="power">Power</th><th class="num" data-sort="accuracy">Acc.</th><th class="num" data-sort="pp">PP</th>
+          <th class="desc-col">Description</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p id="empty" class="empty" hidden>No moves match.</p>
+  </main>
+  <footer class="foot">
+    Data extracted from <a href="https://github.com/pret/pokefirered">pret/pokefirered</a>.
+  </footer>
+  <script src="assets/common.js"></script>
+  <script src="assets/moves.js"></script>
+</body>
+</html>

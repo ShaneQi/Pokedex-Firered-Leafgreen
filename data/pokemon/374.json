@@ -53,5 +53,16 @@
    "chance": 5
   }
  ],
- "safariFleeRate": 0
+ "safariFleeRate": 0,
+ "moves": {
+  "levelUp": [
+   [
+    1,
+    "take-down"
+   ]
+  ],
+  "tmhm": [],
+  "tutor": [],
+  "egg": []
+ }
 }

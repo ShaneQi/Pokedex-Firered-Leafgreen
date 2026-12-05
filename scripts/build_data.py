@@ -8,6 +8,8 @@ Writes:
     data/pokemon.json         species list for the grid, National Dex order
     data/pokemon/NNN.json     per-species details for the detail page
     data/matchups.json        type chart + each species' best damaging move per type
+    data/moves.json           every move's details
+    data/move-learners.json   which species learn each move, and how
     sprites/front/NNN.png     front sprites, normal palette
     sprites/shiny/NNN.png     front sprites, shiny palette
 
@@ -76,7 +78,7 @@ def c_struct_blocks(text: str, prefix: str) -> dict[str, str]:
 
 
 def field(block: str, name: str) -> str:
-    return re.search(rf"\.{name}\s*=\s*([^\n]*?),?\s*\n", block).group(1)
+    return re.search(rf"\.{name}\s*=\s*([^\n]*?),?\s*(?:\n|$)", block).group(1)
 
 
 def c_strings(text: str) -> dict[str, str]:
@@ -172,28 +174,76 @@ def type_chart(src: Path) -> dict[str, dict[str, float]]:
     return chart
 
 
-def moves(src: Path) -> dict[str, dict]:
-    """MOVE_X -> {name, type, power} for moves that do normal, type-based damage."""
+PHYSICAL_TYPES = {"Normal", "Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel"}
+TARGETS = {
+    "SELECTED": "One foe", "BOTH": "Both foes", "FOES_AND_ALLY": "All other Pokémon",
+    "USER": "User", "DEPENDS": "Varies", "RANDOM": "Random foe", "OPPONENTS_FIELD": "Foes' side",
+    "USER_OR_SELECTED": "User or ally",
+}
+# FireRed/LeafGreen's Cape Brink tutor (field_specials.c): only for these fully evolved
+# Kanto starters, and only with maximum friendship.
+CAPE_BRINK = {"VENUSAUR": "FRENZY_PLANT", "CHARIZARD": "BLAST_BURN", "BLASTOISE": "HYDRO_CANNON"}
+
+
+def slug(move: str) -> str:
+    return move.lower().replace("_", "-")
+
+
+def all_moves(src: Path) -> dict[str, dict]:
+    """MOVE_X (without prefix) -> move details, from battle_moves.h and its text files."""
     blocks = c_struct_blocks(read(src, "src/data/battle_moves.h"), "MOVE")
     names = dict(re.findall(r'\[MOVE_(\w+)\]\s*=\s*_\("([^"]*)"\)', read(src, "src/data/text/move_names.h")))
+    desc_text = read(src, "src/move_descriptions.c")
+    desc_vars = dict(re.findall(r"\[MOVE_(\w+)\s*-\s*1\]\s*=\s*(gMoveDescription_\w+)", desc_text))
+    descs = c_strings(desc_text)
     out = {}
     for key, b in blocks.items():
-        effect = field(b, "effect").removeprefix("EFFECT_")
-        power = int(field(b, "power"))
-        if power <= 1 or effect in EXCLUDED_MOVE_EFFECTS:
+        if key == "NONE":
             continue
+        mtype = field(b, "type").removeprefix("TYPE_").capitalize()
+        power = int(field(b, "power"))
         out[key] = {
+            "id": slug(key),
             "name": MOVE_NAME_OVERRIDES.get(names[key], title(names[key])),
-            "type": field(b, "type").removeprefix("TYPE_").capitalize(),
-            # Effective power for ranking, not the move's listed power.
-            "power": power * HITS.get(effect, 1) * (0.5 if effect in HALF_POWER_EFFECTS else 1),
+            "type": mtype,
+            # Gen III: damaging moves are physical or special by type.
+            "category": "Status" if power == 0 else ("Physical" if mtype in PHYSICAL_TYPES else "Special"),
+            "power": power,  # 1 = varies or fixed damage
+            "accuracy": int(field(b, "accuracy")),  # 0 = never misses / not checked
+            "pp": int(field(b, "pp")),
+            "priority": int(field(b, "priority")),
+            "effectChance": int(field(b, "secondaryEffectChance")),
+            "target": TARGETS[field(b, "target").removeprefix("MOVE_TARGET_")],
+            "contact": "FLAG_MAKES_CONTACT" in field(b, "flags"),
+            "description": clean_text(descs[desc_vars[key]]) if key in desc_vars else "",
+            "_effect": field(b, "effect").removeprefix("EFFECT_"),
         }
     return out
 
 
-def learnsets(src: Path) -> dict[str, list[tuple[str, str]]]:
-    """SPECIES -> [(MOVE, how)] from level-up, TM/HM and tutor learnsets (no egg moves)."""
-    learn: dict[str, list[tuple[str, str]]] = {}
+def ranking_power(m: dict):
+    """Power used to rank attackers in the Weaknesses section, or None to leave the move out."""
+    if m["power"] <= 1 or m["_effect"] in EXCLUDED_MOVE_EFFECTS:
+        return None
+    return m["power"] * HITS.get(m["_effect"], 1) * (0.5 if m["_effect"] in HALF_POWER_EFFECTS else 1)
+
+
+def pre_evolutions(src: Path) -> dict[str, str]:
+    """SPECIES -> the species it evolves from."""
+    text = read(src, "src/data/pokemon/evolution.h")
+    pre = {}
+    for frm, body in re.findall(r"\[SPECIES_(\w+)\]\s*=\s*\{(.*?)\}\}", text, re.S):
+        for to in re.findall(r"\{EVO_\w+,\s*[^,]+,\s*SPECIES_(\w+)\}", body + "}"):
+            pre.setdefault(to, frm)
+    return pre
+
+
+def learnsets(src: Path) -> dict[str, dict]:
+    """SPECIES -> {"level": [(lvl, MOVE)], "tm": [(label, MOVE)], "tutor": [(MOVE, note)], "egg": [MOVE]}."""
+    learn: dict[str, dict] = {}
+
+    def entry(sp):
+        return learn.setdefault(sp, {"level": [], "tm": [], "tutor": [], "egg": []})
 
     lvl_text = read(src, "src/data/pokemon/level_up_learnsets.h")
     tables = {
@@ -203,28 +253,41 @@ def learnsets(src: Path) -> dict[str, list[tuple[str, str]]]:
     ptrs = re.findall(r"\[SPECIES_(\w+)\]\s*=\s*(s\w+LevelUpLearnset)",
                       read(src, "src/data/pokemon/level_up_learnset_pointers.h"))
     for sp, table in ptrs:
-        learn.setdefault(sp, []).extend((mv, f"Lv. {lv}") for lv, mv in tables[table])
+        entry(sp)["level"] = list(dict.fromkeys((int(lv), mv) for lv, mv in tables[table]))
 
     tm_text = read(src, "src/data/pokemon/tmhm_learnsets.h")
     for sp, body in re.findall(r"\[SPECIES_(\w+)\]\s*=\s*TMHM_LEARNSET\((.*?)\),?\s*\n\s*\n", tm_text + "\n\n", re.S):
-        for kind, num, mv in re.findall(r"TMHM\((TM|HM)(\d\d)_(\w+)\)", body):
-            learn.setdefault(sp, []).append((mv, f"{kind}{num}"))
+        entry(sp)["tm"] = [(f"{k}{n}", mv) for k, n, mv in re.findall(r"TMHM\((TM|HM)(\d\d)_(\w+)\)", body)]
 
-    tutor_text = read(src, "src/data/pokemon/tutor_learnsets.h")
-    body = tutor_text.split("sTutorLearnsets", 1)[1]
-    for sp, moves_body in re.findall(r"\[SPECIES_(\w+)\]\s*=\s*(.*?),\s*\n\s*\n", body + "\n\n", re.S):
-        for mv in re.findall(r"TUTOR\(MOVE_(\w+)\)", moves_body):
-            learn.setdefault(sp, []).append((mv, "Tutor"))
+    tutor_text = read(src, "src/data/pokemon/tutor_learnsets.h").split("sTutorLearnsets", 1)[1]
+    for sp, body in re.findall(r"\[SPECIES_(\w+)\]\s*=\s*(.*?),\s*\n\s*\n", tutor_text + "\n\n", re.S):
+        entry(sp)["tutor"] = [(mv, None) for mv in re.findall(r"TUTOR\(MOVE_(\w+)\)", body)]
+    for sp, mv in CAPE_BRINK.items():
+        entry(sp)["tutor"].append((mv, "Cape Brink, max friendship"))
+
+    # Egg moves are listed for the base species; evolutions inherit them.
+    egg_text = read(src, "src/data/pokemon/egg_moves.h")
+    eggs = {sp: re.findall(r"MOVE_(\w+)", body) for sp, body in re.findall(r"egg_moves\((\w+),(.*?)\)", egg_text, re.S)}
+    pre = pre_evolutions(src)
+    for sp in list(learn):
+        anc = sp
+        while anc not in eggs and anc in pre:
+            anc = pre[anc]
+        entry(sp)["egg"] = eggs.get(anc, [])
     return learn
 
 
-def best_moves_by_type(learned: list[tuple[str, str]], move_data: dict) -> dict[str, list]:
-    """Type -> [move name, power, how learned] of the strongest damaging move of each type."""
+def best_moves_by_type(ls: dict, move_data: dict) -> dict[str, list]:
+    """Type -> [move name, ranking power, how learned] of the strongest damaging move of each type.
+    Egg moves are not counted."""
+    learned = ([(mv, f"Lv. {lv}") for lv, mv in ls["level"]] + [(mv, label) for label, mv in ls["tm"]]
+               + [(mv, "Tutor") for mv, _ in ls["tutor"]])
     best: dict[str, list] = {}
     for mv, how in learned:
-        m = move_data.get(mv)
-        if m and (m["type"] not in best or m["power"] > best[m["type"]][1]):
-            best[m["type"]] = [m["name"], m["power"], how]
+        m = move_data[mv]
+        power = ranking_power(m)
+        if power and (m["type"] not in best or power > best[m["type"]][1]):
+            best[m["type"]] = [m["name"], power, how]
     return best
 
 
@@ -302,9 +365,10 @@ def main() -> None:
     text_lg = c_strings(read(src, "src/data/pokemon/pokedex_text_lg.h"))
     ability_info = abilities(src)
     items = item_names(src)
-    move_data = moves(src)
+    move_data = all_moves(src)
     learned = learnsets(src)
     matchups = {"typeChart": type_chart(src), "species": []}
+    learners = {m["id"]: {"levelUp": [], "tmhm": [], "tutor": [], "egg": []} for m in move_data.values()}
 
     grid = []
     for num, name in enumerate(order, start=1):
@@ -355,7 +419,22 @@ def main() -> None:
             "eggCycles": int(field(si, "eggCycles")),
             "heldItems": held,
             "safariFleeRate": int(field(si, "safariZoneFleeRate")),
+            "moves": {
+                "levelUp": [[lv, slug(mv)] for lv, mv in learned[name]["level"]],
+                "tmhm": [[label, slug(mv)] for label, mv in learned[name]["tm"]],
+                "tutor": [[slug(mv), note] for mv, note in learned[name]["tutor"]],
+                "egg": [slug(mv) for mv in learned[name]["egg"]],
+            },
         }
+        ls = learned[name]
+        for lv, mv in ls["level"]:
+            learners[slug(mv)]["levelUp"].append([num, lv])
+        for label, mv in ls["tm"]:
+            learners[slug(mv)]["tmhm"].append([num, label])
+        for mv, _ in ls["tutor"]:
+            learners[slug(mv)]["tutor"].append(num)
+        for mv in ls["egg"]:
+            learners[slug(mv)]["egg"].append(num)
         out = ROOT / f"data/pokemon/{num:03}.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(detail, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -370,6 +449,11 @@ def main() -> None:
 
     out = ROOT / "data/pokemon.json"
     out.write_text(json.dumps(grid, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    out = ROOT / "data/moves.json"
+    public = {m["id"]: {k: v for k, v in m.items() if not k.startswith("_")} for m in move_data.values()}
+    out.write_text(json.dumps(public, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    out = ROOT / "data/move-learners.json"
+    out.write_text(json.dumps(learners, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     out = ROOT / "data/matchups.json"
     out.write_text(json.dumps(matchups, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Wrote {len(grid)} species")

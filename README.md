@@ -15,6 +15,11 @@ you see here is exactly what's in the cartridge.
   info, and a shiny sprite toggle
 - Weaknesses on every Pokémon page: what types hurt it (and abilities that change that),
   plus which Pokémon can learn a move that hits it super-effectively, strongest first
+- Every Pokémon's moves: by level up, TM/HM, move tutor (including the Cape Brink
+  starter moves) and egg moves
+- A Moves list to search, filter by type or category, and sort; each move has its own
+  page with power, accuracy, PP, priority, effect chance, the game's description, and
+  every Pokémon that learns it
 
 ## Notes
 
