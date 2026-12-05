@@ -13,9 +13,9 @@ Then open http://localhost:8000.
 
 ## Deploy (GitHub Pages)
 
-`.github/workflows/pages.yml` publishes `index.html`, `assets/`, `data/` and
-`sprites/` on every push to `main`. One-time setup: in the repo's
-**Settings → Pages**, set **Source** to **GitHub Actions**.
+The site is served straight from the repo root. In **Settings → Pages**, set
+**Source** to **Deploy from a branch**, branch `main`, folder `/ (root)`.
+`.nojekyll` makes Pages serve the files as-is.
 
 ## Rebuild the data
 
