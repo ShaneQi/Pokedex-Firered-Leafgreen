@@ -63,6 +63,443 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Pallet Town",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean City",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Vermilion City",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cinnabar Island",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 4",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 10",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 11",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 12",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 13",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 19",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 20",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 21",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 24",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "S.S. Anne",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "One Island",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 95,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Island",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 65,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Kindle Road",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 95,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Treasure Beach",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 95,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Bond Bridge",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 95,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Resort Gorgeous",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 65,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Labyrinth",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 65,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Isle Meadow",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 65,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Memorial Pillar",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 65,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Outcast Island",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 95,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Green Path",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 95,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Path",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 95,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Tanoby Ruins",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 95,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Tanoby Ruins",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     35
+    ],
+    "chance": 90,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Back"
+    ],
+    "method": "Surfing",
+    "levels": [
+     5,
+     45
+    ],
+    "chance": 95,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Trainer Tower",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 95,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Trainer Tower",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     35
+    ],
+    "chance": 90,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

@@ -66,6 +66,273 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Pallet Town",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Cinnabar Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 19",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 20",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 21",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "One Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Five Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Kindle Road",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Treasure Beach",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Bond Bridge",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Resort Gorgeous",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Water Labyrinth",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Five Isle Meadow",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Memorial Pillar",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Outcast Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Green Path",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Water Path",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Tanoby Ruins",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Back"
+    ],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Trainer Tower",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

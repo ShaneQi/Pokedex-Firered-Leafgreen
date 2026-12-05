@@ -60,6 +60,14 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "evolve": {
+   "from": 223,
+   "via": "Lv. 25"
+  }
+ },
  "moves": {
   "levelUp": [
    [

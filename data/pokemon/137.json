@@ -58,6 +58,29 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Prize",
+    "place": "Celadon City, Game Corner",
+    "level": 26,
+    "versions": [
+     "FR"
+    ],
+    "note": "9,999 coins"
+   },
+   {
+    "kind": "Prize",
+    "place": "Celadon City, Game Corner",
+    "level": 18,
+    "versions": [
+     "LG"
+    ],
+    "note": "6,500 coins"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

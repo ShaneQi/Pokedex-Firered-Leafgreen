@@ -64,6 +64,153 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B4F"
+    ],
+    "method": "Walking",
+    "levels": [
+     30,
+     34
+    ],
+    "chance": 50,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     30,
+     32
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     30,
+     32
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     28,
+     28
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F",
+     "B4F"
+    ],
+    "method": "Surfing",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 60,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Back",
+     "Entrance"
+    ],
+    "method": "Walking",
+    "levels": [
+     43,
+     47
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "1F",
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     45,
+     45
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Entrance"
+    ],
+    "method": "Surfing",
+    "levels": [
+     5,
+     35
+    ],
+    "chance": 60,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": [
+   {
+    "kind": "Trade",
+    "place": "Cinnabar Island, Pokémon Lab",
+    "level": null,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "For a Ponyta"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

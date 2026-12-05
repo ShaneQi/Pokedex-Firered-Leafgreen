@@ -65,6 +65,14 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "evolve": {
+   "from": 25,
+   "via": "Use Thunderstone"
+  }
+ },
  "moves": {
   "levelUp": [
    [

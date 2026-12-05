@@ -69,6 +69,25 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 3",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     3,
+     7
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

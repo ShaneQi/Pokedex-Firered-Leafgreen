@@ -63,6 +63,10 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

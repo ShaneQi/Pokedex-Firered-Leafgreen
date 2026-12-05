@@ -63,6 +63,27 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Ruby Path B3F"
+    ],
+    "method": "Rock Smash",
+    "levels": [
+     25,
+     45
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

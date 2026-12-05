@@ -56,6 +56,10 @@
   "id": 185,
   "next": []
  },
+ "where": {
+  "wild": [],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

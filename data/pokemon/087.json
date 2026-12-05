@@ -69,6 +69,93 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B4F"
+    ],
+    "method": "Walking",
+    "levels": [
+     34,
+     36
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     32,
+     34
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F",
+     "B4F"
+    ],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Back",
+     "Entrance"
+    ],
+    "method": "Walking",
+    "levels": [
+     49,
+     53
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Entrance"
+    ],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

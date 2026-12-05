@@ -65,6 +65,120 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Pokémon Tower",
+    "areas": [
+     "3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     13,
+     19
+    ],
+    "chance": 90,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Pokémon Tower",
+    "areas": [
+     "4F",
+     "5F"
+    ],
+    "method": "Walking",
+    "levels": [
+     13,
+     19
+    ],
+    "chance": 86,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Pokémon Tower",
+    "areas": [
+     "6F"
+    ],
+    "method": "Walking",
+    "levels": [
+     14,
+     19
+    ],
+    "chance": 85,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Pokémon Tower",
+    "areas": [
+     "7F"
+    ],
+    "method": "Walking",
+    "levels": [
+     15,
+     19
+    ],
+    "chance": 75,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Lost Cave",
+    "areas": [
+     "Room 1",
+     "Room 2",
+     "Room 3",
+     "Room 4",
+     "Room 5",
+     "Room 6",
+     "Room 7",
+     "Room 8",
+     "Room 9",
+     "Room 10"
+    ],
+    "method": "Walking",
+    "levels": [
+     38,
+     40
+    ],
+    "chance": 25,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Lost Cave",
+    "areas": [
+     "Room 11",
+     "Room 12",
+     "Room 13",
+     "Room 14"
+    ],
+    "method": "Walking",
+    "levels": [
+     40,
+     40
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

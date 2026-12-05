@@ -66,6 +66,109 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Five Island",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Resort Gorgeous",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Labyrinth",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Isle Meadow",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     10,
+     15
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Isle Meadow",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Memorial Pillar",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     6,
+     16
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Memorial Pillar",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

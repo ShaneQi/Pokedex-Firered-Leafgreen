@@ -69,6 +69,14 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "evolve": {
+   "from": 44,
+   "via": "Use Sun Stone"
+  }
+ },
  "moves": {
   "levelUp": [
    [

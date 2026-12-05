@@ -57,6 +57,117 @@
   "id": 132,
   "next": []
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 13",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     25,
+     25
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 14",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     23,
+     23
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 15",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     25,
+     25
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Pokémon Mansion",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     30,
+     30
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     58,
+     67
+    ],
+    "chance": 25,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     52,
+     61
+    ],
+    "chance": 11,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     55,
+     64
+    ],
+    "chance": 11,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

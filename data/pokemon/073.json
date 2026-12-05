@@ -63,6 +63,223 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "One Island",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Island",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Kindle Road",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Treasure Beach",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Bond Bridge",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Resort Gorgeous",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Labyrinth",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Isle Meadow",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Memorial Pillar",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Outcast Island",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Green Path",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Path",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Tanoby Ruins",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Back"
+    ],
+    "method": "Surfing",
+    "levels": [
+     35,
+     45
+    ],
+    "chance": 4,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Trainer Tower",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

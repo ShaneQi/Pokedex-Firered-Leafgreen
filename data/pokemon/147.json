@@ -65,6 +65,44 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Safari Zone",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": [
+   {
+    "kind": "Prize",
+    "place": "Celadon City, Game Corner",
+    "level": 18,
+    "versions": [
+     "FR"
+    ],
+    "note": "2,800 coins"
+   },
+   {
+    "kind": "Prize",
+    "place": "Celadon City, Game Corner",
+    "level": 24,
+    "versions": [
+     "LG"
+    ],
+    "note": "4,600 coins"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

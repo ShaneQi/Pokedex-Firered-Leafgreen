@@ -65,6 +65,181 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Mt. Moon",
+    "areas": [
+     "1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     7,
+     10
+    ],
+    "chance": 69,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Moon",
+    "areas": [
+     "B2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     8,
+     11
+    ],
+    "chance": 49,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Victory Road",
+    "areas": [
+     "1F",
+     "3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     32,
+     32
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Victory Road",
+    "areas": [
+     "2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     34,
+     34
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Rock Tunnel",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     15,
+     16
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "1F",
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     22,
+     26
+    ],
+    "chance": 34,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     22,
+     24
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     24,
+     24
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     40,
+     40
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Lost Cave",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     37,
+     37
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Altering Cave",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     6,
+     16
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

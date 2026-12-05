@@ -74,6 +74,14 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "evolve": {
+   "from": 79,
+   "via": "Trade holding King's Rock"
+  }
+ },
  "moves": {
   "levelUp": [
    [

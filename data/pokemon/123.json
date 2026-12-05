@@ -59,6 +59,51 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "Center"
+    ],
+    "method": "Walking",
+    "levels": [
+     23,
+     23
+    ],
+    "chance": 4,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "East"
+    ],
+    "method": "Walking",
+    "levels": [
+     28,
+     28
+    ],
+    "chance": 1,
+    "versions": [
+     "FR"
+    ]
+   }
+  ],
+  "special": [
+   {
+    "kind": "Prize",
+    "place": "Celadon City, Game Corner",
+    "level": 25,
+    "versions": [
+     "FR"
+    ],
+    "note": "5,500 coins"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

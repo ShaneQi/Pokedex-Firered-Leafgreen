@@ -65,6 +65,81 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 2",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     4,
+     5
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 24",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     7,
+     7
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 25",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     8,
+     8
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Viridian Forest",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     3,
+     5
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Pattern Bush",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     6,
+     6
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

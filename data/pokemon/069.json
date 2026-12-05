@@ -65,6 +65,180 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 5",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     13,
+     16
+    ],
+    "chance": 25,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 6",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     13,
+     16
+    ],
+    "chance": 25,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 7",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     19,
+     22
+    ],
+    "chance": 20,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 12",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     22,
+     26
+    ],
+    "chance": 35,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 13",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     22,
+     26
+    ],
+    "chance": 35,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 14",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     22,
+     26
+    ],
+    "chance": 35,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 15",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     22,
+     26
+    ],
+    "chance": 35,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 24",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     12,
+     14
+    ],
+    "chance": 25,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 25",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     12,
+     14
+    ],
+    "chance": 25,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cape Brink",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     30,
+     32
+    ],
+    "chance": 30,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Bond Bridge",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     31,
+     31
+    ],
+    "chance": 20,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Path",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     44,
+     44
+    ],
+    "chance": 10,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Berry Forest",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     30,
+     30
+    ],
+    "chance": 10,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

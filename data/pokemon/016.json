@@ -65,6 +65,235 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 1",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     2,
+     5
+    ],
+    "chance": 50,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 2",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     2,
+     5
+    ],
+    "chance": 45,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 3",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     6,
+     7
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 5",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     13,
+     16
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 6",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     13,
+     16
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 7",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     19,
+     22
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 8",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     18,
+     20
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 12",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     23,
+     27
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 13",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     25,
+     27
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 14",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     27,
+     27
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 15",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     25,
+     27
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 24",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     11,
+     13
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 25",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     11,
+     13
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Bond Bridge",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     29,
+     32
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Isle Meadow",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     44,
+     44
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Berry Forest",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     32,
+     32
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

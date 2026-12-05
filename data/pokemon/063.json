@@ -73,6 +73,58 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 24",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     8,
+     12
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 25",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     9,
+     13
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": [
+   {
+    "kind": "Prize",
+    "place": "Celadon City, Game Corner",
+    "level": 9,
+    "versions": [
+     "FR"
+    ],
+    "note": "180 coins"
+   },
+   {
+    "kind": "Prize",
+    "place": "Celadon City, Game Corner",
+    "level": 7,
+    "versions": [
+     "LG"
+    ],
+    "note": "120 coins"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

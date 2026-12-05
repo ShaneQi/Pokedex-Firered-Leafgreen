@@ -62,6 +62,1015 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Pallet Town",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Pallet Town",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Pallet Town",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean City",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean City",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Cerulean City",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 84,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Vermilion City",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Vermilion City",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Vermilion City",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cinnabar Island",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cinnabar Island",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Cinnabar Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 4",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 4",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 4",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 84,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 10",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 10",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 10",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 84,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 11",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 11",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 11",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 84,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 12",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 12",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 12",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 84,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 13",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 13",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 13",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 84,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 19",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 19",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 19",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 20",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 20",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 20",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 21",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 21",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 21",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 24",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 24",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 24",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 84,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "S.S. Anne",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "S.S. Anne",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "S.S. Anne",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 44,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F",
+     "B4F"
+    ],
+    "method": "Surfing",
+    "levels": [
+     25,
+     30
+    ],
+    "chance": 30,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F",
+     "B4F"
+    ],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F",
+     "B4F"
+    ],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F",
+     "B4F"
+    ],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     30
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "One Island",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "One Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Island",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Kindle Road",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Kindle Road",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Treasure Beach",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Treasure Beach",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Bond Bridge",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Bond Bridge",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Resort Gorgeous",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Resort Gorgeous",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Labyrinth",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Labyrinth",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Isle Meadow",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Isle Meadow",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Memorial Pillar",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Memorial Pillar",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Outcast Island",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Outcast Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Green Path",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Green Path",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Path",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Path",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Tanoby Ruins",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Tanoby Ruins",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Back"
+    ],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Back"
+    ],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Trainer Tower",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 80,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Trainer Tower",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

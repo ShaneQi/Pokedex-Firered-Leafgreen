@@ -80,6 +80,21 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Gift",
+    "place": "Celadon City, Condominiums roof",
+    "level": 25,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": null
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

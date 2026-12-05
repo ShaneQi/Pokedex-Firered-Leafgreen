@@ -53,6 +53,21 @@
   "id": 249,
   "next": []
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Event",
+    "place": "Navel Rock",
+    "level": 70,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "Needs the MysticTicket, which was only given at events"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

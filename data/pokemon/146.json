@@ -53,6 +53,21 @@
   "id": 146,
   "next": []
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Battle",
+    "place": "Mt. Ember, summit",
+    "level": 50,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": null
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

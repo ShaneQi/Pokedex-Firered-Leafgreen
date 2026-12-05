@@ -53,6 +53,21 @@
   "id": 243,
   "next": []
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Roaming",
+    "place": "Kanto routes",
+    "level": 50,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "Roams once you have the National Pokédex, if you chose Squirtle"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

@@ -65,6 +65,123 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 3",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     6,
+     7
+    ],
+    "chance": 14,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 3",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     6,
+     6
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "Center",
+     "West"
+    ],
+    "method": "Walking",
+    "levels": [
+     22,
+     22
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "East"
+    ],
+    "method": "Walking",
+    "levels": [
+     24,
+     24
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "North"
+    ],
+    "method": "Walking",
+    "levels": [
+     30,
+     30
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "East"
+    ],
+    "method": "Walking",
+    "levels": [
+     24,
+     24
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "West"
+    ],
+    "method": "Walking",
+    "levels": [
+     30,
+     30
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": [
+   {
+    "kind": "Trade",
+    "place": "Underground Path, Route 5 entrance",
+    "level": null,
+    "versions": [
+     "LG"
+    ],
+    "note": "For a Nidoran♀"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

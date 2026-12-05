@@ -68,6 +68,85 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     49,
+     49
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     52,
+     52
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     55,
+     55
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Power Plant",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     31,
+     34
+    ],
+    "chance": 15,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Power Plant",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     31,
+     34
+    ],
+    "chance": 10,
+    "versions": [
+     "FR"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

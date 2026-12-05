@@ -52,6 +52,43 @@
   "id": 115,
   "next": []
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "East"
+    ],
+    "method": "Walking",
+    "levels": [
+     25,
+     25
+    ],
+    "chance": 4,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "West"
+    ],
+    "method": "Walking",
+    "levels": [
+     28,
+     28
+    ],
+    "chance": 1,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

@@ -69,6 +69,124 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Victory Road",
+    "areas": [
+     "1F",
+     "3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     44,
+     46
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Victory Road",
+    "areas": [
+     "2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     46,
+     48
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     49,
+     49
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     46,
+     46
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     52,
+     52
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Summit Path 2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     38,
+     40
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Ruby Path 1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     40,
+     42
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

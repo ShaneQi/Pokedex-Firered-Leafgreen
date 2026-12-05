@@ -58,6 +58,26 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Exterior"
+    ],
+    "method": "Walking",
+    "levels": [
+     38,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

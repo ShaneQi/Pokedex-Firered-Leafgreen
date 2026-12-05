@@ -64,6 +64,179 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 17",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     25,
+     27
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 18",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     25,
+     29
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 23",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     40,
+     44
+    ],
+    "chance": 25,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Kindle Road",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     36,
+     36
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Treasure Beach",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     36,
+     40
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cape Brink",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     36,
+     36
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Path",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     48,
+     50
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Ruin Valley",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     49,
+     49
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Canyon Entrance",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     48,
+     50
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Sevault Canyon",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     50,
+     50
+    ],
+    "chance": 15,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Sevault Canyon",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     50,
+     50
+    ],
+    "chance": 10,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Exterior"
+    ],
+    "method": "Walking",
+    "levels": [
+     38,
+     40
+    ],
+    "chance": 25,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

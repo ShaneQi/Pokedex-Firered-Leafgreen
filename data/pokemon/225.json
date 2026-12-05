@@ -58,6 +58,27 @@
   "id": 225,
   "next": []
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "1F",
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     30,
+     30
+    ],
+    "chance": 5,
+    "versions": [
+     "FR"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

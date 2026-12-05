@@ -63,6 +63,55 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 23",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     44,
+     44
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Victory Road",
+    "areas": [
+     "1F",
+     "3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     44,
+     44
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Victory Road",
+    "areas": [
+     "2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     46,
+     46
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

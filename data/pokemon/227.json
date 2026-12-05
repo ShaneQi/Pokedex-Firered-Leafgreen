@@ -62,6 +62,24 @@
   "id": 227,
   "next": []
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Sevault Canyon",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     30,
+     30
+    ],
+    "chance": 5,
+    "versions": [
+     "FR"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

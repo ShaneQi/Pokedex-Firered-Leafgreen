@@ -56,6 +56,25 @@
   "id": 206,
   "next": []
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Three Isle Port",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     5,
+     35
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

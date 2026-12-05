@@ -67,6 +67,14 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "evolve": {
+   "from": 113,
+   "via": "Level up with high friendship"
+  }
+ },
  "moves": {
   "levelUp": [
    [

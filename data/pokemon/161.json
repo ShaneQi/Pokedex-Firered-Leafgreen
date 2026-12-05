@@ -67,6 +67,53 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Five Isle Meadow",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     10,
+     15
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Path",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     10,
+     15
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Canyon Entrance",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     10,
+     15
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

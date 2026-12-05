@@ -54,6 +54,21 @@
   "id": 386,
   "next": []
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Event",
+    "place": "Birth Island",
+    "level": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "Needs the AuroraTicket, which was only given at events"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

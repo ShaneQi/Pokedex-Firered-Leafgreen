@@ -63,6 +63,37 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Pattern Bush",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     9,
+     14
+    ],
+    "chance": 30,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Pattern Bush",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     9,
+     14
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

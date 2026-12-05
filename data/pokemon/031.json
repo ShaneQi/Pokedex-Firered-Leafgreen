@@ -65,6 +65,14 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "evolve": {
+   "from": 30,
+   "via": "Use Moon Stone"
+  }
+ },
  "moves": {
   "levelUp": [
    [

@@ -69,6 +69,1006 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Pallet Town",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Viridian City",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     20,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Viridian City",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean City",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Vermilion City",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Celadon City",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 99,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Fuchsia City",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     20,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Fuchsia City",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cinnabar Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 4",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 6",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     20,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 6",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 10",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 11",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 12",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 13",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 19",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 20",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 21",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 22",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     20,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 22",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 23",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     20,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 23",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 24",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 25",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     20,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 25",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "S.S. Anne",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     20,
+     40
+    ],
+    "chance": 100,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     26,
+     33
+    ],
+    "chance": 55,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     29,
+     31
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     30,
+     32
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     30,
+     32
+    ],
+    "chance": 20,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B4F"
+    ],
+    "method": "Walking",
+    "levels": [
+     32,
+     32
+    ],
+    "chance": 10,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F",
+     "B4F"
+    ],
+    "method": "Surfing",
+    "levels": [
+     30,
+     40
+    ],
+    "chance": 4,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F",
+     "B4F"
+    ],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 4,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "1F"
+    ],
+    "method": "Surfing",
+    "levels": [
+     30,
+     50
+    ],
+    "chance": 65,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Surfing",
+    "levels": [
+     40,
+     60
+    ],
+    "chance": 65,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "1F"
+    ],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 4,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "One Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Four Island",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     35
+    ],
+    "chance": 30,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Four Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Kindle Road",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     34,
+     34
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Kindle Road",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Treasure Beach",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     31,
+     31
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Treasure Beach",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cape Brink",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     31,
+     31
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cape Brink",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 95,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cape Brink",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Bond Bridge",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     31,
+     31
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Bond Bridge",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Resort Gorgeous",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Labyrinth",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Isle Meadow",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     41,
+     41
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Isle Meadow",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Memorial Pillar",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Outcast Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Green Path",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Path",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     41,
+     41
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Path",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Ruin Valley",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     41,
+     41
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Ruin Valley",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Canyon Entrance",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     41,
+     41
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Tanoby Ruins",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Berry Forest",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     31,
+     31
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Berry Forest",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     40
+    ],
+    "chance": 95,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Berry Forest",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Back",
+     "Entrance"
+    ],
+    "method": "Walking",
+    "levels": [
+     41,
+     41
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Entrance"
+    ],
+    "method": "Surfing",
+    "levels": [
+     5,
+     35
+    ],
+    "chance": 30,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Entrance"
+    ],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Back"
+    ],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Trainer Tower",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

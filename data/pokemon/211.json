@@ -57,6 +57,128 @@
   "id": 211,
   "next": []
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Resort Gorgeous",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Water Labyrinth",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Five Isle Meadow",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Memorial Pillar",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Outcast Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Green Path",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Water Path",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Tanoby Ruins",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Trainer Tower",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

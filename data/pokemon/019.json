@@ -62,6 +62,157 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 1",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     2,
+     4
+    ],
+    "chance": 50,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 2",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     2,
+     5
+    ],
+    "chance": 45,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 4",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     8,
+     12
+    ],
+    "chance": 35,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 9",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     14,
+     17
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 16",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     18,
+     22
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 17",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     22,
+     22
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 18",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     22,
+     22
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 22",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     2,
+     5
+    ],
+    "chance": 45,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Pokémon Mansion",
+    "areas": [
+     "1F",
+     "2F",
+     "3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     26,
+     28
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Pokémon Mansion",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     26,
+     26
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

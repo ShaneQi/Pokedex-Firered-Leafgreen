@@ -63,6 +63,10 @@ Sources in pokefirered:
   evolution lines (egg moves are only listed for the base species, e.g. Pichu for Pikachu)
 - `src/field_specials.c` (`CapeBrinkGetMoveToTeachLeadPokemon`): the Cape Brink tutor
   (Frenzy Plant / Blast Burn / Hydro Cannon), added by hand as it isn't in the tutor table
+- `src/data/wild_encounters.json`: wild encounter tables per map and version, with slot rates
+- `data/maps/*/map.json` + `src/data/region_map/region_map_sections.json`: place names
+- `data/maps/*/scripts.inc`, `src/roamer.c`, `src/data/ingame_trades.h`: gifts, trades,
+  Game Corner prizes and one-off battles, copied by hand into `SPECIAL` in the script
 - `graphics/pokemon/*/front.png` + `normal.pal` / `shiny.pal`: sprites, palette index 0 transparent
 
 Text conventions:
@@ -96,6 +100,23 @@ Evolution:
   (`src/pokemon.c`) since the games have no clock. Feebas → Milotic is flagged too, as
   Beauty can only be raised with Ruby/Sapphire/Emerald Pokéblocks.
 - Shedinja only needs a free party slot (`src/evolution_scene.c`), no Poké Ball.
+
+Where to find:
+
+- A species' chance in an area is the sum of the encounter slots it fills for that method
+  (fishing is split by rod: slots 0–1 Old Rod, 2–4 Good Rod, 5–9 Super Rod).
+- Rows that are the same in both versions are merged; rows that are the same across
+  floors/rooms of one place are merged, and the floor list is dropped when it covers all
+  of them.
+- Altering Cave's alternative tables are skipped: they need a Mystery Gift that was never
+  released, so only Zubat appears.
+- Gifts, trades, prizes, static battles (`givemon`, `giveegg`, `setwildbattle`,
+  `seteventmon`) and the roamer are in `SPECIAL`. The Pokémon Tower Marowak is left out
+  (it can't be caught); Lugia, Ho-Oh and Deoxys are marked as event-only.
+- Species with no encounter get "evolve from X" if the pre-evolution can be obtained and
+  the evolution is possible, or "breed X" if they are the egg species of an obtainable,
+  breedable family (Azurill and Wynaut need incense FRLG doesn't have). Anything left is
+  shown as trade-only.
 
 Weaknesses section (Pokémon page):
 

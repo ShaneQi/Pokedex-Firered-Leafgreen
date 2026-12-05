@@ -66,6 +66,21 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Gift",
+    "place": "Pallet Town, Professor Oak's Lab",
+    "level": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "Pick one of Bulbasaur, Charmander and Squirtle"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

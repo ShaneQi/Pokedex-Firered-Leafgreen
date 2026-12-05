@@ -62,6 +62,77 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Ruby Path B3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     18,
+     36
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Ruby Path B1F Stairs",
+     "Ruby Path B2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     22,
+     32
+    ],
+    "chance": 60,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Ruby Path B1F",
+     "Ruby Path B2F Stairs"
+    ],
+    "method": "Walking",
+    "levels": [
+     24,
+     30
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Ruby Path B3F"
+    ],
+    "method": "Rock Smash",
+    "levels": [
+     15,
+     35
+    ],
+    "chance": 90,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

@@ -67,6 +67,104 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Pallet Town",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Vermilion City",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Cinnabar Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "S.S. Anne",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "One Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Five Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Back"
+    ],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

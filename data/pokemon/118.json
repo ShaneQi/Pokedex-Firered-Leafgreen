@@ -62,6 +62,240 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Viridian City",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Fuchsia City",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Fuchsia City",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 6",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 22",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 23",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 25",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "1F",
+     "B1F"
+    ],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Four Island",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cape Brink",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Ruin Valley",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Berry Forest",
+    "areas": [],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 60,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Berry Forest",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     15,
+     25
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Entrance"
+    ],
+    "method": "Good Rod",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

@@ -52,6 +52,21 @@
   "id": 122,
   "next": []
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Trade",
+    "place": "Route 2, house",
+    "level": null,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "For an Abra"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

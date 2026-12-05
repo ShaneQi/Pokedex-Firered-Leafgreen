@@ -63,6 +63,50 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 7",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     18,
+     20
+    ],
+    "chance": 10,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 8",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     15,
+     18
+    ],
+    "chance": 20,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Pokémon Mansion",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     30,
+     32
+    ],
+    "chance": 15,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

@@ -59,6 +59,21 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Trade",
+    "place": "Cerulean City, house",
+    "level": null,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "For a Poliwhirl"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

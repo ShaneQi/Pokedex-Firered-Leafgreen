@@ -404,6 +404,197 @@ def export_sprite(sprite: Path, pal: Path, dest: Path) -> None:
     im.save(dest, optimize=True, transparency=0)  # palette index 0 is transparent
 
 
+# Wild encounter slots: one table per (map, version) in wild_encounters.json.
+ENCOUNTER_METHODS = {  # field -> [(method, slot indexes or None for all)]
+    "land_mons": [("Walking", None)],
+    "water_mons": [("Surfing", None)],
+    "rock_smash_mons": [("Rock Smash", None)],
+    "fishing_mons": [("Old Rod", [0, 1]), ("Good Rod", [2, 3, 4]), ("Super Rod", [5, 6, 7, 8, 9])],
+}
+
+# Pokémon you get once, from scripts rather than encounter tables. Checked by hand against
+# data/maps/*/scripts.inc (givemon, giveegg, setwildbattle, seteventmon), src/roamer.c and
+# src/data/ingame_trades.h. (species, kind, place, level, versions, note)
+BOTH, FR, LG = ["FR", "LG"], ["FR"], ["LG"]
+SPECIAL = [
+    *[(sp, "Gift", "Pallet Town, Professor Oak's Lab", 5, BOTH, "Pick one of Bulbasaur, Charmander and Squirtle")
+      for sp in ("BULBASAUR", "CHARMANDER", "SQUIRTLE")],
+    ("MAGIKARP", "Buy", "Route 4, Pokémon Center", 5, BOTH, "A man sells it for ₽500"),
+    ("EEVEE", "Gift", "Celadon City, Condominiums roof", 25, BOTH, None),
+    *[(sp, "Gift", "Saffron City, Fighting Dojo", 25, BOTH, "Pick one of Hitmonlee and Hitmonchan")
+      for sp in ("HITMONLEE", "HITMONCHAN")],
+    ("LAPRAS", "Gift", "Silph Co. 7F", 25, BOTH, None),
+    ("OMANYTE", "Gift", "Cinnabar Island, Pokémon Lab", 5, BOTH, "Revived from the Helix Fossil (Mt. Moon: pick it or the Dome Fossil)"),
+    ("KABUTO", "Gift", "Cinnabar Island, Pokémon Lab", 5, BOTH, "Revived from the Dome Fossil (Mt. Moon: pick it or the Helix Fossil)"),
+    ("AERODACTYL", "Gift", "Cinnabar Island, Pokémon Lab", 5, BOTH, "Revived from the Old Amber (Pewter City Museum)"),
+    ("TOGEPI", "Egg", "Five Island, Water Labyrinth", 5, BOTH, "An egg from the Day Care man's friend; hatches at Lv. 5"),
+    ("ABRA", "Prize", "Celadon City, Game Corner", 9, FR, "180 coins"),
+    ("ABRA", "Prize", "Celadon City, Game Corner", 7, LG, "120 coins"),
+    ("CLEFAIRY", "Prize", "Celadon City, Game Corner", 8, FR, "500 coins"),
+    ("CLEFAIRY", "Prize", "Celadon City, Game Corner", 12, LG, "750 coins"),
+    ("DRATINI", "Prize", "Celadon City, Game Corner", 18, FR, "2,800 coins"),
+    ("DRATINI", "Prize", "Celadon City, Game Corner", 24, LG, "4,600 coins"),
+    ("SCYTHER", "Prize", "Celadon City, Game Corner", 25, FR, "5,500 coins"),
+    ("PINSIR", "Prize", "Celadon City, Game Corner", 18, LG, "2,500 coins"),
+    ("PORYGON", "Prize", "Celadon City, Game Corner", 26, FR, "9,999 coins"),
+    ("PORYGON", "Prize", "Celadon City, Game Corner", 18, LG, "6,500 coins"),
+    ("SNORLAX", "Battle", "Route 12", 30, BOTH, "Asleep on the road: wake it with the Poké Flute"),
+    ("SNORLAX", "Battle", "Route 16", 30, BOTH, "Asleep on the road: wake it with the Poké Flute"),
+    ("ELECTRODE", "Battle", "Power Plant", 34, BOTH, "Two of them, posing as items"),
+    ("ZAPDOS", "Battle", "Power Plant", 50, BOTH, None),
+    ("ARTICUNO", "Battle", "Seafoam Islands B4F", 50, BOTH, None),
+    ("MOLTRES", "Battle", "Mt. Ember, summit", 50, BOTH, None),
+    ("MEWTWO", "Battle", "Cerulean Cave B1F", 70, BOTH, None),
+    ("HYPNO", "Battle", "Three Island, Berry Forest", 30, BOTH, "After it kidnaps Lostelle"),
+    ("RAIKOU", "Roaming", "Kanto routes", 50, BOTH, "Roams once you have the National Pokédex, if you chose Squirtle"),
+    ("ENTEI", "Roaming", "Kanto routes", 50, BOTH, "Roams once you have the National Pokédex, if you chose Bulbasaur"),
+    ("SUICUNE", "Roaming", "Kanto routes", 50, BOTH, "Roams once you have the National Pokédex, if you chose Charmander"),
+    ("LUGIA", "Event", "Navel Rock", 70, BOTH, "Needs the MysticTicket, which was only given at events"),
+    ("HO_OH", "Event", "Navel Rock", 70, BOTH, "Needs the MysticTicket, which was only given at events"),
+    ("DEOXYS", "Event", "Birth Island", 30, BOTH, "Needs the AuroraTicket, which was only given at events"),
+    ("MR_MIME", "Trade", "Route 2, house", None, BOTH, "For an Abra"),
+    ("JYNX", "Trade", "Cerulean City, house", None, BOTH, "For a Poliwhirl"),
+    ("NIDORAN_F", "Trade", "Underground Path, Route 5 entrance", None, FR, "For a Nidoran♂"),
+    ("NIDORAN_M", "Trade", "Underground Path, Route 5 entrance", None, LG, "For a Nidoran♀"),
+    ("FARFETCHD", "Trade", "Vermilion City, house", None, BOTH, "For a Spearow"),
+    ("NIDORINA", "Trade", "Route 11 gate, 2F", None, FR, "For a Nidorino"),
+    ("NIDORINO", "Trade", "Route 11 gate, 2F", None, LG, "For a Nidorina"),
+    ("LICKITUNG", "Trade", "Route 18 gate, 2F", None, FR, "For a Golduck"),
+    ("LICKITUNG", "Trade", "Route 18 gate, 2F", None, LG, "For a Slowbro"),
+    ("ELECTRODE", "Trade", "Cinnabar Island, Pokémon Lab", None, BOTH, "For a Raichu"),
+    ("TANGELA", "Trade", "Cinnabar Island, Pokémon Lab", None, BOTH, "For a Venonat"),
+    ("SEEL", "Trade", "Cinnabar Island, Pokémon Lab", None, BOTH, "For a Ponyta"),
+]
+
+# Breeding these gives the second stage: Azurill and Wynaut need the Sea/Lax Incense,
+# which can't be found in FireRed/LeafGreen.
+INCENSE_BABIES = {"AZURILL", "WYNAUT"}
+
+
+def place_names(src: Path) -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
+    """MAP_* -> (location, area) and location -> region-map order, from map.json files."""
+    sections = json.loads(read(src, "src/data/region_map/region_map_sections.json"))["map_sections"]
+    sec_name = {s["id"]: clean_text(s["name"]) for s in sections if "name" in s}
+    order = {sec_name[s["id"]]: i for i, s in enumerate(sections) if "name" in s}
+    out = {}
+    for f in (src / "data/maps").glob("*/map.json"):
+        m = json.loads(f.read_text(encoding="utf-8"))
+        loc = sec_name.get(m.get("region_map_section"), m["name"])
+        squashed = re.sub(r"[^a-z0-9]", "", loc.lower().replace("é", "e"))
+        parts = m["name"].split("_")
+        rest = []
+        for i, part in enumerate(parts):
+            if part.lower() == squashed:
+                rest = parts[i + 1:]
+        area = " ".join(re.sub(r"(?<=[a-z])(?=[A-Z0-9])", " ", p) for p in rest)
+        out[m["id"]] = (loc, area)
+    return out, order
+
+
+def wild_encounters(src: Path) -> dict[str, list[dict]]:
+    """SPECIES -> [{place, areas, method, levels, chance, versions}] from wild_encounters.json."""
+    group = json.loads(read(src, "src/data/wild_encounters.json"))["wild_encounter_groups"][0]
+    rates = {f["type"]: f["encounter_rates"] for f in group["fields"]}
+    places, order = place_names(src)
+    rows: dict[tuple, dict] = {}
+    all_areas: dict[str, set] = {}
+    for enc in group["encounters"]:
+        label = enc["base_label"]
+        # Altering Cave's other tables need a Mystery Gift that was never released; only Zubat appears.
+        if re.search(r"AlteringCave_\d", label):
+            continue
+        version = "FR" if label.endswith("_FireRed") else "LG"
+        loc, area = places[enc["map"]]
+        all_areas.setdefault(loc, set()).add(area)
+        for fld, methods in ENCOUNTER_METHODS.items():
+            if fld not in enc:
+                continue
+            mons = enc[fld]["mons"]
+            for method, slots in methods:
+                per: dict[str, list] = {}
+                for i in slots or range(len(mons)):
+                    mon = mons[i]
+                    sp = mon["species"].removeprefix("SPECIES_")
+                    e = per.setdefault(sp, [0, 100, 0])
+                    e[0] += rates[fld][i]
+                    e[1] = min(e[1], mon["min_level"])
+                    e[2] = max(e[2], mon["max_level"])
+                for sp, (chance, lo, hi) in per.items():
+                    key = (sp, loc, area, method, lo, hi, chance)
+                    rows.setdefault(key, set()).add(version)
+    # Merge identical rows: first across versions (above), then across areas of one location.
+    merged: dict[tuple, dict] = {}
+    for (sp, loc, area, method, lo, hi, chance), versions in rows.items():
+        v = sorted(versions)
+        key = (sp, loc, method, lo, hi, chance, tuple(v))
+        r = merged.setdefault(key, {"place": loc, "areas": [], "method": method,
+                                    "levels": [lo, hi], "chance": chance, "versions": v})
+        if area:
+            r["areas"].append(area)
+    method_order = [m for ms in ENCOUNTER_METHODS.values() for m, _ in ms]
+    out: dict[str, list[dict]] = {}
+    for key, r in merged.items():
+        if set(r["areas"]) == all_areas[r["place"]]:
+            r["areas"] = []  # every floor/room of the place
+        r["areas"].sort(key=lambda a: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", a)])
+        out.setdefault(key[0], []).append(r)
+    for rs in out.values():
+        rs.sort(key=lambda r: (order.get(r["place"], 999), r["place"], method_order.index(r["method"]),
+                               -r["chance"], r["versions"]))
+    return out
+
+
+def special_encounters() -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    for sp, kind, place, level, versions, note in SPECIAL:
+        out.setdefault(sp, []).append({"kind": kind, "place": place, "level": level,
+                                       "versions": versions, "note": note})
+    return out
+
+
+def other_ways(order, wild, special, evos, pre, egg_groups) -> dict[str, dict]:
+    """For species with no encounter: how to get one by evolving or breeding, if at all."""
+    have = {sp for sp in order if sp in wild or any(e["kind"] != "Event" for e in special.get(sp, []))}
+    edge = {e["to"]: e for es in evos.values() for e in es}
+    family: dict[str, list[str]] = {}
+    for sp in order:
+        root = sp
+        while root in pre:
+            root = pre[root]
+        family.setdefault(root, []).append(sp)
+    out: dict[str, dict] = {}
+    changed = True
+    while changed:
+        changed = False
+        for sp in order:
+            if sp in have:
+                continue
+            if sp in pre and pre[sp] in have and not (edge[sp]["note"] or "").startswith("Not possible"):
+                out[sp] = {"how": "evolve", "from": pre[sp], "via": edge[sp]["how"]}
+            else:
+                root = sp
+                while root in pre:
+                    root = pre[root]
+                egg = next(s for s in family[root] if pre.get(s) == root) if root in INCENSE_BABIES else root
+                parents = [s for s in family[root] if s in have and "Undiscovered" not in egg_groups[s]]
+                if sp != egg or not parents:
+                    continue
+                out[sp] = {"how": "breed", "from": parents}
+            have.add(sp)
+            changed = True
+    return out
+
+
+def where(name, wild, special, ways, dex_num) -> dict:
+    out = {"wild": wild.get(name, []), "special": special.get(name, [])}
+    w = ways.get(name)
+    if w and w["how"] == "evolve":
+        out["evolve"] = {"from": dex_num[w["from"]], "via": w["via"]}
+    elif w:
+        out["breed"] = [dex_num[s] for s in w["from"]]
+    return out
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -422,6 +613,11 @@ def main() -> None:
     evos = evolutions(src, items)
     pre = pre_evolutions(src)
     dex_num = {sp: i for i, sp in enumerate(order, start=1)}
+    wild = wild_encounters(src)
+    special = special_encounters()
+    egg_groups = {sp: [EGG_GROUPS[e] for e in re.findall(r"EGG_GROUP_(\w+)", field(info[sp], "eggGroups"))]
+                  for sp in order}
+    ways = other_ways(order, wild, special, evos, pre, egg_groups)
     learners = {m["id"]: {"levelUp": [], "tmhm": [], "tutor": [], "egg": []} for m in move_data.values()}
 
     grid = []
@@ -474,6 +670,7 @@ def main() -> None:
             "heldItems": held,
             "safariFleeRate": int(field(si, "safariZoneFleeRate")),
             "evolution": evolution_tree(name, evos, pre, dex_num),
+            "where": where(name, wild, special, ways, dex_num),
             "moves": {
                 "levelUp": [[lv, slug(mv)] for lv, mv in learned[name]["level"]],
                 "tmhm": [[label, slug(mv)] for label, mv in learned[name]["tm"]],

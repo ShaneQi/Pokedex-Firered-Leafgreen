@@ -53,6 +53,21 @@
   "id": 144,
   "next": []
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Battle",
+    "place": "Seafoam Islands B4F",
+    "level": 50,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": null
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

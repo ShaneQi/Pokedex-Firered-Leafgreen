@@ -52,6 +52,21 @@
   "id": 150,
   "next": []
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Battle",
+    "place": "Cerulean Cave B1F",
+    "level": 70,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": null
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

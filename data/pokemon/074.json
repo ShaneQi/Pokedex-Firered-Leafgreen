@@ -69,6 +69,346 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Mt. Moon",
+    "areas": [
+     "B2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     9,
+     10
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Moon",
+    "areas": [
+     "1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     7,
+     9
+    ],
+    "chance": 25,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Victory Road",
+    "areas": [
+     "1F",
+     "3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     32,
+     32
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Victory Road",
+    "areas": [
+     "2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     34,
+     34
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Rock Tunnel",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     15,
+     17
+    ],
+    "chance": 35,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Rock Tunnel",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Rock Smash",
+    "levels": [
+     5,
+     30
+    ],
+    "chance": 95,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "1F"
+    ],
+    "method": "Rock Smash",
+    "levels": [
+     30,
+     50
+    ],
+    "chance": 65,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "2F"
+    ],
+    "method": "Rock Smash",
+    "levels": [
+     35,
+     55
+    ],
+    "chance": 65,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Rock Smash",
+    "levels": [
+     40,
+     60
+    ],
+    "chance": 65,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Kindle Road",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     31,
+     31
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Kindle Road",
+    "areas": [],
+    "method": "Rock Smash",
+    "levels": [
+     5,
+     30
+    ],
+    "chance": 95,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Sevault Canyon",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     46,
+     46
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Sevault Canyon",
+    "areas": [],
+    "method": "Rock Smash",
+    "levels": [
+     25,
+     40
+    ],
+    "chance": 65,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Ruby Path B1F",
+     "Ruby Path B2F Stairs"
+    ],
+    "method": "Walking",
+    "levels": [
+     34,
+     42
+    ],
+    "chance": 70,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Summit Path 1F",
+     "Summit Path 3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     29,
+     37
+    ],
+    "chance": 50,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Ruby Path 1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     32,
+     40
+    ],
+    "chance": 50,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Summit Path 2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     30,
+     34
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Ruby Path B1F Stairs",
+     "Ruby Path B2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     40,
+     44
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Exterior"
+    ],
+    "method": "Walking",
+    "levels": [
+     33,
+     33
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Exterior",
+     "Summit Path 2F"
+    ],
+    "method": "Rock Smash",
+    "levels": [
+     5,
+     30
+    ],
+    "chance": 95,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Ruby Path 1F",
+     "Ruby Path B1F",
+     "Ruby Path B1F Stairs",
+     "Ruby Path B2F",
+     "Ruby Path B2F Stairs"
+    ],
+    "method": "Rock Smash",
+    "levels": [
+     25,
+     40
+    ],
+    "chance": 65,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

@@ -64,6 +64,21 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Gift",
+    "place": "Cinnabar Island, Pokémon Lab",
+    "level": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "Revived from the Helix Fossil (Mt. Moon: pick it or the Dome Fossil)"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

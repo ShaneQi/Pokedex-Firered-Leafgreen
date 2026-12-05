@@ -58,6 +58,36 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Berry Forest",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     37,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": [
+   {
+    "kind": "Battle",
+    "place": "Three Island, Berry Forest",
+    "level": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "After it kidnaps Lostelle"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

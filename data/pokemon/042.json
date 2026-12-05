@@ -65,6 +65,200 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Victory Road",
+    "areas": [
+     "1F",
+     "3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     44,
+     44
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Victory Road",
+    "areas": [
+     "2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     46,
+     46
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B4F"
+    ],
+    "method": "Walking",
+    "levels": [
+     26,
+     30
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "1F",
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     26,
+     30
+    ],
+    "chance": 11,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B2F",
+     "B3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     26,
+     30
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     49,
+     58
+    ],
+    "chance": 25,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     46,
+     55
+    ],
+    "chance": 14,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     52,
+     61
+    ],
+    "chance": 11,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     45,
+     48
+    ],
+    "chance": 25,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Lost Cave",
+    "areas": [
+     "Room 1",
+     "Room 2",
+     "Room 3",
+     "Room 4",
+     "Room 5",
+     "Room 6",
+     "Room 7",
+     "Room 8",
+     "Room 9",
+     "Room 10"
+    ],
+    "method": "Walking",
+    "levels": [
+     41,
+     43
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Lost Cave",
+    "areas": [
+     "Room 11",
+     "Room 12",
+     "Room 13",
+     "Room 14"
+    ],
+    "method": "Walking",
+    "levels": [
+     41,
+     41
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

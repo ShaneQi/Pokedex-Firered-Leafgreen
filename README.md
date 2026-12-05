@@ -15,6 +15,11 @@ you see here is exactly what's in the cartridge.
   info, and a shiny sprite toggle
 - Evolution chains with how each evolution happens, including which ones can't happen in
   FireRed/LeafGreen (Espeon and Umbreon need a clock; Milotic needs Beauty)
+- Where to find each Pokémon: wild areas with method (walking, surfing, Rock Smash,
+  fishing rod), levels and encounter chance, marked when only in FireRed or LeafGreen;
+  plus gifts, in-game trades, Game Corner prizes, one-off battles and the roaming
+  legendary. Pokémon you can't catch say how to evolve or breed one, or that they have
+  to be traded in from another game
 - Weaknesses on every Pokémon page: what types hurt it (and abilities that change that),
   plus which Pokémon can learn a move that hits it super-effectively, strongest first
 - Every Pokémon's moves: by level up, TM/HM, move tutor (including the Cape Brink

@@ -64,6 +64,43 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "Center"
+    ],
+    "method": "Walking",
+    "levels": [
+     25,
+     25
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "North"
+    ],
+    "method": "Walking",
+    "levels": [
+     26,
+     26
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

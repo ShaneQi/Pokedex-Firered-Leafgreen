@@ -73,6 +73,14 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "evolve": {
+   "from": 64,
+   "via": "Trade"
+  }
+ },
  "moves": {
   "levelUp": [
    [

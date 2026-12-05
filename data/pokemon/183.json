@@ -69,6 +69,65 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Four Island",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     25
+    ],
+    "chance": 70,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Ruin Valley",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     15,
+     15
+    ],
+    "chance": 10,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Ruin Valley",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     5,
+     25
+    ],
+    "chance": 100,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Entrance"
+    ],
+    "method": "Surfing",
+    "levels": [
+     5,
+     15
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

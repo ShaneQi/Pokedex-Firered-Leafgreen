@@ -73,6 +73,156 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Viridian City",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     20,
+     30
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 6",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     20,
+     30
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 22",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     20,
+     30
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 23",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     20,
+     30
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 25",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     20,
+     30
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "1F",
+     "B1F"
+    ],
+    "method": "Super Rod",
+    "levels": [
+     20,
+     30
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Four Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     20,
+     30
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cape Brink",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     20,
+     30
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Ruin Valley",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     20,
+     30
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Icefall Cave",
+    "areas": [
+     "Entrance"
+    ],
+    "method": "Super Rod",
+    "levels": [
+     20,
+     30
+    ],
+    "chance": 40,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

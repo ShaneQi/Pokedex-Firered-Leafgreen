@@ -58,6 +58,89 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 4",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     6,
+     12
+    ],
+    "chance": 25,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 8",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     17,
+     19
+    ],
+    "chance": 20,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 9",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     11,
+     17
+    ],
+    "chance": 25,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 10",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     11,
+     17
+    ],
+    "chance": 25,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 11",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     12,
+     15
+    ],
+    "chance": 40,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 23",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     32,
+     34
+    ],
+    "chance": 20,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

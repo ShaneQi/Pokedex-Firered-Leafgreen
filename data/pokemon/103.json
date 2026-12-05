@@ -59,6 +59,14 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "evolve": {
+   "from": 102,
+   "via": "Use Leaf Stone"
+  }
+ },
  "moves": {
   "levelUp": [
    [

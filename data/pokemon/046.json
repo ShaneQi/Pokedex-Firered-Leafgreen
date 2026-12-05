@@ -69,6 +69,91 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Mt. Moon",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     5,
+     10
+    ],
+    "chance": 100,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Moon",
+    "areas": [
+     "B2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     10,
+     12
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Moon",
+    "areas": [
+     "1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     8,
+     8
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "East"
+    ],
+    "method": "Walking",
+    "levels": [
+     22,
+     22
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "North"
+    ],
+    "method": "Walking",
+    "levels": [
+     23,
+     23
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

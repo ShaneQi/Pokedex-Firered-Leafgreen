@@ -68,6 +68,21 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Gift",
+    "place": "Saffron City, Fighting Dojo",
+    "level": 25,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "Pick one of Hitmonlee and Hitmonchan"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

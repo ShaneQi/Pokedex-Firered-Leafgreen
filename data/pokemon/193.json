@@ -57,6 +57,25 @@
   "id": 193,
   "next": []
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Ruin Valley",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     18,
+     18
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

@@ -57,6 +57,37 @@
   "id": 226,
   "next": []
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Tanoby Ruins",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Trainer Tower",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

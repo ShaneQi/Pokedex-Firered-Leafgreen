@@ -67,6 +67,14 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "evolve": {
+   "from": 58,
+   "via": "Use Fire Stone"
+  }
+ },
  "moves": {
   "levelUp": [
    [

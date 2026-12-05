@@ -69,6 +69,62 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Mt. Moon",
+    "areas": [
+     "B2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     10,
+     12
+    ],
+    "chance": 6,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Moon",
+    "areas": [
+     "1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     8,
+     8
+    ],
+    "chance": 1,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": [
+   {
+    "kind": "Prize",
+    "place": "Celadon City, Game Corner",
+    "level": 8,
+    "versions": [
+     "FR"
+    ],
+    "note": "500 coins"
+   },
+   {
+    "kind": "Prize",
+    "place": "Celadon City, Game Corner",
+    "level": 12,
+    "versions": [
+     "LG"
+    ],
+    "note": "750 coins"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

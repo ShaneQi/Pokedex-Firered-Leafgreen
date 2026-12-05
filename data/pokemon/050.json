@@ -62,6 +62,25 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Diglett'S Cave",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     15,
+     22
+    ],
+    "chance": 95,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

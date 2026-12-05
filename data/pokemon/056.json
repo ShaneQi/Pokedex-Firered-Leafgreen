@@ -58,6 +58,81 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 3",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     7,
+     7
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 4",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     10,
+     12
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 22",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     2,
+     5
+    ],
+    "chance": 45,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 23",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     32,
+     34
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Rock Tunnel",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     16,
+     17
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

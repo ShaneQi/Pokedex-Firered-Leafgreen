@@ -59,6 +59,13 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "breed": [
+   124
+  ]
+ },
  "moves": {
   "levelUp": [
    [

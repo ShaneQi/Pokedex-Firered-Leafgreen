@@ -69,6 +69,155 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Cinnabar Island",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 4,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F",
+     "B4F"
+    ],
+    "method": "Walking",
+    "levels": [
+     32,
+     34
+    ],
+    "chance": 15,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     32,
+     34
+    ],
+    "chance": 10,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     33,
+     35
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Seafoam Islands",
+    "areas": [
+     "B3F",
+     "B4F"
+    ],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 1,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "1F"
+    ],
+    "method": "Surfing",
+    "levels": [
+     40,
+     55
+    ],
+    "chance": 35,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Surfing",
+    "levels": [
+     50,
+     65
+    ],
+    "chance": 35,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cape Brink",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     37,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Cape Brink",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Berry Forest",
+    "areas": [],
+    "method": "Surfing",
+    "levels": [
+     35,
+     40
+    ],
+    "chance": 5,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

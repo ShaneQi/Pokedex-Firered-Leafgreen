@@ -73,6 +73,43 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     58,
+     67
+    ],
+    "chance": 25,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     55,
+     64
+    ],
+    "chance": 11,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

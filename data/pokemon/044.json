@@ -70,6 +70,115 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 12",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     28,
+     30
+    ],
+    "chance": 5,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 13",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     28,
+     30
+    ],
+    "chance": 5,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 14",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     30,
+     30
+    ],
+    "chance": 5,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Route 15",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     28,
+     30
+    ],
+    "chance": 5,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Cape Brink",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     36,
+     38
+    ],
+    "chance": 15,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Bond Bridge",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     36,
+     36
+    ],
+    "chance": 10,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Water Path",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     48,
+     48
+    ],
+    "chance": 5,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Berry Forest",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     35,
+     35
+    ],
+    "chance": 20,
+    "versions": [
+     "FR"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

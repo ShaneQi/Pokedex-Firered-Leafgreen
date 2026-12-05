@@ -61,6 +61,31 @@
   "id": 143,
   "next": []
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Battle",
+    "place": "Route 12",
+    "level": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "Asleep on the road: wake it with the Poké Flute"
+   },
+   {
+    "kind": "Battle",
+    "place": "Route 16",
+    "level": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "Asleep on the road: wake it with the Poké Flute"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

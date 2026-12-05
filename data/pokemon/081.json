@@ -63,6 +63,25 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Power Plant",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     22,
+     25
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

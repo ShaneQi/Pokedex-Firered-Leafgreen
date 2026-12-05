@@ -62,6 +62,80 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     58,
+     58
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "2F"
+    ],
+    "method": "Walking",
+    "levels": [
+     61,
+     61
+    ],
+    "chance": 4,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cerulean Cave",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     64,
+     64
+    ],
+    "chance": 4,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": [
+   {
+    "kind": "Battle",
+    "place": "Power Plant",
+    "level": 34,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "Two of them, posing as items"
+   },
+   {
+    "kind": "Trade",
+    "place": "Cinnabar Island, Pokémon Lab",
+    "level": null,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "For a Raichu"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

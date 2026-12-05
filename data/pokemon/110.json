@@ -58,6 +58,43 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Pokémon Mansion",
+    "areas": [
+     "1F",
+     "2F",
+     "3F"
+    ],
+    "method": "Walking",
+    "levels": [
+     32,
+     32
+    ],
+    "chance": 5,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Pokémon Mansion",
+    "areas": [
+     "B1F"
+    ],
+    "method": "Walking",
+    "levels": [
+     34,
+     34
+    ],
+    "chance": 5,
+    "versions": [
+     "FR"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

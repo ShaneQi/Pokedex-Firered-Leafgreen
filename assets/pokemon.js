@@ -94,6 +94,11 @@
       ${evolution(p)}
     </section>
 
+    <section class="panel where">
+      <h2>Where to find</h2>
+      ${whereToFind(p.where)}
+    </section>
+
     <div class="panels">
       <section class="panel">
         <h2>Profile</h2>
@@ -158,6 +163,12 @@
 
   renderMatchups(p, list, matchups);
 
+  const moreWild = document.getElementById("wild-more");
+  if (moreWild) moreWild.addEventListener("click", () => {
+    document.querySelectorAll("#wild tr[hidden]").forEach((tr) => (tr.hidden = false));
+    moreWild.remove();
+  });
+
   const sprite = document.getElementById("sprite");
   const shiny = document.getElementById("shiny");
   new Image().src = `sprites/shiny/${pad(p.id)}.png`; // preload
@@ -188,6 +199,63 @@
     const html = `<div class="evo-tree">${node(tree)}</div>`;
     const footnotes = [...notes].map(([note, names]) => `<p class="note evo-note">* ${esc(names.join(", "))}: ${esc(note)}.</p>`).join("");
     return html + footnotes;
+  }
+
+  function whereToFind(w) {
+    const SHOWN = 8;
+    const mons = Object.fromEntries(list.map((s) => [s.id, s]));
+    const ver = (v) => v.length === 2 ? "" : v[0] === "FR"
+      ? ' <span class="ver fr" title="FireRed only">FireRed</span>'
+      : ' <span class="ver lg" title="LeafGreen only">LeafGreen</span>';
+    const levels = (lo, hi) => (lo === hi ? lo : `${lo}–${hi}`);
+    const link = (id) => `<a href="pokemon.html?id=${id}">${esc(mons[id].name)}</a>`;
+    let html = "";
+
+    if (w.wild.length) {
+      const rows = w.wild.map((r, i) => `
+        <tr${i >= SHOWN ? " hidden" : ""}>
+          <td>${esc(r.place)}${r.areas.length ? ` <span class="muted">${esc(r.areas.join(", "))}</span>` : ""}${ver(r.versions)}</td>
+          <td>${esc(r.method)}</td>
+          <td class="num">${levels(...r.levels)}</td>
+          <td class="num">${r.chance}%</td>
+        </tr>`).join("");
+      html += `
+        <h3>In the wild</h3>
+        <div class="scroll"><table class="where-table" id="wild">
+          <thead><tr><th>Location</th><th>Method</th><th class="num">Lv.</th><th class="num">Chance</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table></div>
+        ${w.wild.length > SHOWN ? `<button id="wild-more" type="button" class="more">Show all ${w.wild.length} places</button>` : ""}
+        <p class="muted note">Chance is the share of encounters with that method in that area.</p>`;
+    }
+
+    if (w.special.length) {
+      const rows = w.special.map((r) => `
+        <tr>
+          <td><span class="kind kind-${r.kind.toLowerCase()}">${esc(r.kind)}</span></td>
+          <td>${esc(r.place)}${ver(r.versions)}${r.note ? `<div class="muted small">${esc(r.note)}</div>` : ""}</td>
+          <td class="num">${r.level ?? (r.kind === "Trade" ? "Same as yours" : "")}</td>
+        </tr>`).join("");
+      html += `
+        <h3>${w.wild.length ? "Also" : "How to get it"}</h3>
+        <div class="scroll"><table class="where-table">
+          <thead><tr><th>How</th><th>Where</th><th class="num">Lv.</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table></div>`;
+    }
+
+    if (!html) {
+      if (w.evolve) {
+        html = `<p>Not found in the wild. Evolve ${link(w.evolve.from)}: ${esc(w.evolve.via)}.</p>`;
+      } else if (w.breed) {
+        const parents = w.breed.map(link);
+        const who = parents.length > 1 ? parents.slice(0, -1).join(", ") + " or " + parents.at(-1) : parents[0];
+        html = `<p>Not found in the wild. Leave ${who} at the Day Care (Route 5 or Four Island); the Egg hatches into ${esc(p.name)}.</p>`;
+      } else {
+        html = `<p>Can't be obtained in FireRed or LeafGreen. It has to be traded in from Ruby, Sapphire, Emerald, Colosseum or XD, which needs the National Pokédex.</p>`;
+      }
+    }
+    return html;
   }
 
   function evoCard(m) {

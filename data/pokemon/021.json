@@ -59,6 +59,265 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 3",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     6,
+     8
+    ],
+    "chance": 35,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 4",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     8,
+     12
+    ],
+    "chance": 35,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 9",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     13,
+     17
+    ],
+    "chance": 35,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 10",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     13,
+     17
+    ],
+    "chance": 35,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 11",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     13,
+     17
+    ],
+    "chance": 35,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 16",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     20,
+     22
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 17",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     20,
+     22
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 18",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     20,
+     22
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 22",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     3,
+     5
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 23",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     32,
+     34
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Kindle Road",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     30,
+     32
+    ],
+    "chance": 25,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Treasure Beach",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     31,
+     32
+    ],
+    "chance": 30,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Cape Brink",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     31,
+     31
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Water Path",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     44,
+     44
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Ruin Valley",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     44,
+     44
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Canyon Entrance",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     44,
+     44
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Exterior"
+    ],
+    "method": "Walking",
+    "levels": [
+     30,
+     32
+    ],
+    "chance": 15,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Mt. Ember",
+    "areas": [
+     "Exterior"
+    ],
+    "method": "Walking",
+    "levels": [
+     32,
+     32
+    ],
+    "chance": 10,
+    "versions": [
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

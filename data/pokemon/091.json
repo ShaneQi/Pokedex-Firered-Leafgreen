@@ -68,6 +68,14 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "evolve": {
+   "from": 90,
+   "via": "Use Water Stone"
+  }
+ },
  "moves": {
   "levelUp": [
    [

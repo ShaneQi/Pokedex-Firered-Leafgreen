@@ -63,6 +63,21 @@
   "id": 83,
   "next": []
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Trade",
+    "place": "Vermilion City, house",
+    "level": null,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "For a Spearow"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

@@ -68,6 +68,14 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "evolve": {
+   "from": 236,
+   "via": "Lv. 20, Attack = Defense"
+  }
+ },
  "moves": {
   "levelUp": [
    [

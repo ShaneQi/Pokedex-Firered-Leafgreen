@@ -70,6 +70,25 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Safari Zone",
+    "areas": [],
+    "method": "Super Rod",
+    "levels": [
+     25,
+     35
+    ],
+    "chance": 1,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

@@ -59,6 +59,14 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "evolve": {
+   "from": 123,
+   "via": "Trade holding Metal Coat"
+  }
+ },
  "moves": {
   "levelUp": [
    [

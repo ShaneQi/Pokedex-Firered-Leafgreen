@@ -62,6 +62,21 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Egg",
+    "place": "Five Island, Water Labyrinth",
+    "level": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ],
+    "note": "An egg from the Day Care man's friend; hatches at Lv. 5"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

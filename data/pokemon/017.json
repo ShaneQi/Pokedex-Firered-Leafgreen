@@ -65,6 +65,95 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Route 13",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     29,
+     29
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 14",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     29,
+     29
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Route 15",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     29,
+     29
+    ],
+    "chance": 5,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Bond Bridge",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     34,
+     40
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Five Isle Meadow",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     48,
+     50
+    ],
+    "chance": 15,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Berry Forest",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     37,
+     37
+    ],
+    "chance": 20,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

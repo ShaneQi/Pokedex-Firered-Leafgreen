@@ -314,3 +314,19 @@ main > .scroll { margin-top: 8px; }
   .evo-arrow .arr::before { content: "↓"; }
   .evo-tree { display: flex; justify-content: center; }
 }
+
+/* Where to find */
+.where { margin-top: 16px; }
+.where h3:first-of-type { margin-top: 4px; }
+.where p { margin: 6px 0; }
+.where-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.where-table th { text-align: left; font-weight: 600; color: var(--muted); font-size: 0.8rem; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.where-table td { padding: 6px 10px 6px 0; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+.where-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.where-table .small { font-size: 0.82rem; }
+.ver { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; color: #fff; vertical-align: 1px; margin-left: 4px; }
+.ver.fr { background: #e0502e; }
+.ver.lg { background: #3c9a46; }
+.kind { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #eef1f6; color: #3a4a66; white-space: nowrap; }
+.kind-event { background: #fbeedd; color: #8a5a00; }
+.where p a { color: var(--name); }

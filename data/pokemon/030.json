@@ -64,6 +64,97 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "Center"
+    ],
+    "method": "Walking",
+    "levels": [
+     31,
+     31
+    ],
+    "chance": 10,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "East"
+    ],
+    "method": "Walking",
+    "levels": [
+     33,
+     33
+    ],
+    "chance": 10,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "North",
+     "West"
+    ],
+    "method": "Walking",
+    "levels": [
+     30,
+     30
+    ],
+    "chance": 10,
+    "versions": [
+     "LG"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "Center"
+    ],
+    "method": "Walking",
+    "levels": [
+     31,
+     31
+    ],
+    "chance": 5,
+    "versions": [
+     "FR"
+    ]
+   },
+   {
+    "place": "Safari Zone",
+    "areas": [
+     "North"
+    ],
+    "method": "Walking",
+    "levels": [
+     30,
+     30
+    ],
+    "chance": 5,
+    "versions": [
+     "FR"
+    ]
+   }
+  ],
+  "special": [
+   {
+    "kind": "Trade",
+    "place": "Route 11 gate, 2F",
+    "level": null,
+    "versions": [
+     "FR"
+    ],
+    "note": "For a Nidorino"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

@@ -56,6 +56,29 @@
   "id": 108,
   "next": []
  },
+ "where": {
+  "wild": [],
+  "special": [
+   {
+    "kind": "Trade",
+    "place": "Route 18 gate, 2F",
+    "level": null,
+    "versions": [
+     "FR"
+    ],
+    "note": "For a Golduck"
+   },
+   {
+    "kind": "Trade",
+    "place": "Route 18 gate, 2F",
+    "level": null,
+    "versions": [
+     "LG"
+    ],
+    "note": "For a Slowbro"
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

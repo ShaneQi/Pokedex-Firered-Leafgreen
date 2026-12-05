@@ -67,6 +67,75 @@
    }
   ]
  },
+ "where": {
+  "wild": [
+   {
+    "place": "Pokémon Tower",
+    "areas": [
+     "7F"
+    ],
+    "method": "Walking",
+    "levels": [
+     17,
+     19
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Pokémon Tower",
+    "areas": [
+     "3F",
+     "4F",
+     "5F"
+    ],
+    "method": "Walking",
+    "levels": [
+     15,
+     17
+    ],
+    "chance": 9,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Pokémon Tower",
+    "areas": [
+     "6F"
+    ],
+    "method": "Walking",
+    "levels": [
+     17,
+     19
+    ],
+    "chance": 9,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   },
+   {
+    "place": "Sevault Canyon",
+    "areas": [],
+    "method": "Walking",
+    "levels": [
+     46,
+     46
+    ],
+    "chance": 10,
+    "versions": [
+     "FR",
+     "LG"
+    ]
+   }
+  ],
+  "special": []
+ },
  "moves": {
   "levelUp": [
    [

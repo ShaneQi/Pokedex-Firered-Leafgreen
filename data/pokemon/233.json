@@ -63,6 +63,14 @@
    }
   ]
  },
+ "where": {
+  "wild": [],
+  "special": [],
+  "evolve": {
+   "from": 137,
+   "via": "Trade holding Up-Grade"
+  }
+ },
  "moves": {
   "levelUp": [
    [
