@@ -48,6 +48,38 @@
  "eggCycles": 35,
  "heldItems": [],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 133,
+  "next": [
+   {
+    "id": 135,
+    "how": "Use Thunderstone",
+    "next": []
+   },
+   {
+    "id": 134,
+    "how": "Use Water Stone",
+    "next": []
+   },
+   {
+    "id": 136,
+    "how": "Use Fire Stone",
+    "next": []
+   },
+   {
+    "id": 196,
+    "how": "Level up with high friendship, day",
+    "note": "Not possible in FireRed/LeafGreen, which have no clock",
+    "next": []
+   },
+   {
+    "id": 197,
+    "how": "Level up with high friendship, night",
+    "note": "Not possible in FireRed/LeafGreen, which have no clock",
+    "next": []
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

@@ -49,6 +49,22 @@
  "eggCycles": 15,
  "heldItems": [],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 41,
+  "next": [
+   {
+    "id": 42,
+    "how": "Lv. 22",
+    "next": [
+     {
+      "id": 169,
+      "how": "Level up with high friendship",
+      "next": []
+     }
+    ]
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

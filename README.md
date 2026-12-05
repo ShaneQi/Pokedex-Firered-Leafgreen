@@ -13,6 +13,8 @@ you see here is exactly what's in the cartridge.
 - Tap any Pokémon for its page: FireRed and LeafGreen Pokédex entries, height and
   weight, abilities, base stats, gender ratio, wild held items, training and breeding
   info, and a shiny sprite toggle
+- Evolution chains with how each evolution happens, including which ones can't happen in
+  FireRed/LeafGreen (Espeon and Umbreon need a clock; Milotic needs Beauty)
 - Weaknesses on every Pokémon page: what types hurt it (and abilities that change that),
   plus which Pokémon can learn a move that hits it super-effectively, strongest first
 - Every Pokémon's moves: by level up, TM/HM, move tutor (including the Cape Brink

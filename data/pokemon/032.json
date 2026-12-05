@@ -49,6 +49,22 @@
  "eggCycles": 20,
  "heldItems": [],
  "safariFleeRate": 50,
+ "evolution": {
+  "id": 32,
+  "next": [
+   {
+    "id": 33,
+    "how": "Lv. 16",
+    "next": [
+     {
+      "id": 34,
+      "how": "Use Moon Stone",
+      "next": []
+     }
+    ]
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

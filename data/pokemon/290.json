@@ -49,6 +49,22 @@
  "eggCycles": 15,
  "heldItems": [],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 290,
+  "next": [
+   {
+    "id": 291,
+    "how": "Lv. 20",
+    "next": []
+   },
+   {
+    "id": 292,
+    "how": "Lv. 20, with a free party slot",
+    "note": "Appears alongside Ninjask when Nincada evolves",
+    "next": []
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

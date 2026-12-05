@@ -54,6 +54,35 @@
   }
  ],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 265,
+  "next": [
+   {
+    "id": 266,
+    "how": "Lv. 7",
+    "note": "Which one is fixed by the Pokémon's personality value",
+    "next": [
+     {
+      "id": 267,
+      "how": "Lv. 10",
+      "next": []
+     }
+    ]
+   },
+   {
+    "id": 268,
+    "how": "Lv. 7",
+    "note": "Which one is fixed by the Pokémon's personality value",
+    "next": [
+     {
+      "id": 269,
+      "how": "Lv. 10",
+      "next": []
+     }
+    ]
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

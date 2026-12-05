@@ -54,6 +54,22 @@
  "eggCycles": 15,
  "heldItems": [],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 270,
+  "next": [
+   {
+    "id": 271,
+    "how": "Lv. 14",
+    "next": [
+     {
+      "id": 272,
+      "how": "Use Water Stone",
+      "next": []
+     }
+    ]
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

@@ -49,6 +49,22 @@
  "eggCycles": 20,
  "heldItems": [],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 7,
+  "next": [
+   {
+    "id": 8,
+    "how": "Lv. 16",
+    "next": [
+     {
+      "id": 9,
+      "how": "Lv. 36",
+      "next": []
+     }
+    ]
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

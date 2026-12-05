@@ -52,6 +52,27 @@
  "eggCycles": 20,
  "heldItems": [],
  "safariFleeRate": 50,
+ "evolution": {
+  "id": 60,
+  "next": [
+   {
+    "id": 61,
+    "how": "Lv. 25",
+    "next": [
+     {
+      "id": 62,
+      "how": "Use Water Stone",
+      "next": []
+     },
+     {
+      "id": 186,
+      "how": "Trade holding King's Rock",
+      "next": []
+     }
+    ]
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

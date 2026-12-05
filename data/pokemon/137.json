@@ -48,6 +48,16 @@
  "eggCycles": 20,
  "heldItems": [],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 137,
+  "next": [
+   {
+    "id": 233,
+    "how": "Trade holding Up-Grade",
+    "next": []
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

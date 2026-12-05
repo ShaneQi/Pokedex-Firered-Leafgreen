@@ -53,6 +53,21 @@
   }
  ],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 366,
+  "next": [
+   {
+    "id": 367,
+    "how": "Trade holding DeepSeaTooth",
+    "next": []
+   },
+   {
+    "id": 368,
+    "how": "Trade holding DeepSeaScale",
+    "next": []
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

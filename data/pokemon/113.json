@@ -57,6 +57,16 @@
   }
  ],
  "safariFleeRate": 125,
+ "evolution": {
+  "id": 113,
+  "next": [
+   {
+    "id": 242,
+    "how": "Level up with high friendship",
+    "next": []
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

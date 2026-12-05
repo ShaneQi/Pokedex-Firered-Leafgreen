@@ -53,6 +53,16 @@
   }
  ],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 27,
+  "next": [
+   {
+    "id": 28,
+    "how": "Lv. 22",
+    "next": []
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

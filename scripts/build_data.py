@@ -16,6 +16,7 @@ Writes:
 Requires Pillow (pip install pillow).
 """
 import json
+from collections import defaultdict
 import re
 import sys
 from pathlib import Path
@@ -228,14 +229,64 @@ def ranking_power(m: dict):
     return m["power"] * HITS.get(m["_effect"], 1) * (0.5 if m["_effect"] in HALF_POWER_EFFECTS else 1)
 
 
+def evolutions(src: Path, items: dict[str, str]) -> dict[str, list[dict]]:
+    """SPECIES -> [{"to": SPECIES, "how": text, "note": text or None}] from evolution.h."""
+    text = read(src, "src/data/pokemon/evolution.h")
+    out: dict[str, list[dict]] = {}
+    for frm, body in re.findall(r"\[SPECIES_(\w+)\]\s*=\s*\{(.*?)\}\}", text, re.S):
+        for method, param, to in re.findall(r"\{EVO_(\w+),\s*([^,]+?),\s*SPECIES_(\w+)\}", body + "}"):
+            note = None
+            if method == "LEVEL" or method in ("LEVEL_NINJASK", "LEVEL_SILCOON", "LEVEL_CASCOON"):
+                how = f"Lv. {param}"
+                if method in ("LEVEL_SILCOON", "LEVEL_CASCOON"):
+                    note = "Which one is fixed by the Pokémon's personality value"
+            elif method == "LEVEL_SHEDINJA":
+                how = f"Lv. {param}, with a free party slot"
+                note = "Appears alongside Ninjask when Nincada evolves"
+            elif method.startswith("LEVEL_ATK_"):
+                how = f"Lv. {param}, " + {"GT": "Attack > Defense", "EQ": "Attack = Defense", "LT": "Attack < Defense"}[method[-6:-4]]
+            elif method == "ITEM":
+                how = f"Use {items[param.removeprefix('ITEM_')]}"
+            elif method == "TRADE":
+                how = "Trade"
+            elif method == "TRADE_ITEM":
+                how = f"Trade holding {items[param.removeprefix('ITEM_')]}"
+            elif method == "FRIENDSHIP":
+                how = "Level up with high friendship"
+            elif method in ("FRIENDSHIP_DAY", "FRIENDSHIP_NIGHT"):
+                how = f"Level up with high friendship, {'day' if method.endswith('DAY') else 'night'}"
+                # The time checks are commented out in pokemon.c: FRLG has no clock.
+                note = "Not possible in FireRed/LeafGreen, which have no clock"
+            elif method == "BEAUTY":
+                how = f"Level up with Beauty {param}+"
+                note = "Not possible in FireRed/LeafGreen: Beauty is raised with Ruby/Sapphire/Emerald Pokéblocks"
+            else:
+                raise ValueError(f"unknown evolution method {method}")
+            out.setdefault(frm, []).append({"to": to, "how": how, "note": note})
+    return out
+
+
 def pre_evolutions(src: Path) -> dict[str, str]:
     """SPECIES -> the species it evolves from."""
-    text = read(src, "src/data/pokemon/evolution.h")
-    pre = {}
-    for frm, body in re.findall(r"\[SPECIES_(\w+)\]\s*=\s*\{(.*?)\}\}", text, re.S):
-        for to in re.findall(r"\{EVO_\w+,\s*[^,]+,\s*SPECIES_(\w+)\}", body + "}"):
-            pre.setdefault(to, frm)
-    return pre
+    return {e["to"]: frm for frm, es in evolutions(src, defaultdict(str)).items() for e in es}
+
+
+def evolution_tree(name: str, evos: dict, pre: dict, dex_num: dict) -> dict:
+    """The whole family of `name`, from its earliest stage: {id, how?, note?, next: [...]}."""
+    root = name
+    while root in pre:
+        root = pre[root]
+
+    def node(sp, edge=None):
+        n = {"id": dex_num[sp]}
+        if edge:
+            n["how"] = edge["how"]
+            if edge["note"]:
+                n["note"] = edge["note"]
+        n["next"] = [node(e["to"], e) for e in evos.get(sp, [])]
+        return n
+
+    return node(root)
 
 
 def learnsets(src: Path) -> dict[str, dict]:
@@ -368,6 +419,9 @@ def main() -> None:
     move_data = all_moves(src)
     learned = learnsets(src)
     matchups = {"typeChart": type_chart(src), "species": []}
+    evos = evolutions(src, items)
+    pre = pre_evolutions(src)
+    dex_num = {sp: i for i, sp in enumerate(order, start=1)}
     learners = {m["id"]: {"levelUp": [], "tmhm": [], "tutor": [], "egg": []} for m in move_data.values()}
 
     grid = []
@@ -419,6 +473,7 @@ def main() -> None:
             "eggCycles": int(field(si, "eggCycles")),
             "heldItems": held,
             "safariFleeRate": int(field(si, "safariZoneFleeRate")),
+            "evolution": evolution_tree(name, evos, pre, dex_num),
             "moves": {
                 "levelUp": [[lv, slug(mv)] for lv, mv in learned[name]["level"]],
                 "tmhm": [[label, slug(mv)] for label, mv in learned[name]["tm"]],

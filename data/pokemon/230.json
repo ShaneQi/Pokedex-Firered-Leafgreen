@@ -57,6 +57,22 @@
   }
  ],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 116,
+  "next": [
+   {
+    "id": 117,
+    "how": "Lv. 32",
+    "next": [
+     {
+      "id": 230,
+      "how": "Trade holding Dragon Scale",
+      "next": []
+     }
+    ]
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

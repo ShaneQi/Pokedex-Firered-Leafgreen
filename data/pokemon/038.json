@@ -54,6 +54,16 @@
   }
  ],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 37,
+  "next": [
+   {
+    "id": 38,
+    "how": "Use Fire Stone",
+    "next": []
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

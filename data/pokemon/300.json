@@ -54,6 +54,16 @@
   }
  ],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 300,
+  "next": [
+   {
+    "id": 301,
+    "how": "Use Moon Stone",
+    "next": []
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

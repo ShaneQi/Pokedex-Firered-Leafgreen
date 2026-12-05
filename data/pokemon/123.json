@@ -49,6 +49,16 @@
  "eggCycles": 25,
  "heldItems": [],
  "safariFleeRate": 125,
+ "evolution": {
+  "id": 123,
+  "next": [
+   {
+    "id": 212,
+    "how": "Trade holding Metal Coat",
+    "next": []
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

@@ -54,6 +54,21 @@
  "eggCycles": 20,
  "heldItems": [],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 79,
+  "next": [
+   {
+    "id": 80,
+    "how": "Lv. 37",
+    "next": []
+   },
+   {
+    "id": 199,
+    "how": "Trade holding King's Rock",
+    "next": []
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

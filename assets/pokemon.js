@@ -89,6 +89,11 @@
       <blockquote class="entry lg"><span class="game">LeafGreen</span><p>${esc(p.flavor.leafgreen)}</p></blockquote>
     </section>
 
+    <section class="panel evo">
+      <h2>Evolution</h2>
+      ${evolution(p)}
+    </section>
+
     <div class="panels">
       <section class="panel">
         <h2>Profile</h2>
@@ -161,6 +166,39 @@
     shiny.setAttribute("aria-pressed", String(on));
     sprite.src = `sprites/${on ? "shiny" : "front"}/${pad(p.id)}.png`;
   });
+
+  function evolution(p) {
+    const mons = Object.fromEntries(list.map((s) => [s.id, s]));
+    const tree = p.evolution;
+    if (!tree.next.length) return `<div class="evo-tree">${evoCard(mons[tree.id])}</div><p class="muted note">It doesn't evolve.</p>`;
+
+    // Notes are shown once below the chain, marked with * on the arrows that need them.
+    const notes = new Map();
+    const node = (n) => `
+      <div class="evo-node">
+        ${evoCard(mons[n.id])}
+        ${n.next.length ? `<div class="evo-branches${n.next.length > 3 && n.next.every((c) => !c.next.length) ? " many" : ""}">${n.next.map((c) => {
+          if (c.note) notes.set(c.note, [...(notes.get(c.note) || []), mons[c.id].name]);
+          return `<div class="evo-branch">
+            <div class="evo-arrow"><span class="arr" aria-hidden="true"></span><span class="evo-how">${esc(c.how)}${c.note ? "*" : ""}</span></div>
+            ${node(c)}
+          </div>`;
+        }).join("")}</div>` : ""}
+      </div>`;
+    const html = `<div class="evo-tree">${node(tree)}</div>`;
+    const footnotes = [...notes].map(([note, names]) => `<p class="note evo-note">* ${esc(names.join(", "))}: ${esc(note)}.</p>`).join("");
+    return html + footnotes;
+  }
+
+  function evoCard(m) {
+    const types = m.types.map((t) => `<span class="type-${t.toLowerCase()}">${t}</span>`).join('<span class="sep">·</span>');
+    return `<a class="evo-mon${m.id === p.id ? " current" : ""}" href="pokemon.html?id=${m.id}"${m.id === p.id ? ' aria-current="page"' : ""}>
+      <img src="sprites/front/${pad(m.id)}.png" alt="" width="64" height="64" loading="lazy">
+      <span class="num">#${pad(m.id)}</span>
+      <span class="t-name">${esc(m.name)}</span>
+      <span class="types">${types}</span>
+    </a>`;
+  }
 
   function moveTables(learn) {
     const table = (title, lead, rows, note = "") => !rows.length ? "" : `

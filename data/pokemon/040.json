@@ -53,6 +53,22 @@
   }
  ],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 174,
+  "next": [
+   {
+    "id": 39,
+    "how": "Level up with high friendship",
+    "next": [
+     {
+      "id": 40,
+      "how": "Use Moon Stone",
+      "next": []
+     }
+    ]
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

@@ -54,6 +54,22 @@
   }
  ],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 92,
+  "next": [
+   {
+    "id": 93,
+    "how": "Lv. 25",
+    "next": [
+     {
+      "id": 94,
+      "how": "Trade",
+      "next": []
+     }
+    ]
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

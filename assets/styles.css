@@ -279,3 +279,38 @@ main > .scroll { margin-top: 8px; }
 .learners h3 { margin: 16px 0 6px; font-size: 0.95rem; }
 .threats img { image-rendering: pixelated; }
 .move-details { max-width: 560px; }
+
+/* Evolution chain */
+.evo { margin-bottom: 16px; }
+.evo-tree { overflow-x: auto; padding: 2px; }
+.evo-node, .evo-branch { display: flex; align-items: center; }
+.evo-branches { display: flex; flex-direction: column; gap: 10px; }
+.evo-mon {
+  display: flex; flex-direction: column; align-items: center; flex: none; width: 118px;
+  padding: 6px 4px 8px; border: 1px solid var(--border); border-radius: 10px;
+  text-decoration: none; color: var(--text); text-align: center;
+}
+.evo-mon:hover { border-color: var(--name); }
+.evo-mon.current { border: 2px solid var(--name); background: #f5f8fe; }
+.evo-mon img { image-rendering: pixelated; }
+.evo-mon .types { font-size: 0.75rem; }
+.evo-arrow {
+  display: flex; flex-direction: column; align-items: center; flex: none;
+  width: 120px; padding: 0 6px; text-align: center; color: var(--muted);
+}
+.evo-arrow .arr::before { content: "→"; font-size: 1.4rem; line-height: 1; color: #999; }
+.evo-how { font-size: 0.8rem; line-height: 1.25; }
+.evo-note { color: #8a5a00; }
+
+/* Many final forms (Eevee): two columns instead of one tall stack. */
+.evo-branches.many { display: grid; grid-template-columns: repeat(2, auto); gap: 10px 16px; }
+
+@media (max-width: 600px) {
+  .evo-branches.many { display: flex; }
+  /* Stack the chain vertically; branches sit side by side and wrap. */
+  .evo-node, .evo-branch { flex-direction: column; }
+  .evo-branches { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px 8px; }
+  .evo-arrow { width: auto; max-width: 140px; padding: 4px 0; }
+  .evo-arrow .arr::before { content: "↓"; }
+  .evo-tree { display: flex; justify-content: center; }
+}

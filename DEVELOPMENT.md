@@ -59,8 +59,8 @@ Sources in pokefirered:
 - `src/move_descriptions.c`: move descriptions
 - `src/data/pokemon/level_up_learnsets.h` (+ `_pointers.h`), `tmhm_learnsets.h`,
   `tutor_learnsets.h`, `egg_moves.h`: who learns what
-- `src/data/pokemon/evolution.h`: used to pass egg moves down evolution lines (egg
-  moves are only listed for the base species, e.g. Pichu for Pikachu)
+- `src/data/pokemon/evolution.h`: evolution chains, and passing egg moves down
+  evolution lines (egg moves are only listed for the base species, e.g. Pichu for Pikachu)
 - `src/field_specials.c` (`CapeBrinkGetMoveToTeachLeadPokemon`): the Cape Brink tutor
   (Frenzy Plant / Blast Burn / Hydro Cannon), added by hand as it isn't in the tutor table
 - `graphics/pokemon/*/front.png` + `normal.pal` / `shiny.pal`: sprites, palette index 0 transparent
@@ -87,6 +87,15 @@ Moves:
 - Category is Physical/Special by the move's type (Gen III rule), Status if power is 0.
 - Power 1 in the game data means variable or fixed damage (Seismic Toss, Low Kick…) and
   is shown as "—".
+
+Evolution:
+
+- Each species' JSON holds its whole family tree from the earliest stage.
+- Friendship day/night evolutions (Espeon, Umbreon) are flagged as impossible in
+  FireRed/LeafGreen: the time checks are commented out in `GetEvolutionTargetSpecies`
+  (`src/pokemon.c`) since the games have no clock. Feebas → Milotic is flagged too, as
+  Beauty can only be raised with Ruby/Sapphire/Emerald Pokéblocks.
+- Shedinja only needs a free party slot (`src/evolution_scene.c`), no Poké Ball.
 
 Weaknesses section (Pokémon page):
 

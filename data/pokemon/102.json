@@ -49,6 +49,16 @@
  "eggCycles": 20,
  "heldItems": [],
  "safariFleeRate": 75,
+ "evolution": {
+  "id": 102,
+  "next": [
+   {
+    "id": 103,
+    "how": "Use Leaf Stone",
+    "next": []
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

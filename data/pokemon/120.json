@@ -61,6 +61,16 @@
   }
  ],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 120,
+  "next": [
+   {
+    "id": 121,
+    "how": "Use Water Stone",
+    "next": []
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [

@@ -48,6 +48,26 @@
  "eggCycles": 25,
  "heldItems": [],
  "safariFleeRate": 0,
+ "evolution": {
+  "id": 236,
+  "next": [
+   {
+    "id": 107,
+    "how": "Lv. 20, Attack < Defense",
+    "next": []
+   },
+   {
+    "id": 106,
+    "how": "Lv. 20, Attack > Defense",
+    "next": []
+   },
+   {
+    "id": 237,
+    "how": "Lv. 20, Attack = Defense",
+    "next": []
+   }
+  ]
+ },
  "moves": {
   "levelUp": [
    [
