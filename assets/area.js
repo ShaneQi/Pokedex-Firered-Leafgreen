@@ -65,8 +65,16 @@
         </tr>`).join("")}</tbody>
     </table></div></div>`;
 
+  // A trainer's Pokémon: sprite and level, with a corner mark for caught (✓) or seen in the save.
+  const partyMon = (id, lv) => {
+    const st = Dex.saveDex(id), what = { owned: ", caught", seen: ", seen", unseen: ", not seen yet" }[st] ?? "";
+    const mark = st === "owned" ? '<b class="pk-st owned" aria-hidden="true">✓</b>' : st === "seen" ? '<b class="pk-st seen" aria-hidden="true"></b>' : "";
+    return `<a href="pokemon.html?id=${id}" title="${esc(mons[id].name)} Lv. ${lv}${what}">
+      <img src="sprites/front/${pad(id)}.png" alt="${esc(mons[id].name)}${what}" width="40" height="40" loading="lazy"><span>${lv}</span>${mark}</a>`;
+  };
   const trainerTable = (f) => !f.trainers.length ? "" : `
     <div class="list list-wide"><h3>Trainers</h3>
+    ${Dex.save ? `<p class="muted small party-key"><b class="pk-st owned">✓</b> caught · <b class="pk-st seen"></b> seen in your save</p>` : ""}
     <div class="scroll"><table class="where-table area-table floor-table trainer-table">
       <thead><tr><th>Trainer</th><th>Pokémon</th><th class="num">Prize</th></tr></thead>
       <tbody>${f.trainers.map((t) => {
@@ -75,8 +83,7 @@
         <tr${where(t)}${beaten(t) ? ' class="done"' : ""}>
           <td><div class="trainer">${npc(t.gfx)}<span>${beaten(t) ? '<span class="save-tag">Beaten</span> ' : ""}${esc(info.class)}${info.name ? ` <b>${esc(info.name)}</b>` : ""}
             ${info.double ? '<span class="kind">Double</span>' : ""}${t.note ? `<span class="muted small t-note">${esc(t.note)}</span>` : ""}</span></div></td>
-          <td><span class="party">${info.party.map(([id, lv]) => `<a href="pokemon.html?id=${id}" title="${esc(mons[id].name)} Lv. ${lv}">
-            <img src="sprites/front/${pad(id)}.png" alt="${esc(mons[id].name)}" width="40" height="40" loading="lazy"><span>${lv}</span></a>`).join("")}</span></td>
+          <td><span class="party">${info.party.map(([id, lv]) => partyMon(id, lv)).join("")}</span></td>
           <td class="num">${money(info.money)}</td>
         </tr>`;
       }).join("")}</tbody>

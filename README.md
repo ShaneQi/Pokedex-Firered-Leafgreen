@@ -35,7 +35,7 @@ you see here is exactly what's in the cartridge.
 - **My save**: import your FireRed or LeafGreen save file (`.sav`, or a Delta `.dmsync`) and
   the site shows your progress. Pokédex entries are marked Caught or Seen, the Pokémon page
   says whether you've caught it, the areas list shows how many of each area's Pokémon you've
-  caught and items you've found, and each area marks its Pokémon Caught or Seen and lists what
+  caught and items you've found, and each area marks its Pokémon (and the trainers' Pokémon) Caught or Seen and lists what
   you've picked up and which trainers you've beaten. Your party and PC boxes are shown too.
   The file is read in your browser and never uploaded; it's kept in this browser only until
   you remove it. A **Save progress** switch at the top of every page hides or shows your
