@@ -1,0 +1,157 @@
+(async function () {
+  const { esc, pad } = Dex;
+  const root = document.getElementById("save");
+  const BADGES = ["Boulder", "Cascade", "Thunder", "Rainbow", "Soul", "Marsh", "Volcano", "Earth"];
+
+  function importer(message = "") {
+    return `
+      <section class="panel save-import">
+        <h2>${Dex.save ? "Import a different save" : "Import your save file"}</h2>
+        <p>Pick your FireRed or LeafGreen save file (<code>.sav</code> or a Delta <code>.dmsync</code>, or a cartridge
+          backup). The whole site then shows your progress: which Pokémon you've caught, the items you've
+          picked up and the trainers you've beaten.</p>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept=".sav,.srm,.dmsync,.dsv,application/octet-stream">
+          <span><b>Choose a save file</b> or drop it here</span>
+        </label>
+        <p class="muted small">The file is read in your browser and never uploaded. What's read from it is kept in
+          this browser only, until you remove it.</p>
+        ${message ? `<p class="save-error" role="alert">${esc(message)}</p>` : ""}
+      </section>`;
+  }
+
+  async function load(file) {
+    try {
+      if (file.size < 0x1C000) throw new Error("This file is too small to be a FireRed or LeafGreen save (they are 128 KB).");
+      const [buf, meta] = await Promise.all([file.arrayBuffer(), Dex.json("data/save-meta.json")]);
+      const parsed = DexSaveFile.parse(buf, meta);
+      parsed.file = file.name;
+      parsed.imported = new Date().toISOString();
+      localStorage.setItem("dexSave", JSON.stringify(parsed));
+      location.reload();
+    } catch (e) {
+      const msg = e.message || String(e);
+      if (Dex.save) render(msg);
+      else { root.innerHTML = `<h1>My save</h1>${importer(msg)}`; wire(); }
+    }
+  }
+
+  function wire() {
+    const input = document.getElementById("file"), drop = document.getElementById("drop");
+    input.addEventListener("change", () => input.files[0] && load(input.files[0]));
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault(); drop.classList.remove("over");
+      if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]);
+    });
+    document.getElementById("forget")?.addEventListener("click", () => {
+      localStorage.removeItem("dexSave");
+      location.reload();
+    });
+  }
+
+  const s = Dex.save;
+  if (!s) {
+    root.innerHTML = `<h1>My save</h1>${importer()}`;
+    wire();
+    return;
+  }
+
+  const [areasData, list] = await Promise.all([Dex.json("data/areas.json"), Dex.json("data/pokemon.json")]);
+  const mons = Object.fromEntries(list.map((p) => [p.id, p]));
+  const moves = await Dex.json("data/moves.json");
+
+  function render(message = "") {
+    const time = `${s.playTime.h}:${String(s.playTime.m).padStart(2, "0")}`;
+    const kantoIds = new Set(list.filter((p) => p.kanto).map((p) => p.id));
+    const kanto = (arr) => arr.filter((id) => kantoIds.has(id)).length;
+
+    // Progress over every area, in story order.
+    const rows = areasData.areas.map((a) => ({ a, p: Dex.areaProgress(a, areasData.trainers) }));
+    const sum = (k, i) => rows.reduce((n, r) => n + r.p[k][i], 0);
+    const left = rows.filter((r) => r.p.items[0] < r.p.items[1] || r.p.trainers[0] < r.p.trainers[1]);
+
+    const monCard = (m) => {
+      const p = mons[m.species];
+      if (!p) return "";
+      const img = m.egg ? "" : `<img src="sprites/${m.shiny ? "shiny" : "front"}/${pad(p.id)}.png" alt="" width="64" height="64">`;
+      return `<li class="save-mon">
+        <a href="pokemon.html?id=${p.id}">${img}</a>
+        <div>
+          <div><a class="name" href="pokemon.html?id=${p.id}">${m.egg ? "Egg" : esc(m.nickname || p.name)}</a>
+            ${m.shiny ? '<span class="kind" title="Shiny">★ Shiny</span>' : ""}</div>
+          <div class="muted small">${m.egg ? `${esc(p.name)} egg` : `${m.nickname && m.nickname.toLowerCase() !== p.name.toLowerCase() ? `${esc(p.name)} · ` : ""}Lv. ${m.level} · ${m.nature}`}</div>
+          ${m.item ? `<div class="muted small">Holds ${esc(m.item)}</div>` : ""}
+          ${m.egg ? "" : `<div class="small mon-moves">${m.moves.map((id) => `<a href="move.html?id=${id}">${esc(moves[id]?.name ?? id)}</a>`).join(" · ")}</div>`}
+        </div>
+      </li>`;
+    };
+
+    const pocket = (label, arr) => !arr.length ? "" : `
+      <div class="list"><h3>${label}</h3>
+        <div class="scroll"><table class="where-table area-table floor-table">
+          <tbody>${arr.map(([n, q]) => `<tr><td>${esc(n)}</td><td class="num">${label === "Key items" ? "" : `×${q}`}</td></tr>`).join("")}</tbody>
+        </table></div></div>`;
+
+    root.innerHTML = `
+      <section class="save-hero">
+        <div>
+          <h1>${esc(s.name)}</h1>
+          <div class="muted">ID ${String(s.tid).padStart(5, "0")} · Played ${time} · ₽${s.money.toLocaleString("en-US")}${s.coins ? ` · ${s.coins} coins` : ""}${s.rival ? ` · Rival ${esc(s.rival)}` : ""}</div>
+          <div class="muted small">From ${esc(s.file || "save file")}, imported ${new Date(s.imported).toLocaleString()}</div>
+        </div>
+        <div class="badges" aria-label="Badges">${BADGES.map((b, i) =>
+          `<span class="badge${s.badges[i] ? " got" : ""}" title="${b} Badge${s.badges[i] ? "" : " (not yet)"}">${b}</span>`).join("")}</div>
+      </section>
+
+      <section class="panel save-stats">
+        <div class="stat"><b>${kanto(s.owned)}<span class="muted">/151</span></b><span>Kanto Pokédex caught</span><span class="muted small">${kanto(s.seen)} seen</span></div>
+        <div class="stat"><b>${s.owned.length}<span class="muted">/386</span></b><span>National Pokédex caught</span><span class="muted small">${s.seen.length} seen${s.nationalDex ? "" : " · National Dex not unlocked"}</span></div>
+        <div class="stat"><b>${sum("items", 0)}<span class="muted">/${sum("items", 1)}</span></b><span>Items found</span><span class="muted small">On the ground and hidden</span></div>
+        <div class="stat"><b>${sum("trainers", 0)}<span class="muted">/${sum("trainers", 1)}</span></b><span>Trainers beaten</span><span class="muted small">${s.badges.filter(Boolean).length} of 8 badges</span></div>
+      </section>
+
+      <section class="panel area-part">
+        <h2>Party</h2>
+        <ul class="save-mons">${s.party.map(monCard).join("")}</ul>
+      </section>
+
+      ${s.boxes.some((b) => b.mons.some(Boolean)) ? `
+      <section class="panel area-part">
+        <h2>PC boxes</h2>
+        ${s.boxes.filter((b) => b.mons.some(Boolean)).map((b) => `
+          <h3>${esc(b.name)} <span class="muted small">${b.mons.filter(Boolean).length}</span></h3>
+          <div class="box-grid">${b.mons.map((m) => {
+            const p = m && mons[m.species];
+            return p ? `<a href="pokemon.html?id=${p.id}" title="${esc(m.egg ? `${p.name} egg` : `${m.nickname || p.name} (${p.name}) Lv. ${m.level}`)}${m.shiny ? " ★" : ""}">
+              ${m.egg ? '<span class="egg">Egg</span>' : `<img src="sprites/${m.shiny ? "shiny" : "front"}/${pad(p.id)}.png" alt="${esc(p.name)}" width="48" height="48" loading="lazy">`}<span>${m.egg ? "" : m.level}</span></a>` : "<span></span>";
+          }).join("")}</div>`).join("")}
+      </section>` : ""}
+
+      <section class="panel area-part">
+        <h2>Still to do</h2>
+        ${left.length ? `<p class="muted small">Areas with items not yet found or trainers not yet beaten, in story order.</p>
+        <div class="scroll"><table class="where-table area-table floor-table todo-table">
+          <thead><tr><th>Area</th><th class="num">Items left</th><th class="num">Trainers left</th></tr></thead>
+          <tbody>${left.map(({ a, p }) => `<tr>
+            <td><a href="area.html?id=${a.id}">${esc(a.name)}</a> <span class="muted small">${esc(a.chapter)}</span></td>
+            <td class="num">${p.items[1] - p.items[0] || ""}</td>
+            <td class="num">${p.trainers[1] - p.trainers[0] || ""}</td></tr>`).join("")}</tbody>
+        </table></div>` : `<p>Every item found and every trainer beaten.</p>`}
+      </section>
+
+      <section class="panel area-part">
+        <h2>Bag</h2>
+        <div class="floor-lists">
+          ${pocket("Items", s.bag.items)}${pocket("Poké Balls", s.bag.balls)}${pocket("TMs & HMs", s.bag.tms)}
+          ${pocket("Berries", s.bag.berries)}${pocket("Key items", s.bag.keyItems)}${pocket("PC", s.pcItems)}
+        </div>
+      </section>
+
+      ${importer(message)}
+      <p><button type="button" class="button" id="forget">Remove this save from this browser</button></p>`;
+    wire();
+  }
+  render();
+})();

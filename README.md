@@ -32,6 +32,12 @@ you see here is exactly what's in the cartridge.
   every trainer with their Pokémon, levels and prize money, items people give you, shop
   stock with prices, and move tutors. Hover a row to ring its spot on the map; click it
   to jump there. The areas list can be filtered by item too
+- **My save**: import your FireRed or LeafGreen save file (`.sav`, or a Delta `.dmsync`) and
+  the site shows your progress. Pokédex entries are marked Caught or Seen, the Pokémon page
+  says whether you've caught it, the areas list shows items found, and each area lists what
+  you've picked up and which trainers you've beaten. Your party and PC boxes are shown too.
+  The file is read in your browser and never uploaded; it's kept in this browser only until
+  you remove it
 - One search box at the top of every page finds Pokémon (by name or number), moves and
   areas; press `/` to jump to it
 - Weaknesses on every Pokémon page: what types hurt it (and abilities that change that),

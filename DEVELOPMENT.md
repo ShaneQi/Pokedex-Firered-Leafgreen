@@ -25,6 +25,10 @@ no framework. All game data is pre-extracted and committed.
 | `images/areas/<Map>.png` | Each map drawn whole, with its people and item balls (generated) |
 | `images/npcs/<gfx>.png` | Trainers' overworld sprites (generated) |
 | `scripts/map_render.py` | Draws maps from layouts, tilesets and object sprites |
+| `assets/save.js` | Reads a save file in the browser (`DexSaveFile.parse`) |
+| `assets/save-page.js`, `save.html` | My save page: import, party, boxes, progress |
+| `data/save-meta.json` | Game numbers (species, items, moves), flags and EXP tables for reading saves (generated) |
+| `scripts/save_meta.py` | Builds `data/save-meta.json` from the `#define`s in pokefirered |
 | `scripts/map_data.py` | Finds items, hidden items, trainers, shops, gifts and tutors on each map |
 | `sprites/front/NNN.png`, `sprites/shiny/NNN.png` | Front sprites, normal and shiny palettes (generated) |
 | `scripts/build_data.py` | Extracts `data/` and `sprites/` from pokefirered |
@@ -165,6 +169,25 @@ Area maps and what's on them (`map_render.py`, `map_data.py`):
 - Places with no region-map cell are drawn on their host's cells (S.S. Anne → Vermilion
   City, Silph Co. → Saffron City, Rocket Hideout → Celadon City, and so on; see
   `main()` in the script).
+
+Save files (`assets/save.js`, `scripts/save_meta.py`):
+
+- The save is read entirely in the browser. Layout from pokefirered's `include/save.h`
+  and `src/save.c`: two slots of 14 sectors (0x1000 each, 3968 data bytes, footer with id,
+  checksum, signature 0x08012025, counter). The newest complete slot wins. A `.dmsync` file
+  is a Delta wrapper around the same sectors; the sector alignment is found from the footer
+  signature, so both work.
+- SaveBlock2: trainer name/ID, Pokédex owned/seen bits. SaveBlock1: party (100-byte
+  Pokémon), money and coins (XORed with the key in SaveBlock2), bag pockets (quantities XORed
+  with the key), event flags (`seen`/`flags`, 0x120 bytes). PC storage: `currentBox`, then 14
+  boxes of 30 × 80-byte Pokémon, then box names.
+- Pokémon: the 48-byte substructure block is XORed with personality ^ OT ID and ordered by
+  `personality % 24` (`GetSubstruct`). Level comes from the party byte, or from EXP for boxed
+  Pokémon.
+- Progress is matched to the site's data by flag number: `save-meta.json` maps the
+  `FLAG_*` names in the scripts to numbers; `areas.json` items and gifts carry a `flag`, and
+  trainers carry `flag` (`TRAINER_FLAGS_START` + trainer number).
+- Rival variants share a fight: `Dex.trainerKey` drops the starter suffix when counting.
 
 Header search:
 

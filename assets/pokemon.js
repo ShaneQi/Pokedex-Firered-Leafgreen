@@ -70,6 +70,8 @@
 
   const row = (label, value) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`;
 
+  const st = Dex.saveDex(p.id);
+  const saveLine = st ? `<div class="save-state save-${st}">${{ owned: "Caught in your save", seen: "Seen in your save", unseen: "Not seen in your save" }[st]}</div>` : "";
   root.innerHTML = `
     <section class="hero">
       <figure class="hero-sprite">
@@ -80,6 +82,7 @@
         <div class="num">#${pad(p.id)}</div>
         <h1>${esc(p.name)}</h1>
         <div class="category">${esc(p.category)} Pokémon</div>
+        ${saveLine}
         <div class="pills">${types}</div>
       </div>
     </section>

@@ -11,6 +11,8 @@ Writes:
     data/moves.json           every move's details
     data/areas.json           every place with wild Pokémon or gifts/trades, and what's there
     data/move-learners.json   which species learn each move, and how
+    data/save-meta.json       game numbers and tables for reading a save file in the browser
+    images/areas/<Map>.png    each map drawn whole; images/npcs/<gfx>.png trainers' sprites
     sprites/front/NNN.png     front sprites, normal palette
     sprites/shiny/NNN.png     front sprites, shiny palette
     images/maps/<key>.png     the Kanto and Sevii Islands region maps
@@ -27,6 +29,7 @@ from PIL import Image
 
 from map_data import map_contents, script_labels, trainers_info
 from map_render import MapRenderer
+from save_meta import defines, save_meta
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -768,6 +771,29 @@ def where(name, wild, special, ways, dex_num) -> dict:
     return out
 
 
+def shown_item_names(src: Path, items: dict, move_data: dict) -> dict[str, str]:
+    """Item names as listed on the site: TMs and HMs are named with their move ("TM26 Earthquake")."""
+    shown = dict(items)
+    for tm, mv in re.findall(r"\b((?:TM|HM)\d\d)_(\w+)", read(src, "src/data/pokemon/tmhm_learnsets.h")):
+        if mv in move_data:
+            shown[tm] = f"{tm} {move_data[mv]['name']}"
+    return shown
+
+
+def resolve_flags(src: Path, floors: dict, trainers: dict, flags: dict, trainers_start: int) -> None:
+    """Flag names -> the numbers the save file stores them under; a trainer's flag is
+    TRAINER_FLAGS_START + its number. Flags that aren't real flags (0, unset) are dropped."""
+    ids = defines(src, "include/constants/opponents.h", "TRAINER_")
+    for tid, t in trainers.items():
+        t["flag"] = trainers_start + ids[tid]
+    for fl in floors.values():
+        for floor in fl:
+            for o in floor["items"] + floor["gifts"]:
+                f = o.pop("flag", None)
+                if f in flags:
+                    o["flag"] = flags[f]
+
+
 def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
     """Render every map worth showing to images/areas/<Map>.png and list what's on it.
 
@@ -776,11 +802,7 @@ def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
     places, order, _ = place_names(src)
     group = json.loads(read(src, "src/data/wild_encounters.json"))["wild_encounter_groups"][0]
     wild_maps = {e["map"] for e in group["encounters"]}
-    # TMs and HMs are named with their move: "TM26 Earthquake".
-    shown_items = dict(items)
-    for tm, mv in re.findall(r"\b((?:TM|HM)\d\d)_(\w+)", read(src, "src/data/pokemon/tmhm_learnsets.h")):
-        if mv in move_data:
-            shown_items[tm] = f"{tm} {move_data[mv]['name']}"
+    shown_items = shown_item_names(src, items, move_data)
     squashed = {k.replace("_", ""): k for k in move_data}
     tutor_moves = {c: slug(squashed[c.replace("_", "")])
                    for c in set(re.findall(r"MOVETUTOR_(\w+)", read(src, "data/scripts/move_tutors.inc")))
@@ -855,6 +877,10 @@ def main() -> None:
     wild, wild_rows, place_order, island = wild_encounters(src)
     special = special_encounters()
     floors = map_floors(src, items, move_data, dex_num)
+    meta, flag_ids = save_meta(src, dex_num, shown_item_names(src, items, move_data),
+                               {k: slug(k) for k in move_data},
+                               {sp: field(info[sp], "growthRate").removeprefix("GROWTH_") for sp in order})
+    resolve_flags(src, floors["floors"], floors["trainers"], flag_ids, meta["flags"]["trainersStart"])
     sec_cells = region_maps(src)
     map_cells: dict[str, dict] = {}  # location name -> {"key", "cells"}; Route 4 has two map sections
     for sec in json.loads(read(src, "src/data/region_map/region_map_sections.json"))["map_sections"]:
@@ -968,6 +994,8 @@ def main() -> None:
     out.write_text(json.dumps(learners, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     out = ROOT / "data/areas.json"
     out.write_text(json.dumps(areas, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    out = ROOT / "data/save-meta.json"
+    out.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     out = ROOT / "data/matchups.json"
     out.write_text(json.dumps(matchups, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Wrote {len(grid)} species")

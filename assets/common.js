@@ -106,6 +106,51 @@ const Dex = {
     },
   ],
   norm: (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9#]+/g, " ").trim(),
+
+  // The imported save file (see save.html), kept in this browser only; null if none.
+  save: (() => {
+    try { return JSON.parse(localStorage.getItem("dexSave") || "null"); } catch { return null; }
+  })(),
+  // Whether an event flag is set in the imported save (item picked up, trainer beaten…).
+  saveFlag(n) {
+    const s = Dex.save;
+    return !!s && n != null && (parseInt(s.flags.substr((n >> 3) * 2, 2), 16) & (1 << (n & 7))) !== 0;
+  },
+  // A species' state in the save: "owned", "seen" or "unseen" (null without a save).
+  saveDex(id) {
+    const s = Dex.save;
+    if (!s) return null;
+    Dex._owned ??= new Set(s.owned);
+    Dex._seen ??= new Set(s.seen);
+    return Dex._owned.has(id) ? "owned" : Dex._seen.has(id) ? "seen" : "unseen";
+  },
+  // Every Pokémon the save holds, party then boxes: [{mon, where}].
+  saveMons() {
+    const s = Dex.save;
+    if (!s) return [];
+    return [...s.party.map((mon) => ({ mon, where: "Party" })),
+      ...s.boxes.flatMap((b) => b.mons.filter(Boolean).map((mon) => ({ mon, where: b.name })))];
+  },
+  // The rival's battles come in three versions, one per starter; only one is fought.
+  trainerKey: (id) => id.replace(/_(SQUIRTLE|BULBASAUR|CHARMANDER)$/, ""),
+  // What's been done in an area by the imported save: {items: [done, total], trainers: [done, total]}.
+  areaProgress(a, trainers) {
+    const items = a.areas.flatMap((f) => f.items).filter((i) => i.flag != null);
+    const groups = new Map();
+    for (const t of a.areas.flatMap((f) => f.trainers)) {
+      const k = Dex.trainerKey(t.id);
+      groups.set(k, groups.get(k) || Dex.saveFlag(trainers[t.id].flag));
+    }
+    return {
+      items: [items.filter((i) => Dex.saveFlag(i.flag)).length, items.length],
+      trainers: [[...groups.values()].filter(Boolean).length, groups.size],
+    };
+  },
+  // Whether the save's bag or PC holds an item (by its shown name).
+  saveHasItem(name) {
+    const s = Dex.save;
+    return !!s && [...Object.values(s.bag).flat(), ...s.pcItems].some(([n]) => n === name);
+  },
 };
 
 (function siteSearch() {

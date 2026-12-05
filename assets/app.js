@@ -17,13 +17,16 @@
   function card(p) {
     const li = document.createElement("li");
     li.className = "card";
+    const st = Dex.saveDex(p.id); // from the imported save, if any
+    if (st) li.classList.add(`save-${st}`);
+    const tag = st === "owned" ? '<span class="save-tag">Caught</span>' : st === "seen" ? '<span class="save-tag seen">Seen</span>' : "";
     const types = p.types
       .map((t) => `<span class="type-${t.toLowerCase()}">${t}</span>`)
       .join('<span class="sep">·</span>');
     li.innerHTML = `
       <a href="pokemon.html?id=${p.id}">
         <img src="sprites/front/${pad(p.id)}.png" alt="" width="64" height="64" loading="lazy">
-        <div class="num">#${pad(p.id)}</div>
+        <div class="num">#${pad(p.id)}${tag}</div>
         <span class="name">${p.name}</span>
       </a>
       <div class="types">${types}</div>`;

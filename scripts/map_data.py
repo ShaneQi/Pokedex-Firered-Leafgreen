@@ -36,6 +36,14 @@ def follow(labels: dict, label: str, depth: int = 2) -> str:
 GIVE_ITEM = re.compile(r"^\s*(?:giveitem(?:_msg\s+\w+,)?|additem)\s+(ITEM_\w+)", re.M)
 
 
+def gift_flag(text: str, at: int) -> str | None:
+    """The flag a gift script sets right after giving the item (FLAG_GOT_TM39_FROM_BROCK), if any."""
+    m = re.compile(r"^\s*setflag\s+(FLAG_\w+)", re.M).search(text, at)
+    if m and m.start() - at < 400 and not GIVE_ITEM.search(text, at, m.start()):
+        return m.group(1)
+    return None
+
+
 def who(label: str) -> str:
     """'CeladonCity_Gym_EventScript_Erika' -> 'Erika'; 'PalletTown_..._EventScript_ProfOak' -> 'Prof. Oak'."""
     name = re.sub(r"(?<=[a-z])(?=[A-Z0-9])", " ", label.split("EventScript_")[-1])
@@ -91,7 +99,8 @@ def map_contents(src: Path, mj: dict, labels: dict, trainers: dict, items: dict,
         if o.get("graphics_id") == "OBJ_EVENT_GFX_ITEM_BALL":
             m = re.search(r"finditem\s+(ITEM_\w+)(?:,\s*(\d+))?", own)
             if m and item(m.group(1)):
-                out["items"].append({"item": item(m.group(1)), "qty": int(m.group(2) or 1), "hidden": False, **pos})
+                out["items"].append({"item": item(m.group(1)), "qty": int(m.group(2) or 1), "hidden": False, **pos,
+                                     "flag": o.get("flag")})
             continue
         text = follow(labels, label)
         for kind, tid in TRAINER_BATTLE.findall(own):
@@ -102,14 +111,17 @@ def map_contents(src: Path, mj: dict, labels: dict, trainers: dict, items: dict,
         if m and m.group(1) in labels:
             stock = [item(i) for i in re.findall(r"\.2byte\s+(ITEM_\w+)", labels[m.group(1)]) if i != "ITEM_NONE"]
             out["shops"].append({"who": "Clerk", "items": [s for s in stock if s], **pos})
-        for const in GIVE_ITEM.findall(follow(labels, label, 4)):
+        deep = follow(labels, label, 4)
+        for m in GIVE_ITEM.finditer(deep):
+            const = m.group(1)
             if not item(const) or const in seen_gifts:
                 continue
             seen_gifts.add(const)
+            flag = gift_flag(deep, m.end())
             if who(label).lower() == item(const).lower():  # a fossil or gem lying on the ground
-                out["items"].append({"item": item(const), "qty": 1, "hidden": False, **pos})
+                out["items"].append({"item": item(const), "qty": 1, "hidden": False, **pos, "flag": flag or o.get("flag")})
             else:
-                out["gifts"].append({"item": item(const), "who": who(label), **pos})
+                out["gifts"].append({"item": item(const), "who": who(label), **pos, "flag": flag})
         for const in re.findall(r"MOVETUTOR_(\w+)", text):
             if const in tutor_moves and not any(t["move"] == tutor_moves[const] for t in out["tutors"]):
                 out["tutors"].append({"move": tutor_moves[const], "who": who(label), **pos})
@@ -121,17 +133,18 @@ def map_contents(src: Path, mj: dict, labels: dict, trainers: dict, items: dict,
         name = "Coins" if b["item"] == "ITEM_NONE" and "_COINS" in b.get("flag", "") else item(b["item"])
         if name:
             out["items"].append({"item": name, "qty": int(b.get("quantity") or 1), "hidden": True,
-                                 "underfoot": bool(b.get("underfoot")), "x": b["x"], "y": b["y"]})
+                                 "underfoot": bool(b.get("underfoot")), "x": b["x"], "y": b["y"], "flag": b.get("flag")})
 
     # Battles and gifts started by scripts rather than by talking to someone (the rival, a
     # clerk calling you over).
     map_scripts = src / f"data/maps/{mj['name']}/scripts.inc"
     if map_scripts.exists():
         script_text = map_scripts.read_text(encoding="utf-8")
-        for const in GIVE_ITEM.findall(script_text):
+        for m in GIVE_ITEM.finditer(script_text):
+            const = m.group(1)
             if item(const) and const not in seen_gifts:
                 seen_gifts.add(const)
-                out["gifts"].append({"item": item(const), "who": ""})
+                out["gifts"].append({"item": item(const), "who": "", "flag": gift_flag(script_text, m.end())})
         for kind, tid in TRAINER_BATTLE.findall(script_text):
             if tid in trainers and tid not in seen_trainers:
                 seen_trainers.add(tid)

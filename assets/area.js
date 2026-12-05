@@ -45,6 +45,9 @@
     const m = /^(TM|HM)\d\d (.+)$/.exec(name);
     return m && moveByName[m[2]] ? `<a href="move.html?id=${moveByName[m[2]]}">${esc(name)}</a>` : esc(name);
   };
+  // With an imported save: what's been picked up and beaten.
+  const got = (o) => !!Dex.save && o.flag != null && Dex.saveFlag(o.flag);
+  const beaten = (t) => !!Dex.save && Dex.saveFlag(data.trainers[t.id].flag);
   const where = (o) => o.x == null ? "" : ` data-x="${o.x}" data-y="${o.y}"`;
   const money = (n) => `₽${n.toLocaleString("en-US")}`;
   const npc = (gfx) => gfx ? `<img class="npc" src="images/npcs/${gfx}.png" alt="" loading="lazy">` : "";
@@ -54,8 +57,8 @@
     <div class="scroll"><table class="where-table area-table floor-table">
       <thead><tr><th>Item</th><th>How to get it</th></tr></thead>
       <tbody>${f.items.map((it) => `
-        <tr${where(it)}${it.hidden ? ' class="is-hidden"' : ""}>
-          <td>${itemName(it.item)}${it.qty > 1 ? ` <span class="muted">×${it.qty}</span>` : ""}</td>
+        <tr${where(it)}${it.hidden ? ' class="is-hidden"' : ""}${got(it) ? ' class="done"' : ""}>
+          <td>${itemName(it.item)}${it.qty > 1 ? ` <span class="muted">×${it.qty}</span>` : ""}${got(it) ? ' <span class="save-tag">Picked up</span>' : ""}</td>
           <td>${it.hidden ? `<span class="kind kind-hidden">Hidden</span> <span class="muted small">${it.underfoot ? "Press A while standing on it" : "Press A facing the spot"}</span>`
             : `<span class="muted">Item ball</span>`}</td>
         </tr>`).join("")}</tbody>
@@ -68,8 +71,8 @@
       <tbody>${f.trainers.map((t) => {
         const info = data.trainers[t.id];
         return `
-        <tr${where(t)}>
-          <td><div class="trainer">${npc(t.gfx)}<span>${esc(info.class)}${info.name ? ` <b>${esc(info.name)}</b>` : ""}
+        <tr${where(t)}${beaten(t) ? ' class="done"' : ""}>
+          <td><div class="trainer">${npc(t.gfx)}<span>${beaten(t) ? '<span class="save-tag">Beaten</span> ' : ""}${esc(info.class)}${info.name ? ` <b>${esc(info.name)}</b>` : ""}
             ${info.double ? '<span class="kind">Double</span>' : ""}${t.note ? `<span class="muted small t-note">${esc(t.note)}</span>` : ""}</span></div></td>
           <td><span class="party">${info.party.map(([id, lv]) => `<a href="pokemon.html?id=${id}" title="${esc(mons[id].name)} Lv. ${lv}">
             <img src="sprites/front/${pad(id)}.png" alt="${esc(mons[id].name)}" width="40" height="40" loading="lazy"><span>${lv}</span></a>`).join("")}</span></td>
@@ -102,18 +105,21 @@
   // One marker per spot; hidden items show theirs all the time.
   const markers = (f) => {
     const spots = new Map();
-    const add = (o, hidden, title) => {
+    // done: the spot's items and trainers are all done in the save (only when there's a save).
+    const add = (o, hidden, title, todo = null) => {
       if (o.x == null) return;
       const k = `${o.x},${o.y}`;
-      const s = spots.get(k) || { x: o.x, y: o.y, hidden: false, titles: [] };
-      s.hidden ||= hidden; s.titles.push(title); spots.set(k, s);
+      const s = spots.get(k) || { x: o.x, y: o.y, hidden: false, titles: [], tracked: false, todo: false };
+      s.hidden ||= hidden; s.titles.push(title);
+      if (todo !== null) { s.tracked = true; s.todo ||= todo; }
+      spots.set(k, s);
     };
-    f.items.forEach((it) => add(it, it.hidden, `${it.hidden ? "Hidden " : ""}${it.item}${it.qty > 1 ? ` ×${it.qty}` : ""}`));
-    f.trainers.forEach((t) => { const i = data.trainers[t.id]; add(t, false, `${i.class} ${i.name}`.trim()); });
+    f.items.forEach((it) => add(it, it.hidden, `${it.hidden ? "Hidden " : ""}${it.item}${it.qty > 1 ? ` ×${it.qty}` : ""}`, Dex.save ? !got(it) : null));
+    f.trainers.forEach((t) => { const i = data.trainers[t.id]; add(t, false, `${i.class} ${i.name}`.trim(), Dex.save ? !beaten(t) : null); });
     f.shops.forEach((sh) => add(sh, false, "Shop"));
     f.gifts.forEach((g) => add(g, false, `${g.who}: ${g.item}`));
     f.tutors.forEach((t) => add(t, false, `${t.who}: ${moves[t.move]?.name ?? t.move}`));
-    return [...spots.values()].map((s) => `<span class="mk${s.hidden ? " mk-hidden" : ""}" data-x="${s.x}" data-y="${s.y}"
+    return [...spots.values()].map((s) => `<span class="mk${s.hidden ? " mk-hidden" : ""}${s.tracked && !s.todo ? " mk-done" : ""}" data-x="${s.x}" data-y="${s.y}"
       title="${esc(s.titles.join(", "))}" style="left:${(s.x / f.w) * 100}%;top:${(s.y / f.h) * 100}%;width:${100 / f.w}%;height:${100 / f.h}%"></span>`).join("");
   };
 
@@ -160,6 +166,7 @@
     .concat([{ name: a.name, cells: a.map.cells }]);
   const mapName = data.maps.find((m) => m.key === a.map.key).name;
 
+  const prog = Dex.save ? Dex.areaProgress(a, data.trainers) : null;
   const count = (k) => a.areas.reduce((n, f) => n + f[k].length, 0);
   const summary = [[a.mons.length, "Pokémon"], [count("items"), "items"], [count("trainers"), "trainers"], [count("gifts"), "gifts"]]
     .filter(([n]) => n).map(([n, w]) => `${n} ${n === 1 ? w.replace(/s$/, "") : w}`).join(" · ") || "Nothing to catch";
@@ -170,6 +177,7 @@
         <div class="muted">${esc(a.island && a.island !== a.name ? `${a.island}, Sevii Islands` : a.island ? "Sevii Islands" : a.region === "Kanto" ? "Kanto" : a.region)}
           · ${summary}</div>
         <div class="muted small">${esc(a.chapter)}</div>
+        ${prog ? `<div class="save-state save-seen">In your save: ${prog.items[0]}/${prog.items[1]} items picked up · ${prog.trainers[0]}/${prog.trainers[1]} trainers beaten</div>` : ""}
       </div>
       <figure class="area-map">
         ${Dex.regionMap({ key: a.map.key, places, current: a.name })}
