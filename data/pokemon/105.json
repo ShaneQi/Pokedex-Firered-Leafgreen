@@ -1,0 +1,60 @@
+{
+ "id": 105,
+ "name": "Marowak",
+ "category": "Bone Keeper",
+ "types": [
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "It is small and was originally very weak. Its temperament turned ferocious when it began using bones.",
+  "leafgreen": "The bone it holds is its key weapon. It throws the bone skillfully like a boomerang to KO targets."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 45.0,
+  "imperial": "99.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  },
+  {
+   "name": "Lightningrod",
+   "description": "Draws electrical moves."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 80,
+  "Defense": 110,
+  "Sp. Atk": 50,
+  "Sp. Def": 80,
+  "Speed": 45
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 75,
+ "expYield": 124,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Thick Club",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

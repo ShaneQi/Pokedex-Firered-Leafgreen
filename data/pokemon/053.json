@@ -1,0 +1,51 @@
+{
+ "id": 53,
+ "name": "Persian",
+ "category": "Classy Cat",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "Has a vicious temperament. Beware if it raises its tail straight up. It is a signal that it is about to pounce and bite.",
+  "leafgreen": "Although its fur has many admirers, it is tough to raise as a pet because of its fickle meanness."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 32.0,
+  "imperial": "70.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Limber",
+   "description": "Prevents paralysis."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 70,
+  "Defense": 60,
+  "Sp. Atk": 65,
+  "Sp. Def": 65,
+  "Speed": 115
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 90,
+ "expYield": 148,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

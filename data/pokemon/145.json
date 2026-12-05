@@ -1,0 +1,52 @@
+{
+ "id": 145,
+ "name": "Zapdos",
+ "category": "Electric",
+ "types": [
+  "Electric",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "One of the legendary bird Pokémon. While it is flying, it makes crackling and snapping sounds.",
+  "leafgreen": "A legendary bird Pokémon that is said to appear from clouds while dropping enormous lightning bolts."
+ },
+ "height": {
+  "m": 1.6,
+  "imperial": "5′03″"
+ },
+ "weight": {
+  "kg": 52.6,
+  "imperial": "116.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pressure",
+   "description": "Raises foe's PP usage."
+  }
+ ],
+ "stats": {
+  "HP": 90,
+  "Attack": 90,
+  "Defense": 85,
+  "Sp. Atk": 125,
+  "Sp. Def": 90,
+  "Speed": 100
+ },
+ "evYield": {
+  "Sp. Atk": 3
+ },
+ "catchRate": 3,
+ "expYield": 216,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 80,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

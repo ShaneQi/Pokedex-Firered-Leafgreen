@@ -1,0 +1,56 @@
+{
+ "id": 261,
+ "name": "Poochyena",
+ "category": "Bite",
+ "types": [
+  "Dark"
+ ],
+ "flavor": {
+  "firered": "It has a very tenacious nature. Its acute sense of smell lets it chase a chosen prey without ever losing track.",
+  "leafgreen": "It has a very tenacious nature. Its acute sense of smell lets it chase a chosen prey without ever losing track."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 13.6,
+  "imperial": "30.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Run Away",
+   "description": "Makes escaping easier."
+  }
+ ],
+ "stats": {
+  "HP": 35,
+  "Attack": 55,
+  "Defense": 35,
+  "Sp. Atk": 30,
+  "Sp. Def": 30,
+  "Speed": 35
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 255,
+ "expYield": 55,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "Pecha Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,60 @@
+{
+ "id": 90,
+ "name": "Shellder",
+ "category": "Bivalve",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It is encased in a shell that is harder than diamond. Inside, however, it is surprisingly tender.",
+  "leafgreen": "Its hard shell repels any kind of attack. It is vulnerable only when its shell is open."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 4.0,
+  "imperial": "8.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Shell Armor",
+   "description": "Blocks critical hits."
+  }
+ ],
+ "stats": {
+  "HP": 30,
+  "Attack": 65,
+  "Defense": 100,
+  "Sp. Atk": 45,
+  "Sp. Def": 25,
+  "Speed": 40
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 190,
+ "expYield": 97,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 3"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Pearl",
+   "chance": 50
+  },
+  {
+   "item": "Big Pearl",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

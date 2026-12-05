@@ -1,0 +1,52 @@
+{
+ "id": 31,
+ "name": "Nidoqueen",
+ "category": "Drill",
+ "types": [
+  "Poison",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "The body is covered by stiff, needle-like scales. If it becomes excited, the needles bristle outwards.",
+  "leafgreen": "Its hard scales provide strong protection. It uses its hefty bulk to execute powerful moves."
+ },
+ "height": {
+  "m": 1.3,
+  "imperial": "4′03″"
+ },
+ "weight": {
+  "kg": 60.0,
+  "imperial": "132.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Poison Point",
+   "description": "Poisons foe on contact."
+  }
+ ],
+ "stats": {
+  "HP": 90,
+  "Attack": 82,
+  "Defense": 87,
+  "Sp. Atk": 75,
+  "Sp. Def": 85,
+  "Speed": 76
+ },
+ "evYield": {
+  "HP": 3
+ },
+ "catchRate": 45,
+ "expYield": 194,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 100.0,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

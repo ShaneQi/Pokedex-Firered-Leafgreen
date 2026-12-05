@@ -1,0 +1,52 @@
+{
+ "id": 129,
+ "name": "Magikarp",
+ "category": "Fish",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It is virtually worthless in terms of both power and speed. It is the most weak and pathetic Pokémon in the world.",
+  "leafgreen": "In the distant past, it was somewhat stronger than the horribly weak descendants that exist today."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 10.0,
+  "imperial": "22.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  }
+ ],
+ "stats": {
+  "HP": 20,
+  "Attack": 10,
+  "Defense": 55,
+  "Sp. Atk": 15,
+  "Sp. Def": 20,
+  "Speed": 80
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 255,
+ "expYield": 20,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 2",
+  "Dragon"
+ ],
+ "eggCycles": 5,
+ "heldItems": [],
+ "safariFleeRate": 25
+}

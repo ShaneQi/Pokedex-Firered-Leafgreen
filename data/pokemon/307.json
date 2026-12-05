@@ -1,0 +1,52 @@
+{
+ "id": 307,
+ "name": "Meditite",
+ "category": "Meditate",
+ "types": [
+  "Fighting",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It never skips its daily yoga training. It heightens its inner strength through meditation.",
+  "leafgreen": "It never skips its daily yoga training. It heightens its inner strength through meditation."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 11.2,
+  "imperial": "24.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pure Power",
+   "description": "Raises Attack."
+  }
+ ],
+ "stats": {
+  "HP": 30,
+  "Attack": 40,
+  "Defense": 55,
+  "Sp. Atk": 40,
+  "Sp. Def": 55,
+  "Speed": 60
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 180,
+ "expYield": 91,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

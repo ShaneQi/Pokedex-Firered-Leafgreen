@@ -1,0 +1,52 @@
+{
+ "id": 277,
+ "name": "Swellow",
+ "category": "Swallow",
+ "types": [
+  "Normal",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "If its two tail feathers are standing at attention, it is proof of good health. It soars elegantly in the sky.",
+  "leafgreen": "If its two tail feathers are standing at attention, it is proof of good health. It soars elegantly in the sky."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 19.8,
+  "imperial": "43.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Guts",
+   "description": "Ups Attack if suffering."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 85,
+  "Defense": 60,
+  "Sp. Atk": 50,
+  "Sp. Def": 50,
+  "Speed": 125
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 45,
+ "expYield": 162,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

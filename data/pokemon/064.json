@@ -1,0 +1,60 @@
+{
+ "id": 64,
+ "name": "Kadabra",
+ "category": "Psi",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It happened one morning - a boy with extrasensory powers awoke in bed transformed into Kadabra.",
+  "leafgreen": "It emits special alpha waves from its body that induce headaches just by being close."
+ },
+ "height": {
+  "m": 1.3,
+  "imperial": "4′03″"
+ },
+ "weight": {
+  "kg": 56.5,
+  "imperial": "124.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Synchronize",
+   "description": "Passes on status problems."
+  },
+  {
+   "name": "Inner Focus",
+   "description": "Prevents flinching."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 35,
+  "Defense": 30,
+  "Sp. Atk": 120,
+  "Sp. Def": 70,
+  "Speed": 105
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 100,
+ "expYield": 145,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 25.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "TwistedSpoon",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

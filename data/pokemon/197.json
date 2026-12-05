@@ -1,0 +1,51 @@
+{
+ "id": 197,
+ "name": "Umbreon",
+ "category": "Moonlight",
+ "types": [
+  "Dark"
+ ],
+ "flavor": {
+  "firered": "When darkness falls, the rings on its body begin to glow, striking fear in the hearts of anyone nearby.",
+  "leafgreen": "When agitated, this Pokémon protects itself by spraying poisonous sweat from its pores."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 27.0,
+  "imperial": "59.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Synchronize",
+   "description": "Passes on status problems."
+  }
+ ],
+ "stats": {
+  "HP": 95,
+  "Attack": 65,
+  "Defense": 110,
+  "Sp. Atk": 60,
+  "Sp. Def": 130,
+  "Speed": 65
+ },
+ "evYield": {
+  "Sp. Def": 2
+ },
+ "catchRate": 45,
+ "expYield": 197,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 35,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

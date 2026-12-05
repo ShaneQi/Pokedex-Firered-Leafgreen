@@ -1,0 +1,51 @@
+{
+ "id": 196,
+ "name": "Espeon",
+ "category": "Sun",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "By reading air currents, it can predict things such as the weather or its foe's next move.",
+  "leafgreen": "It uses the fine hair that covers its body to sense air currents and predict its enemy's actions."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 26.5,
+  "imperial": "58.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Synchronize",
+   "description": "Passes on status problems."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 65,
+  "Defense": 60,
+  "Sp. Atk": 130,
+  "Sp. Def": 95,
+  "Speed": 110
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 45,
+ "expYield": 197,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 35,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

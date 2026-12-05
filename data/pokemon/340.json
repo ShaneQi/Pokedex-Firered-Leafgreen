@@ -1,0 +1,52 @@
+{
+ "id": 340,
+ "name": "Whiscash",
+ "category": "Whiskers",
+ "types": [
+  "Water",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "It makes its nest at the bottom of swamps. It will eat anything - if it is alive, Whiscash will eat it.",
+  "leafgreen": "It makes its nest at the bottom of swamps. It will eat anything - if it is alive, Whiscash will eat it."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 23.6,
+  "imperial": "52.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Oblivious",
+   "description": "Prevents attraction."
+  }
+ ],
+ "stats": {
+  "HP": 110,
+  "Attack": 78,
+  "Defense": 73,
+  "Sp. Atk": 76,
+  "Sp. Def": 71,
+  "Speed": 60
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 75,
+ "expYield": 158,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 2"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

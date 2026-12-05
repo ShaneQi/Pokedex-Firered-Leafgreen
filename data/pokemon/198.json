@@ -1,0 +1,52 @@
+{
+ "id": 198,
+ "name": "Murkrow",
+ "category": "Darkness",
+ "types": [
+  "Dark",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It is said that when chased, it lures its attacker onto dark mountain trails where the foe will get lost.",
+  "leafgreen": "Feared and loathed by many, it is believed to bring misfortune to all those who see it at night."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 2.1,
+  "imperial": "4.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Insomnia",
+   "description": "Prevents sleep."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 85,
+  "Defense": 42,
+  "Sp. Atk": 85,
+  "Sp. Def": 42,
+  "Speed": 91
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 30,
+ "expYield": 107,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

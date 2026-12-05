@@ -1,0 +1,56 @@
+{
+ "id": 229,
+ "name": "Houndoom",
+ "category": "Dark",
+ "types": [
+  "Dark",
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "Upon hearing its eerie howls, other Pokémon get the shivers and head straight back to their nests.",
+  "leafgreen": "If you are burned by the flames it shoots from its mouth, the pain will never go away."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 35.0,
+  "imperial": "77.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Early Bird",
+   "description": "Awakens quickly from sleep."
+  },
+  {
+   "name": "Flash Fire",
+   "description": "Powers up if hit by fire."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 90,
+  "Defense": 50,
+  "Sp. Atk": 110,
+  "Sp. Def": 80,
+  "Speed": 95
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 45,
+ "expYield": 204,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

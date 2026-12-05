@@ -1,0 +1,51 @@
+{
+ "id": 151,
+ "name": "Mew",
+ "category": "New Species",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "A Pokémon of South America that was thought to have been extinct. It is very intelligent and learns any move.",
+  "leafgreen": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 4.0,
+  "imperial": "8.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Synchronize",
+   "description": "Passes on status problems."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 100,
+  "Defense": 100,
+  "Sp. Atk": 100,
+  "Sp. Def": 100,
+  "Speed": 100
+ },
+ "evYield": {
+  "HP": 3
+ },
+ "catchRate": 45,
+ "expYield": 64,
+ "friendship": 100,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 120,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

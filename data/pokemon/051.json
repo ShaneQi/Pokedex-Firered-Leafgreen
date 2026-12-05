@@ -1,0 +1,55 @@
+{
+ "id": 51,
+ "name": "Dugtrio",
+ "category": "Mole",
+ "types": [
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "In battle, it digs through the ground and strikes the unsuspecting foe from an unexpected direction.",
+  "leafgreen": "A team of Diglett triplets. It triggers huge earthquakes by burrowing 60 miles underground."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 33.3,
+  "imperial": "73.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Sand Veil",
+   "description": "Ups evasion in a sandstorm."
+  },
+  {
+   "name": "Arena Trap",
+   "description": "Prevents fleeing."
+  }
+ ],
+ "stats": {
+  "HP": 35,
+  "Attack": 80,
+  "Defense": 50,
+  "Sp. Atk": 50,
+  "Sp. Def": 70,
+  "Speed": 120
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 50,
+ "expYield": 153,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

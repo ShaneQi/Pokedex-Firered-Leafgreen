@@ -1,0 +1,56 @@
+{
+ "id": 142,
+ "name": "Aerodactyl",
+ "category": "Fossil",
+ "types": [
+  "Rock",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It was regenerated from a dinosaur's genetic matter that was found in amber. It flies with high-pitched cries.",
+  "leafgreen": "A ferocious, prehistoric Pokémon that goes for the enemy's throat with its serrated, sawlike fangs."
+ },
+ "height": {
+  "m": 1.8,
+  "imperial": "5′11″"
+ },
+ "weight": {
+  "kg": 59.0,
+  "imperial": "130.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  },
+  {
+   "name": "Pressure",
+   "description": "Raises foe's PP usage."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 105,
+  "Defense": 65,
+  "Sp. Atk": 60,
+  "Sp. Def": 75,
+  "Speed": 130
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 45,
+ "expYield": 202,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 35,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

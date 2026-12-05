@@ -1,0 +1,52 @@
+{
+ "id": 26,
+ "name": "Raichu",
+ "category": "Mouse",
+ "types": [
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "Its electric charges can reach even 100,000 volts. Careless contact can cause even an Indian elephant to faint.",
+  "leafgreen": "Its long tail serves as a ground to protect itself from its own high-voltage power."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 30.0,
+  "imperial": "66.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Static",
+   "description": "Paralyzes on contact."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 90,
+  "Defense": 55,
+  "Sp. Atk": 90,
+  "Sp. Def": 80,
+  "Speed": 100
+ },
+ "evYield": {
+  "Speed": 3
+ },
+ "catchRate": 75,
+ "expYield": 122,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field",
+  "Fairy"
+ ],
+ "eggCycles": 10,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

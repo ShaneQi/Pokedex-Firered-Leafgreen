@@ -1,0 +1,61 @@
+{
+ "id": 75,
+ "name": "Graveler",
+ "category": "Rock",
+ "types": [
+  "Rock",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "Be careful while hiking on mountain trails. Graveler may come rolling down the path without slowing.",
+  "leafgreen": "Rolls down slopes to move. It rolls over any obstacle without slowing or changing its direction."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 105.0,
+  "imperial": "231.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  },
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 95,
+  "Defense": 115,
+  "Sp. Atk": 45,
+  "Sp. Def": 45,
+  "Speed": 35
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 120,
+ "expYield": 134,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "Hard Stone",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,60 @@
+{
+ "id": 63,
+ "name": "Abra",
+ "category": "Psi",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It sleeps for 18 hours a day. It uses a variety of extrasensory powers even while asleep.",
+  "leafgreen": "Using its ability to read minds, it will sense impending danger and Teleport to safety."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 19.5,
+  "imperial": "43.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Synchronize",
+   "description": "Passes on status problems."
+  },
+  {
+   "name": "Inner Focus",
+   "description": "Prevents flinching."
+  }
+ ],
+ "stats": {
+  "HP": 25,
+  "Attack": 20,
+  "Defense": 15,
+  "Sp. Atk": 105,
+  "Sp. Def": 55,
+  "Speed": 90
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 200,
+ "expYield": 73,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 25.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "TwistedSpoon",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

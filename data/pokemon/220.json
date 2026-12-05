@@ -1,0 +1,57 @@
+{
+ "id": 220,
+ "name": "Swinub",
+ "category": "Pig",
+ "types": [
+  "Ice",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "If it smells something enticing, it dashes off headlong to find the source of the aroma.",
+  "leafgreen": "It rubs its snout on the ground to find and dig up food. It sometimes discovers hot springs."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 6.5,
+  "imperial": "14.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Oblivious",
+   "description": "Prevents attraction."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 50,
+  "Defense": 40,
+  "Sp. Atk": 30,
+  "Sp. Def": 30,
+  "Speed": 50
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 225,
+ "expYield": 78,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Aspear Berry",
+   "chance": 50
+  }
+ ],
+ "safariFleeRate": 0
+}

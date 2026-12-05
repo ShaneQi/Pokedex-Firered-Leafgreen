@@ -1,0 +1,52 @@
+{
+ "id": 205,
+ "name": "Forretress",
+ "category": "Bagworm",
+ "types": [
+  "Bug",
+  "Steel"
+ ],
+ "flavor": {
+  "firered": "It remains immovably rooted to its tree. It scatters pieces of its hard shell to drive its enemies away.",
+  "leafgreen": "Its entire body is shielded by a steel-hard shell. What lurks inside the armor is a total mystery."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 125.8,
+  "imperial": "277.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 90,
+  "Defense": 140,
+  "Sp. Atk": 60,
+  "Sp. Def": 60,
+  "Speed": 40
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 75,
+ "expYield": 118,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

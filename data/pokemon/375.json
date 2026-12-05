@@ -1,0 +1,57 @@
+{
+ "id": 375,
+ "name": "Metang",
+ "category": "Iron Claw",
+ "types": [
+  "Steel",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It floats midair using magnetism. Its body is so tough, even a crash with a jet plane won't leave a scratch.",
+  "leafgreen": "It floats midair using magnetism. Its body is so tough, even a crash with a jet plane won't leave a scratch."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 202.5,
+  "imperial": "446.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Clear Body",
+   "description": "Prevents ability reduction."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 75,
+  "Defense": 100,
+  "Sp. Atk": 55,
+  "Sp. Def": 80,
+  "Speed": 50
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 3,
+ "expYield": 153,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 40,
+ "heldItems": [
+  {
+   "item": "Metal Coat",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

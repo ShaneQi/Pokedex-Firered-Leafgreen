@@ -1,0 +1,52 @@
+{
+ "id": 102,
+ "name": "Exeggcute",
+ "category": "Egg",
+ "types": [
+  "Grass",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "Even though it appears to be eggs of some sort, it was discovered to be a life-form more like plant seeds.",
+  "leafgreen": "It is often mistaken for eggs. When disturbed, they quickly gather and attack in swarms."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 2.5,
+  "imperial": "5.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 40,
+  "Defense": 80,
+  "Sp. Atk": 60,
+  "Sp. Def": 45,
+  "Speed": 40
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 90,
+ "expYield": 98,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 75
+}

@@ -1,0 +1,51 @@
+{
+ "id": 66,
+ "name": "Machop",
+ "category": "Superpower",
+ "types": [
+  "Fighting"
+ ],
+ "flavor": {
+  "firered": "Its whole body is composed of muscles. Even though it's the size of a human child, it can hurl 100 grown-ups.",
+  "leafgreen": "Loves to build its muscles. It trains in all styles of martial arts to become even stronger."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 19.5,
+  "imperial": "43.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Guts",
+   "description": "Ups Attack if suffering."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 80,
+  "Defense": 50,
+  "Sp. Atk": 35,
+  "Sp. Def": 35,
+  "Speed": 35
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 180,
+ "expYield": 88,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 25.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

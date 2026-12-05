@@ -1,0 +1,58 @@
+{
+ "id": 213,
+ "name": "Shuckle",
+ "category": "Mold",
+ "types": [
+  "Bug",
+  "Rock"
+ ],
+ "flavor": {
+  "firered": "It stores Berries inside its shell. To avoid attacks, it hides beneath rocks and remains completely still.",
+  "leafgreen": "The Berries it stores in its vaselike shell decompose and become a gooey liquid."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 20.5,
+  "imperial": "45.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  }
+ ],
+ "stats": {
+  "HP": 20,
+  "Attack": 10,
+  "Defense": 230,
+  "Sp. Atk": 10,
+  "Sp. Def": 230,
+  "Speed": 5
+ },
+ "evYield": {
+  "Defense": 1,
+  "Sp. Def": 1
+ },
+ "catchRate": 190,
+ "expYield": 80,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Berry Juice",
+   "chance": 100
+  }
+ ],
+ "safariFleeRate": 0
+}

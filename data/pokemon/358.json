@@ -1,0 +1,52 @@
+{
+ "id": 358,
+ "name": "Chimecho",
+ "category": "Wind Chime",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It travels by riding on winds. It cleverly uses its long tail to pluck nuts and berries, which it loves to eat.",
+  "leafgreen": "It travels by riding on winds. It cleverly uses its long tail to pluck nuts and berries, which it loves to eat."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 1.0,
+  "imperial": "2.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Levitate",
+   "description": "Not hit by Ground attacks."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 50,
+  "Defense": 70,
+  "Sp. Atk": 95,
+  "Sp. Def": 80,
+  "Speed": 65
+ },
+ "evYield": {
+  "Sp. Atk": 1,
+  "Sp. Def": 1
+ },
+ "catchRate": 45,
+ "expYield": 147,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Amorphous"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

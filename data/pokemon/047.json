@@ -1,0 +1,63 @@
+{
+ "id": 47,
+ "name": "Parasect",
+ "category": "Mushroom",
+ "types": [
+  "Bug",
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "It scatters toxic spores from the mushroom cap. In China, the spores are used as herbal medicine.",
+  "leafgreen": "A host-parasite pair in which the parasite mushroom has taken over the host bug. Prefers damp places."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 29.5,
+  "imperial": "65.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Effect Spore",
+   "description": "Leaves spores on contact."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 95,
+  "Defense": 80,
+  "Sp. Atk": 60,
+  "Sp. Def": 80,
+  "Speed": 30
+ },
+ "evYield": {
+  "Attack": 2,
+  "Defense": 1
+ },
+ "catchRate": 75,
+ "expYield": 128,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug",
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "TinyMushroom",
+   "chance": 50
+  },
+  {
+   "item": "Big Mushroom",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 75
+}

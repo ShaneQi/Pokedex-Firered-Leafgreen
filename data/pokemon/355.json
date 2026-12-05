@@ -1,0 +1,57 @@
+{
+ "id": 355,
+ "name": "Duskull",
+ "category": "Requiem",
+ "types": [
+  "Ghost"
+ ],
+ "flavor": {
+  "firered": "Making itself invisible, it silently sneaks up to prey. It has the ability to slip through thick walls.",
+  "leafgreen": "Making itself invisible, it silently sneaks up to prey. It has the ability to slip through thick walls."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 15.0,
+  "imperial": "33.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Levitate",
+   "description": "Not hit by Ground attacks."
+  }
+ ],
+ "stats": {
+  "HP": 20,
+  "Attack": 40,
+  "Defense": 90,
+  "Sp. Atk": 30,
+  "Sp. Def": 90,
+  "Speed": 25
+ },
+ "evYield": {
+  "Defense": 1,
+  "Sp. Def": 1
+ },
+ "catchRate": 190,
+ "expYield": 97,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Amorphous"
+ ],
+ "eggCycles": 25,
+ "heldItems": [
+  {
+   "item": "Spell Tag",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

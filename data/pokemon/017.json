@@ -1,0 +1,52 @@
+{
+ "id": 17,
+ "name": "Pidgeotto",
+ "category": "Bird",
+ "types": [
+  "Normal",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "The claws on its feet are well developed. It can carry prey such as an Exeggcute to its nest over 60 miles away.",
+  "leafgreen": "Very protective of its sprawling territorial area, this Pokémon will fiercely peck at any intruder."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 30.0,
+  "imperial": "66.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 63,
+  "Attack": 60,
+  "Defense": 55,
+  "Sp. Atk": 50,
+  "Sp. Def": 50,
+  "Speed": 71
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 120,
+ "expYield": 113,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

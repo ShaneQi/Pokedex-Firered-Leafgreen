@@ -1,0 +1,56 @@
+{
+ "id": 84,
+ "name": "Doduo",
+ "category": "Twin Bird",
+ "types": [
+  "Normal",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "A two-headed Pokémon that was discovered as a sudden mutation. It runs at a pace of over 60 miles per hour.",
+  "leafgreen": "A bird that makes up for its poor flying with its fast foot speed. Leaves giant footprints."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 39.2,
+  "imperial": "86.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Run Away",
+   "description": "Makes escaping easier."
+  },
+  {
+   "name": "Early Bird",
+   "description": "Awakens quickly from sleep."
+  }
+ ],
+ "stats": {
+  "HP": 35,
+  "Attack": 85,
+  "Defense": 45,
+  "Sp. Atk": 35,
+  "Sp. Def": 35,
+  "Speed": 75
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 190,
+ "expYield": 96,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 50
+}

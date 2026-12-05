@@ -1,0 +1,57 @@
+{
+ "id": 338,
+ "name": "Solrock",
+ "category": "Meteorite",
+ "types": [
+  "Rock",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It absorbs solar energy during the day. Always expressionless, it can sense what its foe is thinking.",
+  "leafgreen": "It absorbs solar energy during the day. Always expressionless, it can sense what its foe is thinking."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 154.0,
+  "imperial": "339.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Levitate",
+   "description": "Not hit by Ground attacks."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 95,
+  "Defense": 85,
+  "Sp. Atk": 55,
+  "Sp. Def": 65,
+  "Speed": 70
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 45,
+ "expYield": 150,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 25,
+ "heldItems": [
+  {
+   "item": "Sun Stone",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

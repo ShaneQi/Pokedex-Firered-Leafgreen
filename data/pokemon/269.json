@@ -1,0 +1,57 @@
+{
+ "id": 269,
+ "name": "Dustox",
+ "category": "Poison Moth",
+ "types": [
+  "Bug",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "It scatters horribly toxic dust when it senses danger. They tend to gather in the glow of streetlamps at night.",
+  "leafgreen": "It scatters horribly toxic dust when it senses danger. They tend to gather in the glow of streetlamps at night."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 31.6,
+  "imperial": "69.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Shield Dust",
+   "description": "Prevents added effects."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 50,
+  "Defense": 70,
+  "Sp. Atk": 50,
+  "Sp. Def": 90,
+  "Speed": 65
+ },
+ "evYield": {
+  "Sp. Def": 3
+ },
+ "catchRate": 45,
+ "expYield": 160,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "SilverPowder",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

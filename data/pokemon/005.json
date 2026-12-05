@@ -1,0 +1,53 @@
+{
+ "id": 5,
+ "name": "Charmeleon",
+ "category": "Flame",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "It lashes about with its tail to knock down its foe. It then tears up the fallen opponent with sharp claws.",
+  "leafgreen": "When it swings its burning tail, it elevates the air temperature to unbearably high levels."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 19.0,
+  "imperial": "41.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Blaze",
+   "description": "Ups Fire moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 58,
+  "Attack": 64,
+  "Defense": 58,
+  "Sp. Atk": 80,
+  "Sp. Def": 65,
+  "Speed": 80
+ },
+ "evYield": {
+  "Sp. Atk": 1,
+  "Speed": 1
+ },
+ "catchRate": 45,
+ "expYield": 142,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Dragon"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

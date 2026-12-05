@@ -1,0 +1,52 @@
+{
+ "id": 223,
+ "name": "Remoraid",
+ "category": "Jet",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "Using its dorsal fin as a suction pad, it clings to a Mantine's underside to scavenge for leftovers.",
+  "leafgreen": "It has superb accuracy. The water it shoots out can strike even moving prey from more than 100 yards."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 12.0,
+  "imperial": "26.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Hustle",
+   "description": "Trades accuracy for power."
+  }
+ ],
+ "stats": {
+  "HP": 35,
+  "Attack": 65,
+  "Defense": 35,
+  "Sp. Atk": 65,
+  "Sp. Def": 35,
+  "Speed": 65
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 190,
+ "expYield": 78,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Water 2"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

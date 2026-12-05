@@ -1,0 +1,52 @@
+{
+ "id": 45,
+ "name": "Vileplume",
+ "category": "Flower",
+ "types": [
+  "Grass",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "Its petals are the largest in the world. It fiendishly scatters allergy-causing pollen from its petals.",
+  "leafgreen": "The larger its petals, the more toxic pollen it contains. Its big head is heavy and hard to hold up."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 18.6,
+  "imperial": "41.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 80,
+  "Defense": 85,
+  "Sp. Atk": 100,
+  "Sp. Def": 90,
+  "Speed": 50
+ },
+ "evYield": {
+  "Sp. Atk": 3
+ },
+ "catchRate": 45,
+ "expYield": 184,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

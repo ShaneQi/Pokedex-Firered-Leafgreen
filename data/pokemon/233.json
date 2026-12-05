@@ -1,0 +1,56 @@
+{
+ "id": 233,
+ "name": "Porygon2",
+ "category": "Virtual",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "Further research enhanced its abilities. Sometimes, it may exhibit motions that were not programmed.",
+  "leafgreen": "This upgraded version of Porygon is designed for space exploration. However, it can't even fly."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 32.5,
+  "imperial": "71.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Trace",
+   "description": "Copies special ability."
+  }
+ ],
+ "stats": {
+  "HP": 85,
+  "Attack": 80,
+  "Defense": 90,
+  "Sp. Atk": 105,
+  "Sp. Def": 95,
+  "Speed": 60
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 45,
+ "expYield": 180,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Up-Grade",
+   "chance": 100
+  }
+ ],
+ "safariFleeRate": 0
+}

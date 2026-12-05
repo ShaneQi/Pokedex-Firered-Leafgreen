@@ -1,0 +1,57 @@
+{
+ "id": 112,
+ "name": "Rhydon",
+ "category": "Drill",
+ "types": [
+  "Ground",
+  "Rock"
+ ],
+ "flavor": {
+  "firered": "It begins walking on its hind legs after evolution. It can punch holes through boulders with its horn.",
+  "leafgreen": "Protected by an armor-like hide, it is capable of living in molten lava of 3,600 degrees Fahrenheit."
+ },
+ "height": {
+  "m": 1.9,
+  "imperial": "6′03″"
+ },
+ "weight": {
+  "kg": 120.0,
+  "imperial": "264.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Lightningrod",
+   "description": "Draws electrical moves."
+  },
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  }
+ ],
+ "stats": {
+  "HP": 105,
+  "Attack": 130,
+  "Defense": 120,
+  "Sp. Atk": 45,
+  "Sp. Def": 45,
+  "Speed": 40
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 60,
+ "expYield": 204,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,61 @@
+{
+ "id": 227,
+ "name": "Skarmory",
+ "category": "Armor Bird",
+ "types": [
+  "Steel",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "After nesting in bramble bushes, the wings of its chicks grow hard from scratches by thorns.",
+  "leafgreen": "Its sturdy wings look heavy, but its bones are hollow and light, allowing it to fly freely in the sky."
+ },
+ "height": {
+  "m": 1.7,
+  "imperial": "5′07″"
+ },
+ "weight": {
+  "kg": 50.5,
+  "imperial": "111.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  },
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 80,
+  "Defense": 140,
+  "Sp. Atk": 40,
+  "Sp. Def": 70,
+  "Speed": 70
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 25,
+ "expYield": 168,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 25,
+ "heldItems": [
+  {
+   "item": "Sharp Beak",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

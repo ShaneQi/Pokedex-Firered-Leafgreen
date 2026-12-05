@@ -1,0 +1,58 @@
+{
+ "id": 149,
+ "name": "Dragonite",
+ "category": "Dragon",
+ "types": [
+  "Dragon",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It can fly in spite of its big and bulky physique. It circles the globe in just 16 hours.",
+  "leafgreen": "Only a very few people ever see this Pokémon. Its intelligence is said to match that of humans."
+ },
+ "height": {
+  "m": 2.2,
+  "imperial": "7′03″"
+ },
+ "weight": {
+  "kg": 210.0,
+  "imperial": "463.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Inner Focus",
+   "description": "Prevents flinching."
+  }
+ ],
+ "stats": {
+  "HP": 91,
+  "Attack": 134,
+  "Defense": 95,
+  "Sp. Atk": 100,
+  "Sp. Def": 100,
+  "Speed": 80
+ },
+ "evYield": {
+  "Attack": 3
+ },
+ "catchRate": 45,
+ "expYield": 218,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Dragon"
+ ],
+ "eggCycles": 40,
+ "heldItems": [
+  {
+   "item": "Dragon Fang",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

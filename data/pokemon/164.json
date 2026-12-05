@@ -1,0 +1,56 @@
+{
+ "id": 164,
+ "name": "Noctowl",
+ "category": "Owl",
+ "types": [
+  "Normal",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "When it needs to think, it rotates its head 180 degrees to sharpen its intellectual power.",
+  "leafgreen": "Its eyes are specially adapted. They concentrate even faint light and enable it to see in the dark."
+ },
+ "height": {
+  "m": 1.6,
+  "imperial": "5′03″"
+ },
+ "weight": {
+  "kg": 40.8,
+  "imperial": "89.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Insomnia",
+   "description": "Prevents sleep."
+  },
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 50,
+  "Defense": 50,
+  "Sp. Atk": 76,
+  "Sp. Def": 96,
+  "Speed": 70
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 90,
+ "expYield": 162,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

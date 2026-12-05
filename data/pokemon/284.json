@@ -1,0 +1,59 @@
+{
+ "id": 284,
+ "name": "Masquerain",
+ "category": "Eyeball",
+ "types": [
+  "Bug",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "The antennae have distinctive patterns that look like eyes. When it rains, they grow heavy, making flight impossible.",
+  "leafgreen": "The antennae have distinctive patterns that look like eyes. When it rains, they grow heavy, making flight impossible."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 3.6,
+  "imperial": "7.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Intimidate",
+   "description": "Lowers the foe's Attack."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 60,
+  "Defense": 62,
+  "Sp. Atk": 80,
+  "Sp. Def": 82,
+  "Speed": 60
+ },
+ "evYield": {
+  "Sp. Atk": 1,
+  "Sp. Def": 1
+ },
+ "catchRate": 75,
+ "expYield": 128,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "SilverPowder",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

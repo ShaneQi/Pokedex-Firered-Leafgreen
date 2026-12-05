@@ -1,0 +1,53 @@
+{
+ "id": 130,
+ "name": "Gyarados",
+ "category": "Atrocious",
+ "types": [
+  "Water",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It has an extremely aggressive nature. The Hyper Beam it shoots from its mouth totally incinerates all targets.",
+  "leafgreen": "Rarely seen in the wild. Huge and vicious, it is capable of destroying entire cities in a rage."
+ },
+ "height": {
+  "m": 6.5,
+  "imperial": "21′04″"
+ },
+ "weight": {
+  "kg": 235.0,
+  "imperial": "518.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Intimidate",
+   "description": "Lowers the foe's Attack."
+  }
+ ],
+ "stats": {
+  "HP": 95,
+  "Attack": 125,
+  "Defense": 79,
+  "Sp. Atk": 60,
+  "Sp. Def": 100,
+  "Speed": 81
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 45,
+ "expYield": 214,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 2",
+  "Dragon"
+ ],
+ "eggCycles": 5,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

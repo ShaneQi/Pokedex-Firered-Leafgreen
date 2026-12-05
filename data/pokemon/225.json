@@ -1,0 +1,57 @@
+{
+ "id": 225,
+ "name": "Delibird",
+ "category": "Delivery",
+ "types": [
+  "Ice",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It nests at the edge of sharp cliffs. It spends all day carrying food to its awaiting chicks.",
+  "leafgreen": "It carries food all day long. There are tales about lost people who were saved by the food it had."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 16.0,
+  "imperial": "35.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Vital Spirit",
+   "description": "Prevents sleep."
+  },
+  {
+   "name": "Hustle",
+   "description": "Trades accuracy for power."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 55,
+  "Defense": 45,
+  "Sp. Atk": 65,
+  "Sp. Def": 45,
+  "Speed": 75
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 45,
+ "expYield": 183,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

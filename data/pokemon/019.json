@@ -1,0 +1,55 @@
+{
+ "id": 19,
+ "name": "Rattata",
+ "category": "Mouse",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "Its fangs are long and very sharp. They grow continuously, so it gnaws on hard things to whittle them down.",
+  "leafgreen": "Bites anything when it attacks. Small and very quick, it is a common sight in many places."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 3.5,
+  "imperial": "7.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Run Away",
+   "description": "Makes escaping easier."
+  },
+  {
+   "name": "Guts",
+   "description": "Ups Attack if suffering."
+  }
+ ],
+ "stats": {
+  "HP": 30,
+  "Attack": 56,
+  "Defense": 35,
+  "Sp. Atk": 25,
+  "Sp. Def": 35,
+  "Speed": 72
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 255,
+ "expYield": 57,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

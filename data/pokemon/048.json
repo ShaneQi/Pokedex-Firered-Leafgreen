@@ -1,0 +1,52 @@
+{
+ "id": 48,
+ "name": "Venonat",
+ "category": "Insect",
+ "types": [
+  "Bug",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "Its eyes act as radar, enabling it to be active in darkness. The eyes can also shoot powerful beams.",
+  "leafgreen": "Lives in the shadows of tall trees where it eats bugs. It is attracted by light at night."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 30.0,
+  "imperial": "66.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Compoundeyes",
+   "description": "Raises accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 55,
+  "Defense": 50,
+  "Sp. Atk": 40,
+  "Sp. Def": 55,
+  "Speed": 45
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 190,
+ "expYield": 75,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 50
+}

@@ -1,0 +1,57 @@
+{
+ "id": 376,
+ "name": "Metagross",
+ "category": "Iron Leg",
+ "types": [
+  "Steel",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It is formed by two Metang fusing. Its four brains are said to be superior to a supercomputer.",
+  "leafgreen": "It is formed by two Metang fusing. Its four brains are said to be superior to a supercomputer."
+ },
+ "height": {
+  "m": 1.6,
+  "imperial": "5′03″"
+ },
+ "weight": {
+  "kg": 550.0,
+  "imperial": "1212.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Clear Body",
+   "description": "Prevents ability reduction."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 135,
+  "Defense": 130,
+  "Sp. Atk": 95,
+  "Sp. Def": 90,
+  "Speed": 70
+ },
+ "evYield": {
+  "Defense": 3
+ },
+ "catchRate": 3,
+ "expYield": 210,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 40,
+ "heldItems": [
+  {
+   "item": "Metal Coat",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

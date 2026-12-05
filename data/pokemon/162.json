@@ -1,0 +1,64 @@
+{
+ "id": 162,
+ "name": "Furret",
+ "category": "Long Body",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "There is no telling where its tail begins. Despite its short legs, it is quick at hunting Rattata.",
+  "leafgreen": "It makes a nest to suit its long and skinny body. The nest is impossible for other Pokémon to enter."
+ },
+ "height": {
+  "m": 1.8,
+  "imperial": "5′11″"
+ },
+ "weight": {
+  "kg": 32.5,
+  "imperial": "71.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Run Away",
+   "description": "Makes escaping easier."
+  },
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 85,
+  "Attack": 76,
+  "Defense": 64,
+  "Sp. Atk": 45,
+  "Sp. Def": 55,
+  "Speed": 90
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 90,
+ "expYield": 116,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "Oran Berry",
+   "chance": 50
+  },
+  {
+   "item": "Sitrus Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

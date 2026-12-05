@@ -1,0 +1,57 @@
+{
+ "id": 373,
+ "name": "Salamence",
+ "category": "Dragon",
+ "types": [
+  "Dragon",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It becomes uncontrollable if it is enraged. It destroys everything with shredding claws and fire.",
+  "leafgreen": "It becomes uncontrollable if it is enraged. It destroys everything with shredding claws and fire."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 102.6,
+  "imperial": "226.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Intimidate",
+   "description": "Lowers the foe's Attack."
+  }
+ ],
+ "stats": {
+  "HP": 95,
+  "Attack": 135,
+  "Defense": 80,
+  "Sp. Atk": 110,
+  "Sp. Def": 80,
+  "Speed": 100
+ },
+ "evYield": {
+  "Attack": 3
+ },
+ "catchRate": 45,
+ "expYield": 218,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Dragon"
+ ],
+ "eggCycles": 40,
+ "heldItems": [
+  {
+   "item": "Dragon Scale",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

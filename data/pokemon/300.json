@@ -1,0 +1,57 @@
+{
+ "id": 300,
+ "name": "Skitty",
+ "category": "Kitten",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It is said to be difficult to earn its trust. However, it is extremely popular for its cute looks and behavior.",
+  "leafgreen": "It is said to be difficult to earn its trust. However, it is extremely popular for its cute looks and behavior."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 11.0,
+  "imperial": "24.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Cute Charm",
+   "description": "Infatuates on contact."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 45,
+  "Defense": 45,
+  "Sp. Atk": 35,
+  "Sp. Def": 35,
+  "Speed": 50
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 255,
+ "expYield": 65,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Field",
+  "Fairy"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "Leppa Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

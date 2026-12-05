@@ -1,0 +1,57 @@
+{
+ "id": 178,
+ "name": "Xatu",
+ "category": "Mystic",
+ "types": [
+  "Psychic",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "In South America, it is said that its right eye sees the future and its left eye views the past.",
+  "leafgreen": "They say that it stays still and quiet because it is seeing both the past and future at the same time."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 15.0,
+  "imperial": "33.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Synchronize",
+   "description": "Passes on status problems."
+  },
+  {
+   "name": "Early Bird",
+   "description": "Awakens quickly from sleep."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 75,
+  "Defense": 70,
+  "Sp. Atk": 95,
+  "Sp. Def": 70,
+  "Speed": 95
+ },
+ "evYield": {
+  "Sp. Atk": 1,
+  "Speed": 1
+ },
+ "catchRate": 75,
+ "expYield": 171,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

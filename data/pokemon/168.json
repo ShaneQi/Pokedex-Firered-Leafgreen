@@ -1,0 +1,56 @@
+{
+ "id": 168,
+ "name": "Ariados",
+ "category": "Long Leg",
+ "types": [
+  "Bug",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "A single strand of a special string is endlessly spun out of its rear. The string leads back to its nest.",
+  "leafgreen": "It spins string not only from its rear but also from its mouth. It is hard to tell which end is which."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 33.5,
+  "imperial": "73.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swarm",
+   "description": "Ups Bug moves in a pinch."
+  },
+  {
+   "name": "Insomnia",
+   "description": "Prevents sleep."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 90,
+  "Defense": 70,
+  "Sp. Atk": 60,
+  "Sp. Def": 60,
+  "Speed": 40
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 90,
+ "expYield": 134,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

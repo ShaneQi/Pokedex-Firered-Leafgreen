@@ -1,0 +1,52 @@
+{
+ "id": 212,
+ "name": "Scizor",
+ "category": "Pincer",
+ "types": [
+  "Bug",
+  "Steel"
+ ],
+ "flavor": {
+  "firered": "Its wings are not used for flying. They are flapped at high speed to adjust its body temperature.",
+  "leafgreen": "It swings its eye-patterned pincers up to scare its foes. This makes it look like it has three heads."
+ },
+ "height": {
+  "m": 1.8,
+  "imperial": "5′11″"
+ },
+ "weight": {
+  "kg": 118.0,
+  "imperial": "260.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swarm",
+   "description": "Ups Bug moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 130,
+  "Defense": 100,
+  "Sp. Atk": 55,
+  "Sp. Def": 80,
+  "Speed": 65
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 25,
+ "expYield": 200,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

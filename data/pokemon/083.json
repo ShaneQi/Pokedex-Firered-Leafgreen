@@ -1,0 +1,62 @@
+{
+ "id": 83,
+ "name": "Farfetch'd",
+ "category": "Wild Duck",
+ "types": [
+  "Normal",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It always walks about with a plant stalk clamped in its beak. The stalk is used for building its nest.",
+  "leafgreen": "The plant stalk it holds is its weapon. The stalk is used like a sword to cut all sorts of things."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 15.0,
+  "imperial": "33.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  },
+  {
+   "name": "Inner Focus",
+   "description": "Prevents flinching."
+  }
+ ],
+ "stats": {
+  "HP": 52,
+  "Attack": 65,
+  "Defense": 55,
+  "Sp. Atk": 58,
+  "Sp. Def": 62,
+  "Speed": 60
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 45,
+ "expYield": 94,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Stick",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

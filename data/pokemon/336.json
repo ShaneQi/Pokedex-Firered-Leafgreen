@@ -1,0 +1,53 @@
+{
+ "id": 336,
+ "name": "Seviper",
+ "category": "Fang Snake",
+ "types": [
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "It sharpens its swordlike tail on hard rocks. It hides in tall grass and strikes unwary prey with venomous fangs.",
+  "leafgreen": "It sharpens its swordlike tail on hard rocks. It hides in tall grass and strikes unwary prey with venomous fangs."
+ },
+ "height": {
+  "m": 2.7,
+  "imperial": "8′10″"
+ },
+ "weight": {
+  "kg": 52.5,
+  "imperial": "115.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Shed Skin",
+   "description": "Heals the body by shedding."
+  }
+ ],
+ "stats": {
+  "HP": 73,
+  "Attack": 100,
+  "Defense": 60,
+  "Sp. Atk": 100,
+  "Sp. Def": 60,
+  "Speed": 65
+ },
+ "evYield": {
+  "Attack": 1,
+  "Sp. Atk": 1
+ },
+ "catchRate": 90,
+ "expYield": 165,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fluctuating",
+  "expAt100": 1640000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field",
+  "Dragon"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

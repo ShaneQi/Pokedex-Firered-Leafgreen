@@ -1,0 +1,55 @@
+{
+ "id": 88,
+ "name": "Grimer",
+ "category": "Sludge",
+ "types": [
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "Sludge exposed to X rays from the moon transformed into Grimer. It loves feeding on filthy things.",
+  "leafgreen": "Appears in filthy areas. It thrives by sucking up polluted sludge that is pumped out of factories."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 30.0,
+  "imperial": "66.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Stench",
+   "description": "Helps repel wild Pokémon."
+  },
+  {
+   "name": "Sticky Hold",
+   "description": "Prevents item theft."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 80,
+  "Defense": 50,
+  "Sp. Atk": 40,
+  "Sp. Def": 50,
+  "Speed": 25
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 190,
+ "expYield": 90,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Amorphous"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

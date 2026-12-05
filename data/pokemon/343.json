@@ -1,0 +1,52 @@
+{
+ "id": 343,
+ "name": "Baltoy",
+ "category": "Clay Doll",
+ "types": [
+  "Ground",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It was discovered in ancient ruins. While moving, it constantly spins. It stands on one foot even when asleep.",
+  "leafgreen": "It was discovered in ancient ruins. While moving, it constantly spins. It stands on one foot even when asleep."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 21.5,
+  "imperial": "47.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Levitate",
+   "description": "Not hit by Ground attacks."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 40,
+  "Defense": 55,
+  "Sp. Atk": 40,
+  "Sp. Def": 70,
+  "Speed": 55
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 255,
+ "expYield": 58,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

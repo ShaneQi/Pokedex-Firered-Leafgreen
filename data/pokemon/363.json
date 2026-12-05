@@ -1,0 +1,53 @@
+{
+ "id": 363,
+ "name": "Spheal",
+ "category": "Clap",
+ "types": [
+  "Ice",
+  "Water"
+ ],
+ "flavor": {
+  "firered": "Its body is covered in fluffy fur. The fur keeps it from feeling cold while it is rolling on ice.",
+  "leafgreen": "Its body is covered in fluffy fur. The fur keeps it from feeling cold while it is rolling on ice."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 39.5,
+  "imperial": "87.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Thick Fat",
+   "description": "Heat-and-cold protection."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 40,
+  "Defense": 50,
+  "Sp. Atk": 55,
+  "Sp. Def": 50,
+  "Speed": 25
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 255,
+ "expYield": 75,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

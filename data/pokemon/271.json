@@ -1,0 +1,57 @@
+{
+ "id": 271,
+ "name": "Lombre",
+ "category": "Jolly",
+ "types": [
+  "Water",
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "It lives at the water's edge where it is sunny. It sleeps on a bed of water grass by day and becomes active at night.",
+  "leafgreen": "It lives at the water's edge where it is sunny. It sleeps on a bed of water grass by day and becomes active at night."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 32.5,
+  "imperial": "71.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  },
+  {
+   "name": "Rain Dish",
+   "description": "Slight HP recovery in rain."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 50,
+  "Defense": 50,
+  "Sp. Atk": 60,
+  "Sp. Def": 70,
+  "Speed": 50
+ },
+ "evYield": {
+  "Sp. Def": 2
+ },
+ "catchRate": 120,
+ "expYield": 141,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Grass"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

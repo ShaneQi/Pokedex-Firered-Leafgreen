@@ -1,0 +1,52 @@
+{
+ "id": 146,
+ "name": "Moltres",
+ "category": "Flame",
+ "types": [
+  "Fire",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "One of the legendary bird Pokémon. Those seeing it are overwhelmed by its orange wings that seem to be on fire.",
+  "leafgreen": "It is said to be the legendary bird Pokémon of fire. Every flap of its wings creates a dazzling flare of flames."
+ },
+ "height": {
+  "m": 2.0,
+  "imperial": "6′07″"
+ },
+ "weight": {
+  "kg": 60.0,
+  "imperial": "132.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pressure",
+   "description": "Raises foe's PP usage."
+  }
+ ],
+ "stats": {
+  "HP": 90,
+  "Attack": 100,
+  "Defense": 90,
+  "Sp. Atk": 125,
+  "Sp. Def": 85,
+  "Speed": 90
+ },
+ "evYield": {
+  "Sp. Atk": 3
+ },
+ "catchRate": 3,
+ "expYield": 217,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 80,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,55 @@
+{
+ "id": 190,
+ "name": "Aipom",
+ "category": "Long Tail",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It lives atop tall trees. When leaping from branch to branch, it deftly uses its tail for balance.",
+  "leafgreen": "Its tail is so powerful that it can use it to grab a tree branch and hold itself up in the air."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 11.5,
+  "imperial": "25.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Run Away",
+   "description": "Makes escaping easier."
+  },
+  {
+   "name": "Pickup",
+   "description": "May pick up items."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 70,
+  "Defense": 55,
+  "Sp. Atk": 40,
+  "Sp. Def": 55,
+  "Speed": 85
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 45,
+ "expYield": 94,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

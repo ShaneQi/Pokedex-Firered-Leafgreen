@@ -1,0 +1,55 @@
+{
+ "id": 298,
+ "name": "Azurill",
+ "category": "Polka Dot",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It battles by flinging around its tail, which is bigger than its body. The tail is a flotation device in water.",
+  "leafgreen": "It battles by flinging around its tail, which is bigger than its body. The tail is a flotation device in water."
+ },
+ "height": {
+  "m": 0.2,
+  "imperial": "0′08″"
+ },
+ "weight": {
+  "kg": 2.0,
+  "imperial": "4.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Thick Fat",
+   "description": "Heat-and-cold protection."
+  },
+  {
+   "name": "Huge Power",
+   "description": "Raises Attack."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 20,
+  "Defense": 40,
+  "Sp. Atk": 20,
+  "Sp. Def": 40,
+  "Speed": 20
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 150,
+ "expYield": 33,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 10,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

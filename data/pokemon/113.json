@@ -1,0 +1,60 @@
+{
+ "id": 113,
+ "name": "Chansey",
+ "category": "Egg",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It lays several eggs a day. The eggs are apparently rich in nutrients and extremely delicious.",
+  "leafgreen": "A rare and elusive Pokémon that is said to bring happiness to those who manage to catch one."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 34.6,
+  "imperial": "76.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Natural Cure",
+   "description": "Heals upon switching out."
+  },
+  {
+   "name": "Serene Grace",
+   "description": "Promotes added effects."
+  }
+ ],
+ "stats": {
+  "HP": 250,
+  "Attack": 5,
+  "Defense": 5,
+  "Sp. Atk": 35,
+  "Sp. Def": 105,
+  "Speed": 50
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 30,
+ "expYield": 255,
+ "friendship": 140,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 100.0,
+ "eggGroups": [
+  "Fairy"
+ ],
+ "eggCycles": 40,
+ "heldItems": [
+  {
+   "item": "Lucky Egg",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 125
+}

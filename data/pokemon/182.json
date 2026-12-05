@@ -1,0 +1,51 @@
+{
+ "id": 182,
+ "name": "Bellossom",
+ "category": "Flower",
+ "types": [
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "Plentiful in the tropics. When it dances, its petals rub together and make a pleasant ringing sound.",
+  "leafgreen": "Bellossom gather at times and appear to dance. They say that the dance is a ritual to summon the sun."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 5.8,
+  "imperial": "12.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 80,
+  "Defense": 85,
+  "Sp. Atk": 90,
+  "Sp. Def": 100,
+  "Speed": 50
+ },
+ "evYield": {
+  "Sp. Def": 3
+ },
+ "catchRate": 45,
+ "expYield": 184,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

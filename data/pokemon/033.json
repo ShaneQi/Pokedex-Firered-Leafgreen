@@ -1,0 +1,52 @@
+{
+ "id": 33,
+ "name": "Nidorino",
+ "category": "Poison Pin",
+ "types": [
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "It is easily angered. By swinging its well-developed horn wildly, it can even punch through diamond.",
+  "leafgreen": "An aggressive Pokémon that is quick to attack. The horn on its head secretes a powerful venom."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 19.5,
+  "imperial": "43.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Poison Point",
+   "description": "Poisons foe on contact."
+  }
+ ],
+ "stats": {
+  "HP": 61,
+  "Attack": 72,
+  "Defense": 57,
+  "Sp. Atk": 55,
+  "Sp. Def": 55,
+  "Speed": 65
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 120,
+ "expYield": 118,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 0.0,
+ "eggGroups": [
+  "Monster",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 75
+}

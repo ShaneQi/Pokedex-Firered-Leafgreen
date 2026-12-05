@@ -1,0 +1,56 @@
+{
+ "id": 74,
+ "name": "Geodude",
+ "category": "Rock",
+ "types": [
+  "Rock",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "Its round form makes it easy to pick up. Some people have used them to hurl at each other in a snowball fight.",
+  "leafgreen": "Found in fields and mountains. Mistaking them for boulders, people often step or trip on them."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 20.0,
+  "imperial": "44.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  },
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 80,
+  "Defense": 100,
+  "Sp. Atk": 30,
+  "Sp. Def": 30,
+  "Speed": 20
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 255,
+ "expYield": 86,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

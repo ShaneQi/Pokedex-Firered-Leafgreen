@@ -1,0 +1,56 @@
+{
+ "id": 228,
+ "name": "Houndour",
+ "category": "Dark",
+ "types": [
+  "Dark",
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "To corner prey, they check each other's location using barks that only they can understand.",
+  "leafgreen": "It uses different kinds of cries for communicating with others of its kind and for pursuing prey."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 10.8,
+  "imperial": "23.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Early Bird",
+   "description": "Awakens quickly from sleep."
+  },
+  {
+   "name": "Flash Fire",
+   "description": "Powers up if hit by fire."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 60,
+  "Defense": 30,
+  "Sp. Atk": 80,
+  "Sp. Def": 50,
+  "Speed": 65
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 120,
+ "expYield": 114,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

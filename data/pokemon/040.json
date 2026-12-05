@@ -1,0 +1,56 @@
+{
+ "id": 40,
+ "name": "Wigglytuff",
+ "category": "Balloon",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "Its fur is extremely fine, dense, and supple. The exquisitely pleasant fur conveys an image of luxury.",
+  "leafgreen": "The body is soft and rubbery. When angered, it will suck in air and inflate itself to an enormous size."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 12.0,
+  "imperial": "26.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Cute Charm",
+   "description": "Infatuates on contact."
+  }
+ ],
+ "stats": {
+  "HP": 140,
+  "Attack": 70,
+  "Defense": 45,
+  "Sp. Atk": 75,
+  "Sp. Def": 50,
+  "Speed": 45
+ },
+ "evYield": {
+  "HP": 3
+ },
+ "catchRate": 50,
+ "expYield": 109,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Fairy"
+ ],
+ "eggCycles": 10,
+ "heldItems": [
+  {
+   "item": "Oran Berry",
+   "chance": 50
+  }
+ ],
+ "safariFleeRate": 0
+}

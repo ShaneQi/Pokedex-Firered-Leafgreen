@@ -1,0 +1,56 @@
+{
+ "id": 371,
+ "name": "Bagon",
+ "category": "Rock Head",
+ "types": [
+  "Dragon"
+ ],
+ "flavor": {
+  "firered": "Its steel-hard head can shatter boulders. It longingly hopes for wings to grow so it can fly.",
+  "leafgreen": "Its steel-hard head can shatter boulders. It longingly hopes for wings to grow so it can fly."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 42.1,
+  "imperial": "92.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 75,
+  "Defense": 60,
+  "Sp. Atk": 40,
+  "Sp. Def": 30,
+  "Speed": 50
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 45,
+ "expYield": 89,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Dragon"
+ ],
+ "eggCycles": 40,
+ "heldItems": [
+  {
+   "item": "Dragon Scale",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,51 @@
+{
+ "id": 383,
+ "name": "Groudon",
+ "category": "Continent",
+ "types": [
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "This legendary Pokémon is said to represent the land. It went to sleep after dueling Kyogre.",
+  "leafgreen": "This legendary Pokémon is said to represent the land. It went to sleep after dueling Kyogre."
+ },
+ "height": {
+  "m": 3.5,
+  "imperial": "11′06″"
+ },
+ "weight": {
+  "kg": 950.0,
+  "imperial": "2094.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Drought",
+   "description": "Summons sunlight in battle."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 150,
+  "Defense": 140,
+  "Sp. Atk": 100,
+  "Sp. Def": 90,
+  "Speed": 90
+ },
+ "evYield": {
+  "Attack": 3
+ },
+ "catchRate": 5,
+ "expYield": 218,
+ "friendship": 0,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 120,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

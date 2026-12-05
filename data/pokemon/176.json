@@ -1,0 +1,57 @@
+{
+ "id": 176,
+ "name": "Togetic",
+ "category": "Happiness",
+ "types": [
+  "Normal",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It grows dispirited if it is not with kind people. It can float in midair without moving its wings.",
+  "leafgreen": "They say that it will appear before kindhearted, caring people and shower them with happiness."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 3.2,
+  "imperial": "7.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Hustle",
+   "description": "Trades accuracy for power."
+  },
+  {
+   "name": "Serene Grace",
+   "description": "Promotes added effects."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 40,
+  "Defense": 85,
+  "Sp. Atk": 80,
+  "Sp. Def": 105,
+  "Speed": 40
+ },
+ "evYield": {
+  "Sp. Def": 2
+ },
+ "catchRate": 75,
+ "expYield": 114,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Flying",
+  "Fairy"
+ ],
+ "eggCycles": 10,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

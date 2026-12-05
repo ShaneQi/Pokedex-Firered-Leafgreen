@@ -1,0 +1,61 @@
+{
+ "id": 171,
+ "name": "Lanturn",
+ "category": "Light",
+ "types": [
+  "Water",
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "It blinds prey with an intense burst of light, then swallows the immobilized prey in a single gulp.",
+  "leafgreen": "The light it emits is so bright that it can illuminate the sea's surface from a depth of over three miles."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 22.5,
+  "imperial": "49.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Volt Absorb",
+   "description": "Turns electricity into HP."
+  },
+  {
+   "name": "Illuminate",
+   "description": "Encounter rate increases."
+  }
+ ],
+ "stats": {
+  "HP": 125,
+  "Attack": 58,
+  "Defense": 58,
+  "Sp. Atk": 76,
+  "Sp. Def": 76,
+  "Speed": 67
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 75,
+ "expYield": 156,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 2"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Yellow Shard",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

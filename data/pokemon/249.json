@@ -1,0 +1,52 @@
+{
+ "id": 249,
+ "name": "Lugia",
+ "category": "Diving",
+ "types": [
+  "Psychic",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It is said to be the guardian of the seas. It is rumored to have been seen on the night of a storm.",
+  "leafgreen": "It is said that it quietly spends its time deep at the bottom of the sea because its powers are too strong."
+ },
+ "height": {
+  "m": 5.2,
+  "imperial": "17′01″"
+ },
+ "weight": {
+  "kg": 216.0,
+  "imperial": "476.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pressure",
+   "description": "Raises foe's PP usage."
+  }
+ ],
+ "stats": {
+  "HP": 106,
+  "Attack": 90,
+  "Defense": 130,
+  "Sp. Atk": 90,
+  "Sp. Def": 154,
+  "Speed": 110
+ },
+ "evYield": {
+  "Sp. Def": 3
+ },
+ "catchRate": 3,
+ "expYield": 220,
+ "friendship": 0,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 120,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,51 @@
+{
+ "id": 136,
+ "name": "Flareon",
+ "category": "Flame",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "It has a flame bag inside its body. After inhaling deeply, it blows out flames of nearly 3,100 degrees Fahrenheit.",
+  "leafgreen": "When storing thermal energy in its body, its temperature can soar to over 1,600 degrees Fahrenheit."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 25.0,
+  "imperial": "55.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Flash Fire",
+   "description": "Powers up if hit by fire."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 130,
+  "Defense": 60,
+  "Sp. Atk": 95,
+  "Sp. Def": 110,
+  "Speed": 65
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 45,
+ "expYield": 198,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 35,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

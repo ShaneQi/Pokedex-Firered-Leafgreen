@@ -1,0 +1,53 @@
+{
+ "id": 159,
+ "name": "Croconaw",
+ "category": "Big Jaw",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It opens its huge jaws wide when attacking. If it loses any fangs while biting, they grow back in.",
+  "leafgreen": "If it loses a fang, a new one grows back in its place. There are always 48 fangs lining its mouth."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 25.0,
+  "imperial": "55.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Torrent",
+   "description": "Ups Water moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 80,
+  "Defense": 80,
+  "Sp. Atk": 59,
+  "Sp. Def": 63,
+  "Speed": 58
+ },
+ "evYield": {
+  "Attack": 1,
+  "Defense": 1
+ },
+ "catchRate": 45,
+ "expYield": 143,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

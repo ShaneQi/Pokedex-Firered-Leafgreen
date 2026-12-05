@@ -1,0 +1,60 @@
+{
+ "id": 143,
+ "name": "Snorlax",
+ "category": "Sleeping",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It is not satisfied unless it eats over 880 pounds of food every day. When it is done eating, it goes promptly to sleep.",
+  "leafgreen": "Very lazy. Just eats and sleeps. As its rotund bulk builds, it becomes steadily more slothful."
+ },
+ "height": {
+  "m": 2.1,
+  "imperial": "6′11″"
+ },
+ "weight": {
+  "kg": 460.0,
+  "imperial": "1014.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Immunity",
+   "description": "Prevents poisoning."
+  },
+  {
+   "name": "Thick Fat",
+   "description": "Heat-and-cold protection."
+  }
+ ],
+ "stats": {
+  "HP": 160,
+  "Attack": 110,
+  "Defense": 65,
+  "Sp. Atk": 65,
+  "Sp. Def": 110,
+  "Speed": 30
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 25,
+ "expYield": 154,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster"
+ ],
+ "eggCycles": 40,
+ "heldItems": [
+  {
+   "item": "Chesto Berry",
+   "chance": 100
+  }
+ ],
+ "safariFleeRate": 0
+}

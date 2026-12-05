@@ -1,0 +1,51 @@
+{
+ "id": 239,
+ "name": "Elekid",
+ "category": "Electric",
+ "types": [
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "Even in the most vicious storm, this Pokémon plays happily if thunder rumbles in the sky.",
+  "leafgreen": "It rotates its arms to generate electricity, but it tires easily, so it charges up only a little bit."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 23.5,
+  "imperial": "51.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Static",
+   "description": "Paralyzes on contact."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 63,
+  "Defense": 37,
+  "Sp. Atk": 65,
+  "Sp. Def": 55,
+  "Speed": 95
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 45,
+ "expYield": 106,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 25.0,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

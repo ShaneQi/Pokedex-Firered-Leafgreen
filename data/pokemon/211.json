@@ -1,0 +1,56 @@
+{
+ "id": 211,
+ "name": "Qwilfish",
+ "category": "Balloon",
+ "types": [
+  "Water",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "The small spikes covering its body developed from scales. They inject a toxin that causes fainting.",
+  "leafgreen": "To fire its poison spikes, it must inflate its body by drinking over 2.6 gallons of water all at once."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 3.9,
+  "imperial": "8.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Poison Point",
+   "description": "Poisons foe on contact."
+  },
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 95,
+  "Defense": 75,
+  "Sp. Atk": 55,
+  "Sp. Def": 55,
+  "Speed": 85
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 45,
+ "expYield": 100,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 2"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

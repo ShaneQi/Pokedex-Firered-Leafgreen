@@ -1,0 +1,51 @@
+{
+ "id": 57,
+ "name": "Primeape",
+ "category": "Pig Monkey",
+ "types": [
+  "Fighting"
+ ],
+ "flavor": {
+  "firered": "It is always outrageously furious. If it gives chase, it will tenaciously track the target no matter how far.",
+  "leafgreen": "Always furious and tenacious to boot. It will not abandon chasing its quarry until it catches up."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 32.0,
+  "imperial": "70.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Vital Spirit",
+   "description": "Prevents sleep."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 105,
+  "Defense": 60,
+  "Sp. Atk": 60,
+  "Sp. Def": 70,
+  "Speed": 95
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 75,
+ "expYield": 149,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

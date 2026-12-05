@@ -1,0 +1,51 @@
+{
+ "id": 122,
+ "name": "Mr. Mime",
+ "category": "Barrier",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It is adept at conning people. It is said to be able to create walls out of thin air by miming.",
+  "leafgreen": "If interrupted while it is miming, it will suddenly Doubleslap the offender with its broad hands."
+ },
+ "height": {
+  "m": 1.3,
+  "imperial": "4′03″"
+ },
+ "weight": {
+  "kg": 54.5,
+  "imperial": "120.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Soundproof",
+   "description": "Avoids sound-based moves."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 45,
+  "Defense": 65,
+  "Sp. Atk": 100,
+  "Sp. Def": 120,
+  "Speed": 90
+ },
+ "evYield": {
+  "Sp. Def": 2
+ },
+ "catchRate": 45,
+ "expYield": 136,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

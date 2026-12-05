@@ -1,0 +1,52 @@
+{
+ "id": 179,
+ "name": "Mareep",
+ "category": "Wool",
+ "types": [
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "Its fleece grows continually. In the summer, the fleece is fully shed, but it grows back in a week.",
+  "leafgreen": "If static electricity builds in its body, its fleece doubles in volume. Touching it will shock you."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 7.8,
+  "imperial": "17.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Static",
+   "description": "Paralyzes on contact."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 40,
+  "Defense": 40,
+  "Sp. Atk": 65,
+  "Sp. Def": 45,
+  "Speed": 35
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 235,
+ "expYield": 59,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

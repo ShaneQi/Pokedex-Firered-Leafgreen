@@ -1,0 +1,51 @@
+{
+ "id": 287,
+ "name": "Slakoth",
+ "category": "Slacker",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It sleeps for 20 hours every day. Making drowsy those that see it is one of its abilities.",
+  "leafgreen": "It sleeps for 20 hours every day. Making drowsy those that see it is one of its abilities."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 24.0,
+  "imperial": "52.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Truant",
+   "description": "Moves only every two turns."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 60,
+  "Defense": 60,
+  "Sp. Atk": 35,
+  "Sp. Def": 35,
+  "Speed": 30
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 255,
+ "expYield": 83,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

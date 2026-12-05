@@ -1,0 +1,58 @@
+{
+ "id": 12,
+ "name": "Butterfree",
+ "category": "Butterfly",
+ "types": [
+  "Bug",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "The wings are protected by rain-repellent dust. As a result, this Pokémon can fly about even in rain.",
+  "leafgreen": "In battle, it flaps its wings at great speed to release highly toxic dust into the air."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 32.0,
+  "imperial": "70.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Compoundeyes",
+   "description": "Raises accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 45,
+  "Defense": 50,
+  "Sp. Atk": 80,
+  "Sp. Def": 80,
+  "Speed": 70
+ },
+ "evYield": {
+  "Sp. Atk": 2,
+  "Sp. Def": 1
+ },
+ "catchRate": 45,
+ "expYield": 160,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "SilverPowder",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

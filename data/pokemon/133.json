@@ -1,0 +1,51 @@
+{
+ "id": 133,
+ "name": "Eevee",
+ "category": "Evolution",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "An extremely rare Pokémon that may evolve in a number of different ways depending on stimuli.",
+  "leafgreen": "Its genetic code is irregular. It may mutate if it is exposed to radiation from element Stones."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 6.5,
+  "imperial": "14.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Run Away",
+   "description": "Makes escaping easier."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 55,
+  "Defense": 50,
+  "Sp. Atk": 45,
+  "Sp. Def": 65,
+  "Speed": 55
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 45,
+ "expYield": 92,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 35,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

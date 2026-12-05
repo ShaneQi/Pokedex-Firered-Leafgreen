@@ -1,0 +1,56 @@
+{
+ "id": 193,
+ "name": "Yanma",
+ "category": "Clear Wing",
+ "types": [
+  "Bug",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "Its large eyes can scan 360 degrees. It looks in all directions to seek out insects as its prey.",
+  "leafgreen": "If it flaps its wings really fast, it can generate shock waves that will shatter windows in the area."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 38.0,
+  "imperial": "83.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Speed Boost",
+   "description": "Gradually boosts Speed."
+  },
+  {
+   "name": "Compoundeyes",
+   "description": "Raises accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 65,
+  "Defense": 45,
+  "Sp. Atk": 75,
+  "Sp. Def": 45,
+  "Speed": 95
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 75,
+ "expYield": 147,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

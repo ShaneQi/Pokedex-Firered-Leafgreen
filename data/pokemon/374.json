@@ -1,0 +1,57 @@
+{
+ "id": 374,
+ "name": "Beldum",
+ "category": "Iron Ball",
+ "types": [
+  "Steel",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It uses magnetic waves to converse with its kind. All the cells in its body are magnetic.",
+  "leafgreen": "It uses magnetic waves to converse with its kind. All the cells in its body are magnetic."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 95.2,
+  "imperial": "209.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Clear Body",
+   "description": "Prevents ability reduction."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 55,
+  "Defense": 80,
+  "Sp. Atk": 35,
+  "Sp. Def": 60,
+  "Speed": 30
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 3,
+ "expYield": 103,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 40,
+ "heldItems": [
+  {
+   "item": "Metal Coat",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

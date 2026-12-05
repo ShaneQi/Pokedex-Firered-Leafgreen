@@ -1,0 +1,53 @@
+{
+ "id": 153,
+ "name": "Bayleef",
+ "category": "Leaf",
+ "types": [
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "A spicy aroma emanates from around its neck. The aroma acts as a stimulant to restore health.",
+  "leafgreen": "The scent of spices comes from around its neck. Somehow, sniffing it makes you want to fight."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 15.8,
+  "imperial": "34.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Overgrow",
+   "description": "Ups Grass moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 62,
+  "Defense": 80,
+  "Sp. Atk": 63,
+  "Sp. Def": 80,
+  "Speed": 60
+ },
+ "evYield": {
+  "Defense": 1,
+  "Sp. Def": 1
+ },
+ "catchRate": 45,
+ "expYield": 141,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

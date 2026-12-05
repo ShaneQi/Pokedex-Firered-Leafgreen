@@ -1,0 +1,55 @@
+{
+ "id": 77,
+ "name": "Ponyta",
+ "category": "Fire Horse",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "Its body is light, and its legs are incredibly powerful. It can clear Ayers Rock in one leap.",
+  "leafgreen": "Its hooves are ten times harder than diamond. It can trample anything completely flat in little time."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 30.0,
+  "imperial": "66.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Run Away",
+   "description": "Makes escaping easier."
+  },
+  {
+   "name": "Flash Fire",
+   "description": "Powers up if hit by fire."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 85,
+  "Defense": 55,
+  "Sp. Atk": 65,
+  "Sp. Def": 65,
+  "Speed": 90
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 190,
+ "expYield": 152,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

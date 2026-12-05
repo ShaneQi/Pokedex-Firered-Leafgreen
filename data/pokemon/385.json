@@ -1,0 +1,57 @@
+{
+ "id": 385,
+ "name": "Jirachi",
+ "category": "Wish",
+ "types": [
+  "Steel",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It is said to make any wish come true. It is awake for only seven days out of a thousand years.",
+  "leafgreen": "It is said to make any wish come true. It is awake for only seven days out of a thousand years."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 1.1,
+  "imperial": "2.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Serene Grace",
+   "description": "Promotes added effects."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 100,
+  "Defense": 100,
+  "Sp. Atk": 100,
+  "Sp. Def": 100,
+  "Speed": 100
+ },
+ "evYield": {
+  "HP": 3
+ },
+ "catchRate": 3,
+ "expYield": 215,
+ "friendship": 100,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 120,
+ "heldItems": [
+  {
+   "item": "Star Piece",
+   "chance": 100
+  }
+ ],
+ "safariFleeRate": 0
+}

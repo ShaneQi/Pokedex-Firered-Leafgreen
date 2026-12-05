@@ -1,0 +1,53 @@
+{
+ "id": 279,
+ "name": "Pelipper",
+ "category": "Water Bird",
+ "types": [
+  "Water",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It is a flying transporter that carries small Pokémon in its beak. It bobs on the waves to rest its wings.",
+  "leafgreen": "It is a flying transporter that carries small Pokémon in its beak. It bobs on the waves to rest its wings."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 28.0,
+  "imperial": "61.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 50,
+  "Defense": 100,
+  "Sp. Atk": 85,
+  "Sp. Def": 70,
+  "Speed": 65
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 45,
+ "expYield": 164,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Flying"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

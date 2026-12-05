@@ -1,0 +1,61 @@
+{
+ "id": 306,
+ "name": "Aggron",
+ "category": "Iron Armor",
+ "types": [
+  "Steel",
+  "Rock"
+ ],
+ "flavor": {
+  "firered": "It claims a large mountain as its sole territory. It mercilessly thrashes those that violate its space.",
+  "leafgreen": "It claims a large mountain as its sole territory. It mercilessly thrashes those that violate its space."
+ },
+ "height": {
+  "m": 2.1,
+  "imperial": "6′11″"
+ },
+ "weight": {
+  "kg": 360.0,
+  "imperial": "793.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  },
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 110,
+  "Defense": 180,
+  "Sp. Atk": 60,
+  "Sp. Def": 60,
+  "Speed": 50
+ },
+ "evYield": {
+  "Defense": 3
+ },
+ "catchRate": 45,
+ "expYield": 205,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster"
+ ],
+ "eggCycles": 35,
+ "heldItems": [
+  {
+   "item": "Hard Stone",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

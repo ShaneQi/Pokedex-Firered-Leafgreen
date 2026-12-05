@@ -1,0 +1,62 @@
+{
+ "id": 46,
+ "name": "Paras",
+ "category": "Mushroom",
+ "types": [
+  "Bug",
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "Growing out of the bug's back are mushrooms called tochukaso. The mushrooms grow with the bug host.",
+  "leafgreen": "Burrows to suck tree roots. The mushrooms on its back grow by drawing nutrients from the bug host."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 5.4,
+  "imperial": "11.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Effect Spore",
+   "description": "Leaves spores on contact."
+  }
+ ],
+ "stats": {
+  "HP": 35,
+  "Attack": 70,
+  "Defense": 55,
+  "Sp. Atk": 45,
+  "Sp. Def": 55,
+  "Speed": 25
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 190,
+ "expYield": 70,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug",
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "TinyMushroom",
+   "chance": 50
+  },
+  {
+   "item": "Big Mushroom",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 50
+}

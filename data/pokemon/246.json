@@ -1,0 +1,52 @@
+{
+ "id": 246,
+ "name": "Larvitar",
+ "category": "Rock Skin",
+ "types": [
+  "Rock",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "It is born deep underground. It can't emerge until it has entirely consumed the soil around it.",
+  "leafgreen": "It feeds on soil. After it has eaten a large mountain, it will fall asleep so it can grow."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 72.0,
+  "imperial": "158.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Guts",
+   "description": "Ups Attack if suffering."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 64,
+  "Defense": 50,
+  "Sp. Atk": 45,
+  "Sp. Def": 50,
+  "Speed": 41
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 45,
+ "expYield": 67,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster"
+ ],
+ "eggCycles": 40,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

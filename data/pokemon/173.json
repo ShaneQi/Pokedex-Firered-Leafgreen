@@ -1,0 +1,56 @@
+{
+ "id": 173,
+ "name": "Cleffa",
+ "category": "Star Shape",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "When numerous meteors illuminate the night sky, sightings of Cleffa strangely increase.",
+  "leafgreen": "Because of its unusual, starlike silhouette, people believe that it came here on a meteor."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 3.0,
+  "imperial": "6.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Cute Charm",
+   "description": "Infatuates on contact."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 25,
+  "Defense": 28,
+  "Sp. Atk": 45,
+  "Sp. Def": 55,
+  "Speed": 15
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 150,
+ "expYield": 37,
+ "friendship": 140,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 10,
+ "heldItems": [
+  {
+   "item": "Moon Stone",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

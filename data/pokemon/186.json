@@ -1,0 +1,60 @@
+{
+ "id": 186,
+ "name": "Politoed",
+ "category": "Frog",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "Whenever three or more of these get together, they sing in a loud voice that sounds like bellowing.",
+  "leafgreen": "If Poliwag and Poliwhirl hear its echoing cry, they respond by gathering from far and wide."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 33.9,
+  "imperial": "74.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Water Absorb",
+   "description": "Changes water into HP."
+  },
+  {
+   "name": "Damp",
+   "description": "Prevents self-destruction."
+  }
+ ],
+ "stats": {
+  "HP": 90,
+  "Attack": 75,
+  "Defense": 75,
+  "Sp. Atk": 90,
+  "Sp. Def": 100,
+  "Speed": 70
+ },
+ "evYield": {
+  "Sp. Def": 3
+ },
+ "catchRate": 45,
+ "expYield": 185,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "King's Rock",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

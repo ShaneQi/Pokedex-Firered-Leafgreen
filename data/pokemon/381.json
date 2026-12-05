@@ -1,0 +1,52 @@
+{
+ "id": 381,
+ "name": "Latios",
+ "category": "Eon",
+ "types": [
+  "Dragon",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It has a docile temperament and dislikes fighting. Tucking in its forelegs, it can fly faster than a jet plane.",
+  "leafgreen": "It has a docile temperament and dislikes fighting. Tucking in its forelegs, it can fly faster than a jet plane."
+ },
+ "height": {
+  "m": 2.0,
+  "imperial": "6′07″"
+ },
+ "weight": {
+  "kg": 60.0,
+  "imperial": "132.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Levitate",
+   "description": "Not hit by Ground attacks."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 90,
+  "Defense": 80,
+  "Sp. Atk": 130,
+  "Sp. Def": 110,
+  "Speed": 110
+ },
+ "evYield": {
+  "Sp. Atk": 3
+ },
+ "catchRate": 3,
+ "expYield": 211,
+ "friendship": 90,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 0.0,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 120,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

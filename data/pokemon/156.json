@@ -1,0 +1,52 @@
+{
+ "id": 156,
+ "name": "Quilava",
+ "category": "Volcano",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "This Pokémon is fully covered by nonflammable fur. It can withstand any kind of fire attack.",
+  "leafgreen": "Be careful if it turns its back during battle. It means that it will attack with the fire on its back."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 19.0,
+  "imperial": "41.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Blaze",
+   "description": "Ups Fire moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 58,
+  "Attack": 64,
+  "Defense": 58,
+  "Sp. Atk": 80,
+  "Sp. Def": 65,
+  "Speed": 80
+ },
+ "evYield": {
+  "Sp. Atk": 1,
+  "Speed": 1
+ },
+ "catchRate": 45,
+ "expYield": 142,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

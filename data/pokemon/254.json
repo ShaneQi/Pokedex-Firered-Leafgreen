@@ -1,0 +1,52 @@
+{
+ "id": 254,
+ "name": "Sceptile",
+ "category": "Forest",
+ "types": [
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "The leaves on its forelegs are as sharp as swords. It agilely leaps about the branches of trees to strike.",
+  "leafgreen": "The leaves on its forelegs are as sharp as swords. It agilely leaps about the branches of trees to strike."
+ },
+ "height": {
+  "m": 1.7,
+  "imperial": "5′07″"
+ },
+ "weight": {
+  "kg": 52.2,
+  "imperial": "115.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Overgrow",
+   "description": "Ups Grass moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 85,
+  "Defense": 65,
+  "Sp. Atk": 105,
+  "Sp. Def": 85,
+  "Speed": 120
+ },
+ "evYield": {
+  "Speed": 3
+ },
+ "catchRate": 45,
+ "expYield": 208,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Dragon"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

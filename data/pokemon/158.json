@@ -1,0 +1,52 @@
+{
+ "id": 158,
+ "name": "Totodile",
+ "category": "Big Jaw",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It is small but rough and tough. It won't hesitate to take a bite out of anything that moves.",
+  "leafgreen": "Its well-developed jaws are powerful and capable of crushing anything. Even its Trainer must be careful."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 9.5,
+  "imperial": "20.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Torrent",
+   "description": "Ups Water moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 65,
+  "Defense": 64,
+  "Sp. Atk": 44,
+  "Sp. Def": 48,
+  "Speed": 43
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 45,
+ "expYield": 66,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

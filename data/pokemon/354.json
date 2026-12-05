@@ -1,0 +1,56 @@
+{
+ "id": 354,
+ "name": "Banette",
+ "category": "Marionette",
+ "types": [
+  "Ghost"
+ ],
+ "flavor": {
+  "firered": "Strong feelings of hatred turned a puppet into a Pokémon. If it opens its mouth, its cursed energy escapes.",
+  "leafgreen": "Strong feelings of hatred turned a puppet into a Pokémon. If it opens its mouth, its cursed energy escapes."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 12.5,
+  "imperial": "27.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Insomnia",
+   "description": "Prevents sleep."
+  }
+ ],
+ "stats": {
+  "HP": 64,
+  "Attack": 115,
+  "Defense": 65,
+  "Sp. Atk": 83,
+  "Sp. Def": 63,
+  "Speed": 65
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 45,
+ "expYield": 179,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Amorphous"
+ ],
+ "eggCycles": 25,
+ "heldItems": [
+  {
+   "item": "Spell Tag",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

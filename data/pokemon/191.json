@@ -1,0 +1,51 @@
+{
+ "id": 191,
+ "name": "Sunkern",
+ "category": "Seed",
+ "types": [
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "It lives by drinking only dewdrops from under the leaves of plants. It is said that it eats nothing else.",
+  "leafgreen": "It may drop out of the sky suddenly. If attacked by a Spearow, it will violently shake its leaves."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 1.8,
+  "imperial": "4.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 30,
+  "Attack": 30,
+  "Defense": 30,
+  "Sp. Atk": 30,
+  "Sp. Def": 30,
+  "Speed": 30
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 235,
+ "expYield": 52,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

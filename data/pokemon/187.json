@@ -1,0 +1,53 @@
+{
+ "id": 187,
+ "name": "Hoppip",
+ "category": "Cottonweed",
+ "types": [
+  "Grass",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "Its body is so light, it must grip the ground firmly with its feet to keep from being blown away.",
+  "leafgreen": "To keep from being blown away by the wind, they gather in clusters. They do enjoy gentle breezes, though."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 0.5,
+  "imperial": "1.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 35,
+  "Attack": 35,
+  "Defense": 40,
+  "Sp. Atk": 35,
+  "Sp. Def": 55,
+  "Speed": 50
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 255,
+ "expYield": 74,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Fairy",
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

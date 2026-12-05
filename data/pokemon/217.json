@@ -1,0 +1,60 @@
+{
+ "id": 217,
+ "name": "Ursaring",
+ "category": "Hibernator",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "With its ability to distinguish any smell, it unfailingly finds all food buried deep underground.",
+  "leafgreen": "Although it is a good climber, it prefers to snap stout trees with its forelegs and eat fallen Berries."
+ },
+ "height": {
+  "m": 1.8,
+  "imperial": "5′11″"
+ },
+ "weight": {
+  "kg": 125.8,
+  "imperial": "277.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Guts",
+   "description": "Ups Attack if suffering."
+  }
+ ],
+ "stats": {
+  "HP": 90,
+  "Attack": 130,
+  "Defense": 75,
+  "Sp. Atk": 75,
+  "Sp. Def": 75,
+  "Speed": 55
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 60,
+ "expYield": 189,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Oran Berry",
+   "chance": 50
+  },
+  {
+   "item": "Sitrus Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

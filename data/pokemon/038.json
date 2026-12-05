@@ -1,0 +1,57 @@
+{
+ "id": 38,
+ "name": "Ninetales",
+ "category": "Fox",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "It has nine long tails and fur that gleams gold. It is said to live for 1,000 years.",
+  "leafgreen": "Very smart and very vengeful. Grabbing one of its many tails could result in a 1,000-year curse."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 19.9,
+  "imperial": "43.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Flash Fire",
+   "description": "Powers up if hit by fire."
+  }
+ ],
+ "stats": {
+  "HP": 73,
+  "Attack": 76,
+  "Defense": 75,
+  "Sp. Atk": 81,
+  "Sp. Def": 100,
+  "Speed": 100
+ },
+ "evYield": {
+  "Sp. Def": 1,
+  "Speed": 1
+ },
+ "catchRate": 75,
+ "expYield": 178,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Rawst Berry",
+   "chance": 50
+  }
+ ],
+ "safariFleeRate": 0
+}

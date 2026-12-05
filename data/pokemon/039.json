@@ -1,0 +1,56 @@
+{
+ "id": 39,
+ "name": "Jigglypuff",
+ "category": "Balloon",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It captivates foes with its huge, round eyes, then lulls them to sleep by singing a soothing melody.",
+  "leafgreen": "When its huge eyes waver, it sings a mysteriously soothing melody that lulls its enemies to sleep."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 5.5,
+  "imperial": "12.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Cute Charm",
+   "description": "Infatuates on contact."
+  }
+ ],
+ "stats": {
+  "HP": 115,
+  "Attack": 45,
+  "Defense": 20,
+  "Sp. Atk": 45,
+  "Sp. Def": 25,
+  "Speed": 20
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 170,
+ "expYield": 76,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Fairy"
+ ],
+ "eggCycles": 10,
+ "heldItems": [
+  {
+   "item": "Oran Berry",
+   "chance": 50
+  }
+ ],
+ "safariFleeRate": 0
+}

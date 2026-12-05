@@ -1,0 +1,56 @@
+{
+ "id": 370,
+ "name": "Luvdisc",
+ "category": "Rendezvous",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "During the spawning season, countless Luvdisc congregate at coral reefs, turning the waters pink.",
+  "leafgreen": "During the spawning season, countless Luvdisc congregate at coral reefs, turning the waters pink."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 8.7,
+  "imperial": "19.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  }
+ ],
+ "stats": {
+  "HP": 43,
+  "Attack": 30,
+  "Defense": 55,
+  "Sp. Atk": 40,
+  "Sp. Def": 65,
+  "Speed": 97
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 225,
+ "expYield": 110,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Water 2"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Heart Scale",
+   "chance": 50
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,56 @@
+{
+ "id": 372,
+ "name": "Shelgon",
+ "category": "Endurance",
+ "types": [
+  "Dragon"
+ ],
+ "flavor": {
+  "firered": "Its armored body makes all attacks bounce off. The armor is too tough, however, making it heavy and somewhat sluggish.",
+  "leafgreen": "Its armored body makes all attacks bounce off. The armor is too tough, however, making it heavy and somewhat sluggish."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 110.5,
+  "imperial": "243.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 95,
+  "Defense": 100,
+  "Sp. Atk": 60,
+  "Sp. Def": 50,
+  "Speed": 50
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 45,
+ "expYield": 144,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Dragon"
+ ],
+ "eggCycles": 40,
+ "heldItems": [
+  {
+   "item": "Dragon Scale",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

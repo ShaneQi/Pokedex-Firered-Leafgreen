@@ -1,0 +1,52 @@
+{
+ "id": 4,
+ "name": "Charmander",
+ "category": "Lizard",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "From the time it is born, a flame burns at the tip of its tail. Its life would end if the flame were to go out.",
+  "leafgreen": "It has a preference for hot things. When it rains, steam is said to spout from the tip of its tail."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 8.5,
+  "imperial": "18.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Blaze",
+   "description": "Ups Fire moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 39,
+  "Attack": 52,
+  "Defense": 43,
+  "Sp. Atk": 60,
+  "Sp. Def": 50,
+  "Speed": 65
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 45,
+ "expYield": 65,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Dragon"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

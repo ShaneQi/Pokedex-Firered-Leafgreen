@@ -1,0 +1,52 @@
+{
+ "id": 339,
+ "name": "Barboach",
+ "category": "Whiskers",
+ "types": [
+  "Water",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "It probes muddy riverbeds with its two long whiskers. A slimy film protects its body.",
+  "leafgreen": "It probes muddy riverbeds with its two long whiskers. A slimy film protects its body."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 1.9,
+  "imperial": "4.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Oblivious",
+   "description": "Prevents attraction."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 48,
+  "Defense": 43,
+  "Sp. Atk": 46,
+  "Sp. Def": 41,
+  "Speed": 60
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 190,
+ "expYield": 92,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 2"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

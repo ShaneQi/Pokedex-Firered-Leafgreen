@@ -1,0 +1,61 @@
+{
+ "id": 208,
+ "name": "Steelix",
+ "category": "Iron Snake",
+ "types": [
+  "Steel",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "It is said that if an Onix lives for over 100 years, its composition changes to become diamond-like.",
+  "leafgreen": "Its body has been compressed deep under the ground. As a result, it is even harder than diamond."
+ },
+ "height": {
+  "m": 9.2,
+  "imperial": "30′02″"
+ },
+ "weight": {
+  "kg": 400.0,
+  "imperial": "881.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  },
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 85,
+  "Defense": 200,
+  "Sp. Atk": 55,
+  "Sp. Def": 65,
+  "Speed": 30
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 25,
+ "expYield": 196,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 25,
+ "heldItems": [
+  {
+   "item": "Metal Coat",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

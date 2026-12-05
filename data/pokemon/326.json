@@ -1,0 +1,55 @@
+{
+ "id": 326,
+ "name": "Grumpig",
+ "category": "Manipulate",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It can gain control over foes by doing odd dance steps. The black pearls on its forehead are precious gems.",
+  "leafgreen": "It can gain control over foes by doing odd dance steps. The black pearls on its forehead are precious gems."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 71.5,
+  "imperial": "157.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Thick Fat",
+   "description": "Heat-and-cold protection."
+  },
+  {
+   "name": "Own Tempo",
+   "description": "Prevents confusion."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 45,
+  "Defense": 65,
+  "Sp. Atk": 90,
+  "Sp. Def": 110,
+  "Speed": 80
+ },
+ "evYield": {
+  "Sp. Def": 2
+ },
+ "catchRate": 60,
+ "expYield": 164,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

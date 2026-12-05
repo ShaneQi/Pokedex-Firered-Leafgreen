@@ -1,0 +1,53 @@
+{
+ "id": 260,
+ "name": "Swampert",
+ "category": "Mud Fish",
+ "types": [
+  "Water",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "Its arms are rock-hard. With one swing, they can batter down its foe. It makes its nest on beautiful beaches.",
+  "leafgreen": "Its arms are rock-hard. With one swing, they can batter down its foe. It makes its nest on beautiful beaches."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 81.9,
+  "imperial": "180.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Torrent",
+   "description": "Ups Water moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 110,
+  "Defense": 90,
+  "Sp. Atk": 85,
+  "Sp. Def": 90,
+  "Speed": 60
+ },
+ "evYield": {
+  "Attack": 3
+ },
+ "catchRate": 45,
+ "expYield": 210,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,56 @@
+{
+ "id": 35,
+ "name": "Clefairy",
+ "category": "Fairy",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "Its adorable appearance makes it popular as a pet. However, it is rare and difficult to find.",
+  "leafgreen": "With its magical and cute appeal, it has many admirers. It is rare and found only in certain areas."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 7.5,
+  "imperial": "16.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Cute Charm",
+   "description": "Infatuates on contact."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 45,
+  "Defense": 48,
+  "Sp. Atk": 60,
+  "Sp. Def": 65,
+  "Speed": 35
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 150,
+ "expYield": 68,
+ "friendship": 140,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Fairy"
+ ],
+ "eggCycles": 10,
+ "heldItems": [
+  {
+   "item": "Moon Stone",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

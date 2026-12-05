@@ -1,0 +1,56 @@
+{
+ "id": 183,
+ "name": "Marill",
+ "category": "Aqua Mouse",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "The end of its tail serves as a buoy that keeps it from drowning, even in a vicious current.",
+  "leafgreen": "The tip of its tail, which contains oil that is lighter than water, lets it swim without drowning."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 8.5,
+  "imperial": "18.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Thick Fat",
+   "description": "Heat-and-cold protection."
+  },
+  {
+   "name": "Huge Power",
+   "description": "Raises Attack."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 20,
+  "Defense": 50,
+  "Sp. Atk": 20,
+  "Sp. Def": 50,
+  "Speed": 40
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 190,
+ "expYield": 58,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Fairy"
+ ],
+ "eggCycles": 10,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

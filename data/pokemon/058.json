@@ -1,0 +1,60 @@
+{
+ "id": 58,
+ "name": "Growlithe",
+ "category": "Puppy",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "Very friendly and faithful to people. It will try to repel enemies by barking and biting.",
+  "leafgreen": "It is very protective of its territory. It will bark and bite to repel intruders from its space."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 19.0,
+  "imperial": "41.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Intimidate",
+   "description": "Lowers the foe's Attack."
+  },
+  {
+   "name": "Flash Fire",
+   "description": "Powers up if hit by fire."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 70,
+  "Defense": 45,
+  "Sp. Atk": 70,
+  "Sp. Def": 50,
+  "Speed": 60
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 190,
+ "expYield": 91,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 25.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Rawst Berry",
+   "chance": 50
+  }
+ ],
+ "safariFleeRate": 0
+}

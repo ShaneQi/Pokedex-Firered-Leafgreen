@@ -1,0 +1,57 @@
+{
+ "id": 362,
+ "name": "Glalie",
+ "category": "Face",
+ "types": [
+  "Ice"
+ ],
+ "flavor": {
+  "firered": "It has a body of ice that won't melt, even with fire. It can instantly freeze moisture in the atmosphere.",
+  "leafgreen": "It has a body of ice that won't melt, even with fire. It can instantly freeze moisture in the atmosphere."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 256.5,
+  "imperial": "565.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Inner Focus",
+   "description": "Prevents flinching."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 80,
+  "Defense": 80,
+  "Sp. Atk": 80,
+  "Sp. Def": 80,
+  "Speed": 80
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 75,
+ "expYield": 187,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Fairy",
+  "Mineral"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "NeverMeltIce",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,55 @@
+{
+ "id": 60,
+ "name": "Poliwag",
+ "category": "Tadpole",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "Its slick black skin is thin and damp. A part of its internal organs can be seen through the skin as a spiral pattern.",
+  "leafgreen": "Its newly grown legs prevent it from walking well. It appears to prefer swimming over walking."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 12.4,
+  "imperial": "27.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Water Absorb",
+   "description": "Changes water into HP."
+  },
+  {
+   "name": "Damp",
+   "description": "Prevents self-destruction."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 50,
+  "Defense": 40,
+  "Sp. Atk": 40,
+  "Sp. Def": 40,
+  "Speed": 90
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 255,
+ "expYield": 77,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 50
+}

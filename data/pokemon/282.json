@@ -1,0 +1,55 @@
+{
+ "id": 282,
+ "name": "Gardevoir",
+ "category": "Embrace",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It has the power to predict the future. Its power peaks when it is protecting its Trainer.",
+  "leafgreen": "It has the power to predict the future. Its power peaks when it is protecting its Trainer."
+ },
+ "height": {
+  "m": 1.6,
+  "imperial": "5′03″"
+ },
+ "weight": {
+  "kg": 48.4,
+  "imperial": "106.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Synchronize",
+   "description": "Passes on status problems."
+  },
+  {
+   "name": "Trace",
+   "description": "Copies special ability."
+  }
+ ],
+ "stats": {
+  "HP": 68,
+  "Attack": 65,
+  "Defense": 65,
+  "Sp. Atk": 125,
+  "Sp. Def": 115,
+  "Speed": 80
+ },
+ "evYield": {
+  "Sp. Atk": 3
+ },
+ "catchRate": 45,
+ "expYield": 208,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Amorphous"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

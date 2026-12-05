@@ -1,0 +1,56 @@
+{
+ "id": 184,
+ "name": "Azumarill",
+ "category": "Aqua Rabbit",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "When it plays in water, it rolls up its elongated ears to prevent their insides from getting wet.",
+  "leafgreen": "By keeping still and listening intently, it can even tell what is in wild, fast-moving rivers."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 28.5,
+  "imperial": "62.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Thick Fat",
+   "description": "Heat-and-cold protection."
+  },
+  {
+   "name": "Huge Power",
+   "description": "Raises Attack."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 50,
+  "Defense": 80,
+  "Sp. Atk": 50,
+  "Sp. Def": 80,
+  "Speed": 50
+ },
+ "evYield": {
+  "HP": 3
+ },
+ "catchRate": 75,
+ "expYield": 153,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Fairy"
+ ],
+ "eggCycles": 10,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

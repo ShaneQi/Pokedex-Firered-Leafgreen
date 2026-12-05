@@ -1,0 +1,56 @@
+{
+ "id": 54,
+ "name": "Psyduck",
+ "category": "Duck",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It is constantly wracked by a headache. When the headache turns intense, it begins using mysterious powers.",
+  "leafgreen": "While lulling its enemies with its vacant look, this wily Pokémon will use psychokinetic powers."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 19.6,
+  "imperial": "43.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Damp",
+   "description": "Prevents self-destruction."
+  },
+  {
+   "name": "Cloud Nine",
+   "description": "Negates weather effects."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 52,
+  "Defense": 48,
+  "Sp. Atk": 65,
+  "Sp. Def": 50,
+  "Speed": 55
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 190,
+ "expYield": 80,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 50
+}

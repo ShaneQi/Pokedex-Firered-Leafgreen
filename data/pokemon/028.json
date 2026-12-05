@@ -1,0 +1,56 @@
+{
+ "id": 28,
+ "name": "Sandslash",
+ "category": "Mouse",
+ "types": [
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "It is adept at attacking with the spines on its back and its sharp claws while quickly scurrying about.",
+  "leafgreen": "Curls up into a spiny ball when threatened. It can roll while curled up to attack or escape."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 29.5,
+  "imperial": "65.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Sand Veil",
+   "description": "Ups evasion in a sandstorm."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 100,
+  "Defense": 110,
+  "Sp. Atk": 45,
+  "Sp. Def": 55,
+  "Speed": 65
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 90,
+ "expYield": 163,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Soft Sand",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

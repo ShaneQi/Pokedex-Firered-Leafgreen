@@ -1,0 +1,52 @@
+{
+ "id": 318,
+ "name": "Carvanha",
+ "category": "Savage",
+ "types": [
+  "Water",
+  "Dark"
+ ],
+ "flavor": {
+  "firered": "It lives in massive rivers that course through jungles. It swarms prey that enter its territory.",
+  "leafgreen": "It lives in massive rivers that course through jungles. It swarms prey that enter its territory."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 20.8,
+  "imperial": "45.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Rough Skin",
+   "description": "Hurts to touch."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 90,
+  "Defense": 20,
+  "Sp. Atk": 65,
+  "Sp. Def": 20,
+  "Speed": 65
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 225,
+ "expYield": 88,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 2"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

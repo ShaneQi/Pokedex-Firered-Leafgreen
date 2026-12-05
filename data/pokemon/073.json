@@ -1,0 +1,56 @@
+{
+ "id": 73,
+ "name": "Tentacruel",
+ "category": "Jellyfish",
+ "types": [
+  "Water",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "It has 80 tentacles that move about freely. They can sting, causing poisoning and sharp, stabbing pain.",
+  "leafgreen": "The tentacles are normally kept short. On hunts, they are extended to ensnare and immobilize prey."
+ },
+ "height": {
+  "m": 1.6,
+  "imperial": "5′03″"
+ },
+ "weight": {
+  "kg": 55.0,
+  "imperial": "121.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Clear Body",
+   "description": "Prevents ability reduction."
+  },
+  {
+   "name": "Liquid Ooze",
+   "description": "Draining causes injury."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 70,
+  "Defense": 65,
+  "Sp. Atk": 80,
+  "Sp. Def": 120,
+  "Speed": 100
+ },
+ "evYield": {
+  "Sp. Def": 2
+ },
+ "catchRate": 60,
+ "expYield": 205,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 3"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

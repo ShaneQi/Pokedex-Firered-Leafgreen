@@ -1,0 +1,57 @@
+{
+ "id": 272,
+ "name": "Ludicolo",
+ "category": "Carefree",
+ "types": [
+  "Water",
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "The rhythm of bright, festive music activates Ludicolo's cells, making it more powerful.",
+  "leafgreen": "The rhythm of bright, festive music activates Ludicolo's cells, making it more powerful."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 55.0,
+  "imperial": "121.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  },
+  {
+   "name": "Rain Dish",
+   "description": "Slight HP recovery in rain."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 70,
+  "Defense": 70,
+  "Sp. Atk": 90,
+  "Sp. Def": 100,
+  "Speed": 70
+ },
+ "evYield": {
+  "Sp. Def": 3
+ },
+ "catchRate": 45,
+ "expYield": 181,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Grass"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

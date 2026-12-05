@@ -1,0 +1,60 @@
+{
+ "id": 65,
+ "name": "Alakazam",
+ "category": "Psi",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It does not like physical attacks very much. Instead, it freely uses extra-sensory powers to defeat foes.",
+  "leafgreen": "Its brain can outperform a supercomputer. Its IQ (intelligence quotient) is said to be around 5,000."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 48.0,
+  "imperial": "105.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Synchronize",
+   "description": "Passes on status problems."
+  },
+  {
+   "name": "Inner Focus",
+   "description": "Prevents flinching."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 50,
+  "Defense": 45,
+  "Sp. Atk": 135,
+  "Sp. Def": 85,
+  "Speed": 120
+ },
+ "evYield": {
+  "Sp. Atk": 3
+ },
+ "catchRate": 50,
+ "expYield": 186,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 25.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "TwistedSpoon",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

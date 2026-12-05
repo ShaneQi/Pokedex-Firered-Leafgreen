@@ -1,0 +1,60 @@
+{
+ "id": 317,
+ "name": "Swalot",
+ "category": "Poison Bag",
+ "types": [
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "It can swallow a tire whole in one gulp. It secretes a horribly toxic fluid from the pores on its body.",
+  "leafgreen": "It can swallow a tire whole in one gulp. It secretes a horribly toxic fluid from the pores on its body."
+ },
+ "height": {
+  "m": 1.7,
+  "imperial": "5′07″"
+ },
+ "weight": {
+  "kg": 80.0,
+  "imperial": "176.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Liquid Ooze",
+   "description": "Draining causes injury."
+  },
+  {
+   "name": "Sticky Hold",
+   "description": "Prevents item theft."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 73,
+  "Defense": 83,
+  "Sp. Atk": 73,
+  "Sp. Def": 83,
+  "Speed": 55
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 75,
+ "expYield": 168,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fluctuating",
+  "expAt100": 1640000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Amorphous"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Big Pearl",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

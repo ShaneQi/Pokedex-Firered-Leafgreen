@@ -1,0 +1,55 @@
+{
+ "id": 281,
+ "name": "Kirlia",
+ "category": "Emotion",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "The cheerful spirit of its Trainer gives it energy for its psychokinetic power. It spins and dances when happy.",
+  "leafgreen": "The cheerful spirit of its Trainer gives it energy for its psychokinetic power. It spins and dances when happy."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 20.2,
+  "imperial": "44.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Synchronize",
+   "description": "Passes on status problems."
+  },
+  {
+   "name": "Trace",
+   "description": "Copies special ability."
+  }
+ ],
+ "stats": {
+  "HP": 38,
+  "Attack": 35,
+  "Defense": 35,
+  "Sp. Atk": 65,
+  "Sp. Def": 55,
+  "Speed": 50
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 120,
+ "expYield": 140,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Amorphous"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

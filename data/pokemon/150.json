@@ -1,0 +1,51 @@
+{
+ "id": 150,
+ "name": "Mewtwo",
+ "category": "Genetic",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "A Pokémon whose genetic code was repeatedly recombined for research. It turned vicious as a result.",
+  "leafgreen": "It was created by a scientist after years of horrific gene-splicing and DNA-engineering experiments."
+ },
+ "height": {
+  "m": 2.0,
+  "imperial": "6′07″"
+ },
+ "weight": {
+  "kg": 122.0,
+  "imperial": "269.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pressure",
+   "description": "Raises foe's PP usage."
+  }
+ ],
+ "stats": {
+  "HP": 106,
+  "Attack": 110,
+  "Defense": 90,
+  "Sp. Atk": 154,
+  "Sp. Def": 90,
+  "Speed": 130
+ },
+ "evYield": {
+  "Sp. Atk": 3
+ },
+ "catchRate": 3,
+ "expYield": 220,
+ "friendship": 0,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 120,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

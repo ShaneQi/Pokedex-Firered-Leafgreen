@@ -1,0 +1,51 @@
+{
+ "id": 135,
+ "name": "Jolteon",
+ "category": "Lightning",
+ "types": [
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "If it is angered or startled, the fur all over its body bristles like sharp needles that pierce foes.",
+  "leafgreen": "It accumulates negative ions in the atmosphere to blast out 10,000-volt lightning bolts."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 24.5,
+  "imperial": "54.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Volt Absorb",
+   "description": "Turns electricity into HP."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 65,
+  "Defense": 60,
+  "Sp. Atk": 110,
+  "Sp. Def": 95,
+  "Speed": 130
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 45,
+ "expYield": 197,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 35,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,51 @@
+{
+ "id": 204,
+ "name": "Pineco",
+ "category": "Bagworm",
+ "types": [
+  "Bug"
+ ],
+ "flavor": {
+  "firered": "It hangs and waits for flying-insect prey to come near. It does not move about much on its own.",
+  "leafgreen": "It likes to make its shell thicker by adding layers of tree bark. The extra weight doesn't bother it."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 7.2,
+  "imperial": "15.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 65,
+  "Defense": 90,
+  "Sp. Atk": 35,
+  "Sp. Def": 35,
+  "Speed": 15
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 190,
+ "expYield": 60,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

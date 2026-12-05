@@ -1,0 +1,57 @@
+{
+ "id": 322,
+ "name": "Numel",
+ "category": "Numb",
+ "types": [
+  "Fire",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "Magma of almost 2,200 degrees Fahrenheit courses through its body. When it grows cold, the magma hardens and slows it.",
+  "leafgreen": "Magma of almost 2,200 degrees Fahrenheit courses through its body. When it grows cold, the magma hardens and slows it."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 24.0,
+  "imperial": "52.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Oblivious",
+   "description": "Prevents attraction."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 60,
+  "Defense": 40,
+  "Sp. Atk": 65,
+  "Sp. Def": 45,
+  "Speed": 35
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 255,
+ "expYield": 88,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Rawst Berry",
+   "chance": 100
+  }
+ ],
+ "safariFleeRate": 0
+}

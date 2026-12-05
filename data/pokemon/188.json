@@ -1,0 +1,53 @@
+{
+ "id": 188,
+ "name": "Skiploom",
+ "category": "Cottonweed",
+ "types": [
+  "Grass",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It spreads its petals to absorb sunlight. It also floats in the air to get closer to the sun.",
+  "leafgreen": "The bloom on top of its head opens and closes as the temperature fluctuates up and down."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 1.0,
+  "imperial": "2.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 45,
+  "Defense": 50,
+  "Sp. Atk": 45,
+  "Sp. Def": 65,
+  "Speed": 80
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 120,
+ "expYield": 136,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Fairy",
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,52 @@
+{
+ "id": 25,
+ "name": "Pikachu",
+ "category": "Mouse",
+ "types": [
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "It has small electric sacs on both its cheeks. If threatened, it looses electric charges from the sacs.",
+  "leafgreen": "When several of these Pokémon gather, their electricity can build and cause lightning storms."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 6.0,
+  "imperial": "13.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Static",
+   "description": "Paralyzes on contact."
+  }
+ ],
+ "stats": {
+  "HP": 35,
+  "Attack": 55,
+  "Defense": 30,
+  "Sp. Atk": 50,
+  "Sp. Def": 40,
+  "Speed": 90
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 190,
+ "expYield": 82,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field",
+  "Fairy"
+ ],
+ "eggCycles": 10,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

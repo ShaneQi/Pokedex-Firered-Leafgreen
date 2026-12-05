@@ -1,0 +1,61 @@
+{
+ "id": 85,
+ "name": "Dodrio",
+ "category": "Triple Bird",
+ "types": [
+  "Normal",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "An odd species that is rarely found. The three heads respectively represent joy, sadness, and anger.",
+  "leafgreen": "Uses its three brains to execute complex plans. While two heads sleep, one head is said to stay awake."
+ },
+ "height": {
+  "m": 1.8,
+  "imperial": "5′11″"
+ },
+ "weight": {
+  "kg": 85.2,
+  "imperial": "187.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Run Away",
+   "description": "Makes escaping easier."
+  },
+  {
+   "name": "Early Bird",
+   "description": "Awakens quickly from sleep."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 110,
+  "Defense": 70,
+  "Sp. Atk": 60,
+  "Sp. Def": 60,
+  "Speed": 100
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 45,
+ "expYield": 158,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Sharp Beak",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

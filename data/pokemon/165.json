@@ -1,0 +1,56 @@
+{
+ "id": 165,
+ "name": "Ledyba",
+ "category": "Five Star",
+ "types": [
+  "Bug",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "When the weather turns cold, numerous Ledyba gather from everywhere to cluster and keep each other warm.",
+  "leafgreen": "It is very timid. It will be afraid to move if it is alone. But it will be active if it is in a group."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 10.8,
+  "imperial": "23.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swarm",
+   "description": "Ups Bug moves in a pinch."
+  },
+  {
+   "name": "Early Bird",
+   "description": "Awakens quickly from sleep."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 20,
+  "Defense": 30,
+  "Sp. Atk": 40,
+  "Sp. Def": 80,
+  "Speed": 55
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 255,
+ "expYield": 54,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

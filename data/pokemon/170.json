@@ -1,0 +1,61 @@
+{
+ "id": 170,
+ "name": "Chinchou",
+ "category": "Angler",
+ "types": [
+  "Water",
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "On the dark ocean floor, its only means of communication is its constantly flashing lights.",
+  "leafgreen": "It shoots positive and negative electricity between the tips of its two antennae and zaps its enemies."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 12.0,
+  "imperial": "26.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Volt Absorb",
+   "description": "Turns electricity into HP."
+  },
+  {
+   "name": "Illuminate",
+   "description": "Encounter rate increases."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 38,
+  "Defense": 38,
+  "Sp. Atk": 56,
+  "Sp. Def": 56,
+  "Speed": 67
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 190,
+ "expYield": 90,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 2"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Yellow Shard",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

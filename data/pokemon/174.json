@@ -1,0 +1,56 @@
+{
+ "id": 174,
+ "name": "Igglybuff",
+ "category": "Balloon",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "Its extremely flexible and elastic body makes it bounce continuously--anytime, anywhere.",
+  "leafgreen": "It has a very soft body. If it starts to roll, it will bounce all over and be impossible to stop."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 1.0,
+  "imperial": "2.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Cute Charm",
+   "description": "Infatuates on contact."
+  }
+ ],
+ "stats": {
+  "HP": 90,
+  "Attack": 30,
+  "Defense": 15,
+  "Sp. Atk": 40,
+  "Sp. Def": 20,
+  "Speed": 15
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 170,
+ "expYield": 39,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 10,
+ "heldItems": [
+  {
+   "item": "Oran Berry",
+   "chance": 50
+  }
+ ],
+ "safariFleeRate": 0
+}

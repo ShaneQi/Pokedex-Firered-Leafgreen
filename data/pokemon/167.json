@@ -1,0 +1,56 @@
+{
+ "id": 167,
+ "name": "Spinarak",
+ "category": "String Spit",
+ "types": [
+  "Bug",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "It spins a web using fine--but durable--thread. It then waits patiently for prey to be trapped.",
+  "leafgreen": "It lies still in the same pose for days in its web, waiting for its unsuspecting prey to wander close."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 8.5,
+  "imperial": "18.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swarm",
+   "description": "Ups Bug moves in a pinch."
+  },
+  {
+   "name": "Insomnia",
+   "description": "Prevents sleep."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 60,
+  "Defense": 40,
+  "Sp. Atk": 40,
+  "Sp. Def": 40,
+  "Speed": 30
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 255,
+ "expYield": 54,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

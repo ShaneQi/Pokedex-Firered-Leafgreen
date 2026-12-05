@@ -1,0 +1,60 @@
+{
+ "id": 230,
+ "name": "Kingdra",
+ "category": "Dragon",
+ "types": [
+  "Water",
+  "Dragon"
+ ],
+ "flavor": {
+  "firered": "It sleeps deep on the ocean floor to build its energy. It is said to cause tornadoes as it wakes.",
+  "leafgreen": "It is said that it usually hides in underwater caves. It can create whirlpools by yawning."
+ },
+ "height": {
+  "m": 1.8,
+  "imperial": "5′11″"
+ },
+ "weight": {
+  "kg": 152.0,
+  "imperial": "335.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 95,
+  "Defense": 95,
+  "Sp. Atk": 95,
+  "Sp. Def": 95,
+  "Speed": 85
+ },
+ "evYield": {
+  "Attack": 1,
+  "Sp. Atk": 1,
+  "Sp. Def": 1
+ },
+ "catchRate": 45,
+ "expYield": 207,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Dragon"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Dragon Scale",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

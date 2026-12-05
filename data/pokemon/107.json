@@ -1,0 +1,51 @@
+{
+ "id": 107,
+ "name": "Hitmonchan",
+ "category": "Punching",
+ "types": [
+  "Fighting"
+ ],
+ "flavor": {
+  "firered": "The spirit of a pro boxer has infused this Pokémon. It throws punches that are faster than a bullet train.",
+  "leafgreen": "While apparently doing nothing, it fires punches in lightning-fast volleys that are impossible to see."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 50.2,
+  "imperial": "110.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 105,
+  "Defense": 79,
+  "Sp. Atk": 35,
+  "Sp. Def": 110,
+  "Speed": 76
+ },
+ "evYield": {
+  "Sp. Def": 2
+ },
+ "catchRate": 45,
+ "expYield": 140,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 0.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

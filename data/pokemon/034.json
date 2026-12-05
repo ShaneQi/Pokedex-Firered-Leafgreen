@@ -1,0 +1,53 @@
+{
+ "id": 34,
+ "name": "Nidoking",
+ "category": "Drill",
+ "types": [
+  "Poison",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "It is recognized by its rock-hard hide and its extended horn. Be careful with the horn as it contains venom.",
+  "leafgreen": "It uses its powerful tail in battle to smash, constrict, then break the prey's bones."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 62.0,
+  "imperial": "136.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Poison Point",
+   "description": "Poisons foe on contact."
+  }
+ ],
+ "stats": {
+  "HP": 81,
+  "Attack": 92,
+  "Defense": 77,
+  "Sp. Atk": 85,
+  "Sp. Def": 75,
+  "Speed": 85
+ },
+ "evYield": {
+  "Attack": 3
+ },
+ "catchRate": 45,
+ "expYield": 195,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 0.0,
+ "eggGroups": [
+  "Monster",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

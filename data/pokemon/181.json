@@ -1,0 +1,52 @@
+{
+ "id": 181,
+ "name": "Ampharos",
+ "category": "Light",
+ "types": [
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "The bright light on its tail can be seen far away. It has been treasured since ancient times as a beacon.",
+  "leafgreen": "The tail's tip shines brightly and can be seen from far away. It acts as a beacon for lost people."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 61.5,
+  "imperial": "135.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Static",
+   "description": "Paralyzes on contact."
+  }
+ ],
+ "stats": {
+  "HP": 90,
+  "Attack": 75,
+  "Defense": 75,
+  "Sp. Atk": 115,
+  "Sp. Def": 90,
+  "Speed": 55
+ },
+ "evYield": {
+  "Sp. Atk": 3
+ },
+ "catchRate": 45,
+ "expYield": 194,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

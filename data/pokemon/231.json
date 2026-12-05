@@ -1,0 +1,51 @@
+{
+ "id": 231,
+ "name": "Phanpy",
+ "category": "Long Nose",
+ "types": [
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "As a sign of affection, it bumps with its snout. However, it is so strong, it may send you flying.",
+  "leafgreen": "It swings its long snout around playfully, but because it is so strong, this can be dangerous."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 33.5,
+  "imperial": "73.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pickup",
+   "description": "May pick up items."
+  }
+ ],
+ "stats": {
+  "HP": 90,
+  "Attack": 60,
+  "Defense": 60,
+  "Sp. Atk": 40,
+  "Sp. Def": 40,
+  "Speed": 40
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 120,
+ "expYield": 124,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,52 @@
+{
+ "id": 252,
+ "name": "Treecko",
+ "category": "Wood Gecko",
+ "types": [
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "It quickly scales even vertical walls. It senses humidity with its tail to predict the next day's weather.",
+  "leafgreen": "It quickly scales even vertical walls. It senses humidity with its tail to predict the next day's weather."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 5.0,
+  "imperial": "11.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Overgrow",
+   "description": "Ups Grass moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 45,
+  "Defense": 35,
+  "Sp. Atk": 65,
+  "Sp. Def": 55,
+  "Speed": 70
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 45,
+ "expYield": 65,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Dragon"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,57 @@
+{
+ "id": 267,
+ "name": "Beautifly",
+ "category": "Butterfly",
+ "types": [
+  "Bug",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "Despite its appearance, it has an aggressive nature. It attacks by jabbing with its long, thin mouth.",
+  "leafgreen": "Despite its appearance, it has an aggressive nature. It attacks by jabbing with its long, thin mouth."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 28.4,
+  "imperial": "62.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swarm",
+   "description": "Ups Bug moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 70,
+  "Defense": 50,
+  "Sp. Atk": 90,
+  "Sp. Def": 50,
+  "Speed": 65
+ },
+ "evYield": {
+  "Sp. Atk": 3
+ },
+ "catchRate": 45,
+ "expYield": 161,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "SilverPowder",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

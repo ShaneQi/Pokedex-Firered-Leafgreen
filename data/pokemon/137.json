@@ -1,0 +1,51 @@
+{
+ "id": 137,
+ "name": "Porygon",
+ "category": "Virtual",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "Using the most advanced technologies, scientists finally succeeded in making the first artificial Pokémon.",
+  "leafgreen": "A Pokémon that consists entirely of programming code. It is capable of moving freely in cyberspace."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 36.5,
+  "imperial": "80.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Trace",
+   "description": "Copies special ability."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 60,
+  "Defense": 70,
+  "Sp. Atk": 85,
+  "Sp. Def": 75,
+  "Speed": 40
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 45,
+ "expYield": 130,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

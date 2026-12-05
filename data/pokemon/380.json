@@ -1,0 +1,52 @@
+{
+ "id": 380,
+ "name": "Latias",
+ "category": "Eon",
+ "types": [
+  "Dragon",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It can telepathically communicate with people. It changes its appearance using its down that refracts light.",
+  "leafgreen": "It can telepathically communicate with people. It changes its appearance using its down that refracts light."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 40.0,
+  "imperial": "88.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Levitate",
+   "description": "Not hit by Ground attacks."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 80,
+  "Defense": 90,
+  "Sp. Atk": 110,
+  "Sp. Def": 130,
+  "Speed": 110
+ },
+ "evYield": {
+  "Sp. Def": 3
+ },
+ "catchRate": 3,
+ "expYield": 211,
+ "friendship": 90,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 100.0,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 120,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,55 @@
+{
+ "id": 101,
+ "name": "Electrode",
+ "category": "Ball",
+ "types": [
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "It explodes in response to even minor stimuli. It is feared, with the nickname of “The Bomb Ball.”",
+  "leafgreen": "It stores electric energy under very high pressure. It often explodes with little or no provocation."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 66.6,
+  "imperial": "146.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Soundproof",
+   "description": "Avoids sound-based moves."
+  },
+  {
+   "name": "Static",
+   "description": "Paralyzes on contact."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 50,
+  "Defense": 70,
+  "Sp. Atk": 80,
+  "Sp. Def": 80,
+  "Speed": 140
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 60,
+ "expYield": 150,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

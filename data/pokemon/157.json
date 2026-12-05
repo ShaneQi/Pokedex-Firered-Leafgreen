@@ -1,0 +1,51 @@
+{
+ "id": 157,
+ "name": "Typhlosion",
+ "category": "Volcano",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "It has a secret, devastating move. It rubs its blazing fur together to cause huge explosions.",
+  "leafgreen": "If its rage peaks, it becomes so hot that anything that touches it will instantly go up in flames."
+ },
+ "height": {
+  "m": 1.7,
+  "imperial": "5′07″"
+ },
+ "weight": {
+  "kg": 79.5,
+  "imperial": "175.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Blaze",
+   "description": "Ups Fire moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 78,
+  "Attack": 84,
+  "Defense": 78,
+  "Sp. Atk": 109,
+  "Sp. Def": 85,
+  "Speed": 100
+ },
+ "evYield": {
+  "Sp. Atk": 3
+ },
+ "catchRate": 45,
+ "expYield": 209,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

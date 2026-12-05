@@ -1,0 +1,52 @@
+{
+ "id": 347,
+ "name": "Anorith",
+ "category": "Old Shrimp",
+ "types": [
+  "Rock",
+  "Bug"
+ ],
+ "flavor": {
+  "firered": "It is a kind of Pokémon progenitor. It uses its extending claws to catch prey hiding among rocks on the seafloor.",
+  "leafgreen": "It is a kind of Pokémon progenitor. It uses its extending claws to catch prey hiding among rocks on the seafloor."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 12.5,
+  "imperial": "27.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Battle Armor",
+   "description": "Blocks critical hits."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 95,
+  "Defense": 50,
+  "Sp. Atk": 40,
+  "Sp. Def": 50,
+  "Speed": 75
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 45,
+ "expYield": 119,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Water 3"
+ ],
+ "eggCycles": 30,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

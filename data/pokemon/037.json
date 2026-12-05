@@ -1,0 +1,56 @@
+{
+ "id": 37,
+ "name": "Vulpix",
+ "category": "Fox",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "While young, it has six gorgeous tails. When it grows, several new tails are sprouted.",
+  "leafgreen": "When it is born, it has just one snow-white tail. The tail splits from its tip as it grows older."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 9.9,
+  "imperial": "21.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Flash Fire",
+   "description": "Powers up if hit by fire."
+  }
+ ],
+ "stats": {
+  "HP": 38,
+  "Attack": 41,
+  "Defense": 40,
+  "Sp. Atk": 50,
+  "Sp. Def": 65,
+  "Speed": 65
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 190,
+ "expYield": 63,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Rawst Berry",
+   "chance": 50
+  }
+ ],
+ "safariFleeRate": 0
+}

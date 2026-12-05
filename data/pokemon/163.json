@@ -1,0 +1,56 @@
+{
+ "id": 163,
+ "name": "Hoothoot",
+ "category": "Owl",
+ "types": [
+  "Normal",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It has a perfect sense of time. Whatever happens, it keeps rhythm by precisely tilting its head in time.",
+  "leafgreen": "It always stands on one foot. It changes feet so fast, the movement can rarely be seen."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 21.2,
+  "imperial": "46.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Insomnia",
+   "description": "Prevents sleep."
+  },
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 30,
+  "Defense": 30,
+  "Sp. Atk": 36,
+  "Sp. Def": 56,
+  "Speed": 50
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 255,
+ "expYield": 58,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,53 @@
+{
+ "id": 386,
+ "name": "Deoxys",
+ "category": "DNA",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "This Deoxys has transformed into its aggressive guise. It can fool enemies by altering its appearance.",
+  "leafgreen": "When it changes form, an aurora appears. It absorbs attacks by altering its cellular structure."
+ },
+ "height": {
+  "m": 1.7,
+  "imperial": "5′07″"
+ },
+ "weight": {
+  "kg": 60.8,
+  "imperial": "134.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pressure",
+   "description": "Raises foe's PP usage."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 150,
+  "Defense": 50,
+  "Sp. Atk": 150,
+  "Sp. Def": 50,
+  "Speed": 150
+ },
+ "evYield": {
+  "Attack": 1,
+  "Sp. Atk": 1,
+  "Speed": 1
+ },
+ "catchRate": 3,
+ "expYield": 215,
+ "friendship": 0,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 120,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

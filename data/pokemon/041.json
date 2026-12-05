@@ -1,0 +1,52 @@
+{
+ "id": 41,
+ "name": "Zubat",
+ "category": "Bat",
+ "types": [
+  "Poison",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It has no eyes. Instead, it relies on its ultrasonic cries for echo location to flit about in darkness.",
+  "leafgreen": "It forms colonies in perpetually dark places and uses ultrasonic waves to identify and approach targets."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 7.5,
+  "imperial": "16.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Inner Focus",
+   "description": "Prevents flinching."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 45,
+  "Defense": 35,
+  "Sp. Atk": 30,
+  "Sp. Def": 40,
+  "Speed": 55
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 255,
+ "expYield": 54,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

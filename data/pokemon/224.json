@@ -1,0 +1,53 @@
+{
+ "id": 224,
+ "name": "Octillery",
+ "category": "Jet",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It instinctively sneaks into rocky holes. If it gets sleepy, it steals the nest of a fellow Octillery.",
+  "leafgreen": "It traps enemies with its suction-cupped tentacles, then smashes them with its rock-hard head."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 28.5,
+  "imperial": "62.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Suction Cups",
+   "description": "Firmly anchors the body."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 105,
+  "Defense": 75,
+  "Sp. Atk": 105,
+  "Sp. Def": 75,
+  "Speed": 45
+ },
+ "evYield": {
+  "Attack": 1,
+  "Sp. Atk": 1
+ },
+ "catchRate": 75,
+ "expYield": 164,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Water 2"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,61 @@
+{
+ "id": 304,
+ "name": "Aron",
+ "category": "Iron Armor",
+ "types": [
+  "Steel",
+  "Rock"
+ ],
+ "flavor": {
+  "firered": "It eats iron to build its steel body. It is a pest that descends from mountains to eat bridges and train tracks.",
+  "leafgreen": "It eats iron to build its steel body. It is a pest that descends from mountains to eat bridges and train tracks."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 60.0,
+  "imperial": "132.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  },
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 70,
+  "Defense": 100,
+  "Sp. Atk": 40,
+  "Sp. Def": 40,
+  "Speed": 30
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 180,
+ "expYield": 96,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster"
+ ],
+ "eggCycles": 35,
+ "heldItems": [
+  {
+   "item": "Hard Stone",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

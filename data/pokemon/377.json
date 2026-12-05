@@ -1,0 +1,51 @@
+{
+ "id": 377,
+ "name": "Regirock",
+ "category": "Rock Peak",
+ "types": [
+  "Rock"
+ ],
+ "flavor": {
+  "firered": "It is entirely composed of rocks with no sign of a brain or heart. It is a mystery even to modern scientists.",
+  "leafgreen": "It is entirely composed of rocks with no sign of a brain or heart. It is a mystery even to modern scientists."
+ },
+ "height": {
+  "m": 1.7,
+  "imperial": "5′07″"
+ },
+ "weight": {
+  "kg": 230.0,
+  "imperial": "507.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Clear Body",
+   "description": "Prevents ability reduction."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 100,
+  "Defense": 200,
+  "Sp. Atk": 50,
+  "Sp. Def": 100,
+  "Speed": 50
+ },
+ "evYield": {
+  "Defense": 3
+ },
+ "catchRate": 3,
+ "expYield": 217,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 80,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

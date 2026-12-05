@@ -1,0 +1,54 @@
+{
+ "id": 3,
+ "name": "Venusaur",
+ "category": "Seed",
+ "types": [
+  "Grass",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "A bewitching aroma wafts from its flower. The fragrance becalms those engaged in a battle.",
+  "leafgreen": "Its plant blooms when it is absorbing solar energy. It stays on the move to seek sunlight."
+ },
+ "height": {
+  "m": 2.0,
+  "imperial": "6′07″"
+ },
+ "weight": {
+  "kg": 100.0,
+  "imperial": "220.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Overgrow",
+   "description": "Ups Grass moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 82,
+  "Defense": 83,
+  "Sp. Atk": 100,
+  "Sp. Def": 100,
+  "Speed": 80
+ },
+ "evYield": {
+  "Sp. Atk": 2,
+  "Sp. Def": 1
+ },
+ "catchRate": 45,
+ "expYield": 208,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

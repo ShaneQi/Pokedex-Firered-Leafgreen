@@ -1,0 +1,52 @@
+{
+ "id": 16,
+ "name": "Pidgey",
+ "category": "Tiny Bird",
+ "types": [
+  "Normal",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "Does not like to fight. It hides in tall grass and so on, foraging for food such as small bugs.",
+  "leafgreen": "A common sight in forests and woods. It flaps its wings at ground level to kick up blinding sand."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 1.8,
+  "imperial": "4.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 45,
+  "Defense": 40,
+  "Sp. Atk": 35,
+  "Sp. Def": 35,
+  "Speed": 56
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 255,
+ "expYield": 55,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

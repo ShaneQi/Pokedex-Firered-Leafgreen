@@ -1,0 +1,56 @@
+{
+ "id": 36,
+ "name": "Clefable",
+ "category": "Fairy",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It has an acute sense of hearing. It can easily hear a pin being dropped nearly 1,100 yards away.",
+  "leafgreen": "A timid fairy Pokémon that is rarely seen, it will run and hide the moment it senses people."
+ },
+ "height": {
+  "m": 1.3,
+  "imperial": "4′03″"
+ },
+ "weight": {
+  "kg": 40.0,
+  "imperial": "88.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Cute Charm",
+   "description": "Infatuates on contact."
+  }
+ ],
+ "stats": {
+  "HP": 95,
+  "Attack": 70,
+  "Defense": 73,
+  "Sp. Atk": 85,
+  "Sp. Def": 90,
+  "Speed": 60
+ },
+ "evYield": {
+  "HP": 3
+ },
+ "catchRate": 25,
+ "expYield": 129,
+ "friendship": 140,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Fairy"
+ ],
+ "eggCycles": 10,
+ "heldItems": [
+  {
+   "item": "Moon Stone",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

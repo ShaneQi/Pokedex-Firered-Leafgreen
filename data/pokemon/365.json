@@ -1,0 +1,53 @@
+{
+ "id": 365,
+ "name": "Walrein",
+ "category": "Ice Break",
+ "types": [
+  "Ice",
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It swims through icy seas while shattering ice floes with its large tusks. It is protected by its thick blubber.",
+  "leafgreen": "It swims through icy seas while shattering ice floes with its large tusks. It is protected by its thick blubber."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 150.6,
+  "imperial": "332.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Thick Fat",
+   "description": "Heat-and-cold protection."
+  }
+ ],
+ "stats": {
+  "HP": 110,
+  "Attack": 80,
+  "Defense": 90,
+  "Sp. Atk": 95,
+  "Sp. Def": 90,
+  "Speed": 65
+ },
+ "evYield": {
+  "HP": 3
+ },
+ "catchRate": 45,
+ "expYield": 192,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

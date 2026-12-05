@@ -1,0 +1,53 @@
+{
+ "id": 330,
+ "name": "Flygon",
+ "category": "Mystic",
+ "types": [
+  "Ground",
+  "Dragon"
+ ],
+ "flavor": {
+  "firered": "It hides itself by kicking up desert sand with its wings. Red covers shield its eyes from sand.",
+  "leafgreen": "It hides itself by kicking up desert sand with its wings. Red covers shield its eyes from sand."
+ },
+ "height": {
+  "m": 2.0,
+  "imperial": "6′07″"
+ },
+ "weight": {
+  "kg": 82.0,
+  "imperial": "180.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Levitate",
+   "description": "Not hit by Ground attacks."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 100,
+  "Defense": 80,
+  "Sp. Atk": 80,
+  "Sp. Def": 80,
+  "Speed": 100
+ },
+ "evYield": {
+  "Attack": 1,
+  "Speed": 2
+ },
+ "catchRate": 45,
+ "expYield": 197,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

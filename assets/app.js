@@ -4,22 +4,28 @@
   const search = document.getElementById("search");
   const dexButtons = document.querySelectorAll(".dex-toggle button");
 
-  const pokemon = await fetch("data/pokemon.json").then((r) => r.json());
-  let dex = "kanto";
+  // Remember the dex/search choice so returning from a detail page keeps it.
+  const saved = (() => {
+    try { return JSON.parse(sessionStorage.getItem("grid") || "{}"); } catch { return {}; }
+  })();
+  let dex = saved.dex === "national" ? "national" : "kanto";
+  search.value = saved.q || "";
 
+  const pokemon = await fetch("data/pokemon.json").then((r) => r.json());
   const pad = (n) => String(n).padStart(3, "0");
 
   function card(p) {
     const li = document.createElement("li");
     li.className = "card";
-    li.dataset.id = p.id;
     const types = p.types
       .map((t) => `<span class="type-${t.toLowerCase()}">${t}</span>`)
       .join('<span class="sep">·</span>');
     li.innerHTML = `
-      <img src="sprites/front/${pad(p.id)}.png" alt="" width="64" height="64" loading="lazy">
-      <div class="num">#${pad(p.id)}</div>
-      <span class="name">${p.name}</span>
+      <a href="pokemon.html?id=${p.id}">
+        <img src="sprites/front/${pad(p.id)}.png" alt="" width="64" height="64" loading="lazy">
+        <div class="num">#${pad(p.id)}</div>
+        <span class="name">${p.name}</span>
+      </a>
       <div class="types">${types}</div>`;
     return li;
   }
@@ -36,15 +42,21 @@
       if (visible) shown++;
     }
     empty.hidden = shown > 0;
+    dexButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
+    try { sessionStorage.setItem("grid", JSON.stringify({ dex, q: search.value })); } catch {}
   }
 
   dexButtons.forEach((btn) =>
     btn.addEventListener("click", () => {
       dex = btn.dataset.dex;
-      dexButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       render();
     })
   );
   search.addEventListener("input", render);
   render();
+
+  // Content is built after an async fetch, so restore scroll position ourselves.
+  const y = Number(sessionStorage.getItem("gridScroll"));
+  if (y) window.scrollTo(0, y);
+  addEventListener("pagehide", () => sessionStorage.setItem("gridScroll", String(scrollY)));
 })();

@@ -1,0 +1,52 @@
+{
+ "id": 169,
+ "name": "Crobat",
+ "category": "Bat",
+ "types": [
+  "Poison",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "The development of wings on its legs enables it to fly fast but also makes it tough to stop and rest.",
+  "leafgreen": "It flies so silently through the dark on its four wings that it may not be noticed even when nearby."
+ },
+ "height": {
+  "m": 1.8,
+  "imperial": "5′11″"
+ },
+ "weight": {
+  "kg": 75.0,
+  "imperial": "165.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Inner Focus",
+   "description": "Prevents flinching."
+  }
+ ],
+ "stats": {
+  "HP": 85,
+  "Attack": 90,
+  "Defense": 80,
+  "Sp. Atk": 70,
+  "Sp. Def": 80,
+  "Speed": 130
+ },
+ "evYield": {
+  "Speed": 3
+ },
+ "catchRate": 90,
+ "expYield": 204,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,51 @@
+{
+ "id": 312,
+ "name": "Minun",
+ "category": "Cheering",
+ "types": [
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "Its dislike of water makes it take shelter under the eaves of houses in rain. It uses pom-poms made of sparks for cheering.",
+  "leafgreen": "Its dislike of water makes it take shelter under the eaves of houses in rain. It uses pom-poms made of sparks for cheering."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 4.2,
+  "imperial": "9.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Minus",
+   "description": "Powers up with Plus."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 40,
+  "Defense": 50,
+  "Sp. Atk": 75,
+  "Sp. Def": 85,
+  "Speed": 95
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 200,
+ "expYield": 120,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Fairy"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

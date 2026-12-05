@@ -1,0 +1,52 @@
+{
+ "id": 250,
+ "name": "Ho-Oh",
+ "category": "Rainbow",
+ "types": [
+  "Fire",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "A legend says that its body glows in seven colors. A rainbow is said to form behind it when it flies.",
+  "leafgreen": "Legends claim this Pokémon flies the world's skies continuously on its magnificent seven-colored wings."
+ },
+ "height": {
+  "m": 3.8,
+  "imperial": "12′06″"
+ },
+ "weight": {
+  "kg": 199.0,
+  "imperial": "438.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pressure",
+   "description": "Raises foe's PP usage."
+  }
+ ],
+ "stats": {
+  "HP": 106,
+  "Attack": 130,
+  "Defense": 90,
+  "Sp. Atk": 110,
+  "Sp. Def": 154,
+  "Speed": 90
+ },
+ "evYield": {
+  "Sp. Def": 3
+ },
+ "catchRate": 3,
+ "expYield": 220,
+ "friendship": 0,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 120,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

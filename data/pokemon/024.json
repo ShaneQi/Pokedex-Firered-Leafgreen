@@ -1,0 +1,61 @@
+{
+ "id": 24,
+ "name": "Arbok",
+ "category": "Cobra",
+ "types": [
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "The pattern on its belly appears to be a frightening face. Weak foes will flee just at the sight of the pattern.",
+  "leafgreen": "It is rumored that the ferocious warning markings on its belly differ from area to area."
+ },
+ "height": {
+  "m": 3.5,
+  "imperial": "11′06″"
+ },
+ "weight": {
+  "kg": 65.0,
+  "imperial": "143.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Intimidate",
+   "description": "Lowers the foe's Attack."
+  },
+  {
+   "name": "Shed Skin",
+   "description": "Heals the body by shedding."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 85,
+  "Defense": 69,
+  "Sp. Atk": 65,
+  "Sp. Def": 79,
+  "Speed": 80
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 90,
+ "expYield": 147,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field",
+  "Dragon"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Poison Barb",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

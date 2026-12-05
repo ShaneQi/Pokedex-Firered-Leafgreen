@@ -1,0 +1,51 @@
+{
+ "id": 288,
+ "name": "Vigoroth",
+ "category": "Wild Monkey",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It is always hungry because it won't stop rampaging. Even while it is eating, it can't keep still.",
+  "leafgreen": "It is always hungry because it won't stop rampaging. Even while it is eating, it can't keep still."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 46.5,
+  "imperial": "102.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Vital Spirit",
+   "description": "Prevents sleep."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 80,
+  "Defense": 80,
+  "Sp. Atk": 55,
+  "Sp. Def": 55,
+  "Speed": 90
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 120,
+ "expYield": 126,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

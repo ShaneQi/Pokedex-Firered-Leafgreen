@@ -1,0 +1,55 @@
+{
+ "id": 218,
+ "name": "Slugma",
+ "category": "Lava",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "A common sight in volcanic areas, it slowly slithers around in a constant search for warm places.",
+  "leafgreen": "It never sleeps. It has to keep moving because if it stopped, its magma body would cool and harden."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 35.0,
+  "imperial": "77.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Magma Armor",
+   "description": "Prevents freezing."
+  },
+  {
+   "name": "Flame Body",
+   "description": "Burns the foe on contact."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 40,
+  "Defense": 40,
+  "Sp. Atk": 70,
+  "Sp. Def": 40,
+  "Speed": 20
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 190,
+ "expYield": 78,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Amorphous"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

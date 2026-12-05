@@ -1,0 +1,53 @@
+{
+ "id": 302,
+ "name": "Sableye",
+ "category": "Darkness",
+ "types": [
+  "Dark",
+  "Ghost"
+ ],
+ "flavor": {
+  "firered": "It feeds on gemstone crystals. In darkness, its eyes sparkle with the glitter of jewels.",
+  "leafgreen": "It feeds on gemstone crystals. In darkness, its eyes sparkle with the glitter of jewels."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 11.0,
+  "imperial": "24.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 75,
+  "Defense": 75,
+  "Sp. Atk": 65,
+  "Sp. Def": 65,
+  "Speed": 50
+ },
+ "evYield": {
+  "Attack": 1,
+  "Defense": 1
+ },
+ "catchRate": 45,
+ "expYield": 98,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

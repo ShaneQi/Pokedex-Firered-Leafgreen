@@ -1,0 +1,56 @@
+{
+ "id": 52,
+ "name": "Meowth",
+ "category": "Scratch Cat",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "All it does is sleep during the daytime. At night, it patrols its territory with its eyes aglow.",
+  "leafgreen": "Adores round objects. It wanders the streets on a nightly basis to look for dropped loose change."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 4.2,
+  "imperial": "9.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pickup",
+   "description": "May pick up items."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 45,
+  "Defense": 35,
+  "Sp. Atk": 40,
+  "Sp. Def": 40,
+  "Speed": 90
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 255,
+ "expYield": 69,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Nugget",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,52 @@
+{
+ "id": 349,
+ "name": "Feebas",
+ "category": "Fish",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "Ridiculed for its shabby appearance, it is ignored by researchers. It lives in ponds choked with weeds.",
+  "leafgreen": "Ridiculed for its shabby appearance, it is ignored by researchers. It lives in ponds choked with weeds."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 7.4,
+  "imperial": "16.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  }
+ ],
+ "stats": {
+  "HP": 20,
+  "Attack": 15,
+  "Defense": 20,
+  "Sp. Atk": 10,
+  "Sp. Def": 55,
+  "Speed": 80
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 255,
+ "expYield": 61,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Dragon"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

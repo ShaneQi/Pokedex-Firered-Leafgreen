@@ -1,0 +1,55 @@
+{
+ "id": 185,
+ "name": "Sudowoodo",
+ "category": "Imitation",
+ "types": [
+  "Rock"
+ ],
+ "flavor": {
+  "firered": "It disguises itself as a tree to avoid attack. It hates water, so it will disappear if it starts raining.",
+  "leafgreen": "Although it always pretends to be a tree, its composition appears to be closer to a rock than a plant."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 38.0,
+  "imperial": "83.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  },
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 100,
+  "Defense": 115,
+  "Sp. Atk": 30,
+  "Sp. Def": 65,
+  "Speed": 30
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 65,
+ "expYield": 135,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

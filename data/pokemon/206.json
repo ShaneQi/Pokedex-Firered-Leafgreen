@@ -1,0 +1,55 @@
+{
+ "id": 206,
+ "name": "Dunsparce",
+ "category": "Land Snake",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "If spotted, it escapes by burrowing with its tail. It can hover just slightly using its wings.",
+  "leafgreen": "When spotted, this Pokémon escapes backward by furiously boring into the ground with its tail."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 14.0,
+  "imperial": "30.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Serene Grace",
+   "description": "Promotes added effects."
+  },
+  {
+   "name": "Run Away",
+   "description": "Makes escaping easier."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 70,
+  "Defense": 70,
+  "Sp. Atk": 65,
+  "Sp. Def": 65,
+  "Speed": 45
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 190,
+ "expYield": 75,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

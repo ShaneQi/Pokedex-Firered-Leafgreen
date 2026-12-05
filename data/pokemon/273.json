@@ -1,0 +1,56 @@
+{
+ "id": 273,
+ "name": "Seedot",
+ "category": "Acorn",
+ "types": [
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "If it remains still, it becomes impossible to distinguish from real nuts. It delights in surprising foraging Pidgey.",
+  "leafgreen": "If it remains still, it becomes impossible to distinguish from real nuts. It delights in surprising foraging Pidgey."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 4.0,
+  "imperial": "8.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  },
+  {
+   "name": "Early Bird",
+   "description": "Awakens quickly from sleep."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 40,
+  "Defense": 50,
+  "Sp. Atk": 30,
+  "Sp. Def": 30,
+  "Speed": 30
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 255,
+ "expYield": 74,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field",
+  "Grass"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

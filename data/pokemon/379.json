@@ -1,0 +1,52 @@
+{
+ "id": 379,
+ "name": "Registeel",
+ "category": "Iron",
+ "types": [
+  "Steel"
+ ],
+ "flavor": {
+  "firered": "It is sturdier than any kind of metal. It hardened due to pressure underground over tens of thousands of years.",
+  "leafgreen": "It is sturdier than any kind of metal. It hardened due to pressure underground over tens of thousands of years."
+ },
+ "height": {
+  "m": 1.9,
+  "imperial": "6′03″"
+ },
+ "weight": {
+  "kg": 205.0,
+  "imperial": "451.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Clear Body",
+   "description": "Prevents ability reduction."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 75,
+  "Defense": 150,
+  "Sp. Atk": 75,
+  "Sp. Def": 150,
+  "Speed": 50
+ },
+ "evYield": {
+  "Defense": 2,
+  "Sp. Def": 1
+ },
+ "catchRate": 3,
+ "expYield": 215,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 80,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

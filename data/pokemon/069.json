@@ -1,0 +1,52 @@
+{
+ "id": 69,
+ "name": "Bellsprout",
+ "category": "Flower",
+ "types": [
+  "Grass",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "Its bud looks like a human face. Because of the bud, it is rumored to be a type of legendary mandrake plant.",
+  "leafgreen": "A carnivorous Pokémon that traps and eats bugs. It appears to use its root feet to replenish moisture."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 4.0,
+  "imperial": "8.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 75,
+  "Defense": 35,
+  "Sp. Atk": 70,
+  "Sp. Def": 30,
+  "Speed": 40
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 255,
+ "expYield": 84,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

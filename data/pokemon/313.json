@@ -1,0 +1,56 @@
+{
+ "id": 313,
+ "name": "Volbeat",
+ "category": "Firefly",
+ "types": [
+  "Bug"
+ ],
+ "flavor": {
+  "firered": "It lives around clean ponds. At night, its rear lights up. It converses with others by flashing its light.",
+  "leafgreen": "It lives around clean ponds. At night, its rear lights up. It converses with others by flashing its light."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 17.7,
+  "imperial": "39.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Illuminate",
+   "description": "Encounter rate increases."
+  },
+  {
+   "name": "Swarm",
+   "description": "Ups Bug moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 73,
+  "Defense": 55,
+  "Sp. Atk": 47,
+  "Sp. Def": 75,
+  "Speed": 85
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 150,
+ "expYield": 146,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": 0.0,
+ "eggGroups": [
+  "Bug",
+  "Human-Like"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

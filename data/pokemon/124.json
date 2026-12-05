@@ -1,0 +1,52 @@
+{
+ "id": 124,
+ "name": "Jynx",
+ "category": "Human Shape",
+ "types": [
+  "Ice",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It speaks using a language that sounds human. Research is under way to determine what is being said.",
+  "leafgreen": "It seductively wiggles its hips as it walks. It can cause people to dance in unison with it."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 40.6,
+  "imperial": "89.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Oblivious",
+   "description": "Prevents attraction."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 50,
+  "Defense": 35,
+  "Sp. Atk": 115,
+  "Sp. Def": 95,
+  "Speed": 95
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 45,
+ "expYield": 137,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 100.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

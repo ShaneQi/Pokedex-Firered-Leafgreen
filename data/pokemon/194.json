@@ -1,0 +1,57 @@
+{
+ "id": 194,
+ "name": "Wooper",
+ "category": "Water Fish",
+ "types": [
+  "Water",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "When it walks around on the ground, it coats its body with a slimy, poisonous film.",
+  "leafgreen": "This Pokémon lives in cold water. It will leave the water to search for food when it gets cold outside."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 8.5,
+  "imperial": "18.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Damp",
+   "description": "Prevents self-destruction."
+  },
+  {
+   "name": "Water Absorb",
+   "description": "Changes water into HP."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 45,
+  "Defense": 45,
+  "Sp. Atk": 25,
+  "Sp. Def": 25,
+  "Speed": 15
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 255,
+ "expYield": 52,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

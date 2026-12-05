@@ -1,0 +1,56 @@
+{
+ "id": 352,
+ "name": "Kecleon",
+ "category": "Color Swap",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It changes body color to blend in with its surroundings. It also changes color if it is happy or sad.",
+  "leafgreen": "It changes body color to blend in with its surroundings. It also changes color if it is happy or sad."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 22.0,
+  "imperial": "48.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Color Change",
+   "description": "Changes type to foe's move."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 90,
+  "Defense": 70,
+  "Sp. Atk": 60,
+  "Sp. Def": 120,
+  "Speed": 40
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 200,
+ "expYield": 132,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Persim Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

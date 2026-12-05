@@ -7,10 +7,12 @@ no framework. All game data is pre-extracted and committed.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The page |
-| `assets/styles.css`, `assets/app.js` | Styling and grid/search/filter logic |
-| `data/pokemon.json` | Species list in National Dex order (generated) |
-| `sprites/front/NNN.png` | Front sprites by National Dex number (generated) |
+| `index.html`, `assets/app.js` | Grid page: Kanto/National filter, search |
+| `pokemon.html`, `assets/pokemon.js` | Detail page, `pokemon.html?id=N` |
+| `assets/styles.css` | Styles for both pages |
+| `data/pokemon.json` | Grid list in National Dex order (generated) |
+| `data/pokemon/NNN.json` | Per-species details (generated) |
+| `sprites/front/NNN.png`, `sprites/shiny/NNN.png` | Front sprites, normal and shiny palettes (generated) |
 | `scripts/build_data.py` | Extracts `data/` and `sprites/` from pokefirered |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
 
@@ -39,8 +41,23 @@ Sources in pokefirered:
 
 - `include/constants/pokedex.h`: National Dex order (1–386)
 - `src/data/text/species_names.h`: names (converted from in-game ALL CAPS)
-- `src/data/pokemon/species_info.h`: types
-- `graphics/pokemon/*/front.png` + `normal.pal`: front sprites, palette index 0 transparent
+- `src/data/pokemon/species_info.h`: types, base stats, abilities, EV yield, catch rate,
+  exp. yield, friendship, growth rate, gender ratio, egg groups/cycles, wild held items,
+  Safari Zone flee rate
+- `src/data/pokemon/pokedex_entries.h`: category, height, weight
+- `src/data/pokemon/pokedex_text_fr.h`, `pokedex_text_lg.h`: FireRed and LeafGreen entries
+- `src/data/text/abilities.h`: ability names and descriptions
+- `src/data/items.json`: item names
+- `graphics/pokemon/*/front.png` + `normal.pal` / `shiny.pal`: sprites, palette index 0 transparent
+
+Text conventions:
+
+- Game text writes names in caps (`PIDGEY`, `GRASS`); these are converted to title case
+  to match the site, keeping acronyms such as HP, PP and KO.
+- Imperial height/weight use the same rounding as `DexScreen_PrintMonHeight` /
+  `DexScreen_PrintMonWeight` in `src/pokedex_screen.c`.
+- Wild held items: the common slot is 50%, the rare slot 5%; the same item in both
+  slots means it is always held.
 
 Special cases handled by the script:
 

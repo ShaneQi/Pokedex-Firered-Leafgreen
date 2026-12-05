@@ -1,0 +1,56 @@
+{
+ "id": 81,
+ "name": "Magnemite",
+ "category": "Magnet",
+ "types": [
+  "Electric",
+  "Steel"
+ ],
+ "flavor": {
+  "firered": "It moves while constantly hovering. It discharges Thunder Wave and so on from the units at its sides.",
+  "leafgreen": "Uses antigravity to stay suspended. Appears without warning and uses Thunder Wave and similar moves."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 6.0,
+  "imperial": "13.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Magnet Pull",
+   "description": "Traps Steel-type Pokémon."
+  },
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  }
+ ],
+ "stats": {
+  "HP": 25,
+  "Attack": 35,
+  "Defense": 70,
+  "Sp. Atk": 95,
+  "Sp. Def": 55,
+  "Speed": 45
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 190,
+ "expYield": 89,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

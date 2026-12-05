@@ -1,0 +1,56 @@
+{
+ "id": 177,
+ "name": "Natu",
+ "category": "Tiny Bird",
+ "types": [
+  "Psychic",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It usually forages for food on the ground but may, on rare occasions, hop onto branches to peck at shoots.",
+  "leafgreen": "Because its wings aren't yet fully grown, it has to hop to get around. It is always staring at something."
+ },
+ "height": {
+  "m": 0.2,
+  "imperial": "0′08″"
+ },
+ "weight": {
+  "kg": 2.0,
+  "imperial": "4.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Synchronize",
+   "description": "Passes on status problems."
+  },
+  {
+   "name": "Early Bird",
+   "description": "Awakens quickly from sleep."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 50,
+  "Defense": 45,
+  "Sp. Atk": 70,
+  "Sp. Def": 45,
+  "Speed": 70
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 190,
+ "expYield": 73,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

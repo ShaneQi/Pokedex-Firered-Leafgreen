@@ -1,0 +1,52 @@
+{
+ "id": 44,
+ "name": "Gloom",
+ "category": "Weed",
+ "types": [
+  "Grass",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "Its pistils exude an incredibly foul odor. The horrid stench can cause fainting at a distance of 1.25 miles.",
+  "leafgreen": "The fluid that oozes from its mouth isn't drool. It is a nectar that is used to attract prey."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 8.6,
+  "imperial": "19.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 65,
+  "Defense": 70,
+  "Sp. Atk": 85,
+  "Sp. Def": 75,
+  "Speed": 40
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 120,
+ "expYield": 132,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

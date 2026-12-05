@@ -1,0 +1,51 @@
+{
+ "id": 126,
+ "name": "Magmar",
+ "category": "Spitfire",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "Found near the mouth of a volcano. This fire-breather's body temperature is nearly 2,200 degrees Fahrenheit.",
+  "leafgreen": "Its body always burns with an orange glow that enables it to hide perfectly amidst flames."
+ },
+ "height": {
+  "m": 1.3,
+  "imperial": "4′03″"
+ },
+ "weight": {
+  "kg": 44.5,
+  "imperial": "98.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Flame Body",
+   "description": "Burns the foe on contact."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 95,
+  "Defense": 57,
+  "Sp. Atk": 100,
+  "Sp. Def": 85,
+  "Speed": 93
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 45,
+ "expYield": 167,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 25.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

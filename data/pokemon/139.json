@@ -1,0 +1,57 @@
+{
+ "id": 139,
+ "name": "Omastar",
+ "category": "Spiral",
+ "types": [
+  "Rock",
+  "Water"
+ ],
+ "flavor": {
+  "firered": "Its tentacles are highly developed as if they are hands and feet. As soon as it ensnares prey, it bites.",
+  "leafgreen": "Despite having strong fangs and tentacles, it went extinct when its heavy shell made it unable to catch prey."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 35.0,
+  "imperial": "77.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  },
+  {
+   "name": "Shell Armor",
+   "description": "Blocks critical hits."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 60,
+  "Defense": 125,
+  "Sp. Atk": 115,
+  "Sp. Def": 70,
+  "Speed": 55
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 45,
+ "expYield": 199,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Water 1",
+  "Water 3"
+ ],
+ "eggCycles": 30,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

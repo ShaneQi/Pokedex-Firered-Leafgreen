@@ -1,0 +1,57 @@
+{
+ "id": 86,
+ "name": "Seel",
+ "category": "Sea Lion",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "Covered with light blue fur, its hide is thick and tough. It is active in bitter cold of minus 40 degrees Fahrenheit.",
+  "leafgreen": "The protruding horn on its head is very hard. It is used for bashing through thick icebergs."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 90.0,
+  "imperial": "198.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Thick Fat",
+   "description": "Heat-and-cold protection."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 45,
+  "Defense": 55,
+  "Sp. Atk": 45,
+  "Sp. Def": 70,
+  "Speed": 45
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 190,
+ "expYield": 100,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Aspear Berry",
+   "chance": 50
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,53 @@
+{
+ "id": 334,
+ "name": "Altaria",
+ "category": "Humming",
+ "types": [
+  "Dragon",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "If you hear a beautiful melody trilling deep among mountains far from people, it is Altaria's humming.",
+  "leafgreen": "If you hear a beautiful melody trilling deep among mountains far from people, it is Altaria's humming."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 20.6,
+  "imperial": "45.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Natural Cure",
+   "description": "Heals upon switching out."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 70,
+  "Defense": 90,
+  "Sp. Atk": 70,
+  "Sp. Def": 105,
+  "Speed": 80
+ },
+ "evYield": {
+  "Sp. Def": 2
+ },
+ "catchRate": 45,
+ "expYield": 188,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying",
+  "Dragon"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

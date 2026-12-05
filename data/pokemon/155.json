@@ -1,0 +1,51 @@
+{
+ "id": 155,
+ "name": "Cyndaquil",
+ "category": "Fire Mouse",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "It usually stays hunched over. If it is angry or surprised, it shoots flames out of its back.",
+  "leafgreen": "It is timid and always curls itself up in a ball. If attacked, it flares up its back for protection."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 7.9,
+  "imperial": "17.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Blaze",
+   "description": "Ups Fire moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 39,
+  "Attack": 52,
+  "Defense": 43,
+  "Sp. Atk": 60,
+  "Sp. Def": 50,
+  "Speed": 65
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 45,
+ "expYield": 65,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

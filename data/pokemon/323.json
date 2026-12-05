@@ -1,0 +1,58 @@
+{
+ "id": 323,
+ "name": "Camerupt",
+ "category": "Eruption",
+ "types": [
+  "Fire",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "If angered, the humps on its back erupt in a shower of molten lava. It lives in the craters of volcanoes.",
+  "leafgreen": "If angered, the humps on its back erupt in a shower of molten lava. It lives in the craters of volcanoes."
+ },
+ "height": {
+  "m": 1.9,
+  "imperial": "6′03″"
+ },
+ "weight": {
+  "kg": 220.0,
+  "imperial": "485.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Magma Armor",
+   "description": "Prevents freezing."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 100,
+  "Defense": 70,
+  "Sp. Atk": 105,
+  "Sp. Def": 75,
+  "Speed": 40
+ },
+ "evYield": {
+  "Attack": 1,
+  "Sp. Atk": 1
+ },
+ "catchRate": 150,
+ "expYield": 175,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Rawst Berry",
+   "chance": 100
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,55 @@
+{
+ "id": 50,
+ "name": "Diglett",
+ "category": "Mole",
+ "types": [
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "It burrows through the ground at a shallow depth. It leaves raised earth in its wake, making it easy to spot.",
+  "leafgreen": "Lives about one yard underground where it feeds on plant roots. It sometimes appears aboveground."
+ },
+ "height": {
+  "m": 0.2,
+  "imperial": "0′08″"
+ },
+ "weight": {
+  "kg": 0.8,
+  "imperial": "1.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Sand Veil",
+   "description": "Ups evasion in a sandstorm."
+  },
+  {
+   "name": "Arena Trap",
+   "description": "Prevents fleeing."
+  }
+ ],
+ "stats": {
+  "HP": 10,
+  "Attack": 55,
+  "Defense": 25,
+  "Sp. Atk": 35,
+  "Sp. Def": 45,
+  "Speed": 95
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 255,
+ "expYield": 81,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

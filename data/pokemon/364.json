@@ -1,0 +1,53 @@
+{
+ "id": 364,
+ "name": "Sealeo",
+ "category": "Ball Roll",
+ "types": [
+  "Ice",
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It touches new things with its nose to test for smell and feel. It plays by spinning Spheal on its nose.",
+  "leafgreen": "It touches new things with its nose to test for smell and feel. It plays by spinning Spheal on its nose."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 87.6,
+  "imperial": "193.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Thick Fat",
+   "description": "Heat-and-cold protection."
+  }
+ ],
+ "stats": {
+  "HP": 90,
+  "Attack": 60,
+  "Defense": 70,
+  "Sp. Atk": 75,
+  "Sp. Def": 70,
+  "Speed": 45
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 120,
+ "expYield": 128,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

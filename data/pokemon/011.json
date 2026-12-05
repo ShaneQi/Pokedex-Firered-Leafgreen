@@ -1,0 +1,51 @@
+{
+ "id": 11,
+ "name": "Metapod",
+ "category": "Cocoon",
+ "types": [
+  "Bug"
+ ],
+ "flavor": {
+  "firered": "Even though it is encased in a sturdy shell, the body inside is tender. It can't withstand a harsh attack.",
+  "leafgreen": "This Pokémon is vulnerable to attack while its shell is soft, exposing its weak and tender body."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 9.9,
+  "imperial": "21.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Shed Skin",
+   "description": "Heals the body by shedding."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 20,
+  "Defense": 55,
+  "Sp. Atk": 25,
+  "Sp. Def": 25,
+  "Speed": 30
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 120,
+ "expYield": 72,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

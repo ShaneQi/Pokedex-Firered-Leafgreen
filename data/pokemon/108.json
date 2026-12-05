@@ -1,0 +1,55 @@
+{
+ "id": 108,
+ "name": "Lickitung",
+ "category": "Licking",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "Its tongue is twice the length of its body. It can be moved like an arm for grabbing food and attacking.",
+  "leafgreen": "Its tongue can be extended like a chameleon's. It leaves a tingling sensation when it licks enemies."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 65.5,
+  "imperial": "144.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Own Tempo",
+   "description": "Prevents confusion."
+  },
+  {
+   "name": "Oblivious",
+   "description": "Prevents attraction."
+  }
+ ],
+ "stats": {
+  "HP": 90,
+  "Attack": 55,
+  "Defense": 75,
+  "Sp. Atk": 60,
+  "Sp. Def": 75,
+  "Speed": 30
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 45,
+ "expYield": 127,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

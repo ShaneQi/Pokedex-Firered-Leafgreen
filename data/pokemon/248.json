@@ -1,0 +1,52 @@
+{
+ "id": 248,
+ "name": "Tyranitar",
+ "category": "Armor",
+ "types": [
+  "Rock",
+  "Dark"
+ ],
+ "flavor": {
+  "firered": "Its body can't be harmed by any sort of attack, so it is very eager to make challenges against enemies.It has an impudent nature. Having great strength, it can even change surrounding landforms.",
+  "leafgreen": "Its body can't be harmed by any sort of attack, so it is very eager to make challenges against enemies."
+ },
+ "height": {
+  "m": 2.0,
+  "imperial": "6′07″"
+ },
+ "weight": {
+  "kg": 202.0,
+  "imperial": "445.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Sand Stream",
+   "description": "Summons a sandstorm."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 134,
+  "Defense": 110,
+  "Sp. Atk": 95,
+  "Sp. Def": 100,
+  "Speed": 61
+ },
+ "evYield": {
+  "Attack": 3
+ },
+ "catchRate": 45,
+ "expYield": 218,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster"
+ ],
+ "eggCycles": 40,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

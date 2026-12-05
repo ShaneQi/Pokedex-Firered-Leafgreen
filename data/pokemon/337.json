@@ -1,0 +1,57 @@
+{
+ "id": 337,
+ "name": "Lunatone",
+ "category": "Meteorite",
+ "types": [
+  "Rock",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "Its health ebbs and flows with the lunar cycle. It brims with power when exposed to the light of the full moon.",
+  "leafgreen": "Its health ebbs and flows with the lunar cycle. It brims with power when exposed to the light of the full moon."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 168.0,
+  "imperial": "370.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Levitate",
+   "description": "Not hit by Ground attacks."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 55,
+  "Defense": 65,
+  "Sp. Atk": 95,
+  "Sp. Def": 85,
+  "Speed": 70
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 45,
+ "expYield": 150,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 25,
+ "heldItems": [
+  {
+   "item": "Moon Stone",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

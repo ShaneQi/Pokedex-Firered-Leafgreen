@@ -1,0 +1,53 @@
+{
+ "id": 160,
+ "name": "Feraligatr",
+ "category": "Big Jaw",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It is hard for it to support its own weight out of water, so it gets down on all fours. But it moves fast.",
+  "leafgreen": "When it bites with its massive and powerful jaws, it shakes its head and savagely tears up its victim."
+ },
+ "height": {
+  "m": 2.3,
+  "imperial": "7′07″"
+ },
+ "weight": {
+  "kg": 88.8,
+  "imperial": "195.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Torrent",
+   "description": "Ups Water moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 85,
+  "Attack": 105,
+  "Defense": 100,
+  "Sp. Atk": 79,
+  "Sp. Def": 83,
+  "Speed": 78
+ },
+ "evYield": {
+  "Attack": 2,
+  "Defense": 1
+ },
+ "catchRate": 45,
+ "expYield": 210,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

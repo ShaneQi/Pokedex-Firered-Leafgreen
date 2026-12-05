@@ -1,0 +1,59 @@
+{
+ "id": 332,
+ "name": "Cacturne",
+ "category": "Scarecrow",
+ "types": [
+  "Grass",
+  "Dark"
+ ],
+ "flavor": {
+  "firered": "It lives in deserts. It becomes active at night when it hunts for prey exhausted from the desert's heat.",
+  "leafgreen": "It lives in deserts. It becomes active at night when it hunts for prey exhausted from the desert's heat."
+ },
+ "height": {
+  "m": 1.3,
+  "imperial": "4′03″"
+ },
+ "weight": {
+  "kg": 77.4,
+  "imperial": "170.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Sand Veil",
+   "description": "Ups evasion in a sandstorm."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 115,
+  "Defense": 60,
+  "Sp. Atk": 115,
+  "Sp. Def": 60,
+  "Speed": 55
+ },
+ "evYield": {
+  "Attack": 1,
+  "Sp. Atk": 1
+ },
+ "catchRate": 60,
+ "expYield": 177,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Grass",
+  "Human-Like"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Poison Barb",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

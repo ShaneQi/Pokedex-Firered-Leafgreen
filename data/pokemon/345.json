@@ -1,0 +1,52 @@
+{
+ "id": 345,
+ "name": "Lileep",
+ "category": "Sea Lily",
+ "types": [
+  "Rock",
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "It became extinct roughly 100 million years ago. It was regenerated from a fossil using advanced techniques.",
+  "leafgreen": "It became extinct roughly 100 million years ago. It was regenerated from a fossil using advanced techniques."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 23.8,
+  "imperial": "52.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Suction Cups",
+   "description": "Firmly anchors the body."
+  }
+ ],
+ "stats": {
+  "HP": 66,
+  "Attack": 41,
+  "Defense": 77,
+  "Sp. Atk": 61,
+  "Sp. Def": 87,
+  "Speed": 23
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 45,
+ "expYield": 121,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Water 3"
+ ],
+ "eggCycles": 30,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

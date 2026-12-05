@@ -1,0 +1,60 @@
+{
+ "id": 316,
+ "name": "Gulpin",
+ "category": "Stomach",
+ "types": [
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "There is nothing its stomach can't digest. While it is digesting, vile, overpowering gases are expelled.",
+  "leafgreen": "There is nothing its stomach can't digest. While it is digesting, vile, overpowering gases are expelled."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 10.3,
+  "imperial": "22.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Liquid Ooze",
+   "description": "Draining causes injury."
+  },
+  {
+   "name": "Sticky Hold",
+   "description": "Prevents item theft."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 43,
+  "Defense": 53,
+  "Sp. Atk": 43,
+  "Sp. Def": 53,
+  "Speed": 40
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 225,
+ "expYield": 75,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fluctuating",
+  "expAt100": 1640000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Amorphous"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Big Pearl",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,55 @@
+{
+ "id": 296,
+ "name": "Makuhita",
+ "category": "Guts",
+ "types": [
+  "Fighting"
+ ],
+ "flavor": {
+  "firered": "It grows stronger by enduring harsh training. It is a gutsy Pokémon that can withstand any attack.",
+  "leafgreen": "It grows stronger by enduring harsh training. It is a gutsy Pokémon that can withstand any attack."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 86.4,
+  "imperial": "190.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Thick Fat",
+   "description": "Heat-and-cold protection."
+  },
+  {
+   "name": "Guts",
+   "description": "Ups Attack if suffering."
+  }
+ ],
+ "stats": {
+  "HP": 72,
+  "Attack": 60,
+  "Defense": 30,
+  "Sp. Atk": 20,
+  "Sp. Def": 30,
+  "Speed": 25
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 180,
+ "expYield": 87,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fluctuating",
+  "expAt100": 1640000
+ },
+ "femalePercent": 25.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

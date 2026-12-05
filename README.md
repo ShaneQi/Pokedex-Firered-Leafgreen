@@ -10,6 +10,9 @@ you see here is exactly what's in the cartridge.
 - All 386 Pokémon the games know about, with their in-game front sprites
 - Switch between the **Kanto** Pokédex (#001–151) and the **National** Pokédex (#001–386)
 - Search by name or number
+- Tap any Pokémon for its page: FireRed and LeafGreen Pokédex entries, height and
+  weight, abilities, base stats, gender ratio, wild held items, training and breeding
+  info, and a shiny sprite toggle
 
 ## Notes
 

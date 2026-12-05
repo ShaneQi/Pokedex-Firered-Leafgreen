@@ -1,0 +1,52 @@
+{
+ "id": 344,
+ "name": "Claydol",
+ "category": "Clay Doll",
+ "types": [
+  "Ground",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It appears to have been born from clay dolls made by ancient people. It uses telekinesis to float and move.",
+  "leafgreen": "It appears to have been born from clay dolls made by ancient people. It uses telekinesis to float and move."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 108.0,
+  "imperial": "238.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Levitate",
+   "description": "Not hit by Ground attacks."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 70,
+  "Defense": 105,
+  "Sp. Atk": 70,
+  "Sp. Def": 120,
+  "Speed": 75
+ },
+ "evYield": {
+  "Sp. Def": 2
+ },
+ "catchRate": 90,
+ "expYield": 189,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,56 @@
+{
+ "id": 321,
+ "name": "Wailord",
+ "category": "Float Whale",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It is among the largest of all Pokémon. It herds prey in a pack then swallows the massed prey in one gulp.",
+  "leafgreen": "It is among the largest of all Pokémon. It herds prey in a pack then swallows the massed prey in one gulp."
+ },
+ "height": {
+  "m": 14.5,
+  "imperial": "47′07″"
+ },
+ "weight": {
+  "kg": 398.0,
+  "imperial": "877.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Water Veil",
+   "description": "Prevents burns."
+  },
+  {
+   "name": "Oblivious",
+   "description": "Prevents attraction."
+  }
+ ],
+ "stats": {
+  "HP": 170,
+  "Attack": 90,
+  "Defense": 45,
+  "Sp. Atk": 90,
+  "Sp. Def": 45,
+  "Speed": 60
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 60,
+ "expYield": 206,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fluctuating",
+  "expAt100": 1640000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field",
+  "Water 2"
+ ],
+ "eggCycles": 40,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

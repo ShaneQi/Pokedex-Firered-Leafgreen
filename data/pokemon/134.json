@@ -1,0 +1,51 @@
+{
+ "id": 134,
+ "name": "Vaporeon",
+ "category": "Bubble Jet",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "Its body's cellular structure is similar to the molecular composition of water. It can melt invisibly in water.",
+  "leafgreen": "Lives close to water. Its long tail is ridged with a fin which is often mistaken for a mermaid's."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 29.0,
+  "imperial": "63.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Water Absorb",
+   "description": "Changes water into HP."
+  }
+ ],
+ "stats": {
+  "HP": 130,
+  "Attack": 65,
+  "Defense": 60,
+  "Sp. Atk": 110,
+  "Sp. Def": 95,
+  "Speed": 65
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 45,
+ "expYield": 196,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 35,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

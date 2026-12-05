@@ -1,0 +1,51 @@
+{
+ "id": 237,
+ "name": "Hitmontop",
+ "category": "Handstand",
+ "types": [
+  "Fighting"
+ ],
+ "flavor": {
+  "firered": "It launches kicks while spinning. If it spins at high speed, it may bore its way into the ground.",
+  "leafgreen": "If you become enchanted by its smooth, elegant, dance-like kicks, you may get drilled hard."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 48.0,
+  "imperial": "105.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Intimidate",
+   "description": "Lowers the foe's Attack."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 95,
+  "Defense": 95,
+  "Sp. Atk": 35,
+  "Sp. Def": 110,
+  "Speed": 70
+ },
+ "evYield": {
+  "Sp. Def": 2
+ },
+ "catchRate": 45,
+ "expYield": 138,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 0.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

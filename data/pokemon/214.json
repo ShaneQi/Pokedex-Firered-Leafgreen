@@ -1,0 +1,56 @@
+{
+ "id": 214,
+ "name": "Heracross",
+ "category": "Single Horn",
+ "types": [
+  "Bug",
+  "Fighting"
+ ],
+ "flavor": {
+  "firered": "Usually docile, but if disturbed while sipping honey, it chases off the intruder with its horn.",
+  "leafgreen": "This powerful Pokémon thrusts its prized horn under its enemies' bellies, then lifts and throws them."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 54.0,
+  "imperial": "119.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swarm",
+   "description": "Ups Bug moves in a pinch."
+  },
+  {
+   "name": "Guts",
+   "description": "Ups Attack if suffering."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 125,
+  "Defense": 75,
+  "Sp. Atk": 40,
+  "Sp. Def": 95,
+  "Speed": 85
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 45,
+ "expYield": 200,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

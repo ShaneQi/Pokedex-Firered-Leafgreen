@@ -1,0 +1,62 @@
+{
+ "id": 199,
+ "name": "Slowking",
+ "category": "Royal",
+ "types": [
+  "Water",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "When its head was bitten, toxins entered Slowpoke's head and unlocked an extraordinary power.",
+  "leafgreen": "It has incredible intellect and intuition. Whatever the situation, it remains calm and collected."
+ },
+ "height": {
+  "m": 2.0,
+  "imperial": "6′07″"
+ },
+ "weight": {
+  "kg": 79.5,
+  "imperial": "175.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Oblivious",
+   "description": "Prevents attraction."
+  },
+  {
+   "name": "Own Tempo",
+   "description": "Prevents confusion."
+  }
+ ],
+ "stats": {
+  "HP": 95,
+  "Attack": 75,
+  "Defense": 80,
+  "Sp. Atk": 100,
+  "Sp. Def": 110,
+  "Speed": 30
+ },
+ "evYield": {
+  "Sp. Def": 3
+ },
+ "catchRate": 70,
+ "expYield": 164,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster",
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "King's Rock",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

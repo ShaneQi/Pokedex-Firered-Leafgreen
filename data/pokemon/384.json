@@ -1,0 +1,53 @@
+{
+ "id": 384,
+ "name": "Rayquaza",
+ "category": "Sky High",
+ "types": [
+  "Dragon",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It has lived for hundreds of millions of years in the ozone layer. Its flying form looks like a meteor.",
+  "leafgreen": "It has lived for hundreds of millions of years in the ozone layer. Its flying form looks like a meteor."
+ },
+ "height": {
+  "m": 7.0,
+  "imperial": "23′00″"
+ },
+ "weight": {
+  "kg": 206.5,
+  "imperial": "455.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Air Lock",
+   "description": "Negates weather effects."
+  }
+ ],
+ "stats": {
+  "HP": 105,
+  "Attack": 150,
+  "Defense": 90,
+  "Sp. Atk": 150,
+  "Sp. Def": 90,
+  "Speed": 95
+ },
+ "evYield": {
+  "Attack": 2,
+  "Sp. Atk": 1
+ },
+ "catchRate": 3,
+ "expYield": 220,
+ "friendship": 0,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 120,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

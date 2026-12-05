@@ -1,0 +1,55 @@
+{
+ "id": 310,
+ "name": "Manectric",
+ "category": "Discharge",
+ "types": [
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "It rarely appears before people. It is said to nest where lightning has fallen.",
+  "leafgreen": "It rarely appears before people. It is said to nest where lightning has fallen."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 40.2,
+  "imperial": "88.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Static",
+   "description": "Paralyzes on contact."
+  },
+  {
+   "name": "Lightningrod",
+   "description": "Draws electrical moves."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 75,
+  "Defense": 60,
+  "Sp. Atk": 105,
+  "Sp. Def": 60,
+  "Speed": 105
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 45,
+ "expYield": 168,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

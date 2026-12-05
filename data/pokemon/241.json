@@ -1,0 +1,56 @@
+{
+ "id": 241,
+ "name": "Miltank",
+ "category": "Milk Cow",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "If it has just had a baby, the milk it produces contains much more nutrition than usual.",
+  "leafgreen": "Its milk is packed with nutrition, making it the ultimate beverage for the sick or weary."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 75.5,
+  "imperial": "166.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Thick Fat",
+   "description": "Heat-and-cold protection."
+  }
+ ],
+ "stats": {
+  "HP": 95,
+  "Attack": 80,
+  "Defense": 105,
+  "Sp. Atk": 40,
+  "Sp. Def": 70,
+  "Speed": 100
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 45,
+ "expYield": 200,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 100.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Moomoo Milk",
+   "chance": 100
+  }
+ ],
+ "safariFleeRate": 0
+}

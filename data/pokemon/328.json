@@ -1,0 +1,60 @@
+{
+ "id": 328,
+ "name": "Trapinch",
+ "category": "Ant Pit",
+ "types": [
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "It lives in arid deserts. It makes a sloping pit trap in sand where it patiently awaits prey.",
+  "leafgreen": "It lives in arid deserts. It makes a sloping pit trap in sand where it patiently awaits prey."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 15.0,
+  "imperial": "33.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Hyper Cutter",
+   "description": "Prevents Attack reduction."
+  },
+  {
+   "name": "Arena Trap",
+   "description": "Prevents fleeing."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 100,
+  "Defense": 45,
+  "Sp. Atk": 45,
+  "Sp. Def": 45,
+  "Speed": 10
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 255,
+ "expYield": 73,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Soft Sand",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

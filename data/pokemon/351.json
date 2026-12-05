@@ -1,0 +1,57 @@
+{
+ "id": 351,
+ "name": "Castform",
+ "category": "Weather",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It has the ability to change its form into the sun, the rain, or a snow cloud, depending on the weather.",
+  "leafgreen": "It has the ability to change its form into the sun, the rain, or a snow cloud, depending on the weather."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 0.8,
+  "imperial": "1.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Forecast",
+   "description": "Changes with the weather."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 70,
+  "Defense": 70,
+  "Sp. Atk": 70,
+  "Sp. Def": 70,
+  "Speed": 70
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 45,
+ "expYield": 145,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Fairy",
+  "Amorphous"
+ ],
+ "eggCycles": 25,
+ "heldItems": [
+  {
+   "item": "Mystic Water",
+   "chance": 100
+  }
+ ],
+ "safariFleeRate": 0
+}

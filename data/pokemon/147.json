@@ -1,0 +1,52 @@
+{
+ "id": 147,
+ "name": "Dratini",
+ "category": "Dragon",
+ "types": [
+  "Dragon"
+ ],
+ "flavor": {
+  "firered": "Even the young can exceed 6.5 feet in length. It grows larger by repeatedly shedding skin.",
+  "leafgreen": "Long considered a mythical Pokémon until recently, when a small colony was found living underwater."
+ },
+ "height": {
+  "m": 1.8,
+  "imperial": "5′11″"
+ },
+ "weight": {
+  "kg": 3.3,
+  "imperial": "7.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Shed Skin",
+   "description": "Heals the body by shedding."
+  }
+ ],
+ "stats": {
+  "HP": 41,
+  "Attack": 64,
+  "Defense": 45,
+  "Sp. Atk": 50,
+  "Sp. Def": 50,
+  "Speed": 50
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 45,
+ "expYield": 67,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Dragon"
+ ],
+ "eggCycles": 40,
+ "heldItems": [],
+ "safariFleeRate": 100
+}

@@ -1,0 +1,52 @@
+{
+ "id": 42,
+ "name": "Golbat",
+ "category": "Bat",
+ "types": [
+  "Poison",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It clamps down on its prey with needle-sharp fangs and drains over 10 ounces of blood in one gulp.",
+  "leafgreen": "Once it bites, it will not stop draining energy from the victim even if it gets too heavy to fly."
+ },
+ "height": {
+  "m": 1.6,
+  "imperial": "5′03″"
+ },
+ "weight": {
+  "kg": 55.0,
+  "imperial": "121.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Inner Focus",
+   "description": "Prevents flinching."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 80,
+  "Defense": 70,
+  "Sp. Atk": 65,
+  "Sp. Def": 75,
+  "Speed": 90
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 90,
+ "expYield": 171,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

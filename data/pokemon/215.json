@@ -1,0 +1,56 @@
+{
+ "id": 215,
+ "name": "Sneasel",
+ "category": "Sharp Claw",
+ "types": [
+  "Dark",
+  "Ice"
+ ],
+ "flavor": {
+  "firered": "Vicious in nature, it drives Pidgey from their nests and feasts on the eggs that are left behind.",
+  "leafgreen": "Its paws conceal sharp claws. If attacked, it suddenly extends the claws and startles its enemy."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 28.0,
+  "imperial": "61.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Inner Focus",
+   "description": "Prevents flinching."
+  },
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 95,
+  "Defense": 55,
+  "Sp. Atk": 35,
+  "Sp. Def": 75,
+  "Speed": 115
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 60,
+ "expYield": 132,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

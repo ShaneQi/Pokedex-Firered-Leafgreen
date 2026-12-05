@@ -1,0 +1,61 @@
+{
+ "id": 76,
+ "name": "Golem",
+ "category": "Megaton",
+ "types": [
+  "Rock",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "It is enclosed in a hard shell that is as rugged as slabs of rock. It sheds skin once a year to grow larger.",
+  "leafgreen": "Its boulder-like body is extremely hard. It can easily withstand dynamite blasts without taking damage."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 300.0,
+  "imperial": "661.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  },
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 110,
+  "Defense": 130,
+  "Sp. Atk": 55,
+  "Sp. Def": 65,
+  "Speed": 45
+ },
+ "evYield": {
+  "Defense": 3
+ },
+ "catchRate": 45,
+ "expYield": 177,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "Hard Stone",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,64 @@
+{
+ "id": 20,
+ "name": "Raticate",
+ "category": "Mouse",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "Its rear feet have three toes each. They are webbed, enabling it to swim across rivers.",
+  "leafgreen": "It uses its whiskers to maintain its balance. It apparently slows down if they are cut off."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 18.5,
+  "imperial": "40.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Run Away",
+   "description": "Makes escaping easier."
+  },
+  {
+   "name": "Guts",
+   "description": "Ups Attack if suffering."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 81,
+  "Defense": 60,
+  "Sp. Atk": 50,
+  "Sp. Def": 70,
+  "Speed": 97
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 127,
+ "expYield": 116,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "Oran Berry",
+   "chance": 50
+  },
+  {
+   "item": "Sitrus Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

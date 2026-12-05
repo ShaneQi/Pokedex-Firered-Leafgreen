@@ -1,0 +1,64 @@
+{
+ "id": 120,
+ "name": "Staryu",
+ "category": "Star Shape",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It appears in large numbers by seashores. At night, its central core flashes with a red light.",
+  "leafgreen": "An enigmatic Pokémon that can effortlessly regenerate any appendage it loses in battle."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 34.5,
+  "imperial": "76.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Illuminate",
+   "description": "Encounter rate increases."
+  },
+  {
+   "name": "Natural Cure",
+   "description": "Heals upon switching out."
+  }
+ ],
+ "stats": {
+  "HP": 30,
+  "Attack": 45,
+  "Defense": 55,
+  "Sp. Atk": 70,
+  "Sp. Def": 55,
+  "Speed": 85
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 225,
+ "expYield": 106,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Water 3"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Stardust",
+   "chance": 50
+  },
+  {
+   "item": "Star Piece",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

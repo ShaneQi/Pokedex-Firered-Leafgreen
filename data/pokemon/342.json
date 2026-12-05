@@ -1,0 +1,57 @@
+{
+ "id": 342,
+ "name": "Crawdaunt",
+ "category": "Rogue",
+ "types": [
+  "Water",
+  "Dark"
+ ],
+ "flavor": {
+  "firered": "A rough customer that wildly flails its giant claws. It is said to be extremely hard to raise.",
+  "leafgreen": "A rough customer that wildly flails its giant claws. It is said to be extremely hard to raise."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 32.8,
+  "imperial": "72.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Hyper Cutter",
+   "description": "Prevents Attack reduction."
+  },
+  {
+   "name": "Shell Armor",
+   "description": "Blocks critical hits."
+  }
+ ],
+ "stats": {
+  "HP": 63,
+  "Attack": 120,
+  "Defense": 85,
+  "Sp. Atk": 90,
+  "Sp. Def": 55,
+  "Speed": 55
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 155,
+ "expYield": 161,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fluctuating",
+  "expAt100": 1640000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Water 3"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

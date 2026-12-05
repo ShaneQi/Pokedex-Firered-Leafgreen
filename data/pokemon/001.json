@@ -1,0 +1,53 @@
+{
+ "id": 1,
+ "name": "Bulbasaur",
+ "category": "Seed",
+ "types": [
+  "Grass",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "There is a plant seed on its back right from the day this Pokémon is born. The seed slowly grows larger.",
+  "leafgreen": "A strange seed was planted on its back at birth. The plant sprouts and grows with this Pokémon."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 6.9,
+  "imperial": "15.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Overgrow",
+   "description": "Ups Grass moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 49,
+  "Defense": 49,
+  "Sp. Atk": 65,
+  "Sp. Def": 65,
+  "Speed": 45
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 45,
+ "expYield": 64,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

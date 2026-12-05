@@ -1,0 +1,56 @@
+{
+ "id": 55,
+ "name": "Golduck",
+ "category": "Duck",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "The forelegs are webbed, helping to make it an adept swimmer. It can be seen swimming elegantly in lakes, etc.",
+  "leafgreen": "Often seen swimming elegantly by lakeshores. It is often mistaken for the Japanese monster Kappa."
+ },
+ "height": {
+  "m": 1.7,
+  "imperial": "5′07″"
+ },
+ "weight": {
+  "kg": 76.6,
+  "imperial": "168.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Damp",
+   "description": "Prevents self-destruction."
+  },
+  {
+   "name": "Cloud Nine",
+   "description": "Negates weather effects."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 82,
+  "Defense": 78,
+  "Sp. Atk": 95,
+  "Sp. Def": 80,
+  "Speed": 85
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 75,
+ "expYield": 174,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

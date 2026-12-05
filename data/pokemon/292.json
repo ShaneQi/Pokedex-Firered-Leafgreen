@@ -1,0 +1,52 @@
+{
+ "id": 292,
+ "name": "Shedinja",
+ "category": "Shed",
+ "types": [
+  "Bug",
+  "Ghost"
+ ],
+ "flavor": {
+  "firered": "A most peculiar Pokémon that somehow appears in a Poké Ball when a Nincada evolves.",
+  "leafgreen": "A most peculiar Pokémon that somehow appears in a Poké Ball when a Nincada evolves."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 1.2,
+  "imperial": "2.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Wonder Guard",
+   "description": "“Super effective” hits."
+  }
+ ],
+ "stats": {
+  "HP": 1,
+  "Attack": 90,
+  "Defense": 45,
+  "Sp. Atk": 30,
+  "Sp. Def": 30,
+  "Speed": 40
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 45,
+ "expYield": 95,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

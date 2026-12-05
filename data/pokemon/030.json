@@ -1,0 +1,51 @@
+{
+ "id": 30,
+ "name": "Nidorina",
+ "category": "Poison Pin",
+ "types": [
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "The female has a gentle temperament. It emits ultrasonic cries that have the power to befuddle foes.",
+  "leafgreen": "The female's horns develop slowly. Prefers physical attacks such as clawing and biting."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 20.0,
+  "imperial": "44.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Poison Point",
+   "description": "Poisons foe on contact."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 62,
+  "Defense": 67,
+  "Sp. Atk": 55,
+  "Sp. Def": 55,
+  "Speed": 56
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 120,
+ "expYield": 117,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 100.0,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 75
+}

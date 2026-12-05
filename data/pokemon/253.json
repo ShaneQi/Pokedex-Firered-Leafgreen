@@ -1,0 +1,52 @@
+{
+ "id": 253,
+ "name": "Grovyle",
+ "category": "Wood Gecko",
+ "types": [
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "Its strongly developed thigh muscles give it astounding agility and jumping performance.",
+  "leafgreen": "Its strongly developed thigh muscles give it astounding agility and jumping performance."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 21.6,
+  "imperial": "47.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Overgrow",
+   "description": "Ups Grass moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 65,
+  "Defense": 45,
+  "Sp. Atk": 85,
+  "Sp. Def": 65,
+  "Speed": 95
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 45,
+ "expYield": 141,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Dragon"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

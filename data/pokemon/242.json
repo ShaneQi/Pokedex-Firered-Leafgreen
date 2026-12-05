@@ -1,0 +1,60 @@
+{
+ "id": 242,
+ "name": "Blissey",
+ "category": "Happiness",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It has a very compassionate nature. If it sees a sick Pokémon, it will nurse the sufferer back to health.",
+  "leafgreen": "Anyone who takes even one bite of Blissey's egg becomes unfailingly caring and pleasant to everyone."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 46.8,
+  "imperial": "103.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Natural Cure",
+   "description": "Heals upon switching out."
+  },
+  {
+   "name": "Serene Grace",
+   "description": "Promotes added effects."
+  }
+ ],
+ "stats": {
+  "HP": 255,
+  "Attack": 10,
+  "Defense": 10,
+  "Sp. Atk": 75,
+  "Sp. Def": 135,
+  "Speed": 55
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 30,
+ "expYield": 255,
+ "friendship": 140,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 100.0,
+ "eggGroups": [
+  "Fairy"
+ ],
+ "eggCycles": 40,
+ "heldItems": [
+  {
+   "item": "Lucky Egg",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

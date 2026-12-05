@@ -1,0 +1,53 @@
+{
+ "id": 8,
+ "name": "Wartortle",
+ "category": "Turtle",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "This Pokémon is very popular as a pet. Its fur-covered tail is a symbol of its longevity.",
+  "leafgreen": "It often hides in water to stalk unwary prey. For fast swimming, it moves its ears to maintain balance."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 22.5,
+  "imperial": "49.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Torrent",
+   "description": "Ups Water moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 59,
+  "Attack": 63,
+  "Defense": 80,
+  "Sp. Atk": 65,
+  "Sp. Def": 80,
+  "Speed": 58
+ },
+ "evYield": {
+  "Defense": 1,
+  "Sp. Def": 1
+ },
+ "catchRate": 45,
+ "expYield": 143,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

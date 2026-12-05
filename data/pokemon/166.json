@@ -1,0 +1,56 @@
+{
+ "id": 166,
+ "name": "Ledian",
+ "category": "Five Star",
+ "types": [
+  "Bug",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "The star patterns on its back grow larger or smaller depending on the number of stars in the night sky.",
+  "leafgreen": "When the stars flicker in the night sky, it flutters about, scattering a glowing powder."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 35.6,
+  "imperial": "78.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swarm",
+   "description": "Ups Bug moves in a pinch."
+  },
+  {
+   "name": "Early Bird",
+   "description": "Awakens quickly from sleep."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 35,
+  "Defense": 50,
+  "Sp. Atk": 55,
+  "Sp. Def": 110,
+  "Speed": 85
+ },
+ "evYield": {
+  "Sp. Def": 2
+ },
+ "catchRate": 90,
+ "expYield": 134,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

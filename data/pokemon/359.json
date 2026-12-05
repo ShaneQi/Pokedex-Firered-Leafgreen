@@ -1,0 +1,51 @@
+{
+ "id": 359,
+ "name": "Absol",
+ "category": "Disaster",
+ "types": [
+  "Dark"
+ ],
+ "flavor": {
+  "firered": "It appears when it senses an impending natural disaster. As a result, it was mistaken as a doom-bringer.",
+  "leafgreen": "It appears when it senses an impending natural disaster. As a result, it was mistaken as a doom-bringer."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 47.0,
+  "imperial": "103.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pressure",
+   "description": "Raises foe's PP usage."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 130,
+  "Defense": 60,
+  "Sp. Atk": 75,
+  "Sp. Def": 60,
+  "Speed": 75
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 30,
+ "expYield": 174,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

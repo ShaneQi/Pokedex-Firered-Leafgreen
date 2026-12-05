@@ -1,0 +1,52 @@
+{
+ "id": 348,
+ "name": "Armaldo",
+ "category": "Plate",
+ "types": [
+  "Rock",
+  "Bug"
+ ],
+ "flavor": {
+  "firered": "Protected by a hard shell, its body is very sturdy. It skewers prey with its claws to feed.",
+  "leafgreen": "Protected by a hard shell, its body is very sturdy. It skewers prey with its claws to feed."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 68.2,
+  "imperial": "150.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Battle Armor",
+   "description": "Blocks critical hits."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 125,
+  "Defense": 100,
+  "Sp. Atk": 70,
+  "Sp. Def": 80,
+  "Speed": 45
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 45,
+ "expYield": 200,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Water 3"
+ ],
+ "eggCycles": 30,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

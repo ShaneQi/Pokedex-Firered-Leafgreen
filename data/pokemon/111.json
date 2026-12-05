@@ -1,0 +1,57 @@
+{
+ "id": 111,
+ "name": "Rhyhorn",
+ "category": "Spikes",
+ "types": [
+  "Ground",
+  "Rock"
+ ],
+ "flavor": {
+  "firered": "Strong, but not too bright, this Pokémon can shatter even a skyscraper with its charging Tackles.",
+  "leafgreen": "Its massive bones are 1,000 times harder than human bones. Its Tackle can knock a semitrailer flying."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 115.0,
+  "imperial": "253.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Lightningrod",
+   "description": "Draws electrical moves."
+  },
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 85,
+  "Defense": 95,
+  "Sp. Atk": 30,
+  "Sp. Def": 30,
+  "Speed": 25
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 120,
+ "expYield": 135,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 75
+}

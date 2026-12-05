@@ -1,0 +1,53 @@
+{
+ "id": 259,
+ "name": "Marshtomp",
+ "category": "Mud Fish",
+ "types": [
+  "Water",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "It is at its best when on muddy ground with poor footing. It quickly overwhelms foes struggling in mud.",
+  "leafgreen": "It is at its best when on muddy ground with poor footing. It quickly overwhelms foes struggling in mud."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 28.0,
+  "imperial": "61.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Torrent",
+   "description": "Ups Water moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 85,
+  "Defense": 70,
+  "Sp. Atk": 60,
+  "Sp. Def": 70,
+  "Speed": 50
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 45,
+ "expYield": 143,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

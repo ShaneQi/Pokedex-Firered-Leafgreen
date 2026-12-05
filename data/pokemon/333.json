@@ -1,0 +1,53 @@
+{
+ "id": 333,
+ "name": "Swablu",
+ "category": "Cotton Bird",
+ "types": [
+  "Normal",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It constantly grooms its cotton-like wings. It takes a shower to clean itself if it becomes dirty.",
+  "leafgreen": "It constantly grooms its cotton-like wings. It takes a shower to clean itself if it becomes dirty."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 1.2,
+  "imperial": "2.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Natural Cure",
+   "description": "Heals upon switching out."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 40,
+  "Defense": 60,
+  "Sp. Atk": 40,
+  "Sp. Def": 75,
+  "Speed": 50
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 255,
+ "expYield": 74,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying",
+  "Dragon"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

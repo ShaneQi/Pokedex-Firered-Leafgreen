@@ -1,0 +1,56 @@
+{
+ "id": 320,
+ "name": "Wailmer",
+ "category": "Ball Whale",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "When it sucks in a large volume of seawater, it becomes like a big, bouncy ball. It eats a ton of food daily.",
+  "leafgreen": "When it sucks in a large volume of seawater, it becomes like a big, bouncy ball. It eats a ton of food daily."
+ },
+ "height": {
+  "m": 2.0,
+  "imperial": "6′07″"
+ },
+ "weight": {
+  "kg": 130.0,
+  "imperial": "286.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Water Veil",
+   "description": "Prevents burns."
+  },
+  {
+   "name": "Oblivious",
+   "description": "Prevents attraction."
+  }
+ ],
+ "stats": {
+  "HP": 130,
+  "Attack": 70,
+  "Defense": 35,
+  "Sp. Atk": 70,
+  "Sp. Def": 35,
+  "Speed": 60
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 125,
+ "expYield": 137,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fluctuating",
+  "expAt100": 1640000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field",
+  "Water 2"
+ ],
+ "eggCycles": 40,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

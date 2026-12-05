@@ -1,0 +1,57 @@
+{
+ "id": 251,
+ "name": "Celebi",
+ "category": "Time Travel",
+ "types": [
+  "Psychic",
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "When Celebi disappears deep in a forest, it is said to leave behind an egg it brought from the future.",
+  "leafgreen": "This Pokémon wanders across time. Grass and trees flourish in the forests in which it has appeared."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 5.0,
+  "imperial": "11.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Natural Cure",
+   "description": "Heals upon switching out."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 100,
+  "Defense": 100,
+  "Sp. Atk": 100,
+  "Sp. Def": 100,
+  "Speed": 100
+ },
+ "evYield": {
+  "HP": 3
+ },
+ "catchRate": 45,
+ "expYield": 64,
+ "friendship": 100,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 120,
+ "heldItems": [
+  {
+   "item": "Lum Berry",
+   "chance": 100
+  }
+ ],
+ "safariFleeRate": 0
+}

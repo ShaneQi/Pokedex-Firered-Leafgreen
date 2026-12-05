@@ -1,0 +1,58 @@
+{
+ "id": 301,
+ "name": "Delcatty",
+ "category": "Prim",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "The favorite of trend-conscious female Trainers, they are used in competition for their style and fur.",
+  "leafgreen": "The favorite of trend-conscious female Trainers, they are used in competition for their style and fur."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 32.6,
+  "imperial": "71.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Cute Charm",
+   "description": "Infatuates on contact."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 65,
+  "Defense": 65,
+  "Sp. Atk": 55,
+  "Sp. Def": 55,
+  "Speed": 70
+ },
+ "evYield": {
+  "HP": 1,
+  "Speed": 1
+ },
+ "catchRate": 60,
+ "expYield": 138,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Field",
+  "Fairy"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "Leppa Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,51 @@
+{
+ "id": 265,
+ "name": "Wurmple",
+ "category": "Worm",
+ "types": [
+  "Bug"
+ ],
+ "flavor": {
+  "firered": "It lives amidst tall grass and in forests. When attacked, it resists by pointing its venomous spikes at the foe.",
+  "leafgreen": "It lives amidst tall grass and in forests. When attacked, it resists by pointing its venomous spikes at the foe."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 3.6,
+  "imperial": "7.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Shield Dust",
+   "description": "Prevents added effects."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 45,
+  "Defense": 35,
+  "Sp. Atk": 20,
+  "Sp. Def": 30,
+  "Speed": 20
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 255,
+ "expYield": 54,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

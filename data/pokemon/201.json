@@ -1,0 +1,52 @@
+{
+ "id": 201,
+ "name": "Unown",
+ "category": "Symbol",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "Its flat, thin body is always stuck on walls. Its shape appears to have some meaning.",
+  "leafgreen": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 5.0,
+  "imperial": "11.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Levitate",
+   "description": "Not hit by Ground attacks."
+  }
+ ],
+ "stats": {
+  "HP": 48,
+  "Attack": 72,
+  "Defense": 48,
+  "Sp. Atk": 72,
+  "Sp. Def": 48,
+  "Speed": 48
+ },
+ "evYield": {
+  "Attack": 1,
+  "Sp. Atk": 1
+ },
+ "catchRate": 225,
+ "expYield": 61,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 40,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

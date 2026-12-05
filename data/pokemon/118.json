@@ -1,0 +1,55 @@
+{
+ "id": 118,
+ "name": "Goldeen",
+ "category": "Goldfish",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "Its dorsal and pectoral fins are strongly developed like muscles. It can swim at a speed of five knots.",
+  "leafgreen": "Its tail fin billows like an elegant ballroom dress, giving it the nickname of “The Water Queen.”"
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 15.0,
+  "imperial": "33.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  },
+  {
+   "name": "Water Veil",
+   "description": "Prevents burns."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 67,
+  "Defense": 60,
+  "Sp. Atk": 35,
+  "Sp. Def": 50,
+  "Speed": 63
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 225,
+ "expYield": 111,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 2"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 50
+}

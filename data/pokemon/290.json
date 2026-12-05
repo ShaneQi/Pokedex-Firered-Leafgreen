@@ -1,0 +1,52 @@
+{
+ "id": 290,
+ "name": "Nincada",
+ "category": "Trainee",
+ "types": [
+  "Bug",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "Because it lived almost entirely underground, it is nearly blind. It uses its antennae instead.",
+  "leafgreen": "Because it lived almost entirely underground, it is nearly blind. It uses its antennae instead."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 5.5,
+  "imperial": "12.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Compoundeyes",
+   "description": "Raises accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 31,
+  "Attack": 45,
+  "Defense": 90,
+  "Sp. Atk": 30,
+  "Sp. Def": 30,
+  "Speed": 40
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 255,
+ "expYield": 65,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

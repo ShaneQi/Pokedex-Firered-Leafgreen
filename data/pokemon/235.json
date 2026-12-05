@@ -1,0 +1,51 @@
+{
+ "id": 235,
+ "name": "Smeargle",
+ "category": "Painter",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "Once it becomes an adult, it has a tendency to let its comrades plant footprints on its back.",
+  "leafgreen": "A special fluid oozes from the tip of its tail. It paints the fluid everywhere to mark its territory."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 58.0,
+  "imperial": "127.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Own Tempo",
+   "description": "Prevents confusion."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 20,
+  "Defense": 35,
+  "Sp. Atk": 20,
+  "Sp. Def": 45,
+  "Speed": 75
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 45,
+ "expYield": 106,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

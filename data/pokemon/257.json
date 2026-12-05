@@ -1,0 +1,52 @@
+{
+ "id": 257,
+ "name": "Blaziken",
+ "category": "Blaze",
+ "types": [
+  "Fire",
+  "Fighting"
+ ],
+ "flavor": {
+  "firered": "When facing a tough foe, it looses flames from its wrists. Its powerful legs let it jump clear over buildings.",
+  "leafgreen": "When facing a tough foe, it looses flames from its wrists. Its powerful legs let it jump clear over buildings."
+ },
+ "height": {
+  "m": 1.9,
+  "imperial": "6′03″"
+ },
+ "weight": {
+  "kg": 52.0,
+  "imperial": "114.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Blaze",
+   "description": "Ups Fire moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 120,
+  "Defense": 70,
+  "Sp. Atk": 110,
+  "Sp. Def": 70,
+  "Speed": 80
+ },
+ "evYield": {
+  "Attack": 3
+ },
+ "catchRate": 45,
+ "expYield": 209,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

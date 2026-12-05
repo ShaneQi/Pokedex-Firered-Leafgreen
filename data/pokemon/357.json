@@ -1,0 +1,53 @@
+{
+ "id": 357,
+ "name": "Tropius",
+ "category": "Fruit",
+ "types": [
+  "Grass",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It lives in tropical jungles. The bunch of fruit around its neck is delicious. The fruit grows twice a year.",
+  "leafgreen": "It lives in tropical jungles. The bunch of fruit around its neck is delicious. The fruit grows twice a year."
+ },
+ "height": {
+  "m": 2.0,
+  "imperial": "6′07″"
+ },
+ "weight": {
+  "kg": 100.0,
+  "imperial": "220.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 99,
+  "Attack": 68,
+  "Defense": 83,
+  "Sp. Atk": 72,
+  "Sp. Def": 87,
+  "Speed": 51
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 200,
+ "expYield": 169,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster",
+  "Grass"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

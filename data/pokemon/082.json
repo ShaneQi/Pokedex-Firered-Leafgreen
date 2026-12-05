@@ -1,0 +1,61 @@
+{
+ "id": 82,
+ "name": "Magneton",
+ "category": "Magnet",
+ "types": [
+  "Electric",
+  "Steel"
+ ],
+ "flavor": {
+  "firered": "A linked cluster formed of several Magnemite. It discharges powerful magnetic waves at high voltage.",
+  "leafgreen": "Formed by several Magnemite linked together. They frequently appear when sunspots flare up."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 60.0,
+  "imperial": "132.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Magnet Pull",
+   "description": "Traps Steel-type Pokémon."
+  },
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 60,
+  "Defense": 95,
+  "Sp. Atk": 120,
+  "Sp. Def": 70,
+  "Speed": 70
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 60,
+ "expYield": 161,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Magnet",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

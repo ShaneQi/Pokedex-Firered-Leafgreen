@@ -1,0 +1,56 @@
+{
+ "id": 23,
+ "name": "Ekans",
+ "category": "Snake",
+ "types": [
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "A very common sight in grassland, etc. It flicks its tongue in and out to sense danger in its surroundings.",
+  "leafgreen": "Moving silently and stealthily, it eats the eggs of birds, such as Pidgey and Spearow, whole."
+ },
+ "height": {
+  "m": 2.0,
+  "imperial": "6′07″"
+ },
+ "weight": {
+  "kg": 6.9,
+  "imperial": "15.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Intimidate",
+   "description": "Lowers the foe's Attack."
+  },
+  {
+   "name": "Shed Skin",
+   "description": "Heals the body by shedding."
+  }
+ ],
+ "stats": {
+  "HP": 35,
+  "Attack": 60,
+  "Defense": 44,
+  "Sp. Atk": 40,
+  "Sp. Def": 54,
+  "Speed": 55
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 255,
+ "expYield": 62,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field",
+  "Dragon"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

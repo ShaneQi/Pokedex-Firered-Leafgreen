@@ -1,0 +1,55 @@
+{
+ "id": 309,
+ "name": "Electrike",
+ "category": "Lightning",
+ "types": [
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "It stores static electricity in its fur for discharging. It gives off sparks if a storm approaches.",
+  "leafgreen": "It stores static electricity in its fur for discharging. It gives off sparks if a storm approaches."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 15.2,
+  "imperial": "33.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Static",
+   "description": "Paralyzes on contact."
+  },
+  {
+   "name": "Lightningrod",
+   "description": "Draws electrical moves."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 45,
+  "Defense": 40,
+  "Sp. Atk": 65,
+  "Sp. Def": 40,
+  "Speed": 65
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 120,
+ "expYield": 104,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

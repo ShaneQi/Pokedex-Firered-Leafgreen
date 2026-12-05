@@ -1,0 +1,56 @@
+{
+ "id": 263,
+ "name": "Zigzagoon",
+ "category": "TinyRaccoon",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "A Pokémon with abundant curiosity. It shows an interest in everything, so it always zigs and zags.",
+  "leafgreen": "A Pokémon with abundant curiosity. It shows an interest in everything, so it always zigs and zags."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 17.5,
+  "imperial": "38.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pickup",
+   "description": "May pick up items."
+  }
+ ],
+ "stats": {
+  "HP": 38,
+  "Attack": 30,
+  "Defense": 41,
+  "Sp. Atk": 30,
+  "Sp. Def": 41,
+  "Speed": 60
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 255,
+ "expYield": 60,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "Oran Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

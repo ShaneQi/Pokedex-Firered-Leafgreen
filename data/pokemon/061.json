@@ -1,0 +1,55 @@
+{
+ "id": 61,
+ "name": "Poliwhirl",
+ "category": "Tadpole",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "Its two legs are well developed. Even though it can live on the ground, it prefers living in water.",
+  "leafgreen": "It can live in or out of water. When out of water, it constantly sweats to keep its body slimy."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 20.0,
+  "imperial": "44.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Water Absorb",
+   "description": "Changes water into HP."
+  },
+  {
+   "name": "Damp",
+   "description": "Prevents self-destruction."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 65,
+  "Defense": 65,
+  "Sp. Atk": 50,
+  "Sp. Def": 50,
+  "Speed": 90
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 120,
+ "expYield": 131,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

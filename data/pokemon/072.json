@@ -1,0 +1,56 @@
+{
+ "id": 72,
+ "name": "Tentacool",
+ "category": "Jellyfish",
+ "types": [
+  "Water",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "Its eyes are as transparent as crystals. From them, it shoots mysterious beams of light.",
+  "leafgreen": "Drifts in shallow seas. Anglers who hook them by accident are often punished by their stingers."
+ },
+ "height": {
+  "m": 0.9,
+  "imperial": "2′11″"
+ },
+ "weight": {
+  "kg": 45.5,
+  "imperial": "100.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Clear Body",
+   "description": "Prevents ability reduction."
+  },
+  {
+   "name": "Liquid Ooze",
+   "description": "Draining causes injury."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 40,
+  "Defense": 35,
+  "Sp. Atk": 50,
+  "Sp. Def": 100,
+  "Speed": 70
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 190,
+ "expYield": 105,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 3"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

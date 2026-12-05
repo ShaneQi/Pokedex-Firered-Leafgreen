@@ -1,0 +1,56 @@
+{
+ "id": 67,
+ "name": "Machoke",
+ "category": "Superpower",
+ "types": [
+  "Fighting"
+ ],
+ "flavor": {
+  "firered": "Its formidable body never gets tired. It helps people by doing work such as the moving of heavy goods.",
+  "leafgreen": "Its muscular body is so powerful, it must wear a power-save belt to be able to regulate its motions."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 70.5,
+  "imperial": "155.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Guts",
+   "description": "Ups Attack if suffering."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 100,
+  "Defense": 70,
+  "Sp. Atk": 50,
+  "Sp. Def": 60,
+  "Speed": 45
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 90,
+ "expYield": 146,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 25.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Focus Band",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

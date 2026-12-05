@@ -1,0 +1,56 @@
+{
+ "id": 341,
+ "name": "Corphish",
+ "category": "Ruffian",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It came from overseas. It is a very hardy creature that will quickly proliferate, even in polluted streams.",
+  "leafgreen": "It came from overseas. It is a very hardy creature that will quickly proliferate, even in polluted streams."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 11.5,
+  "imperial": "25.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Hyper Cutter",
+   "description": "Prevents Attack reduction."
+  },
+  {
+   "name": "Shell Armor",
+   "description": "Blocks critical hits."
+  }
+ ],
+ "stats": {
+  "HP": 43,
+  "Attack": 80,
+  "Defense": 65,
+  "Sp. Atk": 50,
+  "Sp. Def": 35,
+  "Speed": 35
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 205,
+ "expYield": 111,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fluctuating",
+  "expAt100": 1640000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Water 3"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

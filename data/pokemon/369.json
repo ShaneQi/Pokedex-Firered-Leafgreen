@@ -1,0 +1,63 @@
+{
+ "id": 369,
+ "name": "Relicanth",
+ "category": "Longevity",
+ "types": [
+  "Water",
+  "Rock"
+ ],
+ "flavor": {
+  "firered": "It has remained unchanged for 100 million years. It was discovered during a deep-sea exploration.",
+  "leafgreen": "It has remained unchanged for 100 million years. It was discovered during a deep-sea exploration."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 23.4,
+  "imperial": "51.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  },
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 90,
+  "Defense": 130,
+  "Sp. Atk": 45,
+  "Sp. Def": 65,
+  "Speed": 55
+ },
+ "evYield": {
+  "HP": 1,
+  "Defense": 1
+ },
+ "catchRate": 25,
+ "expYield": 198,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Water 1",
+  "Water 2"
+ ],
+ "eggCycles": 40,
+ "heldItems": [
+  {
+   "item": "Green Shard",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

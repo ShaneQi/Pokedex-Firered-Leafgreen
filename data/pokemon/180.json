@@ -1,0 +1,52 @@
+{
+ "id": 180,
+ "name": "Flaaffy",
+ "category": "Wool",
+ "types": [
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "Its fluffy fleece easily stores electricity. Its rubbery hide keeps it from being electrocuted.",
+  "leafgreen": "As a result of storing too much electricity, it developed patches where even downy wool won't grow."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 13.3,
+  "imperial": "29.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Static",
+   "description": "Paralyzes on contact."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 55,
+  "Defense": 55,
+  "Sp. Atk": 80,
+  "Sp. Def": 60,
+  "Speed": 45
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 120,
+ "expYield": 117,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,62 @@
+{
+ "id": 315,
+ "name": "Roselia",
+ "category": "Thorn",
+ "types": [
+  "Grass",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "Its flowers give off a relaxing fragrance. The stronger its aroma, the healthier the Roselia is.",
+  "leafgreen": "Its flowers give off a relaxing fragrance. The stronger its aroma, the healthier the Roselia is."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 2.0,
+  "imperial": "4.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Natural Cure",
+   "description": "Heals upon switching out."
+  },
+  {
+   "name": "Poison Point",
+   "description": "Poisons foe on contact."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 60,
+  "Defense": 45,
+  "Sp. Atk": 100,
+  "Sp. Def": 80,
+  "Speed": 65
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 150,
+ "expYield": 152,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Fairy",
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Poison Barb",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

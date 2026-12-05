@@ -1,0 +1,52 @@
+{
+ "id": 32,
+ "name": "Nidoran♂",
+ "category": "Poison Pin",
+ "types": [
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "Its large ears are flapped like wings when it is listening to distant sounds. It extends toxic barbs when angered.",
+  "leafgreen": "It stiffens its ears to sense danger. The larger its horns, the more powerful its secreted venom."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 9.0,
+  "imperial": "19.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Poison Point",
+   "description": "Poisons foe on contact."
+  }
+ ],
+ "stats": {
+  "HP": 46,
+  "Attack": 57,
+  "Defense": 40,
+  "Sp. Atk": 40,
+  "Sp. Def": 40,
+  "Speed": 50
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 235,
+ "expYield": 60,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 0.0,
+ "eggGroups": [
+  "Monster",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 50
+}

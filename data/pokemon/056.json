@@ -1,0 +1,51 @@
+{
+ "id": 56,
+ "name": "Mankey",
+ "category": "Pig Monkey",
+ "types": [
+  "Fighting"
+ ],
+ "flavor": {
+  "firered": "Light and agile on its feet, and ferocious in temperament. When angered, it flies into an uncontrollable frenzy.",
+  "leafgreen": "Extremely quick to anger. It could be docile one moment, then thrashing away the next instant."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 28.0,
+  "imperial": "61.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Vital Spirit",
+   "description": "Prevents sleep."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 80,
+  "Defense": 35,
+  "Sp. Atk": 35,
+  "Sp. Def": 45,
+  "Speed": 70
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 190,
+ "expYield": 74,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

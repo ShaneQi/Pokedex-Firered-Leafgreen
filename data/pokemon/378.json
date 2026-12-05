@@ -1,0 +1,51 @@
+{
+ "id": 378,
+ "name": "Regice",
+ "category": "Iceberg",
+ "types": [
+  "Ice"
+ ],
+ "flavor": {
+  "firered": "Research revealed that its body is made of the same kind of ice that is found at the South Pole.",
+  "leafgreen": "Research revealed that its body is made of the same kind of ice that is found at the South Pole."
+ },
+ "height": {
+  "m": 1.8,
+  "imperial": "5′11″"
+ },
+ "weight": {
+  "kg": 175.0,
+  "imperial": "385.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Clear Body",
+   "description": "Prevents ability reduction."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 50,
+  "Defense": 100,
+  "Sp. Atk": 100,
+  "Sp. Def": 200,
+  "Speed": 50
+ },
+ "evYield": {
+  "Sp. Def": 3
+ },
+ "catchRate": 3,
+ "expYield": 216,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 80,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

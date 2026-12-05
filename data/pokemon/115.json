@@ -1,0 +1,51 @@
+{
+ "id": 115,
+ "name": "Kangaskhan",
+ "category": "Parent",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "The female raises its offspring in a pouch on its belly. It is skilled at attacking using Comet Punch.",
+  "leafgreen": "The infant rarely ventures out of its mother's protective pouch until it is three years old."
+ },
+ "height": {
+  "m": 2.2,
+  "imperial": "7′03″"
+ },
+ "weight": {
+  "kg": 80.0,
+  "imperial": "176.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Early Bird",
+   "description": "Awakens quickly from sleep."
+  }
+ ],
+ "stats": {
+  "HP": 105,
+  "Attack": 95,
+  "Defense": 80,
+  "Sp. Atk": 40,
+  "Sp. Def": 80,
+  "Speed": 90
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 45,
+ "expYield": 175,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 100.0,
+ "eggGroups": [
+  "Monster"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 125
+}

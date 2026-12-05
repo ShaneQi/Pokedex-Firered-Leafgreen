@@ -1,0 +1,52 @@
+{
+ "id": 29,
+ "name": "Nidoran♀",
+ "category": "Poison Pin",
+ "types": [
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "Though small, it must be treated with caution because of its powerfully toxic barbs. The female has smaller horns.",
+  "leafgreen": "Although small, its venomous barbs render this Pokémon dangerous. The female has smaller horns."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 7.0,
+  "imperial": "15.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Poison Point",
+   "description": "Poisons foe on contact."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 47,
+  "Defense": 52,
+  "Sp. Atk": 40,
+  "Sp. Def": 40,
+  "Speed": 41
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 235,
+ "expYield": 59,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 100.0,
+ "eggGroups": [
+  "Monster",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 50
+}

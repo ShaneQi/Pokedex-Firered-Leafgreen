@@ -1,0 +1,57 @@
+{
+ "id": 274,
+ "name": "Nuzleaf",
+ "category": "Wily",
+ "types": [
+  "Grass",
+  "Dark"
+ ],
+ "flavor": {
+  "firered": "They live in holes bored in large trees. The sound of Nuzleaf's grass flute fills listeners with dread.",
+  "leafgreen": "They live in holes bored in large trees. The sound of Nuzleaf's grass flute fills listeners with dread."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 28.0,
+  "imperial": "61.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  },
+  {
+   "name": "Early Bird",
+   "description": "Awakens quickly from sleep."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 70,
+  "Defense": 40,
+  "Sp. Atk": 60,
+  "Sp. Def": 40,
+  "Speed": 60
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 120,
+ "expYield": 141,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field",
+  "Grass"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,57 @@
+{
+ "id": 295,
+ "name": "Exploud",
+ "category": "Loud Noise",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It emits a variety of sounds from the holes all over its body. Its loud cries can be heard from over six miles away.",
+  "leafgreen": "It emits a variety of sounds from the holes all over its body. Its loud cries can be heard from over six miles away."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 84.0,
+  "imperial": "185.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Soundproof",
+   "description": "Avoids sound-based moves."
+  }
+ ],
+ "stats": {
+  "HP": 104,
+  "Attack": 91,
+  "Defense": 63,
+  "Sp. Atk": 91,
+  "Sp. Def": 63,
+  "Speed": 68
+ },
+ "evYield": {
+  "HP": 3
+ },
+ "catchRate": 45,
+ "expYield": 184,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Chesto Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

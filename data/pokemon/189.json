@@ -1,0 +1,53 @@
+{
+ "id": 189,
+ "name": "Jumpluff",
+ "category": "Cottonweed",
+ "types": [
+  "Grass",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It drifts on seasonal winds and spreads its cotton-like spores all over the world to make more offspring.",
+  "leafgreen": "Once it catches the wind, it deftly controls its cotton-puff spores to float, even around the world."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 3.0,
+  "imperial": "6.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 55,
+  "Defense": 70,
+  "Sp. Atk": 55,
+  "Sp. Def": 85,
+  "Speed": 110
+ },
+ "evYield": {
+  "Speed": 3
+ },
+ "catchRate": 45,
+ "expYield": 176,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Fairy",
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

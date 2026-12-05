@@ -1,0 +1,57 @@
+{
+ "id": 195,
+ "name": "Quagsire",
+ "category": "Water Fish",
+ "types": [
+  "Water",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "Due to its relaxed and carefree attitude, it often bumps its head on boulders and boat hulls as it swims.",
+  "leafgreen": "This carefree Pokémon has an easygoing nature. While swimming, it always bumps into boat hulls."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 75.0,
+  "imperial": "165.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Damp",
+   "description": "Prevents self-destruction."
+  },
+  {
+   "name": "Water Absorb",
+   "description": "Changes water into HP."
+  }
+ ],
+ "stats": {
+  "HP": 95,
+  "Attack": 85,
+  "Defense": 85,
+  "Sp. Atk": 65,
+  "Sp. Def": 65,
+  "Speed": 35
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 90,
+ "expYield": 137,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

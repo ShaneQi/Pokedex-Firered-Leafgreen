@@ -1,0 +1,56 @@
+{
+ "id": 89,
+ "name": "Muk",
+ "category": "Sludge",
+ "types": [
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "It is usually undetectable because it blends in with the ground. Touching it can cause terrible poisoning.",
+  "leafgreen": "Thickly covered with a filthy, vile sludge. It is so toxic, even its footprints contain poison."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 30.0,
+  "imperial": "66.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Stench",
+   "description": "Helps repel wild Pokémon."
+  },
+  {
+   "name": "Sticky Hold",
+   "description": "Prevents item theft."
+  }
+ ],
+ "stats": {
+  "HP": 105,
+  "Attack": 105,
+  "Defense": 75,
+  "Sp. Atk": 65,
+  "Sp. Def": 100,
+  "Speed": 50
+ },
+ "evYield": {
+  "HP": 1,
+  "Attack": 1
+ },
+ "catchRate": 75,
+ "expYield": 157,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Amorphous"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

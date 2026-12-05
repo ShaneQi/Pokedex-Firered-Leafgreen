@@ -1,0 +1,57 @@
+{
+ "id": 327,
+ "name": "Spinda",
+ "category": "Spot Panda",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "No two Spinda are said to have identical patterns. It confuses foes with its stumbling motions.",
+  "leafgreen": "No two Spinda are said to have identical patterns. It confuses foes with its stumbling motions."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 5.0,
+  "imperial": "11.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Own Tempo",
+   "description": "Prevents confusion."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 60,
+  "Defense": 60,
+  "Sp. Atk": 60,
+  "Sp. Def": 60,
+  "Speed": 60
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 255,
+ "expYield": 85,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field",
+  "Human-Like"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "Chesto Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

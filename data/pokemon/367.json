@@ -1,0 +1,52 @@
+{
+ "id": 367,
+ "name": "Huntail",
+ "category": "Deep Sea",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It lives deep in the sea where no light ever filters down. It lights up its small fishlike tail to attract prey.",
+  "leafgreen": "It lives deep in the sea where no light ever filters down. It lights up its small fishlike tail to attract prey."
+ },
+ "height": {
+  "m": 1.7,
+  "imperial": "5′07″"
+ },
+ "weight": {
+  "kg": 27.0,
+  "imperial": "59.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 104,
+  "Defense": 105,
+  "Sp. Atk": 94,
+  "Sp. Def": 75,
+  "Speed": 52
+ },
+ "evYield": {
+  "Attack": 1,
+  "Defense": 1
+ },
+ "catchRate": 60,
+ "expYield": 178,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

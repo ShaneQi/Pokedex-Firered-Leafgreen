@@ -1,0 +1,61 @@
+{
+ "id": 203,
+ "name": "Girafarig",
+ "category": "Long Neck",
+ "types": [
+  "Normal",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "Its tail, which also contains a small brain, may bite on its own if it notices an alluring smell.",
+  "leafgreen": "Its tail has a small brain of its own. Beware! If you get close, it may react to your scent and bite."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 41.5,
+  "imperial": "91.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Inner Focus",
+   "description": "Prevents flinching."
+  },
+  {
+   "name": "Early Bird",
+   "description": "Awakens quickly from sleep."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 80,
+  "Defense": 65,
+  "Sp. Atk": 90,
+  "Sp. Def": 65,
+  "Speed": 85
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 60,
+ "expYield": 149,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Persim Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

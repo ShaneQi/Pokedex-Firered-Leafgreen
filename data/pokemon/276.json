@@ -1,0 +1,52 @@
+{
+ "id": 276,
+ "name": "Taillow",
+ "category": "TinySwallow",
+ "types": [
+  "Normal",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It dislikes cold seasons. They migrate to other lands in search of warmth, flying over 180 miles a day.",
+  "leafgreen": "It dislikes cold seasons. They migrate to other lands in search of warmth, flying over 180 miles a day."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 2.3,
+  "imperial": "5.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Guts",
+   "description": "Ups Attack if suffering."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 55,
+  "Defense": 30,
+  "Sp. Atk": 30,
+  "Sp. Def": 30,
+  "Speed": 85
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 200,
+ "expYield": 59,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

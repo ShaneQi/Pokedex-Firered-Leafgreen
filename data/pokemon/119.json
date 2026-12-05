@@ -1,0 +1,55 @@
+{
+ "id": 119,
+ "name": "Seaking",
+ "category": "Goldfish",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "The horn on its head is sharp like a drill. It bores a hole in a boulder to make its nest.",
+  "leafgreen": "In the autumn spawning season, they can be seen swimming powerfully up rivers and creeks."
+ },
+ "height": {
+  "m": 1.3,
+  "imperial": "4′03″"
+ },
+ "weight": {
+  "kg": 39.0,
+  "imperial": "86.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  },
+  {
+   "name": "Water Veil",
+   "description": "Prevents burns."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 92,
+  "Defense": 65,
+  "Sp. Atk": 65,
+  "Sp. Def": 80,
+  "Speed": 68
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 60,
+ "expYield": 170,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 2"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 75
+}

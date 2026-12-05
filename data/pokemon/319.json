@@ -1,0 +1,52 @@
+{
+ "id": 319,
+ "name": "Sharpedo",
+ "category": "Brutal",
+ "types": [
+  "Water",
+  "Dark"
+ ],
+ "flavor": {
+  "firered": "The ruffian of the seas, it has fangs that crunch through iron. It swims by jetting water from its rear.",
+  "leafgreen": "The ruffian of the seas, it has fangs that crunch through iron. It swims by jetting water from its rear."
+ },
+ "height": {
+  "m": 1.8,
+  "imperial": "5′11″"
+ },
+ "weight": {
+  "kg": 88.8,
+  "imperial": "195.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Rough Skin",
+   "description": "Hurts to touch."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 120,
+  "Defense": 40,
+  "Sp. Atk": 95,
+  "Sp. Def": 40,
+  "Speed": 95
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 60,
+ "expYield": 175,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 2"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

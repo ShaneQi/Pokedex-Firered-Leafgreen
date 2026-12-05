@@ -1,0 +1,51 @@
+{
+ "id": 240,
+ "name": "Magby",
+ "category": "Live Coal",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "It is found in volcanic craters. Its body heat exceeds 1,100 degrees Fahrenheit, so don't underestimate it.",
+  "leafgreen": "Each and every time it inhales and exhales, hot embers dribble out of its mouth and nostrils."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 21.4,
+  "imperial": "47.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Flame Body",
+   "description": "Burns the foe on contact."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 75,
+  "Defense": 37,
+  "Sp. Atk": 70,
+  "Sp. Def": 55,
+  "Speed": 83
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 45,
+ "expYield": 117,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 25.0,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

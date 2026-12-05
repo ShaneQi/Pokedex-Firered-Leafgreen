@@ -1,0 +1,60 @@
+{
+ "id": 264,
+ "name": "Linoone",
+ "category": "Rushing",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "When running in a straight line, it can top 60 miles per hour. However, it has a tough time with curved roads.",
+  "leafgreen": "When running in a straight line, it can top 60 miles per hour. However, it has a tough time with curved roads."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 32.5,
+  "imperial": "71.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pickup",
+   "description": "May pick up items."
+  }
+ ],
+ "stats": {
+  "HP": 78,
+  "Attack": 70,
+  "Defense": 61,
+  "Sp. Atk": 50,
+  "Sp. Def": 61,
+  "Speed": 100
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 90,
+ "expYield": 128,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "Oran Berry",
+   "chance": 50
+  },
+  {
+   "item": "Sitrus Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,52 @@
+{
+ "id": 291,
+ "name": "Ninjask",
+ "category": "Ninja",
+ "types": [
+  "Bug",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "This Pokémon is so quick, it is said to be able to avoid any attack. It loves to feed on tree sap.",
+  "leafgreen": "This Pokémon is so quick, it is said to be able to avoid any attack. It loves to feed on tree sap."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 12.0,
+  "imperial": "26.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Speed Boost",
+   "description": "Gradually boosts Speed."
+  }
+ ],
+ "stats": {
+  "HP": 61,
+  "Attack": 90,
+  "Defense": 45,
+  "Sp. Atk": 50,
+  "Sp. Def": 50,
+  "Speed": 160
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 120,
+ "expYield": 155,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

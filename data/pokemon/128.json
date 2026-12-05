@@ -1,0 +1,52 @@
+{
+ "id": 128,
+ "name": "Tauros",
+ "category": "Wild Bull",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "When it is about to Tackle, it whips its body repeatedly with its three long tails.",
+  "leafgreen": "When it targets an enemy, it charges furiously while whipping its body with its long tails."
+ },
+ "height": {
+  "m": 1.4,
+  "imperial": "4′07″"
+ },
+ "weight": {
+  "kg": 88.4,
+  "imperial": "194.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Intimidate",
+   "description": "Lowers the foe's Attack."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 100,
+  "Defense": 95,
+  "Sp. Atk": 40,
+  "Sp. Def": 70,
+  "Speed": 110
+ },
+ "evYield": {
+  "Attack": 1,
+  "Speed": 1
+ },
+ "catchRate": 45,
+ "expYield": 211,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 0.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 125
+}

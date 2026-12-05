@@ -1,0 +1,56 @@
+{
+ "id": 353,
+ "name": "Shuppet",
+ "category": "Puppet",
+ "types": [
+  "Ghost"
+ ],
+ "flavor": {
+  "firered": "It loves to feed on feelings like envy and malice. Its upright horn catches the emotions of people.",
+  "leafgreen": "It loves to feed on feelings like envy and malice. Its upright horn catches the emotions of people."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 2.3,
+  "imperial": "5.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Insomnia",
+   "description": "Prevents sleep."
+  }
+ ],
+ "stats": {
+  "HP": 44,
+  "Attack": 75,
+  "Defense": 35,
+  "Sp. Atk": 63,
+  "Sp. Def": 33,
+  "Speed": 45
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 225,
+ "expYield": 97,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Amorphous"
+ ],
+ "eggCycles": 25,
+ "heldItems": [
+  {
+   "item": "Spell Tag",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

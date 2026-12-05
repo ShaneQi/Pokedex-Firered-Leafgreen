@@ -1,0 +1,60 @@
+{
+ "id": 104,
+ "name": "Cubone",
+ "category": "Lonely",
+ "types": [
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "It wears the skull of its dead mother on its head. When it becomes lonesome, it is said to cry loudly.",
+  "leafgreen": "Because it never removes its skull helmet, no one has ever seen this Pokémon's real face."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 6.5,
+  "imperial": "14.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Rock Head",
+   "description": "Prevents recoil damage."
+  },
+  {
+   "name": "Lightningrod",
+   "description": "Draws electrical moves."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 50,
+  "Defense": 95,
+  "Sp. Atk": 40,
+  "Sp. Def": 50,
+  "Speed": 35
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 190,
+ "expYield": 87,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Thick Club",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,53 @@
+{
+ "id": 283,
+ "name": "Surskit",
+ "category": "Pond Skater",
+ "types": [
+  "Bug",
+  "Water"
+ ],
+ "flavor": {
+  "firered": "They usually live on ponds, but after an evening shower, they may appear on puddles in towns.",
+  "leafgreen": "They usually live on ponds, but after an evening shower, they may appear on puddles in towns."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 1.7,
+  "imperial": "3.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 30,
+  "Defense": 32,
+  "Sp. Atk": 50,
+  "Sp. Def": 52,
+  "Speed": 65
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 200,
+ "expYield": 63,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

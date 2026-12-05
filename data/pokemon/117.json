@@ -1,0 +1,53 @@
+{
+ "id": 117,
+ "name": "Seadra",
+ "category": "Dragon",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "Its body bristles with sharp spikes. Carelessly trying to touch it could cause fainting from the spikes.",
+  "leafgreen": "It is capable of swimming backwards by rapidly flapping its winglike pectoral fins and stout tail."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 25.0,
+  "imperial": "55.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Poison Point",
+   "description": "Poisons foe on contact."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 65,
+  "Defense": 95,
+  "Sp. Atk": 95,
+  "Sp. Def": 45,
+  "Speed": 85
+ },
+ "evYield": {
+  "Defense": 1,
+  "Sp. Atk": 1
+ },
+ "catchRate": 75,
+ "expYield": 155,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Dragon"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

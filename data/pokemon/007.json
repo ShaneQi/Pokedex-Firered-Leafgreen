@@ -1,0 +1,52 @@
+{
+ "id": 7,
+ "name": "Squirtle",
+ "category": "Tiny Turtle",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "When it retracts its long neck into its shell, it squirts out water with vigorous force.",
+  "leafgreen": "After birth, its back swells and hardens into a shell. It powerfully sprays foam from its mouth."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 9.0,
+  "imperial": "19.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Torrent",
+   "description": "Ups Water moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 44,
+  "Attack": 48,
+  "Defense": 65,
+  "Sp. Atk": 50,
+  "Sp. Def": 64,
+  "Speed": 43
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 45,
+ "expYield": 66,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

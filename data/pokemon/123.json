@@ -1,0 +1,52 @@
+{
+ "id": 123,
+ "name": "Scyther",
+ "category": "Mantis",
+ "types": [
+  "Bug",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It tears and shreds prey with its wickedly sharp scythes. It very rarely spreads its wings to fly.",
+  "leafgreen": "With ninja-like agility and speed, it can create the illusion that there is more than one of itself."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 56.0,
+  "imperial": "123.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swarm",
+   "description": "Ups Bug moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 110,
+  "Defense": 80,
+  "Sp. Atk": 55,
+  "Sp. Def": 80,
+  "Speed": 105
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 45,
+ "expYield": 187,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 125
+}

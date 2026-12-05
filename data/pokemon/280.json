@@ -1,0 +1,55 @@
+{
+ "id": 280,
+ "name": "Ralts",
+ "category": "Feeling",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It is highly attuned to the emotions of people and Pokémon. It hides if it senses hostility.",
+  "leafgreen": "It is highly attuned to the emotions of people and Pokémon. It hides if it senses hostility."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 6.6,
+  "imperial": "14.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Synchronize",
+   "description": "Passes on status problems."
+  },
+  {
+   "name": "Trace",
+   "description": "Copies special ability."
+  }
+ ],
+ "stats": {
+  "HP": 28,
+  "Attack": 25,
+  "Defense": 25,
+  "Sp. Atk": 45,
+  "Sp. Def": 35,
+  "Speed": 40
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 235,
+ "expYield": 70,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Amorphous"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

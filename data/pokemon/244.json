@@ -1,0 +1,52 @@
+{
+ "id": 244,
+ "name": "Entei",
+ "category": "Volcano",
+ "types": [
+  "Fire"
+ ],
+ "flavor": {
+  "firered": "A Pokémon that races across the land. It is said that one is born every time a new volcano appears.",
+  "leafgreen": "Volcanoes erupt when it barks. Unable to restrain its extreme power, it races headlong around the land."
+ },
+ "height": {
+  "m": 2.1,
+  "imperial": "6′11″"
+ },
+ "weight": {
+  "kg": 198.0,
+  "imperial": "436.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pressure",
+   "description": "Raises foe's PP usage."
+  }
+ ],
+ "stats": {
+  "HP": 115,
+  "Attack": 115,
+  "Defense": 85,
+  "Sp. Atk": 90,
+  "Sp. Def": 75,
+  "Speed": 100
+ },
+ "evYield": {
+  "HP": 1,
+  "Attack": 2
+ },
+ "catchRate": 3,
+ "expYield": 217,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 80,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,52 @@
+{
+ "id": 346,
+ "name": "Cradily",
+ "category": "Barnacle",
+ "types": [
+  "Rock",
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "It ensnares prey with its eight tentacles. It then melts the prey with a strong acid before feeding.",
+  "leafgreen": "It ensnares prey with its eight tentacles. It then melts the prey with a strong acid before feeding."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 60.4,
+  "imperial": "133.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Suction Cups",
+   "description": "Firmly anchors the body."
+  }
+ ],
+ "stats": {
+  "HP": 86,
+  "Attack": 81,
+  "Defense": 97,
+  "Sp. Atk": 81,
+  "Sp. Def": 107,
+  "Speed": 43
+ },
+ "evYield": {
+  "Sp. Def": 2
+ },
+ "catchRate": 45,
+ "expYield": 201,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Water 3"
+ ],
+ "eggCycles": 30,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

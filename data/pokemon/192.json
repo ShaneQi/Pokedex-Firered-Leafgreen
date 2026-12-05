@@ -1,0 +1,51 @@
+{
+ "id": 192,
+ "name": "Sunflora",
+ "category": "Sun",
+ "types": [
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "In the daytime, it rushes about in a hectic manner, but it comes to a complete stop when the sun sets.",
+  "leafgreen": "It converts sunlight into energy. In the darkness after sunset, it closes its petals and becomes still."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 8.5,
+  "imperial": "18.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 75,
+  "Attack": 75,
+  "Defense": 55,
+  "Sp. Atk": 105,
+  "Sp. Def": 85,
+  "Speed": 30
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 120,
+ "expYield": 146,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

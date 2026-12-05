@@ -1,0 +1,56 @@
+{
+ "id": 219,
+ "name": "Magcargo",
+ "category": "Lava",
+ "types": [
+  "Fire",
+  "Rock"
+ ],
+ "flavor": {
+  "firered": "Its brittle shell occasionally spouts intense flames that circulate throughout its body.",
+  "leafgreen": "The shell on its back is just skin that has cooled and hardened. It breaks easily with a slight touch."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 55.0,
+  "imperial": "121.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Magma Armor",
+   "description": "Prevents freezing."
+  },
+  {
+   "name": "Flame Body",
+   "description": "Burns the foe on contact."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 50,
+  "Defense": 120,
+  "Sp. Atk": 80,
+  "Sp. Def": 80,
+  "Speed": 30
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 75,
+ "expYield": 154,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Amorphous"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

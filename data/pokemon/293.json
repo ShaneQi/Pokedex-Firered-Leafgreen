@@ -1,0 +1,57 @@
+{
+ "id": 293,
+ "name": "Whismur",
+ "category": "Whisper",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It usually murmurs, but starts crying loudly if it senses danger. It stops when its ear covers are shut.",
+  "leafgreen": "It usually murmurs, but starts crying loudly if it senses danger. It stops when its ear covers are shut."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 16.3,
+  "imperial": "35.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Soundproof",
+   "description": "Avoids sound-based moves."
+  }
+ ],
+ "stats": {
+  "HP": 64,
+  "Attack": 51,
+  "Defense": 23,
+  "Sp. Atk": 51,
+  "Sp. Def": 23,
+  "Speed": 28
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 190,
+ "expYield": 68,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Monster",
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Chesto Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

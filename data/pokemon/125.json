@@ -1,0 +1,51 @@
+{
+ "id": 125,
+ "name": "Electabuzz",
+ "category": "Electric",
+ "types": [
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "It loves to feed on strong electricity. It occasionally appears around large power plants and so on.",
+  "leafgreen": "Normally found near power plants, they can wander away and cause major blackouts in cities."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 30.0,
+  "imperial": "66.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Static",
+   "description": "Paralyzes on contact."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 83,
+  "Defense": 57,
+  "Sp. Atk": 95,
+  "Sp. Def": 85,
+  "Speed": 105
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 45,
+ "expYield": 156,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 25.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 25,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

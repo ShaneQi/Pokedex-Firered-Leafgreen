@@ -1,0 +1,63 @@
+{
+ "id": 222,
+ "name": "Corsola",
+ "category": "Coral",
+ "types": [
+  "Water",
+  "Rock"
+ ],
+ "flavor": {
+  "firered": "In a south sea nation, the people live in communities that are built on groups of these Pokémon.",
+  "leafgreen": "It continuously sheds and grows. The tip of its head is prized as a treasure for its beauty."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 5.0,
+  "imperial": "11.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Hustle",
+   "description": "Trades accuracy for power."
+  },
+  {
+   "name": "Natural Cure",
+   "description": "Heals upon switching out."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 55,
+  "Defense": 85,
+  "Sp. Atk": 65,
+  "Sp. Def": 85,
+  "Speed": 35
+ },
+ "evYield": {
+  "Defense": 1,
+  "Sp. Def": 1
+ },
+ "catchRate": 60,
+ "expYield": 113,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Water 1",
+  "Water 3"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Red Shard",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

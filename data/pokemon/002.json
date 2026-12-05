@@ -1,0 +1,54 @@
+{
+ "id": 2,
+ "name": "Ivysaur",
+ "category": "Seed",
+ "types": [
+  "Grass",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "There is a plant bulb on its back. When it absorbs nutrients, the bulb is said to blossom into a large flower.",
+  "leafgreen": "When the bulb on its back grows large, it appears to lose the ability to stand on its hind legs."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 13.0,
+  "imperial": "28.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Overgrow",
+   "description": "Ups Grass moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 62,
+  "Defense": 63,
+  "Sp. Atk": 80,
+  "Sp. Def": 80,
+  "Speed": 60
+ },
+ "evYield": {
+  "Sp. Atk": 1,
+  "Sp. Def": 1
+ },
+ "catchRate": 45,
+ "expYield": 141,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

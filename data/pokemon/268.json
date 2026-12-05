@@ -1,0 +1,51 @@
+{
+ "id": 268,
+ "name": "Cascoon",
+ "category": "Cocoon",
+ "types": [
+  "Bug"
+ ],
+ "flavor": {
+  "firered": "Its body, which is made of soft silk, hardens over time. When cracks appear, evolution is near.",
+  "leafgreen": "Its body, which is made of soft silk, hardens over time. When cracks appear, evolution is near."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 11.5,
+  "imperial": "25.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Shed Skin",
+   "description": "Heals the body by shedding."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 35,
+  "Defense": 55,
+  "Sp. Atk": 25,
+  "Sp. Def": 25,
+  "Speed": 15
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 120,
+ "expYield": 72,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

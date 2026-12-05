@@ -1,0 +1,60 @@
+{
+ "id": 161,
+ "name": "Sentret",
+ "category": "Scout",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It stands on its tail so it can see a long way. If it spots an enemy, it cries loudly to warn its kind.",
+  "leafgreen": "A very cautious Pokémon, it raises itself up using its tail to get a better view of its surroundings."
+ },
+ "height": {
+  "m": 0.8,
+  "imperial": "2′07″"
+ },
+ "weight": {
+  "kg": 6.0,
+  "imperial": "13.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Run Away",
+   "description": "Makes escaping easier."
+  },
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 35,
+  "Attack": 46,
+  "Defense": 34,
+  "Sp. Atk": 35,
+  "Sp. Def": 45,
+  "Speed": 20
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 255,
+ "expYield": 57,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "Oran Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

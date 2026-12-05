@@ -1,0 +1,52 @@
+{
+ "id": 314,
+ "name": "Illumise",
+ "category": "Firefly",
+ "types": [
+  "Bug"
+ ],
+ "flavor": {
+  "firered": "It guides Volbeat to draw signs in night skies. There are scientists that study the patterns it creates.",
+  "leafgreen": "It guides Volbeat to draw signs in night skies. There are scientists that study the patterns it creates."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 17.7,
+  "imperial": "39.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Oblivious",
+   "description": "Prevents attraction."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 47,
+  "Defense": 55,
+  "Sp. Atk": 73,
+  "Sp. Def": 75,
+  "Speed": 85
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 150,
+ "expYield": 146,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fluctuating",
+  "expAt100": 1640000
+ },
+ "femalePercent": 100.0,
+ "eggGroups": [
+  "Bug",
+  "Human-Like"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

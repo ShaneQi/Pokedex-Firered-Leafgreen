@@ -1,0 +1,51 @@
+{
+ "id": 368,
+ "name": "Gorebyss",
+ "category": "South Sea",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "Its swimming form is exquisitely elegant. With its thin mouth, it feeds on seaweed that grows between rocks.",
+  "leafgreen": "Its swimming form is exquisitely elegant. With its thin mouth, it feeds on seaweed that grows between rocks."
+ },
+ "height": {
+  "m": 1.8,
+  "imperial": "5′11″"
+ },
+ "weight": {
+  "kg": 22.6,
+  "imperial": "49.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  }
+ ],
+ "stats": {
+  "HP": 55,
+  "Attack": 84,
+  "Defense": 105,
+  "Sp. Atk": 114,
+  "Sp. Def": 75,
+  "Speed": 52
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 60,
+ "expYield": 178,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

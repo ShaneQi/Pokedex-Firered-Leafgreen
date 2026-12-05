@@ -1,0 +1,52 @@
+{
+ "id": 258,
+ "name": "Mudkip",
+ "category": "Mud Fish",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "Its large tail fin propels it through water with powerful acceleration. It is strong in spite of its size.",
+  "leafgreen": "Its large tail fin propels it through water with powerful acceleration. It is strong in spite of its size."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 7.6,
+  "imperial": "16.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Torrent",
+   "description": "Ups Water moves in a pinch."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 70,
+  "Defense": 50,
+  "Sp. Atk": 50,
+  "Sp. Def": 50,
+  "Speed": 40
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 45,
+ "expYield": 65,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Monster",
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

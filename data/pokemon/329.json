@@ -1,0 +1,53 @@
+{
+ "id": 329,
+ "name": "Vibrava",
+ "category": "Vibration",
+ "types": [
+  "Ground",
+  "Dragon"
+ ],
+ "flavor": {
+  "firered": "It generates ultrasonic waves by violently flapping its wings. After making its prey faint, it melts the prey with acid.",
+  "leafgreen": "It generates ultrasonic waves by violently flapping its wings. After making its prey faint, it melts the prey with acid."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 15.3,
+  "imperial": "33.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Levitate",
+   "description": "Not hit by Ground attacks."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 70,
+  "Defense": 50,
+  "Sp. Atk": 50,
+  "Sp. Def": 50,
+  "Speed": 70
+ },
+ "evYield": {
+  "Attack": 1,
+  "Speed": 1
+ },
+ "catchRate": 120,
+ "expYield": 126,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

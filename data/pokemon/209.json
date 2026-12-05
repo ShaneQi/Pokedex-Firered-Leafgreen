@@ -1,0 +1,56 @@
+{
+ "id": 209,
+ "name": "Snubbull",
+ "category": "Fairy",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It has an active, playful nature. Many women like to frolic with it because of its affectionate ways.",
+  "leafgreen": "Although it looks frightening, it is actually kind and affectionate. It is very popular among women."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 7.8,
+  "imperial": "17.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Intimidate",
+   "description": "Lowers the foe's Attack."
+  },
+  {
+   "name": "Run Away",
+   "description": "Makes escaping easier."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 80,
+  "Defense": 50,
+  "Sp. Atk": 40,
+  "Sp. Def": 40,
+  "Speed": 30
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 190,
+ "expYield": 63,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 75.0,
+ "eggGroups": [
+  "Field",
+  "Fairy"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

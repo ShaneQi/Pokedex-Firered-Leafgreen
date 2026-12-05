@@ -1,0 +1,52 @@
+{
+ "id": 70,
+ "name": "Weepinbell",
+ "category": "Flycatcher",
+ "types": [
+  "Grass",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "The leafy parts act as cutters for slashing foes. It spits a fluid that dissolves everything.",
+  "leafgreen": "It spits out PoisonPowder to immobilize the enemy and then finishes it with a spray of Acid."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 6.4,
+  "imperial": "14.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 90,
+  "Defense": 50,
+  "Sp. Atk": 85,
+  "Sp. Def": 45,
+  "Speed": 55
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 120,
+ "expYield": 151,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

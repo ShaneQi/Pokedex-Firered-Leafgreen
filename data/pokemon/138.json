@@ -1,0 +1,57 @@
+{
+ "id": 138,
+ "name": "Omanyte",
+ "category": "Spiral",
+ "types": [
+  "Rock",
+  "Water"
+ ],
+ "flavor": {
+  "firered": "A prehistoric Pokémon that lived in the primordial sea, it swims by twisting its 10 tentacles about.",
+  "leafgreen": "Although long extinct, in rare cases, it can be genetically regenerated from fossils."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 7.5,
+  "imperial": "16.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  },
+  {
+   "name": "Shell Armor",
+   "description": "Blocks critical hits."
+  }
+ ],
+ "stats": {
+  "HP": 35,
+  "Attack": 40,
+  "Defense": 100,
+  "Sp. Atk": 90,
+  "Sp. Def": 55,
+  "Speed": 35
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 45,
+ "expYield": 120,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Water 1",
+  "Water 3"
+ ],
+ "eggCycles": 30,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

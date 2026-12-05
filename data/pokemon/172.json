@@ -1,0 +1,51 @@
+{
+ "id": 172,
+ "name": "Pichu",
+ "category": "Tiny Mouse",
+ "types": [
+  "Electric"
+ ],
+ "flavor": {
+  "firered": "Despite its small size, it can zap even adult humans. However, if it does so, it also surprises itself.",
+  "leafgreen": "It is not yet skilled at storing electricity. It may send out a jolt if amused or startled."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 2.0,
+  "imperial": "4.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Static",
+   "description": "Paralyzes on contact."
+  }
+ ],
+ "stats": {
+  "HP": 20,
+  "Attack": 40,
+  "Defense": 15,
+  "Sp. Atk": 35,
+  "Sp. Def": 35,
+  "Speed": 60
+ },
+ "evYield": {
+  "Speed": 1
+ },
+ "catchRate": 190,
+ "expYield": 42,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 10,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

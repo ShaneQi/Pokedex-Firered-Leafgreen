@@ -1,0 +1,60 @@
+{
+ "id": 297,
+ "name": "Hariyama",
+ "category": "Arm Thrust",
+ "types": [
+  "Fighting"
+ ],
+ "flavor": {
+  "firered": "It stomps on the ground to build power. It can send a 10-ton truck flying with a straight-arm punch.",
+  "leafgreen": "It stomps on the ground to build power. It can send a 10-ton truck flying with a straight-arm punch."
+ },
+ "height": {
+  "m": 2.3,
+  "imperial": "7′07″"
+ },
+ "weight": {
+  "kg": 253.8,
+  "imperial": "559.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Thick Fat",
+   "description": "Heat-and-cold protection."
+  },
+  {
+   "name": "Guts",
+   "description": "Ups Attack if suffering."
+  }
+ ],
+ "stats": {
+  "HP": 144,
+  "Attack": 120,
+  "Defense": 60,
+  "Sp. Atk": 40,
+  "Sp. Def": 60,
+  "Speed": 50
+ },
+ "evYield": {
+  "HP": 2
+ },
+ "catchRate": 200,
+ "expYield": 184,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fluctuating",
+  "expAt100": 1640000
+ },
+ "femalePercent": 25.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "King's Rock",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

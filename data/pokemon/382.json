@@ -1,0 +1,51 @@
+{
+ "id": 382,
+ "name": "Kyogre",
+ "category": "Sea Basin",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "This Pokémon is said to have expanded the sea by bringing heavy rains. It has the power to control water.",
+  "leafgreen": "This Pokémon is said to have expanded the sea by bringing heavy rains. It has the power to control water."
+ },
+ "height": {
+  "m": 4.5,
+  "imperial": "14′09″"
+ },
+ "weight": {
+  "kg": 352.0,
+  "imperial": "776.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Drizzle",
+   "description": "Summons rain in battle."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 100,
+  "Defense": 90,
+  "Sp. Atk": 150,
+  "Sp. Def": 140,
+  "Speed": 90
+ },
+ "evYield": {
+  "Sp. Atk": 3
+ },
+ "catchRate": 5,
+ "expYield": 218,
+ "friendship": 0,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 120,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

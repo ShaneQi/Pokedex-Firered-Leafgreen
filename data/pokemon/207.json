@@ -1,0 +1,56 @@
+{
+ "id": 207,
+ "name": "Gligar",
+ "category": "Flyscorpion",
+ "types": [
+  "Ground",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It usually clings to cliffs. When it spots its prey, it spreads its wings and glides down to attack.",
+  "leafgreen": "It flies straight at its target's face, then clamps down on the startled victim to inject poison."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 64.8,
+  "imperial": "142.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Hyper Cutter",
+   "description": "Prevents Attack reduction."
+  },
+  {
+   "name": "Sand Veil",
+   "description": "Ups evasion in a sandstorm."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 75,
+  "Defense": 105,
+  "Sp. Atk": 35,
+  "Sp. Def": 65,
+  "Speed": 85
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 60,
+ "expYield": 108,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

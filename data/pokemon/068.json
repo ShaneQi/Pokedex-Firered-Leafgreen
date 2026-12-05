@@ -1,0 +1,56 @@
+{
+ "id": 68,
+ "name": "Machamp",
+ "category": "Superpower",
+ "types": [
+  "Fighting"
+ ],
+ "flavor": {
+  "firered": "Its four ruggedly developed arms can launch a flurry of 1,000 punches in just two seconds.",
+  "leafgreen": "Its superpowerful punches are said to knock the victim flying clear over the horizon."
+ },
+ "height": {
+  "m": 1.6,
+  "imperial": "5′03″"
+ },
+ "weight": {
+  "kg": 130.0,
+  "imperial": "286.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Guts",
+   "description": "Ups Attack if suffering."
+  }
+ ],
+ "stats": {
+  "HP": 90,
+  "Attack": 130,
+  "Defense": 80,
+  "Sp. Atk": 65,
+  "Sp. Def": 85,
+  "Speed": 55
+ },
+ "evYield": {
+  "Attack": 3
+ },
+ "catchRate": 45,
+ "expYield": 193,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 25.0,
+ "eggGroups": [
+  "Human-Like"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Focus Band",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

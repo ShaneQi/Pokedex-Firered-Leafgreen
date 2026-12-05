@@ -1,0 +1,60 @@
+{
+ "id": 216,
+ "name": "Teddiursa",
+ "category": "Little Bear",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "Before food becomes scarce in wintertime, its habit is to hoard food in many hidden locations.",
+  "leafgreen": "If it finds honey, its crescent mark glows. It always licks its paws because they are soaked with honey."
+ },
+ "height": {
+  "m": 0.6,
+  "imperial": "2′00″"
+ },
+ "weight": {
+  "kg": 8.8,
+  "imperial": "19.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pickup",
+   "description": "May pick up items."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 80,
+  "Defense": 50,
+  "Sp. Atk": 50,
+  "Sp. Def": 50,
+  "Speed": 40
+ },
+ "evYield": {
+  "Attack": 1
+ },
+ "catchRate": 120,
+ "expYield": 124,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Oran Berry",
+   "chance": 50
+  },
+  {
+   "item": "Sitrus Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

@@ -1,0 +1,51 @@
+{
+ "id": 289,
+ "name": "Slaking",
+ "category": "Lazy",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It is the world's most slothful Pokémon. However, it can exert horrifying power by releasing pent-up energy all at once.",
+  "leafgreen": "It is the world's most slothful Pokémon. However, it can exert horrifying power by releasing pent-up energy all at once."
+ },
+ "height": {
+  "m": 2.0,
+  "imperial": "6′07″"
+ },
+ "weight": {
+  "kg": 130.5,
+  "imperial": "287.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Truant",
+   "description": "Moves only every two turns."
+  }
+ ],
+ "stats": {
+  "HP": 150,
+  "Attack": 160,
+  "Defense": 100,
+  "Sp. Atk": 95,
+  "Sp. Def": 65,
+  "Speed": 100
+ },
+ "evYield": {
+  "HP": 3
+ },
+ "catchRate": 45,
+ "expYield": 210,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

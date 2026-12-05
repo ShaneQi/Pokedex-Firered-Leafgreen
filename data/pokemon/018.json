@@ -1,0 +1,52 @@
+{
+ "id": 18,
+ "name": "Pidgeot",
+ "category": "Bird",
+ "types": [
+  "Normal",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "It spreads its gorgeous wings widely to intimidate enemies. It races through the skies at Mach-2 speed.",
+  "leafgreen": "When hunting, it skims the surface of water at high speed to pick off unwary prey such as Magikarp."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 39.5,
+  "imperial": "87.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 83,
+  "Attack": 80,
+  "Defense": 75,
+  "Sp. Atk": 70,
+  "Sp. Def": 70,
+  "Speed": 91
+ },
+ "evYield": {
+  "Speed": 3
+ },
+ "catchRate": 45,
+ "expYield": 172,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

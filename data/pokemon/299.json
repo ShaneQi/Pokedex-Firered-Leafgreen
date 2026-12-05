@@ -1,0 +1,55 @@
+{
+ "id": 299,
+ "name": "Nosepass",
+ "category": "Compass",
+ "types": [
+  "Rock"
+ ],
+ "flavor": {
+  "firered": "Its magnetic nose consistently faces north. Travelers check Nosepass to get their bearings.",
+  "leafgreen": "Its magnetic nose consistently faces north. Travelers check Nosepass to get their bearings."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 97.0,
+  "imperial": "213.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Sturdy",
+   "description": "Negates 1-hit KO attacks."
+  },
+  {
+   "name": "Magnet Pull",
+   "description": "Traps Steel-type Pokémon."
+  }
+ ],
+ "stats": {
+  "HP": 30,
+  "Attack": 45,
+  "Defense": 135,
+  "Sp. Atk": 45,
+  "Sp. Def": 90,
+  "Speed": 30
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 255,
+ "expYield": 108,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Mineral"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

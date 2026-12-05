@@ -1,0 +1,57 @@
+{
+ "id": 22,
+ "name": "Fearow",
+ "category": "Beak",
+ "types": [
+  "Normal",
+  "Flying"
+ ],
+ "flavor": {
+  "firered": "Its huge and magnificent wings can keep it aloft in the sky. It can remain flying a whole day without landing.",
+  "leafgreen": "With its huge and magnificent wings, it can keep aloft without ever having to land for rest."
+ },
+ "height": {
+  "m": 1.2,
+  "imperial": "3′11″"
+ },
+ "weight": {
+  "kg": 38.0,
+  "imperial": "83.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Keen Eye",
+   "description": "Prevents loss of accuracy."
+  }
+ ],
+ "stats": {
+  "HP": 65,
+  "Attack": 90,
+  "Defense": 65,
+  "Sp. Atk": 61,
+  "Sp. Def": 61,
+  "Speed": 100
+ },
+ "evYield": {
+  "Speed": 2
+ },
+ "catchRate": 90,
+ "expYield": 162,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Flying"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "Sharp Beak",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

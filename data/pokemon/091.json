@@ -1,0 +1,61 @@
+{
+ "id": 91,
+ "name": "Cloyster",
+ "category": "Bivalve",
+ "types": [
+  "Water",
+  "Ice"
+ ],
+ "flavor": {
+  "firered": "Its shell is extremely hard. It cannot be shattered, even with a bomb. The shell opens only when it is attacking.",
+  "leafgreen": "When attacked, it launches its horns in quick volleys. Its innards have never been seen."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 132.5,
+  "imperial": "292.1 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Shell Armor",
+   "description": "Blocks critical hits."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 95,
+  "Defense": 180,
+  "Sp. Atk": 85,
+  "Sp. Def": 45,
+  "Speed": 70
+ },
+ "evYield": {
+  "Defense": 2
+ },
+ "catchRate": 60,
+ "expYield": 203,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 3"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Pearl",
+   "chance": 50
+  },
+  {
+   "item": "Big Pearl",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

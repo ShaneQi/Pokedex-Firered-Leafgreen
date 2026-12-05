@@ -1,0 +1,56 @@
+{
+ "id": 262,
+ "name": "Mightyena",
+ "category": "Bite",
+ "types": [
+  "Dark"
+ ],
+ "flavor": {
+  "firered": "It will always obey the commands of a skilled Trainer. Its behavior arises from its living in packs in ancient times.",
+  "leafgreen": "It will always obey the commands of a skilled Trainer. Its behavior arises from its living in packs in ancient times."
+ },
+ "height": {
+  "m": 1.0,
+  "imperial": "3′03″"
+ },
+ "weight": {
+  "kg": 37.0,
+  "imperial": "81.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Intimidate",
+   "description": "Lowers the foe's Attack."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 90,
+  "Defense": 70,
+  "Sp. Atk": 60,
+  "Sp. Def": 60,
+  "Speed": 70
+ },
+ "evYield": {
+  "Attack": 2
+ },
+ "catchRate": 127,
+ "expYield": 128,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 15,
+ "heldItems": [
+  {
+   "item": "Pecha Berry",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

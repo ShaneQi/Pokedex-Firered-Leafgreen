@@ -1,0 +1,52 @@
+{
+ "id": 43,
+ "name": "Oddish",
+ "category": "Weed",
+ "types": [
+  "Grass",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "Its scientific name is “Oddium Wanderus.” At night, it is said to walk nearly 1,000 feet on its two roots.",
+  "leafgreen": "During the day, it keeps its face buried in the ground. At night, it wanders around sowing its seeds."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 5.4,
+  "imperial": "11.9 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 50,
+  "Defense": 55,
+  "Sp. Atk": 75,
+  "Sp. Def": 65,
+  "Speed": 30
+ },
+ "evYield": {
+  "Sp. Atk": 1
+ },
+ "catchRate": 255,
+ "expYield": 78,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

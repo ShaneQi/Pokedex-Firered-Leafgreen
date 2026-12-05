@@ -1,0 +1,52 @@
+{
+ "id": 71,
+ "name": "Victreebel",
+ "category": "Flycatcher",
+ "types": [
+  "Grass",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "Lures prey into its mouth with a honeylike aroma. The helpless prey is melted with a dissolving fluid.",
+  "leafgreen": "Said to live in huge colonies deep in jungles, although no one has ever returned from there."
+ },
+ "height": {
+  "m": 1.7,
+  "imperial": "5′07″"
+ },
+ "weight": {
+  "kg": 15.5,
+  "imperial": "34.2 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 80,
+  "Attack": 105,
+  "Defense": 65,
+  "Sp. Atk": 100,
+  "Sp. Def": 60,
+  "Speed": 70
+ },
+ "evYield": {
+  "Attack": 3
+ },
+ "catchRate": 45,
+ "expYield": 191,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

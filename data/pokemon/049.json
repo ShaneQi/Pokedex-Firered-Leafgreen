@@ -1,0 +1,58 @@
+{
+ "id": 49,
+ "name": "Venomoth",
+ "category": "Poison Moth",
+ "types": [
+  "Bug",
+  "Poison"
+ ],
+ "flavor": {
+  "firered": "The wings are covered with dustlike scales. Every time it flaps its wings, it looses highly toxic dust.",
+  "leafgreen": "The dustlike scales covering its wings are color-coded to indicate the kinds of poison it has."
+ },
+ "height": {
+  "m": 1.5,
+  "imperial": "4′11″"
+ },
+ "weight": {
+  "kg": 12.5,
+  "imperial": "27.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Shield Dust",
+   "description": "Prevents added effects."
+  }
+ ],
+ "stats": {
+  "HP": 70,
+  "Attack": 65,
+  "Defense": 60,
+  "Sp. Atk": 90,
+  "Sp. Def": 75,
+  "Speed": 90
+ },
+ "evYield": {
+  "Sp. Atk": 1,
+  "Speed": 1
+ },
+ "catchRate": 75,
+ "expYield": 138,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "SilverPowder",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 75
+}

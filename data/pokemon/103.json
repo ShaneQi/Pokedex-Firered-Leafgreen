@@ -1,0 +1,52 @@
+{
+ "id": 103,
+ "name": "Exeggutor",
+ "category": "Coconut",
+ "types": [
+  "Grass",
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It is called “The Walking Tropical Rainforest.” Each of the nuts has a face and a will of its own.",
+  "leafgreen": "It is said that on rare occasions, one of its heads will drop off and continue on as an Exeggcute."
+ },
+ "height": {
+  "m": 2.0,
+  "imperial": "6′07″"
+ },
+ "weight": {
+  "kg": 120.0,
+  "imperial": "264.6 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Chlorophyll",
+   "description": "Raises Speed in sunshine."
+  }
+ ],
+ "stats": {
+  "HP": 95,
+  "Attack": 95,
+  "Defense": 85,
+  "Sp. Atk": 125,
+  "Sp. Def": 65,
+  "Speed": 55
+ },
+ "evYield": {
+  "Sp. Atk": 2
+ },
+ "catchRate": 45,
+ "expYield": 212,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Grass"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

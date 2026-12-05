@@ -1,0 +1,55 @@
+{
+ "id": 175,
+ "name": "Togepi",
+ "category": "Spike Ball",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "A proverb claims that happiness will come to anyone who can make a sleeping Togepi stand up.",
+  "leafgreen": "The shell seems to be filled with joy. It is said that it will share good luck when treated kindly."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 1.5,
+  "imperial": "3.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Hustle",
+   "description": "Trades accuracy for power."
+  },
+  {
+   "name": "Serene Grace",
+   "description": "Promotes added effects."
+  }
+ ],
+ "stats": {
+  "HP": 35,
+  "Attack": 20,
+  "Defense": 65,
+  "Sp. Atk": 40,
+  "Sp. Def": 65,
+  "Speed": 20
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 190,
+ "expYield": 74,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 12.5,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 10,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

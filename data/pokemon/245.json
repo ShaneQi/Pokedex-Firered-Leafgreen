@@ -1,0 +1,52 @@
+{
+ "id": 245,
+ "name": "Suicune",
+ "category": "Aurora",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "This Pokémon races across the land. It is said that north winds will somehow blow whenever it appears.",
+  "leafgreen": "Said to be the reincarnation of north winds, it can instantly purify filthy, murky water."
+ },
+ "height": {
+  "m": 2.0,
+  "imperial": "6′07″"
+ },
+ "weight": {
+  "kg": 187.0,
+  "imperial": "412.3 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Pressure",
+   "description": "Raises foe's PP usage."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 75,
+  "Defense": 115,
+  "Sp. Atk": 90,
+  "Sp. Def": 115,
+  "Speed": 85
+ },
+ "evYield": {
+  "Defense": 1,
+  "Sp. Def": 2
+ },
+ "catchRate": 3,
+ "expYield": 215,
+ "friendship": 35,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Undiscovered"
+ ],
+ "eggCycles": 80,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

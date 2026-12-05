@@ -1,0 +1,52 @@
+{
+ "id": 361,
+ "name": "Snorunt",
+ "category": "Snow Hat",
+ "types": [
+  "Ice"
+ ],
+ "flavor": {
+  "firered": "It is said that a home visited by a Snorunt will prosper. It can withstand cold of minus 150 degrees Fahrenheit.",
+  "leafgreen": "It is said that a home visited by a Snorunt will prosper. It can withstand cold of minus 150 degrees Fahrenheit."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 16.8,
+  "imperial": "37.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Inner Focus",
+   "description": "Prevents flinching."
+  }
+ ],
+ "stats": {
+  "HP": 50,
+  "Attack": 50,
+  "Defense": 50,
+  "Sp. Atk": 50,
+  "Sp. Def": 50,
+  "Speed": 50
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 190,
+ "expYield": 74,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Fairy",
+  "Mineral"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

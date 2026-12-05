@@ -1,0 +1,51 @@
+{
+ "id": 10,
+ "name": "Caterpie",
+ "category": "Worm",
+ "types": [
+  "Bug"
+ ],
+ "flavor": {
+  "firered": "It is covered with a green skin. When it grows, it sheds the skin, covers itself with silk, and becomes a cocoon.",
+  "leafgreen": "Its short feet are tipped with suction pads that enable it to tirelessly climb slopes and walls."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 2.9,
+  "imperial": "6.4 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Shield Dust",
+   "description": "Prevents added effects."
+  }
+ ],
+ "stats": {
+  "HP": 45,
+  "Attack": 30,
+  "Defense": 35,
+  "Sp. Atk": 20,
+  "Sp. Def": 20,
+  "Speed": 45
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 255,
+ "expYield": 53,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Bug"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

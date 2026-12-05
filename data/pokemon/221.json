@@ -1,0 +1,62 @@
+{
+ "id": 221,
+ "name": "Piloswine",
+ "category": "Swine",
+ "types": [
+  "Ice",
+  "Ground"
+ ],
+ "flavor": {
+  "firered": "If it charges at an enemy, the hairs on its back stand up straight. It is very sensitive to sound.",
+  "leafgreen": "Because the long hair all over its body obscures its sight, it just keeps charging repeatedly."
+ },
+ "height": {
+  "m": 1.1,
+  "imperial": "3′07″"
+ },
+ "weight": {
+  "kg": 55.8,
+  "imperial": "123.0 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Oblivious",
+   "description": "Prevents attraction."
+  }
+ ],
+ "stats": {
+  "HP": 100,
+  "Attack": 100,
+  "Defense": 80,
+  "Sp. Atk": 60,
+  "Sp. Def": 60,
+  "Speed": 50
+ },
+ "evYield": {
+  "HP": 1,
+  "Attack": 1
+ },
+ "catchRate": 75,
+ "expYield": 160,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Slow",
+  "expAt100": 1250000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Aspear Berry",
+   "chance": 50
+  },
+  {
+   "item": "NeverMeltIce",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

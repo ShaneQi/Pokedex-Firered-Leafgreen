@@ -1,0 +1,57 @@
+{
+ "id": 270,
+ "name": "Lotad",
+ "category": "Water Weed",
+ "types": [
+  "Water",
+  "Grass"
+ ],
+ "flavor": {
+  "firered": "It searches about for clean water. If it does not drink water for too long, the leaf on its head wilts.",
+  "leafgreen": "It searches about for clean water. If it does not drink water for too long, the leaf on its head wilts."
+ },
+ "height": {
+  "m": 0.5,
+  "imperial": "1′08″"
+ },
+ "weight": {
+  "kg": 2.6,
+  "imperial": "5.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Swift Swim",
+   "description": "Raises Speed in rain."
+  },
+  {
+   "name": "Rain Dish",
+   "description": "Slight HP recovery in rain."
+  }
+ ],
+ "stats": {
+  "HP": 40,
+  "Attack": 30,
+  "Defense": 30,
+  "Sp. Atk": 40,
+  "Sp. Def": 50,
+  "Speed": 30
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 255,
+ "expYield": 74,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Slow",
+  "expAt100": 1059860
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1",
+  "Grass"
+ ],
+ "eggCycles": 15,
+ "heldItems": [],
+ "safariFleeRate": 0
+}

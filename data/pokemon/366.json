@@ -1,0 +1,56 @@
+{
+ "id": 366,
+ "name": "Clamperl",
+ "category": "Bivalve",
+ "types": [
+  "Water"
+ ],
+ "flavor": {
+  "firered": "It is protected by a sturdy shell. Once in a lifetime, it makes a magnificent pearl.",
+  "leafgreen": "It is protected by a sturdy shell. Once in a lifetime, it makes a magnificent pearl."
+ },
+ "height": {
+  "m": 0.4,
+  "imperial": "1′04″"
+ },
+ "weight": {
+  "kg": 52.5,
+  "imperial": "115.7 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Shell Armor",
+   "description": "Blocks critical hits."
+  }
+ ],
+ "stats": {
+  "HP": 35,
+  "Attack": 64,
+  "Defense": 85,
+  "Sp. Atk": 74,
+  "Sp. Def": 55,
+  "Speed": 32
+ },
+ "evYield": {
+  "Defense": 1
+ },
+ "catchRate": 255,
+ "expYield": 142,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Erratic",
+  "expAt100": 600000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Water 1"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Blue Shard",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

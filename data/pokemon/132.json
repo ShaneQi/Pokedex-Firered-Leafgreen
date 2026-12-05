@@ -1,0 +1,56 @@
+{
+ "id": 132,
+ "name": "Ditto",
+ "category": "Transform",
+ "types": [
+  "Normal"
+ ],
+ "flavor": {
+  "firered": "It can freely recombine its own cellular structure to transform into other life-forms.",
+  "leafgreen": "Capable of copying an opponent's genetic code to instantly transform itself into a duplicate of the enemy."
+ },
+ "height": {
+  "m": 0.3,
+  "imperial": "1′00″"
+ },
+ "weight": {
+  "kg": 4.0,
+  "imperial": "8.8 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Limber",
+   "description": "Prevents paralysis."
+  }
+ ],
+ "stats": {
+  "HP": 48,
+  "Attack": 48,
+  "Defense": 48,
+  "Sp. Atk": 48,
+  "Sp. Def": 48,
+  "Speed": 48
+ },
+ "evYield": {
+  "HP": 1
+ },
+ "catchRate": 35,
+ "expYield": 61,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Medium Fast",
+  "expAt100": 1000000
+ },
+ "femalePercent": null,
+ "eggGroups": [
+  "Ditto"
+ ],
+ "eggCycles": 20,
+ "heldItems": [
+  {
+   "item": "Metal Powder",
+   "chance": 5
+  }
+ ],
+ "safariFleeRate": 0
+}

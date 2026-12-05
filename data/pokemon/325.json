@@ -1,0 +1,55 @@
+{
+ "id": 325,
+ "name": "Spoink",
+ "category": "Bounce",
+ "types": [
+  "Psychic"
+ ],
+ "flavor": {
+  "firered": "It apparently dies if it stops bouncing about. It carries a pearl from Clamperl on its head.",
+  "leafgreen": "It apparently dies if it stops bouncing about. It carries a pearl from Clamperl on its head."
+ },
+ "height": {
+  "m": 0.7,
+  "imperial": "2′04″"
+ },
+ "weight": {
+  "kg": 30.6,
+  "imperial": "67.5 lbs"
+ },
+ "abilities": [
+  {
+   "name": "Thick Fat",
+   "description": "Heat-and-cold protection."
+  },
+  {
+   "name": "Own Tempo",
+   "description": "Prevents confusion."
+  }
+ ],
+ "stats": {
+  "HP": 60,
+  "Attack": 25,
+  "Defense": 35,
+  "Sp. Atk": 70,
+  "Sp. Def": 80,
+  "Speed": 60
+ },
+ "evYield": {
+  "Sp. Def": 1
+ },
+ "catchRate": 255,
+ "expYield": 89,
+ "friendship": 70,
+ "growthRate": {
+  "name": "Fast",
+  "expAt100": 800000
+ },
+ "femalePercent": 50.0,
+ "eggGroups": [
+  "Field"
+ ],
+ "eggCycles": 20,
+ "heldItems": [],
+ "safariFleeRate": 0
+}
