@@ -1,35 +1,17 @@
 # Pokédex — FireRed & LeafGreen
 
-A static Pokédex website covering only Pokémon FireRed / LeafGreen, built from
-the [pret/pokefirered](https://github.com/pret/pokefirered) decompilation.
+A Pokédex for Pokémon FireRed and LeafGreen only. Every name, type and sprite
+comes straight from the game itself, via the
+[pret/pokefirered](https://github.com/pret/pokefirered) decompilation — so what
+you see here is exactly what's in the cartridge.
 
-## View locally
+## Features
 
-```bash
-python3 -m http.server 8000
-```
+- All 386 Pokémon the games know about, with their in-game front sprites
+- Switch between the **Kanto** Pokédex (#001–151) and the **National** Pokédex (#001–386)
+- Search by name or number
 
-Then open http://localhost:8000.
+## Notes
 
-## Deploy (GitHub Pages)
-
-The site is served straight from the repo root. In **Settings → Pages**, set
-**Source** to **Deploy from a branch**, branch `main`, folder `/ (root)`.
-`.nojekyll` makes Pages serve the files as-is.
-
-## Rebuild the data
-
-`data/pokemon.json` and `sprites/` are generated from a pokefirered checkout:
-
-```bash
-git clone --depth 1 https://github.com/pret/pokefirered.git /tmp/pokefirered
-pip install pillow
-python3 scripts/build_data.py /tmp/pokefirered
-```
-
-Sources used:
-
-- `include/constants/pokedex.h` — National Dex order (1–386)
-- `src/data/text/species_names.h` — names
-- `src/data/pokemon/species_info.h` — types
-- `graphics/pokemon/*/front.png` + `normal.pal` — front sprites
+- Deoxys is shown in its Attack Forme, as it appears in FireRed (LeafGreen uses the Defense Forme).
+- Castform and Unown are shown in their default forms (Normal Form and "A").
