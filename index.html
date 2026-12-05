@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FireRed &amp; LeafGreen Pokédex</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>FireRed &amp; LeafGreen Pokédex</h1>
+    <div class="controls">
+      <div class="dex-toggle" role="group" aria-label="Pokédex">
+        <button type="button" data-dex="kanto" aria-pressed="true">Kanto</button>
+        <button type="button" data-dex="national" aria-pressed="false">National</button>
+      </div>
+      <input id="search" type="search" placeholder="Search name or number" aria-label="Search Pokémon" autocomplete="off">
+    </div>
+  </header>
+  <main>
+    <ul id="grid" class="grid" aria-live="polite"></ul>
+    <p id="empty" class="empty" hidden>No Pokémon match your search.</p>
+  </main>
+  <footer class="foot">
+    Data and sprites extracted from <a href="https://github.com/pret/pokefirered">pret/pokefirered</a>.
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
