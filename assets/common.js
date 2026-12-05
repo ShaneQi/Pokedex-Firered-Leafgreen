@@ -138,6 +138,19 @@ const Dex = {
     Dex._seen ??= new Set(s.seen);
     return Dex._owned.has(id) ? "owned" : Dex._seen.has(id) ? "seen" : "unseen";
   },
+  // A Caught or Seen tag for a species, from the save (nothing without a save or if unseen).
+  saveTag(id) {
+    const st = Dex.saveDex(id);
+    return st === "owned" ? '<span class="save-tag">Caught</span>' : st === "seen" ? '<span class="save-tag seen">Seen</span>' : "";
+  },
+  // How many of these species the save has caught: [caught, total] (distinct species).
+  saveCaught(ids) {
+    const all = [...new Set(ids)];
+    return [all.filter((id) => Dex.saveDex(id) === "owned").length, all.length];
+  },
+  // "3/14 caught · 2/5 items found"-style progress, leaving out counts with nothing to count.
+  // parts: [[done, total, words], …]
+  saveCounts: (parts) => parts.filter(([, total]) => total).map(([done, total, w]) => `${done}/${total} ${w}`).join(" · "),
   // Every Pokémon the save holds, party then boxes: [{mon, where}].
   saveMons() {
     const s = Dex.save;

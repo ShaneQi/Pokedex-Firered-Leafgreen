@@ -19,9 +19,10 @@
 
   const mon = (pid, versions) => {
     const p = mons[pid];
-    return `<a class="a-mon" href="pokemon.html?id=${pid}">
+    const st = Dex.saveDex(pid);
+    return `<a class="a-mon${st ? ` save-${st}` : ""}" href="pokemon.html?id=${pid}">
       <img src="sprites/front/${pad(pid)}.png" alt="" width="40" height="40" loading="lazy">
-      <span><span class="muted">#${pad(pid)}</span> ${esc(p.name)}${ver(versions)}
+      <span><span class="muted">#${pad(pid)}</span> ${esc(p.name)}${ver(versions)}${Dex.saveTag(pid)}
       <span class="types">${p.types.map(Dex.typeText).join('<span class="sep">·</span>')}</span></span>
     </a>`;
   };
@@ -167,6 +168,7 @@
   const mapName = data.maps.find((m) => m.key === a.map.key).name;
 
   const prog = Dex.save ? Dex.areaProgress(a, data.trainers) : null;
+  const caught = Dex.save && a.mons.length ? Dex.saveCaught(a.mons) : null;
   const count = (k) => a.areas.reduce((n, f) => n + f[k].length, 0);
   const summary = [[a.mons.length, "Pokémon"], [count("items"), "items"], [count("trainers"), "trainers"], [count("gifts"), "gifts"]]
     .filter(([n]) => n).map(([n, w]) => `${n} ${n === 1 ? w.replace(/s$/, "") : w}`).join(" · ") || "Nothing to catch";
@@ -177,7 +179,10 @@
         <div class="muted">${esc(a.island && a.island !== a.name ? `${a.island}, Sevii Islands` : a.island ? "Sevii Islands" : a.region === "Kanto" ? "Kanto" : a.region)}
           · ${summary}</div>
         <div class="muted small">${esc(a.chapter)}</div>
-        ${prog ? `<div class="save-state save-seen">In your save: ${prog.items[0]}/${prog.items[1]} items picked up · ${prog.trainers[0]}/${prog.trainers[1]} trainers beaten</div>` : ""}
+        ${prog ? (() => {
+          const line = Dex.saveCounts([[...(caught || [0, 0]), "Pokémon caught"], [...prog.items, "items picked up"], [...prog.trainers, "trainers beaten"]]);
+          return line ? `<div class="save-state save-seen">In your save: ${line}</div>` : "";
+        })() : ""}
       </div>
       <figure class="area-map">
         ${Dex.regionMap({ key: a.map.key, places, current: a.name })}

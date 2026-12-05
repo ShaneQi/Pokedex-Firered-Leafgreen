@@ -20,11 +20,14 @@
   const card = (a) => {
     const n = a.mons.length;
     const prog = Dex.save ? Dex.areaProgress(a, data.trainers) : null;
-    const sprites = a.mons.slice(0, STRIP).map((id) =>
-      `<img src="sprites/front/${pad(id)}.png" alt="" title="${esc(mons[id].name)}" width="40" height="40" loading="lazy">`).join("");
+    const caught = Dex.save && n ? Dex.saveCaught(a.mons) : null;
+    const sprites = a.mons.slice(0, STRIP).map((id) => {
+      const st = Dex.saveDex(id), what = { owned: " (caught)", seen: " (seen)", unseen: " (not seen)" }[st] ?? "";
+      return `<img src="sprites/front/${pad(id)}.png" alt="" title="${esc(mons[id].name)}${what}"${st ? ` class="save-${st}"` : ""} width="40" height="40" loading="lazy">`;
+    }).join("");
     return `<li data-id="${a.id}"><a href="area.html?id=${a.id}">
       <span class="a-name">${esc(a.name)}</span>
-      <span class="muted a-count">${a.island ? `${esc(a.island)} · ` : ""}${summary(a)}${prog ? ` · ${prog.items[0]}/${prog.items[1]} items found` : ""}</span>
+      <span class="muted a-count">${a.island ? `${esc(a.island)} · ` : ""}${summary(a)}${prog ? ((s) => s ? ` · ${s}` : "")(Dex.saveCounts([[...(caught || [0, 0]), "caught"], [...prog.items, "items found"]])) : ""}</span>
       <span class="a-strip">${sprites}${n > STRIP ? `<span class="muted a-more">+${n - STRIP}</span>` : ""}</span>
     </a></li>`;
   };

@@ -518,3 +518,6 @@ a.rm-cell:hover, .rm-cell.hover, .rmap.filtering .rm-cell.lit.hover { background
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 24px; }
 .pills.wrap { flex-wrap: wrap; }
 .nature-table td, .nature-table th { text-align: center; }
+/* Pokémon in areas: unseen ones as silhouettes, seen-but-not-caught ones faded (as on the Pokédex grid) */
+.a-mon.save-unseen img, .a-strip img.save-unseen { filter: brightness(0); opacity: 0.25; }
+.a-strip img.save-seen { opacity: 0.5; }

@@ -19,7 +19,7 @@
     li.className = "card";
     const st = Dex.saveDex(p.id); // from the imported save, if any
     if (st) li.classList.add(`save-${st}`);
-    const tag = st === "owned" ? '<span class="save-tag">Caught</span>' : st === "seen" ? '<span class="save-tag seen">Seen</span>' : "";
+    const tag = Dex.saveTag(p.id);
     const types = p.types
       .map((t) => `<span class="type-${t.toLowerCase()}">${t}</span>`)
       .join('<span class="sep">·</span>');
