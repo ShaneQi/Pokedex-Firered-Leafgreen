@@ -38,7 +38,7 @@
     }
   });
 
-  const types = p.types.map((t) => `<span class="pill type-bg-${t.toLowerCase()}">${t}</span>`).join("");
+  const types = p.types.map((t) => Dex.typeLink(t)).join("");
 
   const statColor = (v) => (v < 50 ? "#f08030" : v < 80 ? "#f8d030" : v < 100 ? "#a0d040" : v < 120 ? "#48b858" : "#20a0b0");
   const total = Object.values(p.stats).reduce((a, b) => a + b, 0);
@@ -319,7 +319,7 @@
       const ts = TYPES.filter((t) => test(byType[t])).sort((a, b) => byType[b] - byType[a]);
       if (!ts.length) return "";
       return `<div class="mu-row"><div class="mu-label">${title}</div><div class="mu-chips">${ts
-        .map((t) => `<span class="chip"><span class="pill type-bg-${t.toLowerCase()}">${t}</span><b>${label(byType[t])}</b></span>`)
+        .map((t) => `<span class="chip">${Dex.typeLink(t)}<b>${label(byType[t])}</b></span>`)
         .join("")}</div></div>`;
     };
     document.getElementById("type-matchups").innerHTML =

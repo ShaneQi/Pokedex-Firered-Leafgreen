@@ -27,7 +27,9 @@ no framework. All game data is pre-extracted and committed.
 | `scripts/map_render.py` | Draws maps from layouts, tilesets and object sprites |
 | `assets/save.js` | Reads a save file in the browser (`DexSaveFile.parse`) |
 | `assets/save-page.js`, `save.html` | My save page: import, party, boxes, progress |
-| `info.html`, `assets/info.js` | Info page: how battles work (type chart, priority, natures built from `data/`) |
+| `types.html`, `assets/types.js` | Types tab: a card per type and the type chart |
+| `type.html`, `assets/type.js` | A type's page (`?id=fire`): matchups, its Pokémon, its moves |
+| `info.html`, `assets/info.js` | Info page: how battles work (priority, physical/special and natures built from `data/`) |
 | `data/save-meta.json` | Game numbers (species, items, moves), flags and EXP tables for reading saves (generated) |
 | `scripts/save_meta.py` | Builds `data/save-meta.json` from the `#define`s in pokefirered |
 | `scripts/map_data.py` | Finds items, hidden items, trainers, shops, gifts and tutors on each map |

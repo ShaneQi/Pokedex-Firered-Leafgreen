@@ -528,3 +528,26 @@ a.rm-cell:hover, .rm-cell.hover, .rmap.filtering .rm-cell.lit.hover { background
 .pk-st.seen { background: #fff; border: 3px solid #8a96ab; }
 .party .pk-st { position: absolute; top: 0; left: 0; }
 .party-key { margin: 0 0 4px; }
+
+/* Type pills that link to their type's page */
+a.pill { text-decoration: none; display: inline-block; }
+a.pill:hover { filter: brightness(1.08); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.12); }
+
+/* Types tab and type pages */
+.types-page > .lead { color: var(--muted); }
+.type-cards { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.type-cards a { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
+  text-decoration: none; color: var(--text); height: 100%; box-sizing: border-box; }
+.type-cards a:hover { border-color: var(--name); }
+.type-cards .pill { align-self: flex-start; }
+.types-page #chart { margin-top: 8px; }
+.type-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.type-nav .pn a { margin-left: 12px; }
+.type-hero { margin: 8px 0 16px; }
+.type-hero h1 { margin: 8px 0; }
+.pill.big { font-size: 1.6rem; padding: 6px 22px; }
+.type-page .mu-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.type-page .mu-row { margin-bottom: 8px; }
+.type-page .panel { margin-top: 16px; }
+.type-page .panels .panel { margin-top: 0; }
+.type-page .mu-label { width: 160px; }

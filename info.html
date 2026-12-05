@@ -12,6 +12,7 @@
     <nav class="site-nav">
       <a href="./" data-nav="pokemon">Pokémon</a>
       <a href="moves.html" data-nav="moves">Moves</a>
+      <a href="types.html" data-nav="types">Types</a>
       <a href="areas.html" data-nav="areas">Areas</a>
       <a href="info.html" data-nav="info" aria-current="page">Info</a>
       <a href="save.html" data-nav="save">My save</a>
@@ -23,7 +24,7 @@
       Generation III rules: some changed in later games, and those are pointed out.</p>
 
     <nav class="toc" aria-label="On this page">
-      <a href="#turns">Turn order</a><a href="#damage">Damage</a><a href="#types">Type chart</a>
+      <a href="#turns">Turn order</a><a href="#damage">Damage</a><a href="types.html">Type chart ↗</a>
       <a href="#split">Physical or special</a><a href="#crits">Critical hits</a><a href="#stages">Stat stages</a>
       <a href="#accuracy">Accuracy</a><a href="#status">Status</a><a href="#weather">Weather</a>
       <a href="#stats">Stats, IVs, EVs and natures</a><a href="#exp">Experience</a><a href="#badges">Badges</a>
@@ -61,7 +62,8 @@ Damage = (Base + 2) × critical × STAB × type × random</pre>
           <b>Weather</b> ×1.5 or ×½ (see <a href="#weather">Weather</a>). <b>Flash Fire</b> ×1.5 on Fire moves once it
           has been hit by one.</li>
         <li><b>Critical hit</b> ×2. <b>STAB</b> (same-type attack bonus) ×1.5 when the move's type is one of the user's
-          types. <b>Type</b> effectiveness: ×2 or ×4 super effective, ×½ or ×¼ not very effective, ×0 no effect.</li>
+          types. <b>Type</b> effectiveness: ×2 or ×4 super effective, ×½ or ×¼ not very effective, ×0 no effect. The full chart is on the
+          <a href="types.html#chart">Types</a> tab.</li>
         <li><b>Random</b>: the damage is multiplied by a random 85% to 100%, so the same attack can do a little more or
           less each time.</li>
         <li>A move that hits always does at least 1 damage.</li>
@@ -80,15 +82,6 @@ Damage = (Base + 2) × critical × STAB × type × random</pre>
         <li>Charge doubles the power of the next Electric move; Helping Hand makes the partner's move ×1.5.</li>
       </ul>
       <p>With no PP left in any move, a Pokémon uses Struggle, and takes ¼ of the damage it deals back as recoil.</p>
-    </section>
-
-    <section class="panel" id="types">
-      <h2>Type chart</h2>
-      <p>How much a move of the attacking type (rows) does to a Pokémon of the defending type (columns). Against a
-        Pokémon with two types, both multiply: Ice on Dragon/Flying is ×4. Hover a cell to see the matchup.</p>
-      <div class="scroll"><table class="type-chart" id="type-chart"></table></div>
-      <p class="muted small">Steel resists Ghost and Dark in these games (it stopped in Generation VI). There is no
-        Fairy type yet.</p>
     </section>
 
     <section class="panel" id="split">

@@ -16,8 +16,35 @@ const Dex = {
     } catch {}
   },
 
+  // The 17 types, in the usual chart order.
+  TYPES: ["Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground", "Flying",
+    "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel"],
+  // Gen III: a damaging move is physical or special by its type.
+  PHYSICAL_TYPES: new Set(["Normal", "Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel"]),
+  typeUrl: (t) => `type.html?id=${t.toLowerCase()}`,
+  // A type pill that links to the type's page (`label` to show something shorter).
+  typeLink: (t, label = t) => `<a class="pill type-bg-${t.toLowerCase()}" href="${Dex.typeUrl(t)}" title="${t} type">${label}</a>`,
+  // How much `attack` does to a Pokémon of the `defend` types (a type or a list), from matchups.json's typeChart.
+  effectiveness: (chart, attack, defend) => [].concat(defend).reduce((m, d) => m * (chart[attack]?.[d] ?? 1), 1),
+  multText: (m) => ({ 4: "×4", 2: "×2", 1: "×1", 0.5: "×½", 0.25: "×¼", 0: "×0" })[m] ?? `×${m}`,
+
+  // The full type chart: attacking types as rows, defending types as columns; types link to their pages.
+  typeChartTable(chart) {
+    const T = Dex.TYPES;
+    const cls = (v) => v === 1 ? "" : v === 0 ? "x0" : v > 1 ? "x2" : "xh";
+    const cell = (v) => v === 1 ? "" : v === 0 ? "0" : v === 2 ? "2" : "½";
+    return `<table class="type-chart">
+      <thead><tr><th class="corner"><span>Attack ↓</span><span>Defend →</span></th>${T.map((t) =>
+        `<th scope="col">${Dex.typeLink(t, t.slice(0, 3))}</th>`).join("")}</tr></thead>
+      <tbody>${T.map((a) => `<tr><th scope="row">${Dex.typeLink(a)}</th>${T.map((d) => {
+        const v = Dex.effectiveness(chart, a, d);
+        return `<td class="${cls(v)}" title="${a} → ${d}: ${Dex.multText(v)}">${cell(v)}</td>`;
+      }).join("")}</tr>`).join("")}</tbody>
+    </table>`;
+  },
+
   typeText: (t) => `<span class="type-${t.toLowerCase()}">${t}</span>`,
-  typePill: (t) => `<span class="pill type-bg-${t.toLowerCase()}">${t}</span>`,
+  typePill: (t) => Dex.typeLink(t),
   category: (c) => `<span class="cat cat-${c.toLowerCase()}">${c}</span>`,
   power: (m) => (m.power > 1 ? m.power : m.power === 1 ? `<span class="muted" title="Varies or fixed damage">—</span>` : "—"),
   accuracy: (m) => (m.accuracy ? `${m.accuracy}%` : "—"),
@@ -97,6 +124,10 @@ const Dex = {
       load: () => Dex.json("data/moves.json").then((moves) => Object.values(moves)
         .filter((m) => m.id !== "struggle")
         .map((m) => ({ name: m.name, url: `move.html?id=${m.id}`, sub: `${m.type} · ${m.category}` }))),
+    },
+    {
+      label: "Types",
+      load: () => Promise.resolve(Dex.TYPES.map((t) => ({ name: t, url: Dex.typeUrl(t), sub: `${t} type` }))),
     },
     {
       label: "Areas",

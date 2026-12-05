@@ -1,7 +1,7 @@
 // The How battles work page: its tables come from the site's own data where the game has it.
 (async function () {
   const { esc } = Dex;
-  const [moves, matchups] = await Promise.all([Dex.json("data/moves.json"), Dex.json("data/matchups.json")]);
+  const moves = await Dex.json("data/moves.json");
   const all = Object.values(moves).filter((m) => m.id !== "struggle");
 
   // Moves with priority, highest first.
@@ -16,20 +16,7 @@
       ? `<tr><td class="num">0</td><td class="muted">Every other move</td></tr>`
       : `<tr><td class="num"><b>${p > 0 ? `+${p}` : `−${-p}`}</b></td><td>${moveLinks(p)}</td></tr>`).join("")}</tbody>`;
 
-  // Type chart: attacking type (rows) against defending type (columns).
-  const chart = matchups.typeChart;
-  const types = Object.keys(chart);
-  const eff = (a, d) => chart[a][d] ?? 1;
-  const cell = (v) => v === 1 ? "" : v === 0 ? "0" : v === 2 ? "2" : "½";
-  const cls = (v) => v === 1 ? "" : v === 0 ? "x0" : v > 1 ? "x2" : "xh";
-  const abbr = (t) => t.slice(0, 3);
-  document.getElementById("type-chart").innerHTML = `
-    <thead><tr><th class="corner"><span>Attack ↓</span><span>Defend →</span></th>${types.map((t) =>
-      `<th scope="col" title="${t}"><span class="pill type-bg-${t.toLowerCase()}">${abbr(t)}</span></th>`).join("")}</tr></thead>
-    <tbody>${types.map((a) => `<tr><th scope="row"><span class="pill type-bg-${a.toLowerCase()}">${a}</span></th>${types.map((d) => {
-      const v = eff(a, d);
-      return `<td class="${cls(v)}" title="${a} → ${d}: ×${v === 0.5 ? "½" : v}">${cell(v)}</td>`;
-    }).join("")}</tr>`).join("")}</tbody>`;
+  const types = Dex.TYPES;
 
   // Physical and special types, from the moves themselves.
   const cat = {};

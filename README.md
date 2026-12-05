@@ -43,8 +43,12 @@ you see here is exactly what's in the cartridge.
   you remove it. A **Save progress** switch at the top of every page hides or shows your
   progress for a while without removing the save, and the My save page has a reset that
   clears it completely
+- A **Types** tab with all 17 types and the full type chart. Each type has its own page:
+  what its moves are strong and weak against, what Pokémon of that type are weak to, resist
+  and are immune to, every Pokémon of that type, and all its moves. Type badges anywhere on
+  the site link to their type's page
 - An **Info** tab on how battles work: turn order and move priority, the damage formula,
-  the full type chart, which types are physical or special, critical hits, stat stages,
+  which types are physical or special, critical hits, stat stages,
   accuracy, status conditions, weather, stats/IVs/EVs/natures, experience, what badges do in
   battle, double battles, catching, running away and prize money
 - One search box at the top of every page finds Pokémon (by name or number), moves and
