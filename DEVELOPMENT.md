@@ -31,6 +31,7 @@ no framework. All game data is pre-extracted and committed.
 | `type.html`, `assets/type.js` | A type's page (`?id=fire`): matchups, its Pokémon, its moves |
 | `info.html`, `assets/info.js` | Info page: how battles work (priority, physical/special and natures built from `data/`) |
 | `data/save-meta.json` | Game numbers (species, items, moves), flags and EXP tables for reading saves (generated) |
+| `scripts/stamp_assets.py` | Version-stamps scripts, styles and data URLs; **run before every commit** |
 | `scripts/save_meta.py` | Builds `data/save-meta.json` from the `#define`s in pokefirered |
 | `scripts/map_data.py` | Finds items, hidden items, trainers, shops, gifts and tutors on each map |
 | `sprites/front/NNN.png`, `sprites/shiny/NNN.png` | Front sprites, normal and shiny palettes (generated) |
@@ -222,3 +223,11 @@ Weaknesses section (Pokémon page):
 Hosted on GitHub Pages straight from the repo root, with no workflow. In
 **Settings → Pages**: **Deploy from a branch**, branch `main`, folder `/ (root)`.
 Every push to `main` redeploys automatically.
+
+Caching:
+
+- GitHub Pages lets browsers keep files for 10 minutes (Safari often longer), so a new page
+  could run an old script. `python3 scripts/stamp_assets.py` adds `?v=<hash>` to every script
+  and stylesheet in the HTML pages and sets `Dex.DATA_VERSION` (data files are fetched through
+  `Dex.json`, which adds it). Run it after any change to `assets/` or `data/`, before committing;
+  running it again changes nothing. Load data with `Dex.json`, not `fetch`, so it gets the version.

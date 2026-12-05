@@ -11,7 +11,7 @@
   let dex = saved.dex === "national" ? "national" : "kanto";
   search.value = saved.q || "";
 
-  const pokemon = await fetch("data/pokemon.json").then((r) => r.json());
+  const pokemon = await Dex.json("data/pokemon.json");
   const pad = (n) => String(n).padStart(3, "0");
 
   function card(p) {

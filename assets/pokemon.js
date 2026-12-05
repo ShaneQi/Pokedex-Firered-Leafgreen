@@ -12,10 +12,10 @@
   }
 
   const [p, list, matchups, moves] = await Promise.all([
-    fetch(`data/pokemon/${pad(id)}.json`).then((r) => r.json()),
-    fetch("data/pokemon.json").then((r) => r.json()),
-    fetch("data/matchups.json").then((r) => r.json()),
-    fetch("data/moves.json").then((r) => r.json()),
+    Dex.json(`data/pokemon/${pad(id)}.json`),
+    Dex.json("data/pokemon.json"),
+    Dex.json("data/matchups.json"),
+    Dex.json("data/moves.json"),
   ]);
 
   document.title = `#${pad(p.id)} ${p.name} · FireRed & LeafGreen Pokédex`;
