@@ -154,7 +154,7 @@
           <button type="button" data-dex="national">National</button>
         </div>
       </div>
-      <p class="muted note">Strongest first: move power × weakness × the attacker's Attack or Sp. Atk (Gen III splits these by move type), with a ×1.5 same-type bonus. Two-turn moves and Focus Punch count at half power. Counts moves learned by level-up, TM/HM or tutor.</p>
+      <p class="muted note" id="threats-note">Strongest first: move power × weakness × the attacker's Attack or Sp. Atk (Gen III splits these by move type), with a ×1.5 same-type bonus. Two-turn moves and Focus Punch count at half power. Counts moves learned by level-up, TM/HM or tutor.</p>
       <ul id="threats" class="threats"></ul>
       <button id="threats-more" type="button" class="more" hidden></button>
     </section>
@@ -164,7 +164,7 @@
       ${moveTables(p.moves)}
     </section>`;
 
-  renderMatchups(p, list, matchups);
+  renderMatchups(p, list, matchups, moves);
 
   const moreWild = document.getElementById("wild-more");
   if (moreWild) moreWild.addEventListener("click", () => {
@@ -284,7 +284,7 @@
     return html || `<p class="muted">It can't learn any moves.</p>`;
   }
 
-  function renderMatchups(p, list, { typeChart, species }) {
+  async function renderMatchups(p, list, { typeChart, species }, moves) {
     const TYPES = ["Normal", "Fire", "Water", "Grass", "Electric", "Ice", "Fighting", "Poison", "Ground",
       "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel"];
     const PHYSICAL = new Set(["Normal", "Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel"]);
@@ -347,6 +347,57 @@
       .filter(Boolean)
       .sort((a, b) => b.score - a.score || a.id - b.id);
 
+    // With save progress on: only your own Pokémon, with moves you can use now.
+    const mine = Dex.save ? await saveThreats() : null;
+    if (mine) {
+      document.getElementById("threats-title").textContent = "Your Pokémon that can hit it super-effectively";
+      document.querySelector(".matchups .dex-toggle").style.display = "none"; // your own Pokémon: no Kanto/National
+      document.getElementById("threats-note").innerHTML = `From your save: your party and PC boxes, each with the strongest
+        move it can use now: one it knows, a level-up move up to its level (the Move Maniac on Two Island teaches those again for a Big Mushroom or
+        two Tiny Mushrooms), or a TM/HM
+        you have. Ranked by move power × weakness × its Attack or Sp. Atk at its level, with the ×1.5 same-type bonus.
+        Turn off <b>Save progress</b> to see every Pokémon that could.`;
+    }
+    async function saveThreats() {
+      const learners = await Dex.json("data/move-learners.json");
+      // Species -> [[move, level]] by level-up and [[move, "TM26"]] by TM/HM.
+      const byLevel = {}, byTm = {};
+      for (const [mv, l] of Object.entries(learners)) {
+        for (const [id, lv] of l.levelUp) (byLevel[id] ??= []).push([mv, lv]);
+        for (const [id, label] of l.tmhm) (byTm[id] ??= []).push([mv, label]);
+      }
+      // TMs and HMs in the bag or the PC ("TM26 Earthquake" -> "TM26").
+      const s = Dex.save;
+      const have = new Set([...(s.bag.tms || []), ...(s.pcItems || [])].map(([n]) => /^(TM|HM)\d\d/.exec(n)?.[0]).filter(Boolean));
+      const stats = Object.fromEntries(species.map((x) => [x.id, x]));
+      const best = new Map(); // species -> its best-scoring individual
+      for (const { mon, where } of Dex.saveMons()) {
+        const attacker = names[mon.species], base = stats[mon.species];
+        if (mon.egg || !attacker || !base) continue;
+        const L = mon.level || 1;
+        // What it can use: moves it knows, level-up moves up to its level (the Move Maniac on
+        // Two Island teaches those again), and TMs/HMs you have.
+        const options = [
+          ...mon.moves.map((mv) => [mv, "Knows it"]),
+          ...(byLevel[mon.species] || []).filter(([, lv]) => lv <= L).map(([mv, lv]) => [mv, `Relearn (Lv. ${lv})`]),
+          ...(byTm[mon.species] || []).filter(([, label]) => have.has(label)).map(([mv, label]) => [mv, `Your ${label}`]),
+        ];
+        for (const [mv, how] of options) {
+          const m = moves[mv];
+          if (!m?.rank || !(byType[m.type] > 1)) continue;
+          const stab = attacker.types.includes(m.type) ? 1.5 : 1;
+          const stat = (2 * (PHYSICAL.has(m.type) ? base.atk : base.spa) * L) / 100 + 5; // its stat at this level, roughly
+          const score = m.rank * stab * byType[m.type] * stat * ((2 * L) / 5 + 2);
+          const cur = best.get(mon.species);
+          if (!cur || score > cur.score) {
+            best.set(mon.species, { ...attacker, score, type: m.type, move: m.name, mult: byType[m.type],
+              how: `${how} · Lv. ${L} · ${where}`, nickname: mon.nickname });
+          }
+        }
+      }
+      return [...best.values()].sort((a, b) => b.score - a.score || a.id - b.id);
+    }
+
     const ul = document.getElementById("threats");
     const more = document.getElementById("threats-more");
     const buttons = document.querySelectorAll(".matchups .dex-toggle button");
@@ -357,11 +408,13 @@
 
     function draw() {
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
-      const shown = threats.filter((t) => dex === "national" || t.kanto);
+      const shown = mine ?? threats.filter((t) => dex === "national" || t.kanto);
       if (!weak.length) {
         ul.innerHTML = `<li class="none">It has no weaknesses.</li>`;
       } else if (!shown.length) {
-        ul.innerHTML = `<li class="none">No ${dex === "kanto" ? "Kanto " : ""}Pokémon learn a move it's weak to.</li>`;
+        ul.innerHTML = mine
+          ? `<li class="none">None of your Pokémon can hit it super-effectively with the moves they have now.</li>`
+          : `<li class="none">No ${dex === "kanto" ? "Kanto " : ""}Pokémon learn a move it's weak to.</li>`;
       } else {
         ul.innerHTML = (expanded ? shown : shown.slice(0, SHOW)).map((t) => `
           <li><a href="pokemon.html?id=${t.id}">

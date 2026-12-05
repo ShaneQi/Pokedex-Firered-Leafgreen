@@ -988,7 +988,9 @@ def main() -> None:
     out = ROOT / "data/pokemon.json"
     out.write_text(json.dumps(grid, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     out = ROOT / "data/moves.json"
-    public = {m["id"]: {k: v for k, v in m.items() if not k.startswith("_")} for m in move_data.values()}
+    # rank: the power the Weaknesses section ranks a move by (null: left out), as in best_moves_by_type.
+    public = {m["id"]: {**{k: v for k, v in m.items() if not k.startswith("_")}, "rank": ranking_power(m)}
+              for m in move_data.values()}
     out.write_text(json.dumps(public, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     out = ROOT / "data/move-learners.json"
     out.write_text(json.dumps(learners, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
