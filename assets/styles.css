@@ -241,7 +241,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 16px 32px; }
   display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between;
 }
 .brand { font-weight: 800; color: var(--text); text-decoration: none; font-size: 1.05rem; }
-.site-nav { display: flex; gap: 4px; }
+/* The tabs get a row of their own under the name and search, so more can be added. */
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; order: 4; flex-basis: calc(100% + 12px); margin-left: -12px; }
 .site-nav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 6px; font-weight: 600; }
 .site-nav a:hover { color: var(--name); }
 .site-nav a[aria-current="page"] { background: #eef3fb; color: var(--name); }
@@ -473,13 +474,15 @@ a.rm-cell:hover, .rm-cell.hover, .rmap.filtering .rm-cell.lit.hover { background
 
 /* Show/hide the save's progress (header switch, My save page) */
 .save-switch { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 0.85rem; font-weight: 600;
-  color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px 4px 6px; cursor: pointer; }
+  color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px 4px 6px; margin-left: auto; cursor: pointer; white-space: nowrap; }
 .save-switch .sw { position: relative; width: 28px; height: 16px; border-radius: 999px; background: #c9ced8; transition: background 0.15s; }
 .save-switch .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%;
   background: #fff; transition: transform 0.15s; }
 .save-switch[aria-pressed="true"] { color: #1d6b35; border-color: #b7dfc3; }
 .save-switch[aria-pressed="true"] .sw { background: #2e8b4e; }
 .save-switch[aria-pressed="true"] .sw::after { transform: translateX(12px); }
+/* Phones: just the switch (its name stays in the tooltip), so it keeps to the tabs' line. */
+@media (max-width: 480px) { .save-switch { padding: 4px 6px; } .save-switch .sw-label { display: none; } }
 .button { font: inherit; font-size: 0.9rem; background: #fff; border: 1px solid var(--border); border-radius: 6px;
   padding: 6px 14px; cursor: pointer; color: var(--name); }
 .button.danger { color: #b0002a; border-color: #e8b4c0; }

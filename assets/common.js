@@ -177,9 +177,10 @@ const Dex = {
   b.className = "save-switch";
   b.setAttribute("aria-pressed", String(on));
   b.title = on ? "Hide your save's progress on every page (the save is kept)" : "Show your save's progress on every page";
-  b.innerHTML = `<span class="sw" aria-hidden="true"></span>Save progress`;
+  b.setAttribute("aria-label", "Save progress");
+  b.innerHTML = `<span class="sw" aria-hidden="true"></span><span class="sw-label">Save progress</span>`;
   b.addEventListener("click", () => Dex.setSaveHidden(on));
-  nav.after(b);
+  nav.append(b); // on the nav's line, after My save
 })();
 
 (function siteSearch() {
@@ -195,6 +196,17 @@ const Dex = {
     <div class="ss-results" id="site-search-results" role="listbox" hidden></div>`;
   header.querySelector(".site-nav").before(form);
   const input = form.querySelector("input"), box = form.querySelector(".ss-results");
+  // The full placeholder when it fits, otherwise just "Search" (the header is tight on some widths).
+  const FULL = input.placeholder;
+  if (window.ResizeObserver) {
+    const ctx = document.createElement("canvas").getContext("2d");
+    new ResizeObserver(() => {
+      const st = getComputedStyle(input);
+      ctx.font = st.font;
+      const room = input.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+      input.placeholder = ctx.measureText(FULL).width <= room ? FULL : "Search";
+    }).observe(input);
+  }
 
   let index = null;
   const load = () => (index ??= Promise.all(Dex.searchSources.map((src) => src.load().then((items) =>
