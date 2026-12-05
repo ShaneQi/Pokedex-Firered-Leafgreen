@@ -11,9 +11,10 @@
     return;
   }
 
-  const [p, list] = await Promise.all([
+  const [p, list, matchups] = await Promise.all([
     fetch(`data/pokemon/${pad(id)}.json`).then((r) => r.json()),
     fetch("data/pokemon.json").then((r) => r.json()),
+    fetch("data/matchups.json").then((r) => r.json()),
   ]);
 
   document.title = `#${pad(p.id)} ${p.name} · FireRed & LeafGreen Pokédex`;
@@ -127,7 +128,24 @@
           ${row("Egg cycles", p.eggCycles)}
         </table>
       </section>
-    </div>`;
+    </div>
+
+    <section class="panel matchups">
+      <h2>Weaknesses</h2>
+      <div id="type-matchups"></div>
+      <div class="threats-head">
+        <h3 id="threats-title">Pokémon that can hit it super-effectively</h3>
+        <div class="dex-toggle small" role="group" aria-label="Which Pokémon to list">
+          <button type="button" data-dex="kanto">Kanto</button>
+          <button type="button" data-dex="national">National</button>
+        </div>
+      </div>
+      <p class="muted note">Strongest first: move power × weakness × the attacker's Attack or Sp. Atk (Gen III splits these by move type), with a ×1.5 same-type bonus. Two-turn moves and Focus Punch count at half power. Counts moves learned by level-up, TM/HM or tutor.</p>
+      <ul id="threats" class="threats"></ul>
+      <button id="threats-more" type="button" class="more" hidden></button>
+    </section>`;
+
+  renderMatchups(p, list, matchups);
 
   const sprite = document.getElementById("sprite");
   const shiny = document.getElementById("shiny");
@@ -137,6 +155,104 @@
     shiny.setAttribute("aria-pressed", String(on));
     sprite.src = `sprites/${on ? "shiny" : "front"}/${pad(p.id)}.png`;
   });
+
+  function renderMatchups(p, list, { typeChart, species }) {
+    const TYPES = ["Normal", "Fire", "Water", "Grass", "Electric", "Ice", "Fighting", "Poison", "Ground",
+      "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel"];
+    const PHYSICAL = new Set(["Normal", "Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel"]);
+    // Gen III abilities that change what hurts this Pokémon.
+    const ABILITY_EFFECTS = {
+      "Levitate": { note: "is immune to Ground", apply: (t, m) => (t === "Ground" ? 0 : m) },
+      "Flash Fire": { note: "is immune to Fire", apply: (t, m) => (t === "Fire" ? 0 : m) },
+      "Volt Absorb": { note: "is immune to Electric", apply: (t, m) => (t === "Electric" ? 0 : m) },
+      "Water Absorb": { note: "is immune to Water", apply: (t, m) => (t === "Water" ? 0 : m) },
+      "Thick Fat": { note: "takes half damage from Fire and Ice", apply: (t, m) => (t === "Fire" || t === "Ice" ? m / 2 : m) },
+      "Wonder Guard": { note: "can only be hurt by super-effective moves", apply: (t, m) => (m > 1 ? m : 0) },
+    };
+
+    const byType = {};
+    for (const t of TYPES) byType[t] = p.types.reduce((m, d) => m * (typeChart[t]?.[d] ?? 1), 1);
+
+    // Apply an ability only if it's the Pokémon's only ability; otherwise mention it.
+    const abilityNotes = [];
+    for (const a of p.abilities) {
+      const fx = ABILITY_EFFECTS[a.name];
+      if (!fx) continue;
+      if (p.abilities.length === 1) {
+        for (const t of TYPES) byType[t] = fx.apply(t, byType[t]);
+        abilityNotes.push(`<strong>${esc(a.name)}</strong>: it ${fx.note} (included above).`);
+      } else {
+        abilityNotes.push(`If it has <strong>${esc(a.name)}</strong>, it ${fx.note}.`);
+      }
+    }
+
+    const label = (m) => ({ 4: "×4", 2: "×2", 0.5: "×½", 0.25: "×¼", 0: "×0" })[m] ?? `×${m}`;
+    const group = (title, test) => {
+      const ts = TYPES.filter((t) => test(byType[t])).sort((a, b) => byType[b] - byType[a]);
+      if (!ts.length) return "";
+      return `<div class="mu-row"><div class="mu-label">${title}</div><div class="mu-chips">${ts
+        .map((t) => `<span class="chip"><span class="pill type-bg-${t.toLowerCase()}">${t}</span><b>${label(byType[t])}</b></span>`)
+        .join("")}</div></div>`;
+    };
+    document.getElementById("type-matchups").innerHTML =
+      group("Weak to", (m) => m > 1) +
+      group("Resists", (m) => m > 0 && m < 1) +
+      group("Immune to", (m) => m === 0) +
+      abilityNotes.map((n) => `<p class="note">${n}</p>`).join("");
+
+    const weak = TYPES.filter((t) => byType[t] > 1);
+    const names = Object.fromEntries(list.map((s) => [s.id, s]));
+    const threats = species
+      .map((s) => {
+        const attacker = names[s.id];
+        let best = null;
+        for (const t of weak) {
+          const mv = s.moves[t];
+          if (!mv) continue;
+          const stab = attacker.types.includes(t) ? 1.5 : 1;
+          const stat = PHYSICAL.has(t) ? s.atk : s.spa;
+          const score = mv[1] * stab * byType[t] * stat;
+          if (!best || score > best.score) best = { score, type: t, move: mv[0], how: mv[2], mult: byType[t] };
+        }
+        return best && { ...best, ...attacker };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.score - a.score || a.id - b.id);
+
+    const ul = document.getElementById("threats");
+    const more = document.getElementById("threats-more");
+    const buttons = document.querySelectorAll(".matchups .dex-toggle button");
+    const SHOW = 12;
+    let dex, expanded = false;
+    try { dex = JSON.parse(sessionStorage.getItem("grid") || "{}").dex; } catch {}
+    dex = dex === "national" ? "national" : "kanto";
+
+    function draw() {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
+      const shown = threats.filter((t) => dex === "national" || t.kanto);
+      if (!weak.length) {
+        ul.innerHTML = `<li class="none">It has no weaknesses.</li>`;
+      } else if (!shown.length) {
+        ul.innerHTML = `<li class="none">No ${dex === "kanto" ? "Kanto " : ""}Pokémon learn a move it's weak to.</li>`;
+      } else {
+        ul.innerHTML = (expanded ? shown : shown.slice(0, SHOW)).map((t) => `
+          <li><a href="pokemon.html?id=${t.id}">
+            <span class="t-sprite">
+              <img src="sprites/front/${pad(t.id)}.png" alt="" width="64" height="64" loading="lazy">
+              <b class="t-mult">${label(t.mult)}</b>
+            </span>
+            <span class="t-name">${esc(t.name)}</span>
+            <span class="t-move type-${t.type.toLowerCase()}">${esc(t.move)}</span>
+            <span class="t-how muted">${esc(t.how)}</span>
+          </a></li>`).join("");
+      }
+      more.hidden = shown.length <= SHOW;
+      more.textContent = expanded ? "Show fewer" : `Show all ${shown.length}`;
+    }
+    buttons.forEach((b) => b.addEventListener("click", () => { dex = b.dataset.dex; draw(); }));
+    more.addEventListener("click", () => { expanded = !expanded; draw(); });
+    draw();
+  }
 
   // Arrow keys step through the dex.
   addEventListener("keydown", (e) => {

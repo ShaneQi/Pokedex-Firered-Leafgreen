@@ -7,6 +7,7 @@ Usage:
 Writes:
     data/pokemon.json         species list for the grid, National Dex order
     data/pokemon/NNN.json     per-species details for the detail page
+    data/matchups.json        type chart + each species' best damaging move per type
     sprites/front/NNN.png     front sprites, normal palette
     sprites/shiny/NNN.png     front sprites, shiny palette
 
@@ -50,6 +51,17 @@ ITEM_NAME_OVERRIDES = {
     "TWISTEDSPOON": "TwistedSpoon", "BRIGHTPOWDER": "BrightPowder",
     "DEEPSEATOOTH": "DeepSeaTooth", "DEEPSEASCALE": "DeepSeaScale",
     "UP-GRADE": "Up-Grade", "KING'S ROCK": "King's Rock",
+}
+
+# Gen III move names written without spaces in the game text.
+MOVE_NAME_OVERRIDES = {
+    "DOUBLESLAP": "DoubleSlap", "THUNDERPUNCH": "ThunderPunch", "SONICBOOM": "SonicBoom",
+    "BUBBLEBEAM": "BubbleBeam", "SOLARBEAM": "SolarBeam", "POISONPOWDER": "PoisonPowder",
+    "THUNDERSHOCK": "ThunderShock", "SMOKESCREEN": "SmokeScreen", "SELFDESTRUCT": "Selfdestruct",
+    "SOFTBOILED": "Softboiled", "DYNAMICPUNCH": "DynamicPunch", "DRAGONBREATH": "DragonBreath",
+    "EXTREMESPEED": "ExtremeSpeed", "ANCIENTPOWER": "AncientPower", "SMELLINGSALT": "SmellingSalt",
+    "FEATHERDANCE": "FeatherDance", "GRASSWHISTLE": "GrassWhistle", "VICEGRIP": "ViceGrip",
+    "HI JUMP KICK": "Hi Jump Kick", "FAINT ATTACK": "Faint Attack",
 }
 
 
@@ -134,6 +146,88 @@ def item_names(src: Path) -> dict[str, str]:
     }
 
 
+# Moves left out of the "who can hit it" lists: damage that ignores type
+# effectiveness, one-hit KOs, variable type (Hidden Power), and moves that need
+# special conditions (Dream Eater, Snore). Variable-power moves have power 1 and
+# are dropped by the power check.
+EXCLUDED_MOVE_EFFECTS = {
+    "OHKO", "LEVEL_DAMAGE", "DRAGON_RAGE", "SONICBOOM", "SUPER_FANG", "PSYWAVE",
+    "COUNTER", "MIRROR_COAT", "BIDE", "ENDEAVOR", "HIDDEN_POWER", "DREAM_EATER", "SNORE",
+}
+HITS = {"DOUBLE_HIT": 2, "TWINEEDLE": 2, "MULTI_HIT": 3, "TRIPLE_KICK": 6}  # TRIPLE_KICK: 10+20+30
+# Ranked at half power: a charge or recharge turn, or (Focus Punch) fails if the user is hit first.
+HALF_POWER_EFFECTS = {"RECHARGE", "SOLAR_BEAM", "SKY_ATTACK", "RAZOR_WIND", "SKULL_BASH", "FOCUS_PUNCH"}
+
+
+def type_chart(src: Path) -> dict[str, dict[str, float]]:
+    """gTypeEffectiveness: attacking type -> defending type -> multiplier (non-1x only)."""
+    text = read(src, "src/battle_main.c")
+    body = re.search(r"gTypeEffectiveness\[\d*\]\s*=\s*\{(.*?)\};", text, re.S).group(1)
+    mult = {"SUPER_EFFECTIVE": 2.0, "NOT_EFFECTIVE": 0.5, "NO_EFFECT": 0.0}
+    chart: dict[str, dict[str, float]] = {}
+    for atk, dfn, m in re.findall(r"TYPE_(\w+),\s*TYPE_(\w+),\s*TYPE_MUL_(\w+)", body):
+        if atk in ("FORESIGHT", "ENDTABLE"):
+            continue
+        chart.setdefault(atk.capitalize(), {})[dfn.capitalize()] = mult[m]
+    return chart
+
+
+def moves(src: Path) -> dict[str, dict]:
+    """MOVE_X -> {name, type, power} for moves that do normal, type-based damage."""
+    blocks = c_struct_blocks(read(src, "src/data/battle_moves.h"), "MOVE")
+    names = dict(re.findall(r'\[MOVE_(\w+)\]\s*=\s*_\("([^"]*)"\)', read(src, "src/data/text/move_names.h")))
+    out = {}
+    for key, b in blocks.items():
+        effect = field(b, "effect").removeprefix("EFFECT_")
+        power = int(field(b, "power"))
+        if power <= 1 or effect in EXCLUDED_MOVE_EFFECTS:
+            continue
+        out[key] = {
+            "name": MOVE_NAME_OVERRIDES.get(names[key], title(names[key])),
+            "type": field(b, "type").removeprefix("TYPE_").capitalize(),
+            # Effective power for ranking, not the move's listed power.
+            "power": power * HITS.get(effect, 1) * (0.5 if effect in HALF_POWER_EFFECTS else 1),
+        }
+    return out
+
+
+def learnsets(src: Path) -> dict[str, list[tuple[str, str]]]:
+    """SPECIES -> [(MOVE, how)] from level-up, TM/HM and tutor learnsets (no egg moves)."""
+    learn: dict[str, list[tuple[str, str]]] = {}
+
+    lvl_text = read(src, "src/data/pokemon/level_up_learnsets.h")
+    tables = {
+        name: re.findall(r"LEVEL_UP_MOVE\(\s*(\d+),\s*MOVE_(\w+)\)", body)
+        for name, body in re.findall(r"u16\s+(s\w+LevelUpLearnset)\[\]\s*=\s*\{(.*?)\};", lvl_text, re.S)
+    }
+    ptrs = re.findall(r"\[SPECIES_(\w+)\]\s*=\s*(s\w+LevelUpLearnset)",
+                      read(src, "src/data/pokemon/level_up_learnset_pointers.h"))
+    for sp, table in ptrs:
+        learn.setdefault(sp, []).extend((mv, f"Lv. {lv}") for lv, mv in tables[table])
+
+    tm_text = read(src, "src/data/pokemon/tmhm_learnsets.h")
+    for sp, body in re.findall(r"\[SPECIES_(\w+)\]\s*=\s*TMHM_LEARNSET\((.*?)\),?\s*\n\s*\n", tm_text + "\n\n", re.S):
+        for kind, num, mv in re.findall(r"TMHM\((TM|HM)(\d\d)_(\w+)\)", body):
+            learn.setdefault(sp, []).append((mv, f"{kind}{num}"))
+
+    tutor_text = read(src, "src/data/pokemon/tutor_learnsets.h")
+    body = tutor_text.split("sTutorLearnsets", 1)[1]
+    for sp, moves_body in re.findall(r"\[SPECIES_(\w+)\]\s*=\s*(.*?),\s*\n\s*\n", body + "\n\n", re.S):
+        for mv in re.findall(r"TUTOR\(MOVE_(\w+)\)", moves_body):
+            learn.setdefault(sp, []).append((mv, "Tutor"))
+    return learn
+
+
+def best_moves_by_type(learned: list[tuple[str, str]], move_data: dict) -> dict[str, list]:
+    """Type -> [move name, power, how learned] of the strongest damaging move of each type."""
+    best: dict[str, list] = {}
+    for mv, how in learned:
+        m = move_data.get(mv)
+        if m and (m["type"] not in best or m["power"] > best[m["type"]][1]):
+            best[m["type"]] = [m["name"], m["power"], how]
+    return best
+
+
 def height_imperial(dm: int) -> str:
     """Same rounding as DexScreen_PrintMonHeight in src/pokedex_screen.c."""
     inches = 10000 * dm // 254  # tenths of an inch
@@ -208,6 +302,9 @@ def main() -> None:
     text_lg = c_strings(read(src, "src/data/pokemon/pokedex_text_lg.h"))
     ability_info = abilities(src)
     items = item_names(src)
+    move_data = moves(src)
+    learned = learnsets(src)
+    matchups = {"typeChart": type_chart(src), "species": []}
 
     grid = []
     for num, name in enumerate(order, start=1):
@@ -264,9 +361,17 @@ def main() -> None:
         out.write_text(json.dumps(detail, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
         grid.append({"id": num, "name": detail["name"], "types": types, "kanto": num <= 151})
+        matchups["species"].append({
+            "id": num,
+            "atk": detail["stats"]["Attack"],
+            "spa": detail["stats"]["Sp. Atk"],
+            "moves": best_moves_by_type(learned[name], move_data),
+        })
 
     out = ROOT / "data/pokemon.json"
     out.write_text(json.dumps(grid, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    out = ROOT / "data/matchups.json"
+    out.write_text(json.dumps(matchups, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Wrote {len(grid)} species")
 
 
