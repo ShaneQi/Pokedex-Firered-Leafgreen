@@ -73,6 +73,7 @@
   "wild": [
    {
     "place": "Mt. Moon",
+    "area": "mt-moon",
     "areas": [
      "B2F"
     ],
@@ -89,6 +90,7 @@
    },
    {
     "place": "Mt. Moon",
+    "area": "mt-moon",
     "areas": [
      "1F"
     ],
@@ -112,7 +114,8 @@
     "versions": [
      "FR"
     ],
-    "note": "500 coins"
+    "note": "500 coins",
+    "area": "celadon-city"
    },
    {
     "kind": "Prize",
@@ -121,7 +124,8 @@
     "versions": [
      "LG"
     ],
-    "note": "750 coins"
+    "note": "750 coins",
+    "area": "celadon-city"
    }
   ]
  },

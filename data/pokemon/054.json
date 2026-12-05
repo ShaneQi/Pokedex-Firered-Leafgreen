@@ -67,6 +67,7 @@
   "wild": [
    {
     "place": "Pallet Town",
+    "area": "pallet-town",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -80,6 +81,7 @@
    },
    {
     "place": "Viridian City",
+    "area": "viridian-city",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -93,6 +95,7 @@
    },
    {
     "place": "Viridian City",
+    "area": "viridian-city",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -106,6 +109,7 @@
    },
    {
     "place": "Cerulean City",
+    "area": "cerulean-city",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -119,6 +123,7 @@
    },
    {
     "place": "Vermilion City",
+    "area": "vermilion-city",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -132,6 +137,7 @@
    },
    {
     "place": "Celadon City",
+    "area": "celadon-city",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -145,6 +151,7 @@
    },
    {
     "place": "Fuchsia City",
+    "area": "fuchsia-city",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -158,6 +165,7 @@
    },
    {
     "place": "Fuchsia City",
+    "area": "fuchsia-city",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -171,6 +179,7 @@
    },
    {
     "place": "Cinnabar Island",
+    "area": "cinnabar-island",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -184,6 +193,7 @@
    },
    {
     "place": "Route 4",
+    "area": "route-4",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -197,6 +207,7 @@
    },
    {
     "place": "Route 6",
+    "area": "route-6",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -210,6 +221,7 @@
    },
    {
     "place": "Route 6",
+    "area": "route-6",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -223,6 +235,7 @@
    },
    {
     "place": "Route 10",
+    "area": "route-10",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -236,6 +249,7 @@
    },
    {
     "place": "Route 11",
+    "area": "route-11",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -249,6 +263,7 @@
    },
    {
     "place": "Route 12",
+    "area": "route-12",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -262,6 +277,7 @@
    },
    {
     "place": "Route 13",
+    "area": "route-13",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -275,6 +291,7 @@
    },
    {
     "place": "Route 19",
+    "area": "route-19",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -288,6 +305,7 @@
    },
    {
     "place": "Route 20",
+    "area": "route-20",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -301,6 +319,7 @@
    },
    {
     "place": "Route 21",
+    "area": "route-21",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -314,6 +333,7 @@
    },
    {
     "place": "Route 22",
+    "area": "route-22",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -327,6 +347,7 @@
    },
    {
     "place": "Route 22",
+    "area": "route-22",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -340,6 +361,7 @@
    },
    {
     "place": "Route 23",
+    "area": "route-23",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -353,6 +375,7 @@
    },
    {
     "place": "Route 23",
+    "area": "route-23",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -366,6 +389,7 @@
    },
    {
     "place": "Route 24",
+    "area": "route-24",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -379,6 +403,7 @@
    },
    {
     "place": "Route 25",
+    "area": "route-25",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -392,6 +417,7 @@
    },
    {
     "place": "Route 25",
+    "area": "route-25",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -405,6 +431,7 @@
    },
    {
     "place": "S.S. Anne",
+    "area": "s-s-anne",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -418,6 +445,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -431,6 +459,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -444,6 +473,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "1F"
     ],
@@ -459,6 +489,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B1F"
     ],
@@ -474,6 +505,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B2F"
     ],
@@ -489,6 +521,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B3F"
     ],
@@ -504,6 +537,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B4F"
     ],
@@ -519,6 +553,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B3F",
      "B4F"
@@ -535,6 +570,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B3F",
      "B4F"
@@ -551,6 +587,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "1F"
     ],
@@ -566,6 +603,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "B1F"
     ],
@@ -581,6 +619,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "1F"
     ],
@@ -596,6 +635,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "B1F"
     ],
@@ -611,6 +651,7 @@
    },
    {
     "place": "One Island",
+    "area": "one-island",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -624,6 +665,7 @@
    },
    {
     "place": "Four Island",
+    "area": "four-island",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -637,6 +679,7 @@
    },
    {
     "place": "Four Island",
+    "area": "four-island",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -650,6 +693,7 @@
    },
    {
     "place": "Five Island",
+    "area": "five-island",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -663,6 +707,7 @@
    },
    {
     "place": "Kindle Road",
+    "area": "kindle-road",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -676,6 +721,7 @@
    },
    {
     "place": "Kindle Road",
+    "area": "kindle-road",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -689,6 +735,7 @@
    },
    {
     "place": "Treasure Beach",
+    "area": "treasure-beach",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -702,6 +749,7 @@
    },
    {
     "place": "Treasure Beach",
+    "area": "treasure-beach",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -715,6 +763,7 @@
    },
    {
     "place": "Cape Brink",
+    "area": "cape-brink",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -728,6 +777,7 @@
    },
    {
     "place": "Cape Brink",
+    "area": "cape-brink",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -741,6 +791,7 @@
    },
    {
     "place": "Cape Brink",
+    "area": "cape-brink",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -754,6 +805,7 @@
    },
    {
     "place": "Bond Bridge",
+    "area": "bond-bridge",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -767,6 +819,7 @@
    },
    {
     "place": "Bond Bridge",
+    "area": "bond-bridge",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -780,6 +833,7 @@
    },
    {
     "place": "Resort Gorgeous",
+    "area": "resort-gorgeous",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -793,6 +847,7 @@
    },
    {
     "place": "Water Labyrinth",
+    "area": "water-labyrinth",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -806,6 +861,7 @@
    },
    {
     "place": "Five Isle Meadow",
+    "area": "five-isle-meadow",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -819,6 +875,7 @@
    },
    {
     "place": "Five Isle Meadow",
+    "area": "five-isle-meadow",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -832,6 +889,7 @@
    },
    {
     "place": "Memorial Pillar",
+    "area": "memorial-pillar",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -845,6 +903,7 @@
    },
    {
     "place": "Outcast Island",
+    "area": "outcast-island",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -858,6 +917,7 @@
    },
    {
     "place": "Green Path",
+    "area": "green-path",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -871,6 +931,7 @@
    },
    {
     "place": "Water Path",
+    "area": "water-path",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -884,6 +945,7 @@
    },
    {
     "place": "Water Path",
+    "area": "water-path",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -897,6 +959,7 @@
    },
    {
     "place": "Ruin Valley",
+    "area": "ruin-valley",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -910,6 +973,7 @@
    },
    {
     "place": "Ruin Valley",
+    "area": "ruin-valley",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -923,6 +987,7 @@
    },
    {
     "place": "Canyon Entrance",
+    "area": "canyon-entrance",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -936,6 +1001,7 @@
    },
    {
     "place": "Tanoby Ruins",
+    "area": "tanoby-ruins",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -949,6 +1015,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -962,6 +1029,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -975,6 +1043,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -988,6 +1057,7 @@
    },
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [
      "Back",
      "Entrance"
@@ -1004,6 +1074,7 @@
    },
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [
      "Entrance"
     ],
@@ -1019,6 +1090,7 @@
    },
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [
      "Entrance"
     ],
@@ -1034,6 +1106,7 @@
    },
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [
      "Back"
     ],
@@ -1049,6 +1122,7 @@
    },
    {
     "place": "Trainer Tower",
+    "area": "trainer-tower",
     "areas": [],
     "method": "Super Rod",
     "levels": [

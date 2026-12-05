@@ -66,7 +66,8 @@
     "versions": [
      "FR"
     ],
-    "note": "For a Golduck"
+    "note": "For a Golduck",
+    "area": "route-18"
    },
    {
     "kind": "Trade",
@@ -75,7 +76,8 @@
     "versions": [
      "LG"
     ],
-    "note": "For a Slowbro"
+    "note": "For a Slowbro",
+    "area": "route-18"
    }
   ]
  },

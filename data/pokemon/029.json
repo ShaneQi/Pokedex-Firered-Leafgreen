@@ -69,6 +69,7 @@
   "wild": [
    {
     "place": "Route 3",
+    "area": "route-3",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -82,6 +83,7 @@
    },
    {
     "place": "Route 3",
+    "area": "route-3",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -95,6 +97,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "Center",
      "West"
@@ -111,6 +114,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "East"
     ],
@@ -126,6 +130,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "North"
     ],
@@ -141,6 +146,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "East"
     ],
@@ -156,6 +162,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "West"
     ],
@@ -178,7 +185,8 @@
     "versions": [
      "FR"
     ],
-    "note": "For a Nidoran♂"
+    "note": "For a Nidoran♂",
+    "area": "underground-path"
    }
   ]
  },

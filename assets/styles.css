@@ -330,3 +330,27 @@ main > .scroll { margin-top: 8px; }
 .kind { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #eef1f6; color: #3a4a66; white-space: nowrap; }
 .kind-event { background: #fbeedd; color: #8a5a00; }
 .where p a { color: var(--name); }
+
+/* Areas */
+.areas h2.region { margin: 20px 0 6px; font-size: 1.2rem; }
+.areas h3.island { margin: 14px 0 6px; font-size: 0.95rem; color: var(--muted); }
+.area-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.area-list a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; color: inherit; text-decoration: none; height: 100%; box-sizing: border-box; }
+.area-list a:hover, .area-list a:focus-visible { border-color: var(--name); }
+.a-name { font-weight: 700; color: var(--name); }
+.a-count { font-size: 0.85rem; }
+.a-strip { display: flex; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.a-strip img { image-rendering: pixelated; margin: -2px; }
+.a-more { font-size: 0.8rem; margin-left: 6px; }
+.area-hero h1 { margin: 6px 0 2px; font-size: 2rem; }
+.area-part { margin-top: 16px; }
+.area-part h3:first-of-type { margin-top: 4px; }
+.area-table td { vertical-align: middle; }
+.a-mon { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
+.a-mon img { image-rendering: pixelated; margin: -4px 0; }
+.a-mon:hover { color: var(--name); }
+.a-mon .types { display: block; font-size: 0.78rem; }
+.area-nav { padding-top: 12px; }
+.area-table { table-layout: fixed; }
+.area-table th:nth-child(2), .area-table th:nth-child(3) { width: 6.5em; }
+.area-table th:nth-child(2):not(.num) { width: 45%; }

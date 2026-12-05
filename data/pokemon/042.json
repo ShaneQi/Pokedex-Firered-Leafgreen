@@ -69,6 +69,7 @@
   "wild": [
    {
     "place": "Victory Road",
+    "area": "victory-road",
     "areas": [
      "1F",
      "3F"
@@ -86,6 +87,7 @@
    },
    {
     "place": "Victory Road",
+    "area": "victory-road",
     "areas": [
      "2F"
     ],
@@ -102,6 +104,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B4F"
     ],
@@ -118,6 +121,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "1F",
      "B1F"
@@ -135,6 +139,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B2F",
      "B3F"
@@ -152,6 +157,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "2F"
     ],
@@ -168,6 +174,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "1F"
     ],
@@ -184,6 +191,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "B1F"
     ],
@@ -200,6 +208,7 @@
    },
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -214,6 +223,7 @@
    },
    {
     "place": "Lost Cave",
+    "area": "lost-cave",
     "areas": [
      "Room 1",
      "Room 2",
@@ -239,6 +249,7 @@
    },
    {
     "place": "Lost Cave",
+    "area": "lost-cave",
     "areas": [
      "Room 11",
      "Room 12",

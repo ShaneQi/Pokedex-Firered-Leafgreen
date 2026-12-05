@@ -74,6 +74,7 @@
   "wild": [
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [],
     "method": "Super Rod",
     "levels": [

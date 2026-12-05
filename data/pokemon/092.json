@@ -69,6 +69,7 @@
   "wild": [
    {
     "place": "Pokémon Tower",
+    "area": "pokemon-tower",
     "areas": [
      "3F"
     ],
@@ -85,6 +86,7 @@
    },
    {
     "place": "Pokémon Tower",
+    "area": "pokemon-tower",
     "areas": [
      "4F",
      "5F"
@@ -102,6 +104,7 @@
    },
    {
     "place": "Pokémon Tower",
+    "area": "pokemon-tower",
     "areas": [
      "6F"
     ],
@@ -118,6 +121,7 @@
    },
    {
     "place": "Pokémon Tower",
+    "area": "pokemon-tower",
     "areas": [
      "7F"
     ],
@@ -134,6 +138,7 @@
    },
    {
     "place": "Lost Cave",
+    "area": "lost-cave",
     "areas": [
      "Room 1",
      "Room 2",
@@ -159,6 +164,7 @@
    },
    {
     "place": "Lost Cave",
+    "area": "lost-cave",
     "areas": [
      "Room 11",
      "Room 12",

@@ -69,6 +69,7 @@
   "wild": [
    {
     "place": "Route 13",
+    "area": "route-13",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -83,6 +84,7 @@
    },
    {
     "place": "Route 14",
+    "area": "route-14",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -97,6 +99,7 @@
    },
    {
     "place": "Route 15",
+    "area": "route-15",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -111,6 +114,7 @@
    },
    {
     "place": "Bond Bridge",
+    "area": "bond-bridge",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -125,6 +129,7 @@
    },
    {
     "place": "Five Isle Meadow",
+    "area": "five-isle-meadow",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -139,6 +144,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Walking",
     "levels": [

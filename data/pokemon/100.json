@@ -66,6 +66,7 @@
   "wild": [
    {
     "place": "Route 10",
+    "area": "route-10",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -80,6 +81,7 @@
    },
    {
     "place": "Power Plant",
+    "area": "power-plant",
     "areas": [],
     "method": "Walking",
     "levels": [

@@ -62,6 +62,7 @@
   "wild": [
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [
      "1F",
      "B1F"

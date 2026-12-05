@@ -66,6 +66,7 @@
   "wild": [
    {
     "place": "Diglett'S Cave",
+    "area": "digletts-cave",
     "areas": [],
     "method": "Walking",
     "levels": [

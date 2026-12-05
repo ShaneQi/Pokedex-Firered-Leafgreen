@@ -11,12 +11,15 @@ no framework. All game data is pre-extracted and committed.
 | `pokemon.html`, `assets/pokemon.js` | Pokémon page, `pokemon.html?id=N` |
 | `moves.html`, `assets/moves.js` | Moves index: search, type/category filters, sorting |
 | `move.html`, `assets/move.js` | Move page, `move.html?id=<slug>` (e.g. `thunder-punch`) |
+| `areas.html`, `assets/areas.js` | Areas index: grouped by region/island, search by place or Pokémon |
+| `area.html`, `assets/area.js` | Area page, `area.html?id=<slug>` (e.g. `mt-moon`) |
 | `assets/common.js` | Helpers shared by every page (move rows, Kanto/National choice…) |
 | `assets/styles.css` | Styles for every page |
 | `data/pokemon.json` | Grid list in National Dex order (generated) |
 | `data/pokemon/NNN.json` | Per-species details (generated) |
 | `data/matchups.json` | Type chart and each species' strongest move of each type (generated) |
 | `data/moves.json` | Every move's details, keyed by slug (generated) |
+| `data/areas.json` | Every place with wild Pokémon or gifts/trades, and what's there (generated) |
 | `data/move-learners.json` | Which species learn each move, and how (generated) |
 | `sprites/front/NNN.png`, `sprites/shiny/NNN.png` | Front sprites, normal and shiny palettes (generated) |
 | `scripts/build_data.py` | Extracts `data/` and `sprites/` from pokefirered |
@@ -108,6 +111,11 @@ Where to find:
 - Rows that are the same in both versions are merged; rows that are the same across
   floors/rooms of one place are merged, and the floor list is dropped when it covers all
   of them.
+- `data/areas.json` holds the same encounters by place (region-map section), then by
+  floor/room (the map name after the section's name, e.g. `MtMoon_B1F` → B1F), then by
+  method. Sevii places get their island from the map name (`FiveIsland_LostCave_*`);
+  Mt. Ember is set to One Island by hand. Gifts/trades are placed by the longest
+  region-map name their place starts with (`SPECIAL_AREAS` covers the exceptions).
 - Altering Cave's alternative tables are skipped: they need a Mystery Gift that was never
   released, so only Zubat appears.
 - Gifts, trades, prizes, static battles (`givemon`, `giveegg`, `setwildbattle`,

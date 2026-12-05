@@ -73,6 +73,7 @@
   "wild": [
    {
     "place": "Victory Road",
+    "area": "victory-road",
     "areas": [
      "1F",
      "3F"
@@ -90,6 +91,7 @@
    },
    {
     "place": "Victory Road",
+    "area": "victory-road",
     "areas": [
      "2F"
     ],
@@ -106,6 +108,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "2F"
     ],
@@ -122,6 +125,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "1F"
     ],
@@ -138,6 +142,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "B1F"
     ],
@@ -154,6 +159,7 @@
    },
    {
     "place": "Mt. Ember",
+    "area": "mt-ember",
     "areas": [
      "Summit Path 2F"
     ],
@@ -170,6 +176,7 @@
    },
    {
     "place": "Mt. Ember",
+    "area": "mt-ember",
     "areas": [
      "Ruby Path 1F"
     ],

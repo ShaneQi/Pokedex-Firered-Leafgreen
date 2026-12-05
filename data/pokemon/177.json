@@ -67,6 +67,7 @@
   "wild": [
    {
     "place": "Ruin Valley",
+    "area": "ruin-valley",
     "areas": [],
     "method": "Walking",
     "levels": [

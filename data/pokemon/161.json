@@ -71,6 +71,7 @@
   "wild": [
    {
     "place": "Five Isle Meadow",
+    "area": "five-isle-meadow",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -85,6 +86,7 @@
    },
    {
     "place": "Water Path",
+    "area": "water-path",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -99,6 +101,7 @@
    },
    {
     "place": "Canyon Entrance",
+    "area": "canyon-entrance",
     "areas": [],
     "method": "Walking",
     "levels": [

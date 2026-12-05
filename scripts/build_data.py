@@ -9,6 +9,7 @@ Writes:
     data/pokemon/NNN.json     per-species details for the detail page
     data/matchups.json        type chart + each species' best damaging move per type
     data/moves.json           every move's details
+    data/areas.json           every place with wild Pokémon or gifts/trades, and what's there
     data/move-learners.json   which species learn each move, and how
     sprites/front/NNN.png     front sprites, normal palette
     sprites/shiny/NNN.png     front sprites, shiny palette
@@ -471,15 +472,22 @@ SPECIAL = [
 INCENSE_BABIES = {"AZURILL", "WYNAUT"}
 
 
-def place_names(src: Path) -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
-    """MAP_* -> (location, area) and location -> region-map order, from map.json files."""
+ISLANDS = ["One", "Two", "Three", "Four", "Five", "Six", "Seven"]
+
+
+def place_names(src: Path) -> tuple[dict[str, tuple[str, str]], dict[str, int], dict[str, str]]:
+    """MAP_* -> (location, area), location -> region-map order, and Sevii location -> island,
+    from map.json files."""
     sections = json.loads(read(src, "src/data/region_map/region_map_sections.json"))["map_sections"]
     sec_name = {s["id"]: clean_text(s["name"]) for s in sections if "name" in s}
     order = {sec_name[s["id"]]: i for i, s in enumerate(sections) if "name" in s}
-    out = {}
+    out, island = {}, {"Mt. Ember": "One Island"}  # Mt. Ember's maps aren't named after the island
     for f in (src / "data/maps").glob("*/map.json"):
         m = json.loads(f.read_text(encoding="utf-8"))
         loc = sec_name.get(m.get("region_map_section"), m["name"])
+        isl = re.match(r"(%s)Island(?:_|$)" % "|".join(ISLANDS), m["name"])
+        if isl:
+            island.setdefault(loc, f"{isl.group(1)} Island")
         squashed = re.sub(r"[^a-z0-9]", "", loc.lower().replace("é", "e"))
         parts = m["name"].split("_")
         rest = []
@@ -488,14 +496,25 @@ def place_names(src: Path) -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
                 rest = parts[i + 1:]
         area = " ".join(re.sub(r"(?<=[a-z])(?=[A-Z0-9])", " ", p) for p in rest)
         out[m["id"]] = (loc, area)
-    return out, order
+    return out, order, island
 
 
-def wild_encounters(src: Path) -> dict[str, list[dict]]:
-    """SPECIES -> [{place, areas, method, levels, chance, versions}] from wild_encounters.json."""
+def area_slug(name: str) -> str:
+    """'Pokémon Mansion' -> 'pokemon-mansion', "Diglett's Cave" -> 'digletts-cave'."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower().replace("é", "e").replace("'", "")).strip("-")
+
+
+def natural(a: str):
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", a)]
+
+
+def wild_encounters(src: Path):
+    """SPECIES -> [{place, area, areas, method, levels, chance, versions}] from wild_encounters.json,
+    plus the raw rows {(sp, loc, area, method, lo, hi, chance): versions} for the area pages
+    and each location's region-map order."""
     group = json.loads(read(src, "src/data/wild_encounters.json"))["wild_encounter_groups"][0]
     rates = {f["type"]: f["encounter_rates"] for f in group["fields"]}
-    places, order = place_names(src)
+    places, order, island = place_names(src)
     rows: dict[tuple, dict] = {}
     all_areas: dict[str, set] = {}
     for enc in group["encounters"]:
@@ -527,7 +546,7 @@ def wild_encounters(src: Path) -> dict[str, list[dict]]:
     for (sp, loc, area, method, lo, hi, chance), versions in rows.items():
         v = sorted(versions)
         key = (sp, loc, method, lo, hi, chance, tuple(v))
-        r = merged.setdefault(key, {"place": loc, "areas": [], "method": method,
+        r = merged.setdefault(key, {"place": loc, "area": area_slug(loc), "areas": [], "method": method,
                                     "levels": [lo, hi], "chance": chance, "versions": v})
         if area:
             r["areas"].append(area)
@@ -536,11 +555,72 @@ def wild_encounters(src: Path) -> dict[str, list[dict]]:
     for key, r in merged.items():
         if set(r["areas"]) == all_areas[r["place"]]:
             r["areas"] = []  # every floor/room of the place
-        r["areas"].sort(key=lambda a: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", a)])
+        r["areas"].sort(key=natural)
         out.setdefault(key[0], []).append(r)
     for rs in out.values():
         rs.sort(key=lambda r: (order.get(r["place"], 999), r["place"], method_order.index(r["method"]),
                                -r["chance"], r["versions"]))
+    return out, rows, order, island
+
+
+# Places in SPECIAL whose wording doesn't start with the region-map name.
+SPECIAL_AREAS = {"Five Island, Water Labyrinth": "Water Labyrinth", "Three Island, Berry Forest": "Berry Forest"}
+EVENT_ISLANDS = {"Navel Rock", "Birth Island"}
+
+
+def special_area(place: str, names: set[str]):
+    """The region-map location a SPECIAL place is in: its longest matching name prefix."""
+    if place in SPECIAL_AREAS:
+        return SPECIAL_AREAS[place]
+    hits = [n for n in names if place == n or place.startswith(n + ",") or place.startswith(n + " ")]
+    return max(hits, key=len) if hits else None
+
+
+def areas_data(rows, order, island, special, dex_num) -> list[dict]:
+    """Every location with wild Pokémon or a special encounter: Kanto in region-map order,
+    then the Sevii Islands island by island, then the event-only islands."""
+    locs: dict[str, dict] = {}
+
+    def loc(name):
+        if name not in locs:
+            region = "Event islands" if name in EVENT_ISLANDS else "Sevii Islands" if name in island else "Kanto"
+            locs[name] = {"id": area_slug(name), "name": name, "region": region, "island": island.get(name),
+                          "areas": {}, "special": [], "mons": []}
+        return locs[name]
+
+    merged: dict[tuple, list] = {}
+    for (sp, place, area, method, lo, hi, chance), versions in rows.items():
+        merged.setdefault((place, area, method, sp, lo, hi, chance), set()).update(versions)
+    method_order = [m for ms in ENCOUNTER_METHODS.values() for m, _ in ms]
+    for (place, area, method, sp, lo, hi, chance), versions in merged.items():
+        tables = loc(place)["areas"].setdefault(area, {})
+        tables.setdefault(method, []).append(
+            {"id": dex_num[sp], "levels": [lo, hi], "chance": chance, "versions": sorted(versions)})
+
+    names = set(order) | set(locs)
+    for sp, entries in special.items():
+        for e in entries:
+            name = special_area(e["place"], names)
+            e["area"] = area_slug(name) if name else None
+            if name:
+                loc(name)["special"].append({"id": dex_num[sp], **{k: v for k, v in e.items() if k != "area"}})
+
+    out = []
+    regions = ["Kanto", "Sevii Islands", "Event islands"]
+    isl_order = [f"{i} Island" for i in ISLANDS]
+    for name in sorted(locs, key=lambda n: (regions.index(locs[n]["region"]),
+                                            isl_order.index(locs[n]["island"]) if locs[n]["island"] else 0,
+                                            order.get(n, 999), n)):
+        L = locs[name]
+        L["areas"] = [
+            {"name": area, "methods": [
+                {"method": m, "mons": sorted(L["areas"][area][m], key=lambda r: (-r["chance"], r["versions"], r["id"]))}
+                for m in sorted(L["areas"][area], key=method_order.index)]}
+            for area in sorted(L["areas"], key=natural)]
+        seen = dict.fromkeys(
+            [r["id"] for a in L["areas"] for m in a["methods"] for r in m["mons"]] + [e["id"] for e in L["special"]])
+        L["mons"] = list(seen)
+        out.append(L)
     return out
 
 
@@ -613,8 +693,9 @@ def main() -> None:
     evos = evolutions(src, items)
     pre = pre_evolutions(src)
     dex_num = {sp: i for i, sp in enumerate(order, start=1)}
-    wild = wild_encounters(src)
+    wild, wild_rows, place_order, island = wild_encounters(src)
     special = special_encounters()
+    areas = areas_data(wild_rows, place_order, island, special, dex_num)  # also adds "area" to special entries
     egg_groups = {sp: [EGG_GROUPS[e] for e in re.findall(r"EGG_GROUP_(\w+)", field(info[sp], "eggGroups"))]
                   for sp in order}
     ways = other_ways(order, wild, special, evos, pre, egg_groups)
@@ -706,6 +787,8 @@ def main() -> None:
     out.write_text(json.dumps(public, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     out = ROOT / "data/move-learners.json"
     out.write_text(json.dumps(learners, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    out = ROOT / "data/areas.json"
+    out.write_text(json.dumps(areas, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     out = ROOT / "data/matchups.json"
     out.write_text(json.dumps(matchups, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Wrote {len(grid)} species")

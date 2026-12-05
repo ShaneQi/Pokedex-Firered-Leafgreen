@@ -63,6 +63,7 @@
   "wild": [
    {
     "place": "Pallet Town",
+    "area": "pallet-town",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -77,6 +78,7 @@
    },
    {
     "place": "Pallet Town",
+    "area": "pallet-town",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -91,6 +93,7 @@
    },
    {
     "place": "Viridian City",
+    "area": "viridian-city",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -105,6 +108,7 @@
    },
    {
     "place": "Viridian City",
+    "area": "viridian-city",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -119,6 +123,7 @@
    },
    {
     "place": "Cerulean City",
+    "area": "cerulean-city",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -133,6 +138,7 @@
    },
    {
     "place": "Cerulean City",
+    "area": "cerulean-city",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -147,6 +153,7 @@
    },
    {
     "place": "Vermilion City",
+    "area": "vermilion-city",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -161,6 +168,7 @@
    },
    {
     "place": "Vermilion City",
+    "area": "vermilion-city",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -175,6 +183,7 @@
    },
    {
     "place": "Celadon City",
+    "area": "celadon-city",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -189,6 +198,7 @@
    },
    {
     "place": "Celadon City",
+    "area": "celadon-city",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -203,6 +213,7 @@
    },
    {
     "place": "Celadon City",
+    "area": "celadon-city",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -217,6 +228,7 @@
    },
    {
     "place": "Fuchsia City",
+    "area": "fuchsia-city",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -231,6 +243,7 @@
    },
    {
     "place": "Fuchsia City",
+    "area": "fuchsia-city",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -245,6 +258,7 @@
    },
    {
     "place": "Cinnabar Island",
+    "area": "cinnabar-island",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -259,6 +273,7 @@
    },
    {
     "place": "Cinnabar Island",
+    "area": "cinnabar-island",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -273,6 +288,7 @@
    },
    {
     "place": "Route 4",
+    "area": "route-4",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -287,6 +303,7 @@
    },
    {
     "place": "Route 4",
+    "area": "route-4",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -301,6 +318,7 @@
    },
    {
     "place": "Route 6",
+    "area": "route-6",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -315,6 +333,7 @@
    },
    {
     "place": "Route 6",
+    "area": "route-6",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -329,6 +348,7 @@
    },
    {
     "place": "Route 10",
+    "area": "route-10",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -343,6 +363,7 @@
    },
    {
     "place": "Route 10",
+    "area": "route-10",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -357,6 +378,7 @@
    },
    {
     "place": "Route 11",
+    "area": "route-11",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -371,6 +393,7 @@
    },
    {
     "place": "Route 11",
+    "area": "route-11",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -385,6 +408,7 @@
    },
    {
     "place": "Route 12",
+    "area": "route-12",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -399,6 +423,7 @@
    },
    {
     "place": "Route 12",
+    "area": "route-12",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -413,6 +438,7 @@
    },
    {
     "place": "Route 13",
+    "area": "route-13",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -427,6 +453,7 @@
    },
    {
     "place": "Route 13",
+    "area": "route-13",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -441,6 +468,7 @@
    },
    {
     "place": "Route 19",
+    "area": "route-19",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -455,6 +483,7 @@
    },
    {
     "place": "Route 19",
+    "area": "route-19",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -469,6 +498,7 @@
    },
    {
     "place": "Route 20",
+    "area": "route-20",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -483,6 +513,7 @@
    },
    {
     "place": "Route 20",
+    "area": "route-20",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -497,6 +528,7 @@
    },
    {
     "place": "Route 21",
+    "area": "route-21",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -511,6 +543,7 @@
    },
    {
     "place": "Route 21",
+    "area": "route-21",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -525,6 +558,7 @@
    },
    {
     "place": "Route 22",
+    "area": "route-22",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -539,6 +573,7 @@
    },
    {
     "place": "Route 22",
+    "area": "route-22",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -553,6 +588,7 @@
    },
    {
     "place": "Route 23",
+    "area": "route-23",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -567,6 +603,7 @@
    },
    {
     "place": "Route 23",
+    "area": "route-23",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -581,6 +618,7 @@
    },
    {
     "place": "Route 24",
+    "area": "route-24",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -595,6 +633,7 @@
    },
    {
     "place": "Route 24",
+    "area": "route-24",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -609,6 +648,7 @@
    },
    {
     "place": "Route 25",
+    "area": "route-25",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -623,6 +663,7 @@
    },
    {
     "place": "Route 25",
+    "area": "route-25",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -637,6 +678,7 @@
    },
    {
     "place": "S.S. Anne",
+    "area": "s-s-anne",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -651,6 +693,7 @@
    },
    {
     "place": "S.S. Anne",
+    "area": "s-s-anne",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -665,6 +708,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -679,6 +723,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -693,6 +738,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B3F",
      "B4F"
@@ -710,6 +756,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B3F",
      "B4F"
@@ -727,6 +774,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "1F",
      "B1F"
@@ -744,6 +792,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "1F",
      "B1F"
@@ -761,6 +810,7 @@
    },
    {
     "place": "One Island",
+    "area": "one-island",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -775,6 +825,7 @@
    },
    {
     "place": "One Island",
+    "area": "one-island",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -789,6 +840,7 @@
    },
    {
     "place": "Four Island",
+    "area": "four-island",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -803,6 +855,7 @@
    },
    {
     "place": "Four Island",
+    "area": "four-island",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -817,6 +870,7 @@
    },
    {
     "place": "Five Island",
+    "area": "five-island",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -831,6 +885,7 @@
    },
    {
     "place": "Five Island",
+    "area": "five-island",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -845,6 +900,7 @@
    },
    {
     "place": "Kindle Road",
+    "area": "kindle-road",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -859,6 +915,7 @@
    },
    {
     "place": "Kindle Road",
+    "area": "kindle-road",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -873,6 +930,7 @@
    },
    {
     "place": "Treasure Beach",
+    "area": "treasure-beach",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -887,6 +945,7 @@
    },
    {
     "place": "Treasure Beach",
+    "area": "treasure-beach",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -901,6 +960,7 @@
    },
    {
     "place": "Cape Brink",
+    "area": "cape-brink",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -915,6 +975,7 @@
    },
    {
     "place": "Cape Brink",
+    "area": "cape-brink",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -929,6 +990,7 @@
    },
    {
     "place": "Bond Bridge",
+    "area": "bond-bridge",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -943,6 +1005,7 @@
    },
    {
     "place": "Bond Bridge",
+    "area": "bond-bridge",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -957,6 +1020,7 @@
    },
    {
     "place": "Resort Gorgeous",
+    "area": "resort-gorgeous",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -971,6 +1035,7 @@
    },
    {
     "place": "Resort Gorgeous",
+    "area": "resort-gorgeous",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -985,6 +1050,7 @@
    },
    {
     "place": "Water Labyrinth",
+    "area": "water-labyrinth",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -999,6 +1065,7 @@
    },
    {
     "place": "Water Labyrinth",
+    "area": "water-labyrinth",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -1013,6 +1080,7 @@
    },
    {
     "place": "Five Isle Meadow",
+    "area": "five-isle-meadow",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -1027,6 +1095,7 @@
    },
    {
     "place": "Five Isle Meadow",
+    "area": "five-isle-meadow",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -1041,6 +1110,7 @@
    },
    {
     "place": "Memorial Pillar",
+    "area": "memorial-pillar",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -1055,6 +1125,7 @@
    },
    {
     "place": "Memorial Pillar",
+    "area": "memorial-pillar",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -1069,6 +1140,7 @@
    },
    {
     "place": "Outcast Island",
+    "area": "outcast-island",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -1083,6 +1155,7 @@
    },
    {
     "place": "Outcast Island",
+    "area": "outcast-island",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -1097,6 +1170,7 @@
    },
    {
     "place": "Green Path",
+    "area": "green-path",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -1111,6 +1185,7 @@
    },
    {
     "place": "Green Path",
+    "area": "green-path",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -1125,6 +1200,7 @@
    },
    {
     "place": "Water Path",
+    "area": "water-path",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -1139,6 +1215,7 @@
    },
    {
     "place": "Water Path",
+    "area": "water-path",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -1153,6 +1230,7 @@
    },
    {
     "place": "Ruin Valley",
+    "area": "ruin-valley",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -1167,6 +1245,7 @@
    },
    {
     "place": "Ruin Valley",
+    "area": "ruin-valley",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -1181,6 +1260,7 @@
    },
    {
     "place": "Tanoby Ruins",
+    "area": "tanoby-ruins",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -1195,6 +1275,7 @@
    },
    {
     "place": "Tanoby Ruins",
+    "area": "tanoby-ruins",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -1209,6 +1290,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -1223,6 +1305,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -1237,6 +1320,7 @@
    },
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [
      "Back",
      "Entrance"
@@ -1254,6 +1338,7 @@
    },
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [
      "Back",
      "Entrance"
@@ -1271,6 +1356,7 @@
    },
    {
     "place": "Trainer Tower",
+    "area": "trainer-tower",
     "areas": [],
     "method": "Old Rod",
     "levels": [
@@ -1285,6 +1371,7 @@
    },
    {
     "place": "Trainer Tower",
+    "area": "trainer-tower",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -1307,7 +1394,8 @@
      "FR",
      "LG"
     ],
-    "note": "A man sells it for ₽500"
+    "note": "A man sells it for ₽500",
+    "area": "route-4"
    }
   ]
  },

@@ -67,6 +67,7 @@
   "wild": [
    {
     "place": "Route 5",
+    "area": "route-5",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -81,6 +82,7 @@
    },
    {
     "place": "Route 6",
+    "area": "route-6",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -95,6 +97,7 @@
    },
    {
     "place": "Route 7",
+    "area": "route-7",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -109,6 +112,7 @@
    },
    {
     "place": "Route 8",
+    "area": "route-8",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -123,6 +127,7 @@
    },
    {
     "place": "Kindle Road",
+    "area": "kindle-road",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -137,6 +142,7 @@
    },
    {
     "place": "Treasure Beach",
+    "area": "treasure-beach",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -151,6 +157,7 @@
    },
    {
     "place": "Cape Brink",
+    "area": "cape-brink",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -165,6 +172,7 @@
    },
    {
     "place": "Bond Bridge",
+    "area": "bond-bridge",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -179,6 +187,7 @@
    },
    {
     "place": "Five Isle Meadow",
+    "area": "five-isle-meadow",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -193,6 +202,7 @@
    },
    {
     "place": "Water Path",
+    "area": "water-path",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -207,6 +217,7 @@
    },
    {
     "place": "Ruin Valley",
+    "area": "ruin-valley",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -221,6 +232,7 @@
    },
    {
     "place": "Canyon Entrance",
+    "area": "canyon-entrance",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -235,6 +247,7 @@
    },
    {
     "place": "Sevault Canyon",
+    "area": "sevault-canyon",
     "areas": [],
     "method": "Walking",
     "levels": [

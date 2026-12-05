@@ -61,6 +61,7 @@
   "wild": [
    {
     "place": "Route 13",
+    "area": "route-13",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -75,6 +76,7 @@
    },
    {
     "place": "Route 14",
+    "area": "route-14",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -89,6 +91,7 @@
    },
    {
     "place": "Route 15",
+    "area": "route-15",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -103,6 +106,7 @@
    },
    {
     "place": "Pokémon Mansion",
+    "area": "pokemon-mansion",
     "areas": [
      "B1F"
     ],
@@ -119,6 +123,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "B1F"
     ],
@@ -135,6 +140,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "1F"
     ],
@@ -151,6 +157,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "2F"
     ],

@@ -72,6 +72,7 @@
   "wild": [
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "1F"
     ],
@@ -88,6 +89,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "2F"
     ],
@@ -104,6 +106,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "B1F"
     ],
@@ -120,6 +123,7 @@
    },
    {
     "place": "Power Plant",
+    "area": "power-plant",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -133,6 +137,7 @@
    },
    {
     "place": "Power Plant",
+    "area": "power-plant",
     "areas": [],
     "method": "Walking",
     "levels": [

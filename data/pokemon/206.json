@@ -60,6 +60,7 @@
   "wild": [
    {
     "place": "Three Isle Port",
+    "area": "three-isle-port",
     "areas": [],
     "method": "Walking",
     "levels": [

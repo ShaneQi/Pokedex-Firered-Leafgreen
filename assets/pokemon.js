@@ -204,17 +204,15 @@
   function whereToFind(w) {
     const SHOWN = 8;
     const mons = Object.fromEntries(list.map((s) => [s.id, s]));
-    const ver = (v) => v.length === 2 ? "" : v[0] === "FR"
-      ? ' <span class="ver fr" title="FireRed only">FireRed</span>'
-      : ' <span class="ver lg" title="LeafGreen only">LeafGreen</span>';
-    const levels = (lo, hi) => (lo === hi ? lo : `${lo}–${hi}`);
+    const { ver, levels } = Dex;
+    const place = (r) => r.area ? `<a href="area.html?id=${r.area}">${esc(r.place)}</a>` : esc(r.place);
     const link = (id) => `<a href="pokemon.html?id=${id}">${esc(mons[id].name)}</a>`;
     let html = "";
 
     if (w.wild.length) {
       const rows = w.wild.map((r, i) => `
         <tr${i >= SHOWN ? " hidden" : ""}>
-          <td>${esc(r.place)}${r.areas.length ? ` <span class="muted">${esc(r.areas.join(", "))}</span>` : ""}${ver(r.versions)}</td>
+          <td>${place(r)}${r.areas.length ? ` <span class="muted">${esc(r.areas.join(", "))}</span>` : ""}${ver(r.versions)}</td>
           <td>${esc(r.method)}</td>
           <td class="num">${levels(...r.levels)}</td>
           <td class="num">${r.chance}%</td>
@@ -233,7 +231,7 @@
       const rows = w.special.map((r) => `
         <tr>
           <td><span class="kind kind-${r.kind.toLowerCase()}">${esc(r.kind)}</span></td>
-          <td>${esc(r.place)}${ver(r.versions)}${r.note ? `<div class="muted small">${esc(r.note)}</div>` : ""}</td>
+          <td>${place(r)}${ver(r.versions)}${r.note ? `<div class="muted small">${esc(r.note)}</div>` : ""}</td>
           <td class="num">${r.level ?? (r.kind === "Trade" ? "Same as yours" : "")}</td>
         </tr>`).join("");
       html += `

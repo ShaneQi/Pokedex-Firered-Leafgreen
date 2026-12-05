@@ -62,6 +62,7 @@
   "wild": [
    {
     "place": "Route 4",
+    "area": "route-4",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -75,6 +76,7 @@
    },
    {
     "place": "Route 8",
+    "area": "route-8",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -88,6 +90,7 @@
    },
    {
     "place": "Route 9",
+    "area": "route-9",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -101,6 +104,7 @@
    },
    {
     "place": "Route 10",
+    "area": "route-10",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -114,6 +118,7 @@
    },
    {
     "place": "Route 11",
+    "area": "route-11",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -127,6 +132,7 @@
    },
    {
     "place": "Route 23",
+    "area": "route-23",
     "areas": [],
     "method": "Walking",
     "levels": [

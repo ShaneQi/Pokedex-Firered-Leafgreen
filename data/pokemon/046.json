@@ -73,6 +73,7 @@
   "wild": [
    {
     "place": "Mt. Moon",
+    "area": "mt-moon",
     "areas": [
      "B1F"
     ],
@@ -89,6 +90,7 @@
    },
    {
     "place": "Mt. Moon",
+    "area": "mt-moon",
     "areas": [
      "B2F"
     ],
@@ -105,6 +107,7 @@
    },
    {
     "place": "Mt. Moon",
+    "area": "mt-moon",
     "areas": [
      "1F"
     ],
@@ -121,6 +124,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "East"
     ],
@@ -137,6 +141,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "North"
     ],

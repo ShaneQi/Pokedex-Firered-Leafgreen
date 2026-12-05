@@ -71,6 +71,7 @@
   "wild": [
    {
     "place": "Victory Road",
+    "area": "victory-road",
     "areas": [
      "1F",
      "3F"
@@ -88,6 +89,7 @@
    },
    {
     "place": "Victory Road",
+    "area": "victory-road",
     "areas": [
      "2F"
     ],
@@ -104,6 +106,7 @@
    },
    {
     "place": "Sevault Canyon",
+    "area": "sevault-canyon",
     "areas": [],
     "method": "Walking",
     "levels": [

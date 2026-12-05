@@ -66,6 +66,7 @@
   "wild": [
    {
     "place": "Mt. Ember",
+    "area": "mt-ember",
     "areas": [
      "Ruby Path B3F"
     ],
@@ -82,6 +83,7 @@
    },
    {
     "place": "Mt. Ember",
+    "area": "mt-ember",
     "areas": [
      "Ruby Path B1F Stairs",
      "Ruby Path B2F"
@@ -99,6 +101,7 @@
    },
    {
     "place": "Mt. Ember",
+    "area": "mt-ember",
     "areas": [
      "Ruby Path B1F",
      "Ruby Path B2F Stairs"
@@ -116,6 +119,7 @@
    },
    {
     "place": "Mt. Ember",
+    "area": "mt-ember",
     "areas": [
      "Ruby Path B3F"
     ],

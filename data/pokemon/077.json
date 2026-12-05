@@ -66,6 +66,7 @@
   "wild": [
    {
     "place": "Kindle Road",
+    "area": "kindle-road",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -80,6 +81,7 @@
    },
    {
     "place": "Mt. Ember",
+    "area": "mt-ember",
     "areas": [
      "Exterior"
     ],

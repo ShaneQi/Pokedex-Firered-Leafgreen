@@ -66,6 +66,7 @@
   "wild": [
    {
     "place": "Celadon City",
+    "area": "celadon-city",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -80,6 +81,7 @@
    },
    {
     "place": "Pokémon Mansion",
+    "area": "pokemon-mansion",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -93,6 +95,7 @@
    },
    {
     "place": "Pokémon Mansion",
+    "area": "pokemon-mansion",
     "areas": [],
     "method": "Walking",
     "levels": [

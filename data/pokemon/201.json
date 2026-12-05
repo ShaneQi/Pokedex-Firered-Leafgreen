@@ -57,6 +57,7 @@
   "wild": [
    {
     "place": "Monean Chamber",
+    "area": "monean-chamber",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -71,6 +72,7 @@
    },
    {
     "place": "Liptoo Chamber",
+    "area": "liptoo-chamber",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -85,6 +87,7 @@
    },
    {
     "place": "Weepth Chamber",
+    "area": "weepth-chamber",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -99,6 +102,7 @@
    },
    {
     "place": "Dilford Chamber",
+    "area": "dilford-chamber",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -113,6 +117,7 @@
    },
    {
     "place": "Scufib Chamber",
+    "area": "scufib-chamber",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -127,6 +132,7 @@
    },
    {
     "place": "Rixy Chamber",
+    "area": "rixy-chamber",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -141,6 +147,7 @@
    },
    {
     "place": "Viapois Chamber",
+    "area": "viapois-chamber",
     "areas": [],
     "method": "Walking",
     "levels": [

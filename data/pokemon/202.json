@@ -62,6 +62,7 @@
   "wild": [
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "2F"
     ],
@@ -78,6 +79,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "1F"
     ],
@@ -94,6 +96,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "B1F"
     ],
@@ -110,6 +113,7 @@
    },
    {
     "place": "Ruin Valley",
+    "area": "ruin-valley",
     "areas": [],
     "method": "Walking",
     "levels": [

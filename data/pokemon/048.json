@@ -63,6 +63,7 @@
   "wild": [
    {
     "place": "Route 12",
+    "area": "route-12",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -77,6 +78,7 @@
    },
    {
     "place": "Route 13",
+    "area": "route-13",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -91,6 +93,7 @@
    },
    {
     "place": "Route 14",
+    "area": "route-14",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -105,6 +108,7 @@
    },
    {
     "place": "Route 15",
+    "area": "route-15",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -119,6 +123,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "Center"
     ],
@@ -135,6 +140,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "West"
     ],
@@ -151,6 +157,7 @@
    },
    {
     "place": "Bond Bridge",
+    "area": "bond-bridge",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -165,6 +172,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Walking",
     "levels": [

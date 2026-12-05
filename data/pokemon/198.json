@@ -57,6 +57,7 @@
   "wild": [
    {
     "place": "Lost Cave",
+    "area": "lost-cave",
     "areas": [
      "Room 11",
      "Room 12",
@@ -75,6 +76,7 @@
    },
    {
     "place": "Lost Cave",
+    "area": "lost-cave",
     "areas": [
      "Room 1",
      "Room 2",

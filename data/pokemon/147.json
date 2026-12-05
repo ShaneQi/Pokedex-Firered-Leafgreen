@@ -69,6 +69,7 @@
   "wild": [
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -90,7 +91,8 @@
     "versions": [
      "FR"
     ],
-    "note": "2,800 coins"
+    "note": "2,800 coins",
+    "area": "celadon-city"
    },
    {
     "kind": "Prize",
@@ -99,7 +101,8 @@
     "versions": [
      "LG"
     ],
-    "note": "4,600 coins"
+    "note": "4,600 coins",
+    "area": "celadon-city"
    }
   ]
  },

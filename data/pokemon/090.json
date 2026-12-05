@@ -71,6 +71,7 @@
   "wild": [
    {
     "place": "Pallet Town",
+    "area": "pallet-town",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -84,6 +85,7 @@
    },
    {
     "place": "Vermilion City",
+    "area": "vermilion-city",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -97,6 +99,7 @@
    },
    {
     "place": "Cinnabar Island",
+    "area": "cinnabar-island",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -110,6 +113,7 @@
    },
    {
     "place": "S.S. Anne",
+    "area": "s-s-anne",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -123,6 +127,7 @@
    },
    {
     "place": "One Island",
+    "area": "one-island",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -136,6 +141,7 @@
    },
    {
     "place": "Five Island",
+    "area": "five-island",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -149,6 +155,7 @@
    },
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [
      "Back"
     ],

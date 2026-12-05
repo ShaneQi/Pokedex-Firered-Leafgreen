@@ -68,6 +68,7 @@
   "wild": [
    {
     "place": "Route 17",
+    "area": "route-17",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -82,6 +83,7 @@
    },
    {
     "place": "Route 18",
+    "area": "route-18",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -96,6 +98,7 @@
    },
    {
     "place": "Route 23",
+    "area": "route-23",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -110,6 +113,7 @@
    },
    {
     "place": "Kindle Road",
+    "area": "kindle-road",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -124,6 +128,7 @@
    },
    {
     "place": "Treasure Beach",
+    "area": "treasure-beach",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -138,6 +143,7 @@
    },
    {
     "place": "Cape Brink",
+    "area": "cape-brink",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -152,6 +158,7 @@
    },
    {
     "place": "Water Path",
+    "area": "water-path",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -166,6 +173,7 @@
    },
    {
     "place": "Ruin Valley",
+    "area": "ruin-valley",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -180,6 +188,7 @@
    },
    {
     "place": "Canyon Entrance",
+    "area": "canyon-entrance",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -194,6 +203,7 @@
    },
    {
     "place": "Sevault Canyon",
+    "area": "sevault-canyon",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -207,6 +217,7 @@
    },
    {
     "place": "Sevault Canyon",
+    "area": "sevault-canyon",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -220,6 +231,7 @@
    },
    {
     "place": "Mt. Ember",
+    "area": "mt-ember",
     "areas": [
      "Exterior"
     ],

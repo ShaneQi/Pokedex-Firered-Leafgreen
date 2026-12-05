@@ -61,6 +61,7 @@
   "wild": [
    {
     "place": "Tanoby Ruins",
+    "area": "tanoby-ruins",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -74,6 +75,7 @@
    },
    {
     "place": "Trainer Tower",
+    "area": "trainer-tower",
     "areas": [],
     "method": "Surfing",
     "levels": [

@@ -62,6 +62,7 @@
   "wild": [
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [
      "Back"
     ],
@@ -86,7 +87,8 @@
      "FR",
      "LG"
     ],
-    "note": null
+    "note": null,
+    "area": "silph-co"
    }
   ]
  },

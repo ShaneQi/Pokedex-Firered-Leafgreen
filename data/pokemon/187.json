@@ -70,6 +70,7 @@
   "wild": [
    {
     "place": "Five Island",
+    "area": "five-island",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -84,6 +85,7 @@
    },
    {
     "place": "Resort Gorgeous",
+    "area": "resort-gorgeous",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -98,6 +100,7 @@
    },
    {
     "place": "Water Labyrinth",
+    "area": "water-labyrinth",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -112,6 +115,7 @@
    },
    {
     "place": "Five Isle Meadow",
+    "area": "five-isle-meadow",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -126,6 +130,7 @@
    },
    {
     "place": "Five Isle Meadow",
+    "area": "five-isle-meadow",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -140,6 +145,7 @@
    },
    {
     "place": "Memorial Pillar",
+    "area": "memorial-pillar",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -154,6 +160,7 @@
    },
    {
     "place": "Memorial Pillar",
+    "area": "memorial-pillar",
     "areas": [],
     "method": "Surfing",
     "levels": [

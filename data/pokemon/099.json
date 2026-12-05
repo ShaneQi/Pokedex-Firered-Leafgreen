@@ -66,6 +66,7 @@
   "wild": [
    {
     "place": "Pallet Town",
+    "area": "pallet-town",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -79,6 +80,7 @@
    },
    {
     "place": "Route 19",
+    "area": "route-19",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -92,6 +94,7 @@
    },
    {
     "place": "Route 20",
+    "area": "route-20",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -105,6 +108,7 @@
    },
    {
     "place": "Route 21",
+    "area": "route-21",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -118,6 +122,7 @@
    },
    {
     "place": "One Island",
+    "area": "one-island",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -131,6 +136,7 @@
    },
    {
     "place": "Five Island",
+    "area": "five-island",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -144,6 +150,7 @@
    },
    {
     "place": "Kindle Road",
+    "area": "kindle-road",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -157,6 +164,7 @@
    },
    {
     "place": "Treasure Beach",
+    "area": "treasure-beach",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -170,6 +178,7 @@
    },
    {
     "place": "Bond Bridge",
+    "area": "bond-bridge",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -183,6 +192,7 @@
    },
    {
     "place": "Resort Gorgeous",
+    "area": "resort-gorgeous",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -196,6 +206,7 @@
    },
    {
     "place": "Water Labyrinth",
+    "area": "water-labyrinth",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -209,6 +220,7 @@
    },
    {
     "place": "Five Isle Meadow",
+    "area": "five-isle-meadow",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -222,6 +234,7 @@
    },
    {
     "place": "Memorial Pillar",
+    "area": "memorial-pillar",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -235,6 +248,7 @@
    },
    {
     "place": "Outcast Island",
+    "area": "outcast-island",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -248,6 +262,7 @@
    },
    {
     "place": "Green Path",
+    "area": "green-path",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -261,6 +276,7 @@
    },
    {
     "place": "Water Path",
+    "area": "water-path",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -274,6 +290,7 @@
    },
    {
     "place": "Tanoby Ruins",
+    "area": "tanoby-ruins",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -287,6 +304,7 @@
    },
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [
      "Back"
     ],
@@ -302,6 +320,7 @@
    },
    {
     "place": "Trainer Tower",
+    "area": "trainer-tower",
     "areas": [],
     "method": "Super Rod",
     "levels": [

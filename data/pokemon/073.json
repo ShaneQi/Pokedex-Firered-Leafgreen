@@ -67,6 +67,7 @@
   "wild": [
    {
     "place": "One Island",
+    "area": "one-island",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -81,6 +82,7 @@
    },
    {
     "place": "Five Island",
+    "area": "five-island",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -95,6 +97,7 @@
    },
    {
     "place": "Kindle Road",
+    "area": "kindle-road",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -109,6 +112,7 @@
    },
    {
     "place": "Treasure Beach",
+    "area": "treasure-beach",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -123,6 +127,7 @@
    },
    {
     "place": "Bond Bridge",
+    "area": "bond-bridge",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -137,6 +142,7 @@
    },
    {
     "place": "Resort Gorgeous",
+    "area": "resort-gorgeous",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -151,6 +157,7 @@
    },
    {
     "place": "Water Labyrinth",
+    "area": "water-labyrinth",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -165,6 +172,7 @@
    },
    {
     "place": "Five Isle Meadow",
+    "area": "five-isle-meadow",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -179,6 +187,7 @@
    },
    {
     "place": "Memorial Pillar",
+    "area": "memorial-pillar",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -193,6 +202,7 @@
    },
    {
     "place": "Outcast Island",
+    "area": "outcast-island",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -207,6 +217,7 @@
    },
    {
     "place": "Green Path",
+    "area": "green-path",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -221,6 +232,7 @@
    },
    {
     "place": "Water Path",
+    "area": "water-path",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -235,6 +247,7 @@
    },
    {
     "place": "Tanoby Ruins",
+    "area": "tanoby-ruins",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -249,6 +262,7 @@
    },
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [
      "Back"
     ],
@@ -265,6 +279,7 @@
    },
    {
     "place": "Trainer Tower",
+    "area": "trainer-tower",
     "areas": [],
     "method": "Surfing",
     "levels": [

@@ -67,6 +67,7 @@
   "wild": [
    {
     "place": "Route 16",
+    "area": "route-16",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -81,6 +82,7 @@
    },
    {
     "place": "Route 17",
+    "area": "route-17",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -95,6 +97,7 @@
    },
    {
     "place": "Route 18",
+    "area": "route-18",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -109,6 +112,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "East",
      "West"

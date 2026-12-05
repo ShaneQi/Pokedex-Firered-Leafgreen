@@ -63,6 +63,7 @@
   "wild": [
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "Center"
     ],
@@ -79,6 +80,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "East"
     ],
@@ -95,6 +97,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "North",
      "West"
@@ -112,6 +115,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Walking",
     "levels": [

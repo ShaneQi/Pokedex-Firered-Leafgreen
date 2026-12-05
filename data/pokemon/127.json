@@ -56,6 +56,7 @@
   "wild": [
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "Center"
     ],
@@ -71,6 +72,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "East"
     ],
@@ -93,7 +95,8 @@
     "versions": [
      "LG"
     ],
-    "note": "2,500 coins"
+    "note": "2,500 coins",
+    "area": "celadon-city"
    }
   ]
  },

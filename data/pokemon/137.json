@@ -68,7 +68,8 @@
     "versions": [
      "FR"
     ],
-    "note": "9,999 coins"
+    "note": "9,999 coins",
+    "area": "celadon-city"
    },
    {
     "kind": "Prize",
@@ -77,7 +78,8 @@
     "versions": [
      "LG"
     ],
-    "note": "6,500 coins"
+    "note": "6,500 coins",
+    "area": "celadon-city"
    }
   ]
  },

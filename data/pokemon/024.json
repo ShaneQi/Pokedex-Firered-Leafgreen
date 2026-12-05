@@ -72,6 +72,7 @@
   "wild": [
    {
     "place": "Route 23",
+    "area": "route-23",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -85,6 +86,7 @@
    },
    {
     "place": "Victory Road",
+    "area": "victory-road",
     "areas": [
      "1F",
      "3F"
@@ -101,6 +103,7 @@
    },
    {
     "place": "Victory Road",
+    "area": "victory-road",
     "areas": [
      "2F"
     ],

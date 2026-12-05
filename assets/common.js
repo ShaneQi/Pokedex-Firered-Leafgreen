@@ -39,6 +39,12 @@ const Dex = {
       <th class="num">Power</th><th class="num">Acc.</th><th class="num">PP</th></tr></thead>`;
   },
 
+  // A FireRed/LeafGreen tag for things only in one version; nothing when in both.
+  ver: (v) => v.length === 2 ? "" : v[0] === "FR"
+    ? ' <span class="ver fr" title="FireRed only">FireRed</span>'
+    : ' <span class="ver lg" title="LeafGreen only">LeafGreen</span>',
+  levels: (lo, hi) => (lo === hi ? String(lo) : `${lo}–${hi}`),
+
   // Small Pokémon cards (sprite, name, a note line) linking to their pages.
   monCard(p, note = "") {
     return `<li><a href="pokemon.html?id=${p.id}">

@@ -66,6 +66,7 @@
   "wild": [
    {
     "place": "Viridian City",
+    "area": "viridian-city",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -80,6 +81,7 @@
    },
    {
     "place": "Fuchsia City",
+    "area": "fuchsia-city",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -94,6 +96,7 @@
    },
    {
     "place": "Fuchsia City",
+    "area": "fuchsia-city",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -108,6 +111,7 @@
    },
    {
     "place": "Route 6",
+    "area": "route-6",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -122,6 +126,7 @@
    },
    {
     "place": "Route 22",
+    "area": "route-22",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -136,6 +141,7 @@
    },
    {
     "place": "Route 23",
+    "area": "route-23",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -150,6 +156,7 @@
    },
    {
     "place": "Route 25",
+    "area": "route-25",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -164,6 +171,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -178,6 +186,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -192,6 +201,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "1F",
      "B1F"
@@ -209,6 +219,7 @@
    },
    {
     "place": "Four Island",
+    "area": "four-island",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -223,6 +234,7 @@
    },
    {
     "place": "Cape Brink",
+    "area": "cape-brink",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -237,6 +249,7 @@
    },
    {
     "place": "Ruin Valley",
+    "area": "ruin-valley",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -251,6 +264,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Good Rod",
     "levels": [
@@ -265,6 +279,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -279,6 +294,7 @@
    },
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [
      "Entrance"
     ],

@@ -67,6 +67,7 @@
   "wild": [
    {
     "place": "Power Plant",
+    "area": "power-plant",
     "areas": [],
     "method": "Walking",
     "levels": [

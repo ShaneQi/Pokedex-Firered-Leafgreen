@@ -62,6 +62,7 @@
   "wild": [
    {
     "place": "Route 11",
+    "area": "route-11",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -76,6 +77,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Walking",
     "levels": [

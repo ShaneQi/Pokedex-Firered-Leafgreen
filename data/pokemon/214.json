@@ -61,6 +61,7 @@
   "wild": [
    {
     "place": "Pattern Bush",
+    "area": "pattern-bush",
     "areas": [],
     "method": "Walking",
     "levels": [

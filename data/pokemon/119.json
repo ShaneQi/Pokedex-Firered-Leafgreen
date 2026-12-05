@@ -66,6 +66,7 @@
   "wild": [
    {
     "place": "Fuchsia City",
+    "area": "fuchsia-city",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -80,6 +81,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -94,6 +96,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Super Rod",
     "levels": [

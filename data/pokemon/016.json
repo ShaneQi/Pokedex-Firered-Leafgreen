@@ -69,6 +69,7 @@
   "wild": [
    {
     "place": "Route 1",
+    "area": "route-1",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -83,6 +84,7 @@
    },
    {
     "place": "Route 2",
+    "area": "route-2",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -97,6 +99,7 @@
    },
    {
     "place": "Route 3",
+    "area": "route-3",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -111,6 +114,7 @@
    },
    {
     "place": "Route 5",
+    "area": "route-5",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -125,6 +129,7 @@
    },
    {
     "place": "Route 6",
+    "area": "route-6",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -139,6 +144,7 @@
    },
    {
     "place": "Route 7",
+    "area": "route-7",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -153,6 +159,7 @@
    },
    {
     "place": "Route 8",
+    "area": "route-8",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -167,6 +174,7 @@
    },
    {
     "place": "Route 12",
+    "area": "route-12",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -181,6 +189,7 @@
    },
    {
     "place": "Route 13",
+    "area": "route-13",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -195,6 +204,7 @@
    },
    {
     "place": "Route 14",
+    "area": "route-14",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -209,6 +219,7 @@
    },
    {
     "place": "Route 15",
+    "area": "route-15",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -223,6 +234,7 @@
    },
    {
     "place": "Route 24",
+    "area": "route-24",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -237,6 +249,7 @@
    },
    {
     "place": "Route 25",
+    "area": "route-25",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -251,6 +264,7 @@
    },
    {
     "place": "Bond Bridge",
+    "area": "bond-bridge",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -265,6 +279,7 @@
    },
    {
     "place": "Five Isle Meadow",
+    "area": "five-isle-meadow",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -279,6 +294,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Walking",
     "levels": [

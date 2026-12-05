@@ -71,6 +71,7 @@
   "wild": [
    {
     "place": "Pokémon Tower",
+    "area": "pokemon-tower",
     "areas": [
      "7F"
     ],
@@ -87,6 +88,7 @@
    },
    {
     "place": "Pokémon Tower",
+    "area": "pokemon-tower",
     "areas": [
      "3F",
      "4F",
@@ -105,6 +107,7 @@
    },
    {
     "place": "Pokémon Tower",
+    "area": "pokemon-tower",
     "areas": [
      "6F"
     ],
@@ -121,6 +124,7 @@
    },
    {
     "place": "Sevault Canyon",
+    "area": "sevault-canyon",
     "areas": [],
     "method": "Walking",
     "levels": [

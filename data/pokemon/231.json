@@ -62,6 +62,7 @@
   "wild": [
    {
     "place": "Canyon Entrance",
+    "area": "canyon-entrance",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -76,6 +77,7 @@
    },
    {
     "place": "Sevault Canyon",
+    "area": "sevault-canyon",
     "areas": [],
     "method": "Walking",
     "levels": [

@@ -63,6 +63,7 @@
   "wild": [
    {
     "place": "Resort Gorgeous",
+    "area": "resort-gorgeous",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -76,6 +77,7 @@
    },
    {
     "place": "Water Labyrinth",
+    "area": "water-labyrinth",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -89,6 +91,7 @@
    },
    {
     "place": "Five Isle Meadow",
+    "area": "five-isle-meadow",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -102,6 +105,7 @@
    },
    {
     "place": "Memorial Pillar",
+    "area": "memorial-pillar",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -115,6 +119,7 @@
    },
    {
     "place": "Outcast Island",
+    "area": "outcast-island",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -128,6 +133,7 @@
    },
    {
     "place": "Green Path",
+    "area": "green-path",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -141,6 +147,7 @@
    },
    {
     "place": "Water Path",
+    "area": "water-path",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -154,6 +161,7 @@
    },
    {
     "place": "Tanoby Ruins",
+    "area": "tanoby-ruins",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -167,6 +175,7 @@
    },
    {
     "place": "Trainer Tower",
+    "area": "trainer-tower",
     "areas": [],
     "method": "Super Rod",
     "levels": [

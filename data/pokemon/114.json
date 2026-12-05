@@ -56,6 +56,7 @@
   "wild": [
    {
     "place": "Route 21",
+    "area": "route-21",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -70,6 +71,7 @@
    },
    {
     "place": "Treasure Beach",
+    "area": "treasure-beach",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -92,7 +94,8 @@
      "FR",
      "LG"
     ],
-    "note": "For a Venonat"
+    "note": "For a Venonat",
+    "area": "cinnabar-island"
    }
   ]
  },

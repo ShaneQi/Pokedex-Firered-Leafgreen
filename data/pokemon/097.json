@@ -62,6 +62,7 @@
   "wild": [
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -84,7 +85,8 @@
      "FR",
      "LG"
     ],
-    "note": "After it kidnaps Lostelle"
+    "note": "After it kidnaps Lostelle",
+    "area": "berry-forest"
    }
   ]
  },

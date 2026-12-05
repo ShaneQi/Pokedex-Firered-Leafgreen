@@ -67,6 +67,7 @@
   "wild": [
    {
     "place": "Route 7",
+    "area": "route-7",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -80,6 +81,7 @@
    },
    {
     "place": "Route 8",
+    "area": "route-8",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -93,6 +95,7 @@
    },
    {
     "place": "Pokémon Mansion",
+    "area": "pokemon-mansion",
     "areas": [],
     "method": "Walking",
     "levels": [

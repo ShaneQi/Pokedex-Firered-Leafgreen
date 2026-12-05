@@ -73,6 +73,7 @@
   "wild": [
    {
     "place": "Route 3",
+    "area": "route-3",
     "areas": [],
     "method": "Walking",
     "levels": [

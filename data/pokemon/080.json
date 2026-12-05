@@ -73,6 +73,7 @@
   "wild": [
    {
     "place": "Cinnabar Island",
+    "area": "cinnabar-island",
     "areas": [],
     "method": "Super Rod",
     "levels": [
@@ -86,6 +87,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B3F",
      "B4F"
@@ -102,6 +104,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B2F"
     ],
@@ -117,6 +120,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B1F"
     ],
@@ -132,6 +136,7 @@
    },
    {
     "place": "Seafoam Islands",
+    "area": "seafoam-islands",
     "areas": [
      "B3F",
      "B4F"
@@ -148,6 +153,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "1F"
     ],
@@ -163,6 +169,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "B1F"
     ],
@@ -178,6 +185,7 @@
    },
    {
     "place": "Cape Brink",
+    "area": "cape-brink",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -191,6 +199,7 @@
    },
    {
     "place": "Cape Brink",
+    "area": "cape-brink",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -204,6 +213,7 @@
    },
    {
     "place": "Berry Forest",
+    "area": "berry-forest",
     "areas": [],
     "method": "Surfing",
     "levels": [

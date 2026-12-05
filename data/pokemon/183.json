@@ -73,6 +73,7 @@
   "wild": [
    {
     "place": "Four Island",
+    "area": "four-island",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -86,6 +87,7 @@
    },
    {
     "place": "Ruin Valley",
+    "area": "ruin-valley",
     "areas": [],
     "method": "Walking",
     "levels": [
@@ -99,6 +101,7 @@
    },
    {
     "place": "Ruin Valley",
+    "area": "ruin-valley",
     "areas": [],
     "method": "Surfing",
     "levels": [
@@ -112,6 +115,7 @@
    },
    {
     "place": "Icefall Cave",
+    "area": "icefall-cave",
     "areas": [
      "Entrance"
     ],

@@ -69,6 +69,7 @@
   "wild": [
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "Center"
     ],
@@ -84,6 +85,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "East"
     ],
@@ -99,6 +101,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "North",
      "West"
@@ -115,6 +118,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "Center"
     ],
@@ -130,6 +134,7 @@
    },
    {
     "place": "Safari Zone",
+    "area": "safari-zone",
     "areas": [
      "North"
     ],
@@ -152,7 +157,8 @@
     "versions": [
      "LG"
     ],
-    "note": "For a Nidorina"
+    "note": "For a Nidorina",
+    "area": "route-11"
    }
   ]
  },

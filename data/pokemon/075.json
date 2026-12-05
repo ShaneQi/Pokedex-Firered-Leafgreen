@@ -78,6 +78,7 @@
   "wild": [
    {
     "place": "Rock Tunnel",
+    "area": "rock-tunnel",
     "areas": [
      "B1F"
     ],
@@ -94,6 +95,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "1F"
     ],
@@ -110,6 +112,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "2F"
     ],
@@ -126,6 +129,7 @@
    },
    {
     "place": "Cerulean Cave",
+    "area": "cerulean-cave",
     "areas": [
      "B1F"
     ],
@@ -142,6 +146,7 @@
    },
    {
     "place": "Kindle Road",
+    "area": "kindle-road",
     "areas": [],
     "method": "Rock Smash",
     "levels": [
@@ -156,6 +161,7 @@
    },
    {
     "place": "Sevault Canyon",
+    "area": "sevault-canyon",
     "areas": [],
     "method": "Rock Smash",
     "levels": [
@@ -170,6 +176,7 @@
    },
    {
     "place": "Mt. Ember",
+    "area": "mt-ember",
     "areas": [
      "Ruby Path 1F",
      "Ruby Path B1F",
@@ -190,6 +197,7 @@
    },
    {
     "place": "Mt. Ember",
+    "area": "mt-ember",
     "areas": [
      "Exterior",
      "Summit Path 2F"
