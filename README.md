@@ -26,6 +26,12 @@ you see here is exactly what's in the cartridge.
   Pokémon. Each area's page shows where it is on the map and what you can find on each
   floor by walking, surfing, Rock Smash and each rod, with levels and chances, plus
   gifts, trades and prizes there
+- A full map of every area, floor and building, stitched together so you can see all of
+  it at once, with the people and item balls where they stand and hidden items circled.
+  Below each map: the items on the ground (and hidden ones, with how to pick them up),
+  every trainer with their Pokémon, levels and prize money, items people give you, shop
+  stock with prices, and move tutors. Hover a row to ring its spot on the map; click it
+  to jump there. The areas list can be filtered by item too
 - One search box at the top of every page finds Pokémon (by name or number), moves and
   areas; press `/` to jump to it
 - Weaknesses on every Pokémon page: what types hurt it (and abilities that change that),

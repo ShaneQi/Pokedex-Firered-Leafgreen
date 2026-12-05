@@ -14,13 +14,16 @@
     name: pl.name, cells: pl.cells, href: byName[pl.name] ? `area.html?id=${byName[pl.name].id}` : null,
   }));
 
+  const count = (a, k) => a.areas.reduce((n, f) => n + f[k].length, 0);
+  const summary = (a) => [[a.mons.length, "Pokémon"], [count(a, "items"), "items"], [count(a, "trainers"), "trainers"], [count(a, "gifts"), "gifts"]]
+    .filter(([n]) => n).map(([n, w]) => `${n} ${n === 1 ? w.replace(/s$/, "") : w}`).join(" · ") || "Story stop";
   const card = (a) => {
     const n = a.mons.length;
     const sprites = a.mons.slice(0, STRIP).map((id) =>
       `<img src="sprites/front/${pad(id)}.png" alt="" title="${esc(mons[id].name)}" width="40" height="40" loading="lazy">`).join("");
     return `<li data-id="${a.id}"><a href="area.html?id=${a.id}">
       <span class="a-name">${esc(a.name)}</span>
-      <span class="muted a-count">${a.island ? `${esc(a.island)} · ` : ""}${n} Pokémon${a.areas.length > 1 ? ` · ${a.areas.length} areas` : ""}</span>
+      <span class="muted a-count">${a.island ? `${esc(a.island)} · ` : ""}${summary(a)}</span>
       <span class="a-strip">${sprites}${n > STRIP ? `<span class="muted a-more">+${n - STRIP}</span>` : ""}</span>
     </a></li>`;
   };
@@ -67,7 +70,10 @@
   });
 
   const norm = Dex.norm;
-  const matches = (a, q) => !q || norm(a.name).includes(q) || a.mons.some((id) => norm(mons[id].name).includes(q));
+  const itemsAt = Object.fromEntries(areas.map((a) => [a.id, a.areas.flatMap((f) =>
+    [...f.items.map((i) => i.item), ...f.gifts.map((g) => g.item)]).map(norm)]));
+  const matches = (a, q) => !q || norm(a.name).includes(q) || a.mons.some((id) => norm(mons[id].name).includes(q))
+    || itemsAt[a.id].some((i) => i.includes(q));
   // On the map: places with a page are lit; when filtering, only the matching ones.
   function markMatches() {
     const q = norm(search.value);

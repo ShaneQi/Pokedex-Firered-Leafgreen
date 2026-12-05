@@ -19,9 +19,13 @@ no framework. All game data is pre-extracted and committed.
 | `data/pokemon/NNN.json` | Per-species details (generated) |
 | `data/matchups.json` | Type chart and each species' strongest move of each type (generated) |
 | `data/moves.json` | Every move's details, keyed by slug (generated) |
-| `data/areas.json` | Every place with wild Pokémon or gifts/trades, and what's there (generated) |
+| `data/areas.json` | Every place, its floors with maps and what's on them, and trainers (generated) |
 | `data/move-learners.json` | Which species learn each move, and how (generated) |
 | `images/maps/<key>.png` | Kanto and Sevii Islands region maps (generated) |
+| `images/areas/<Map>.png` | Each map drawn whole, with its people and item balls (generated) |
+| `images/npcs/<gfx>.png` | Trainers' overworld sprites (generated) |
+| `scripts/map_render.py` | Draws maps from layouts, tilesets and object sprites |
+| `scripts/map_data.py` | Finds items, hidden items, trainers, shops, gifts and tutors on each map |
 | `sprites/front/NNN.png`, `sprites/shiny/NNN.png` | Front sprites, normal and shiny palettes (generated) |
 | `scripts/build_data.py` | Extracts `data/` and `sprites/` from pokefirered |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
@@ -136,6 +140,31 @@ Where to find:
   the evolution is possible, or "breed X" if they are the egg species of an obtainable,
   breedable family (Azurill and Wynaut need incense FRLG doesn't have). Anything left is
   shown as trade-only.
+
+Area maps and what's on them (`map_render.py`, `map_data.py`):
+
+- Every outdoor map and cave is drawn; indoor maps only if they have wild Pokémon or
+  something listed below. Prototype (link-cable) maps are skipped.
+- Drawing: `data/layouts/layouts.json` gives each map's block data (`map.bin`, u16 per
+  16×16 metatile, id = low 10 bits) and tilesets. Each metatile is 8 tile entries (bottom
+  layer 4, top layer 4; tile = low 10 bits, h/v flip bits 10/11, palette = top 4 bits).
+  Primary tilesets hold tiles/metatiles 0–639 and palettes 0–6, secondary ones the rest.
+  A tileset's folder is found through its tiles' `INCBIN` (`src/data/tilesets/graphics.h`,
+  `src/graphics.c` for General). Images are saved as palette PNGs when they fit (lossless).
+- People and item balls: `object_events` with the first frame facing the way their
+  `MOVEMENT_TYPE_FACE_*` says (down otherwise), via `object_event_graphics_info*.h`,
+  `object_event_pic_tables.h` and the palette tag table in `event_object_movement.c`.
+- Item balls: `finditem` in the object's script. Hidden items: `bg_events` of type
+  `hidden_item` (the Game Corner's are coins: `ITEM_NONE` with a `*_COINS` flag).
+- Trainers: `trainerbattle_*` in the object's script, plus scripted ones in the map's
+  `scripts.inc` (the rival, with "Has <starter>"). Parties from `trainer_parties.h`; prize
+  money is 4 × last Pokémon's level × the class's `gTrainerMoneyTable` value (×2 for doubles).
+- Shops: `pokemart` lists with prices from `items.json`. Gifts: `giveitem`, `giveitem_msg`
+  and `additem` up to 4 scripts deep from the person; gifts with no person (story events)
+  have no spot on the map. Tutors: `MOVETUTOR_*`.
+- Places with no region-map cell are drawn on their host's cells (S.S. Anne → Vermilion
+  City, Silph Co. → Saffron City, Rocket Hideout → Celadon City, and so on; see
+  `main()` in the script).
 
 Header search:
 

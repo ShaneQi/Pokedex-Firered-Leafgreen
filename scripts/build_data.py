@@ -25,6 +25,9 @@ from pathlib import Path
 
 from PIL import Image
 
+from map_data import map_contents, script_labels, trainers_info
+from map_render import MapRenderer
+
 ROOT = Path(__file__).resolve().parent.parent
 
 GROWTH_RATES = {
@@ -55,7 +58,7 @@ ITEM_NAME_OVERRIDES = {
     "BLACKGLASSES": "BlackGlasses", "SILVERPOWDER": "SilverPowder",
     "TWISTEDSPOON": "TwistedSpoon", "BRIGHTPOWDER": "BrightPowder",
     "DEEPSEATOOTH": "DeepSeaTooth", "DEEPSEASCALE": "DeepSeaScale",
-    "UP-GRADE": "Up-Grade", "KING'S ROCK": "King's Rock",
+    "UP-GRADE": "Up-Grade", "KING'S ROCK": "King's Rock", "TEACHY TV": "Teachy TV",
 }
 
 # Gen III move names written without spaces in the game text.
@@ -585,19 +588,21 @@ STORY = [
     ("To the Cascade Badge", ["Route 3", "Mt. Moon", "Route 4", "Cerulean City", "Route 24", "Route 25"]),
     ("To the Thunder Badge", ["Route 5", "Underground Path", "Route 6", "Vermilion City", "S.S. Anne", "Route 11",
                               "Diglett's Cave"]),
-    ("To the Rainbow Badge", ["Route 9", "Route 10", "Rock Tunnel", "Route 8", "Route 7", "Celadon City"]),
-    ("To the Soul Badge", ["Pokémon Tower", "Route 12", "Route 13", "Route 14", "Route 15", "Route 16", "Route 17",
+    ("To the Rainbow Badge", ["Route 9", "Route 10", "Rock Tunnel", "Lavender Town", "Route 8", "Route 7", "Celadon City"]),
+    ("To the Soul Badge", ["Rocket Hideout", "Pokémon Tower", "Route 12", "Route 13", "Route 14", "Route 15", "Route 16", "Route 17",
                            "Route 18", "Fuchsia City", "Safari Zone"]),
     ("To the Marsh Badge", ["Saffron City", "Silph Co."]),
     ("To the Volcano Badge", ["Power Plant", "Route 19", "Route 20", "Seafoam Islands", "Route 21",
                               "Cinnabar Island", "Pokémon Mansion"]),
-    ("Sevii Islands 1–3", ["One Island", "Kindle Road", "Treasure Beach", "Mt. Ember", "Cape Brink", "Bond Bridge",
-                           "Three Isle Port", "Berry Forest"]),
-    ("To the Pokémon League", ["Route 23", "Victory Road"]),
+    ("Sevii Islands 1–3", ["One Island", "Kindle Road", "Ember Spa", "Treasure Beach", "Mt. Ember", "Two Island",
+                           "Cape Brink", "Three Island", "Bond Bridge", "Three Isle Port", "Three Isle Path",
+                           "Berry Forest"]),
+    ("To the Pokémon League", ["Route 23", "Victory Road", "Indigo Plateau", "Pokémon League"]),
     ("After the League: Sevii Islands 4–7", [
         "Four Island", "Icefall Cave", "Five Island", "Five Isle Meadow", "Memorial Pillar", "Water Labyrinth",
-        "Resort Gorgeous", "Lost Cave", "Outcast Island", "Water Path", "Ruin Valley", "Green Path", "Pattern Bush",
-        "Altering Cave", "Canyon Entrance", "Sevault Canyon", "Tanoby Ruins", "Monean Chamber", "Liptoo Chamber",
+        "Resort Gorgeous", "Lost Cave", "Rocket Warehouse", "Six Island", "Outcast Island", "Water Path", "Ruin Valley",
+        "Dotted Hole", "Green Path", "Pattern Bush", "Altering Cave", "Seven Island", "Canyon Entrance", "Sevault Canyon",
+        "Tanoby Key", "Tanoby Ruins", "Monean Chamber", "Liptoo Chamber",
         "Weepth Chamber", "Dilford Chamber", "Scufib Chamber", "Rixy Chamber", "Viapois Chamber", "Trainer Tower"]),
     ("After the League: Kanto", ["Cerulean Cave"]),
     ("Event islands", ["Navel Rock", "Birth Island"]),
@@ -652,9 +657,9 @@ def region_maps(src: Path) -> dict[str, tuple[str, list]]:
     return cells
 
 
-def areas_data(rows, order, island, special, dex_num, map_cells) -> list[dict]:
-    """Every location with wild Pokémon or a special encounter, in story order (STORY),
-    with where it is on the region map."""
+def areas_data(rows, order, island, special, dex_num, map_cells, floors) -> list[dict]:
+    """Every location with wild Pokémon, a special encounter or a map worth showing, in story
+    order (STORY), with where it is on the region map. `floors` is location -> its maps."""
     locs: dict[str, dict] = {}
 
     def loc(name):
@@ -672,6 +677,9 @@ def areas_data(rows, order, island, special, dex_num, map_cells) -> list[dict]:
         tables = loc(place)["areas"].setdefault(area, {})
         tables.setdefault(method, []).append(
             {"id": dex_num[sp], "levels": [lo, hi], "chance": chance, "versions": sorted(versions)})
+
+    for name in floors:
+        loc(name)
 
     names = set(order) | set(locs)
     for sp, entries in special.items():
@@ -692,11 +700,16 @@ def areas_data(rows, order, island, special, dex_num, map_cells) -> list[dict]:
         L = locs[name]
         L["chapter"] = chapter
         L["map"] = map_cells.get(name)
-        L["areas"] = [
-            {"name": area, "methods": [
-                {"method": m, "mons": sorted(L["areas"][area][m], key=lambda r: (-r["chance"], r["versions"], r["id"]))}
-                for m in sorted(L["areas"][area], key=method_order.index)]}
-            for area in sorted(L["areas"], key=natural)]
+        tables = L["areas"]
+        L["areas"] = []
+        for fl in sorted(floors.get(name, []), key=lambda f: (f["name"] != "", natural(f["name"]))):
+            t = tables.pop(fl["name"], {})
+            fl["methods"] = [
+                {"method": m, "mons": sorted(t[m], key=lambda r: (-r["chance"], r["versions"], r["id"]))}
+                for m in sorted(t, key=method_order.index)]
+            L["areas"].append(fl)
+        if tables:
+            raise ValueError(f"{name}: encounter areas without a map: {sorted(tables)}")
         seen = dict.fromkeys(
             [r["id"] for a in L["areas"] for m in a["methods"] for r in m["mons"]] + [e["id"] for e in L["special"]])
         L["mons"] = list(seen)
@@ -755,6 +768,72 @@ def where(name, wild, special, ways, dex_num) -> dict:
     return out
 
 
+def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
+    """Render every map worth showing to images/areas/<Map>.png and list what's on it.
+
+    Kept: every outdoor map and cave, and indoor maps with wild Pokémon, items, trainers,
+    shops, gifts or tutors. Returns {"floors": location -> [floor], "trainers": id -> info}."""
+    places, order, _ = place_names(src)
+    group = json.loads(read(src, "src/data/wild_encounters.json"))["wild_encounter_groups"][0]
+    wild_maps = {e["map"] for e in group["encounters"]}
+    # TMs and HMs are named with their move: "TM26 Earthquake".
+    shown_items = dict(items)
+    for tm, mv in re.findall(r"\b((?:TM|HM)\d\d)_(\w+)", read(src, "src/data/pokemon/tmhm_learnsets.h")):
+        if mv in move_data:
+            shown_items[tm] = f"{tm} {move_data[mv]['name']}"
+    squashed = {k.replace("_", ""): k for k in move_data}
+    tutor_moves = {c: slug(squashed[c.replace("_", "")])
+                   for c in set(re.findall(r"MOVETUTOR_(\w+)", read(src, "data/scripts/move_tutors.inc")))
+                   if c.replace("_", "") in squashed}
+    labels = script_labels(src)
+    all_trainers = trainers_info(src, read, clean_text, title)
+    renderer = MapRenderer(src)
+    floors: dict[str, list] = {}
+    used_trainers, used_gfx = {}, set()
+    out_dir = ROOT / "images/areas"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for f in sorted(src.glob("data/maps/*/map.json")):
+        mj = json.loads(f.read_text(encoding="utf-8"))
+        loc, area = places[mj["id"]]
+        if loc not in order or mj["name"].startswith("Prototype"):
+            continue  # unused maps and link-cable rooms
+        c = map_contents(src, mj, labels, all_trainers, shown_items, tutor_moves)
+        if mj.get("map_type") == "MAP_TYPE_INDOOR" and mj["id"] not in wild_maps and not any(c.values()):
+            continue
+        img = renderer.render(mj)
+        # Lossless: most maps use under 256 colours, which a palette PNG stores in a third of the size.
+        small = img.convert("P", palette=Image.ADAPTIVE, colors=256) if img.getcolors(256) else img
+        small.save(out_dir / f"{mj['name']}.png", optimize=True)
+        for t in c["trainers"]:
+            used_trainers[t["id"]] = all_trainers[t["id"]]
+            if t.get("gfx"):
+                used_gfx.add(t["gfx"])
+        floors.setdefault(loc, []).append({"map": mj["name"], "name": area, "w": img.size[0] // 16,
+                                           "h": img.size[1] // 16, **c})
+    npc_dir = ROOT / "images/npcs"
+    npc_dir.mkdir(parents=True, exist_ok=True)
+    for gfx in used_gfx:
+        sprite = renderer.sprite(gfx)
+        if sprite:
+            sprite.save(npc_dir / f"{gfx.removeprefix('OBJ_EVENT_GFX_').lower()}.png", optimize=True)
+    trainers = {tid: {**t, "party": [[dex_num[sp], lv] for sp, lv in t["party"] if sp in dex_num]}
+                for tid, t in used_trainers.items()}
+    for tid, t in trainers.items():
+        if t["class"] == "Rival":
+            t["name"] = ""  # the player names the rival
+    # Shop stock with prices: [[name, price]].
+    price = {shown_items[i["itemId"].removeprefix("ITEM_")]: i["price"]
+             for i in json.loads(read(src, "src/data/items.json"))["items"]
+             if i["itemId"].removeprefix("ITEM_") in shown_items}
+    for fl in floors.values():
+        for floor in fl:
+            for shop in floor["shops"]:
+                shop["items"] = [[n, price.get(n, 0)] for n in shop["items"]]
+            for t in floor["trainers"]:
+                t["gfx"] = t["gfx"] and t["gfx"].removeprefix("OBJ_EVENT_GFX_").lower()
+    return {"floors": floors, "trainers": trainers}
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -775,6 +854,7 @@ def main() -> None:
     dex_num = {sp: i for i, sp in enumerate(order, start=1)}
     wild, wild_rows, place_order, island = wild_encounters(src)
     special = special_encounters()
+    floors = map_floors(src, items, move_data, dex_num)
     sec_cells = region_maps(src)
     map_cells: dict[str, dict] = {}  # location name -> {"key", "cells"}; Route 4 has two map sections
     for sec in json.loads(read(src, "src/data/region_map/region_map_sections.json"))["map_sections"]:
@@ -786,10 +866,14 @@ def main() -> None:
     places = [{"name": n, **m} for n, m in map_cells.items()]
     # Places the region map has no cell for, shown where you enter them (only on their own page).
     for name, hosts in {"S.S. Anne": ["Vermilion City"], "Silph Co.": ["Saffron City"],
-                        "Underground Path": ["Route 5", "Route 6"]}.items():
-        map_cells[name] = {"key": "kanto", "cells": [c for h in hosts for c in map_cells[h]["cells"]]}
+                        "Underground Path": ["Route 5", "Route 6"], "Rocket Hideout": ["Celadon City"],
+                        "Pokémon League": ["Indigo Plateau"], "Ember Spa": ["Kindle Road"],
+                        "Three Isle Path": ["Three Island"], "Rocket Warehouse": ["Five Isle Meadow"],
+                        "Tanoby Key": ["Sevault Canyon"]}.items():
+        map_cells[name] = {"key": map_cells[hosts[0]]["key"], "cells": [c for h in hosts for c in map_cells[h]["cells"]]}
     areas = {"maps": [{"key": k, "name": v} for k, v in REGION_MAPS.items()],
-             "areas": areas_data(wild_rows, place_order, island, special, dex_num, map_cells),
+             "areas": areas_data(wild_rows, place_order, island, special, dex_num, map_cells, floors["floors"]),
+             "trainers": floors["trainers"],
              "places": places}  # also adds "area" to special entries
     egg_groups = {sp: [EGG_GROUPS[e] for e in re.findall(r"EGG_GROUP_(\w+)", field(info[sp], "eggGroups"))]
                   for sp in order}

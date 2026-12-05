@@ -2,7 +2,7 @@
   const { esc, pad, ver, levels } = Dex;
   const root = document.getElementById("detail");
   const id = new URLSearchParams(location.search).get("id");
-  const [data, list] = await Promise.all([Dex.json("data/areas.json"), Dex.json("data/pokemon.json")]);
+  const [data, list, moves] = await Promise.all([Dex.json("data/areas.json"), Dex.json("data/pokemon.json"), Dex.json("data/moves.json")]);
   const areas = data.areas;
   const i = areas.findIndex((a) => a.id === id);
   if (i < 0) {
@@ -38,16 +38,109 @@
         </tr>`).join("")}</tbody>
     </table></div>`;
 
-  const named = a.areas.length > 1 || (a.areas[0] && a.areas[0].name);
-  const wild = a.areas.map((ar) => `
-    <section class="panel area-part">
-      <h2>${named ? esc(ar.name) : "Wild Pokémon"}</h2>
-      ${ar.methods.map(methodTable).join("")}
+  // Each floor: the whole map, with what's on it listed beside it. A hidden item is marked
+  // with a circle; anything else is ringed while its row is hovered.
+  const moveByName = Object.fromEntries(Object.values(moves).map((m) => [m.name, m.id]));
+  const itemName = (name) => {
+    const m = /^(TM|HM)\d\d (.+)$/.exec(name);
+    return m && moveByName[m[2]] ? `<a href="move.html?id=${moveByName[m[2]]}">${esc(name)}</a>` : esc(name);
+  };
+  const where = (o) => o.x == null ? "" : ` data-x="${o.x}" data-y="${o.y}"`;
+  const money = (n) => `₽${n.toLocaleString("en-US")}`;
+  const npc = (gfx) => gfx ? `<img class="npc" src="images/npcs/${gfx}.png" alt="" loading="lazy">` : "";
+
+  const pickups = (f) => !f.items.length ? "" : `
+    <div class="list"><h3>Items on the ground</h3>
+    <div class="scroll"><table class="where-table area-table floor-table">
+      <thead><tr><th>Item</th><th>How to get it</th></tr></thead>
+      <tbody>${f.items.map((it) => `
+        <tr${where(it)}${it.hidden ? ' class="is-hidden"' : ""}>
+          <td>${itemName(it.item)}${it.qty > 1 ? ` <span class="muted">×${it.qty}</span>` : ""}</td>
+          <td>${it.hidden ? `<span class="kind kind-hidden">Hidden</span> <span class="muted small">${it.underfoot ? "Press A while standing on it" : "Press A facing the spot"}</span>`
+            : `<span class="muted">Item ball</span>`}</td>
+        </tr>`).join("")}</tbody>
+    </table></div></div>`;
+
+  const trainerTable = (f) => !f.trainers.length ? "" : `
+    <div class="list list-wide"><h3>Trainers</h3>
+    <div class="scroll"><table class="where-table area-table floor-table trainer-table">
+      <thead><tr><th>Trainer</th><th>Pokémon</th><th class="num">Prize</th></tr></thead>
+      <tbody>${f.trainers.map((t) => {
+        const info = data.trainers[t.id];
+        return `
+        <tr${where(t)}>
+          <td><div class="trainer">${npc(t.gfx)}<span>${esc(info.class)}${info.name ? ` <b>${esc(info.name)}</b>` : ""}
+            ${info.double ? '<span class="kind">Double</span>' : ""}${t.note ? `<span class="muted small t-note">${esc(t.note)}</span>` : ""}</span></div></td>
+          <td><span class="party">${info.party.map(([id, lv]) => `<a href="pokemon.html?id=${id}" title="${esc(mons[id].name)} Lv. ${lv}">
+            <img src="sprites/front/${pad(id)}.png" alt="${esc(mons[id].name)}" width="40" height="40" loading="lazy"><span>${lv}</span></a>`).join("")}</span></td>
+          <td class="num">${money(info.money)}</td>
+        </tr>`;
+      }).join("")}</tbody>
+    </table></div></div>`;
+
+  const shopTable = (f) => f.shops.map((sh) => `
+    <div class="list"><h3>Shop</h3>
+    <div class="scroll"><table class="where-table area-table floor-table">
+      <thead><tr${where(sh)}><th>Item</th><th class="num">Price</th></tr></thead>
+      <tbody>${sh.items.map(([n, p]) => `<tr${where(sh)}><td>${itemName(n)}</td><td class="num">${money(p)}</td></tr>`).join("")}</tbody>
+    </table></div></div>`).join("");
+
+  const giftTable = (f) => !f.gifts.length ? "" : `
+    <div class="list"><h3>Items you're given</h3>
+    <div class="scroll"><table class="where-table area-table floor-table">
+      <thead><tr><th>Item</th><th>From</th></tr></thead>
+      <tbody>${f.gifts.map((g) => `<tr${where(g)}><td>${itemName(g.item)}</td><td>${g.who ? esc(g.who) : '<span class="muted">Story event</span>'}</td></tr>`).join("")}</tbody>
+    </table></div></div>`;
+
+  const tutorTable = (f) => !f.tutors.length ? "" : `
+    <div class="list"><h3>Move tutors</h3>
+    <div class="scroll"><table class="where-table area-table floor-table">
+      <thead><tr><th>Move</th><th>Tutor</th></tr></thead>
+      <tbody>${f.tutors.map((t) => `<tr${where(t)}><td><a href="move.html?id=${t.move}">${esc(moves[t.move]?.name ?? t.move)}</a></td><td>${esc(t.who)}</td></tr>`).join("")}</tbody>
+    </table></div></div>`;
+
+  // One marker per spot; hidden items show theirs all the time.
+  const markers = (f) => {
+    const spots = new Map();
+    const add = (o, hidden, title) => {
+      if (o.x == null) return;
+      const k = `${o.x},${o.y}`;
+      const s = spots.get(k) || { x: o.x, y: o.y, hidden: false, titles: [] };
+      s.hidden ||= hidden; s.titles.push(title); spots.set(k, s);
+    };
+    f.items.forEach((it) => add(it, it.hidden, `${it.hidden ? "Hidden " : ""}${it.item}${it.qty > 1 ? ` ×${it.qty}` : ""}`));
+    f.trainers.forEach((t) => { const i = data.trainers[t.id]; add(t, false, `${i.class} ${i.name}`.trim()); });
+    f.shops.forEach((sh) => add(sh, false, "Shop"));
+    f.gifts.forEach((g) => add(g, false, `${g.who}: ${g.item}`));
+    f.tutors.forEach((t) => add(t, false, `${t.who}: ${moves[t.move]?.name ?? t.move}`));
+    return [...spots.values()].map((s) => `<span class="mk${s.hidden ? " mk-hidden" : ""}" data-x="${s.x}" data-y="${s.y}"
+      title="${esc(s.titles.join(", "))}" style="left:${(s.x / f.w) * 100}%;top:${(s.y / f.h) * 100}%;width:${100 / f.w}%;height:${100 / f.h}%"></span>`).join("");
+  };
+
+  const floorTitle = (f) => f.name || (a.areas.length > 1 ? a.name : "");
+  const floors = a.areas.map((f) => `
+    <section class="panel area-part floor">
+      ${floorTitle(f) ? `<h2>${esc(floorTitle(f))}</h2>` : ""}
+      <div class="floor-body">
+        <figure class="fmap">
+          <div class="fmap-scroll"><div class="fmap-inner" style="width:min(100%, ${f.w * 32}px);aspect-ratio:${f.w}/${f.h}">
+            <img src="images/areas/${f.map}.png" alt="Map of ${esc(f.name || a.name)}" width="${f.w * 16}" height="${f.h * 16}" loading="lazy">
+            ${markers(f)}
+          </div></div>
+          ${f.items.some((it) => it.hidden) ? `<figcaption class="muted small"><span class="mk-key"></span> Hidden item</figcaption>` : ""}
+        </figure>
+        <div class="floor-lists">
+          ${(f.methods || []).map((m) => `<div class="list">${methodTable(m)}</div>`).join("")}
+          ${pickups(f)}${trainerTable(f)}${giftTable(f)}${shopTable(f)}${tutorTable(f)}
+          ${!f.methods?.length && !f.items.length && !f.trainers.length && !f.gifts.length && !f.shops.length && !f.tutors.length
+            ? `<p class="muted">Nothing to pick up or battle here.</p>` : ""}
+        </div>
+      </div>
     </section>`).join("");
 
   const special = !a.special.length ? "" : `
     <section class="panel area-part">
-      <h2>${a.areas.length ? "Also here" : "Pokémon here"}</h2>
+      <h2>Other Pokémon here</h2>
       <div class="scroll"><table class="where-table area-table">
         <thead><tr><th>Pokémon</th><th>How</th><th class="num">Lv.</th></tr></thead>
         <tbody>${a.special.map((r) => `
@@ -67,12 +160,15 @@
     .concat([{ name: a.name, cells: a.map.cells }]);
   const mapName = data.maps.find((m) => m.key === a.map.key).name;
 
+  const count = (k) => a.areas.reduce((n, f) => n + f[k].length, 0);
+  const summary = [[a.mons.length, "Pokémon"], [count("items"), "items"], [count("trainers"), "trainers"], [count("gifts"), "gifts"]]
+    .filter(([n]) => n).map(([n, w]) => `${n} ${n === 1 ? w.replace(/s$/, "") : w}`).join(" · ") || "Nothing to catch";
   root.innerHTML = `
     <section class="area-hero">
       <div>
         <h1>${esc(a.name)}</h1>
         <div class="muted">${esc(a.island && a.island !== a.name ? `${a.island}, Sevii Islands` : a.island ? "Sevii Islands" : a.region === "Kanto" ? "Kanto" : a.region)}
-          · ${a.mons.length} Pokémon</div>
+          · ${summary}</div>
         <div class="muted small">${esc(a.chapter)}</div>
       </div>
       <figure class="area-map">
@@ -80,9 +176,29 @@
         <figcaption class="muted small"><span id="map-label" data-default="${esc(a.name)} on the ${esc(mapName)} map">${esc(a.name)} on the ${esc(mapName)} map</span></figcaption>
       </figure>
     </section>
-    ${wild}
+    ${floors}
     ${special}
-    ${a.areas.length ? `<p class="muted note">Chance is the share of encounters with that method in that area.</p>` : ""}`;
+    ${a.areas.some((f) => f.methods?.length) ? `<p class="muted note">Chance is the share of encounters with that method in that area. Prize money is what you win at full price.</p>` : ""}`;
+
+  // Hovering a row rings its spot on the map; clicking scrolls the map to it.
+  root.querySelectorAll(".floor").forEach((fl) => {
+    const mk = (el) => el && fl.querySelector(`.mk[data-x="${el.dataset.x}"][data-y="${el.dataset.y}"]`);
+    fl.addEventListener("mouseover", (e) => {
+      fl.querySelectorAll(".mk.on, tr.on").forEach((x) => x.classList.remove("on"));
+      const row = e.target.closest("tr[data-x]"), m = e.target.closest(".mk");
+      if (row) mk(row)?.classList.add("on");
+      if (m) { m.classList.add("on"); fl.querySelectorAll(`tr[data-x="${m.dataset.x}"][data-y="${m.dataset.y}"]`).forEach((r) => r.classList.add("on")); }
+    });
+    fl.addEventListener("mouseleave", () => fl.querySelectorAll(".mk.on, tr.on").forEach((x) => x.classList.remove("on")));
+    fl.addEventListener("click", (e) => {
+      const row = e.target.closest("tr[data-x]");
+      if (!row || e.target.closest("a")) return;
+      const m = mk(row);
+      if (!m) return;
+      m.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" });
+      m.classList.remove("flash"); void m.offsetWidth; m.classList.add("flash");
+    });
+  });
 
   Dex.wireRegionMap(root.querySelector(".rmap"), document.getElementById("map-label"));
 

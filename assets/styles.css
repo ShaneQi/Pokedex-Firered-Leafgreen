@@ -357,6 +357,38 @@ main > .scroll { margin-top: 8px; }
 .area-table th:nth-child(2), .area-table th:nth-child(3) { width: 6.5em; }
 .area-table th:nth-child(2):not(.num) { width: 45%; }
 
+/* Area floors: the whole map beside what's on it */
+.floor-body { display: flex; flex-direction: column; gap: 16px; }
+.fmap { margin: 0; }
+.fmap-scroll { max-height: 75vh; overflow: auto; border-radius: 8px; background: #1b1b1b; }
+.fmap-inner { position: relative; margin: 0 auto; }
+.fmap-inner img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.fmap figcaption { margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+.mk { position: absolute; box-sizing: border-box; border-radius: 50%; pointer-events: auto; }
+.mk-hidden, .mk-key { border: 2px solid #ff2d55; box-shadow: 0 0 0 1px #fff, inset 0 0 0 1px #fff; }
+.mk-key { display: inline-block; width: 14px; height: 14px; border-radius: 50%; }
+.mk.on, .mk.flash { border: 2px solid #ffd400; box-shadow: 0 0 0 2px #000, 0 0 10px 3px #ffd400; z-index: 2; }
+.mk.flash { animation: mk-flash 0.5s 3; }
+@keyframes mk-flash { 50% { transform: scale(1.6); } }
+.floor-lists > :first-child { margin-top: 0; }
+.floor-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 0 28px; align-items: start; }
+.floor-lists > .list { min-width: 0; }
+.floor-table { table-layout: auto; }
+.floor-table th:nth-child(2):not(.num) { width: auto; }
+.floor-table tr[data-x] { cursor: pointer; }
+.floor-table tr.on td { background: #fff8d6; }
+.floor-table tr.is-hidden td:first-child { font-weight: 600; }
+.kind-hidden { background: #ffe3ea; color: #b0002a; }
+.trainer { display: flex; align-items: center; gap: 8px; }
+.trainer .npc { image-rendering: pixelated; width: 32px; height: auto; flex: none; }
+.trainer b { font-weight: 600; }
+.t-note { display: block; }
+.trainer .kind { margin-left: 4px; }
+.party { display: flex; flex-wrap: wrap; gap: 0 2px; }
+.party a { position: relative; display: inline-block; }
+.party img { image-rendering: pixelated; display: block; margin: -2px; }
+.party span { position: absolute; right: 0; bottom: 0; font-size: 0.7rem; font-weight: 700; background: rgba(255,255,255,0.85); border-radius: 3px; padding: 0 2px; color: #333; }
+
 /* Site-wide search (header) */
 .site-search { position: relative; flex: 1 1 220px; max-width: 360px; margin-left: auto; }
 .site-search input {
@@ -406,3 +438,4 @@ a.rm-cell:hover, .rm-cell.hover, .rmap.filtering .rm-cell.lit.hover { background
 .area-map { margin: 0; }
 .area-map figcaption { margin-top: 4px; }
 .area-hero .small { font-size: 0.85rem; margin-top: 4px; }
+.floor-lists > .list-wide { grid-column: 1 / -1; }
