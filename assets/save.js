@@ -149,7 +149,7 @@ const DexSaveFile = (() => {
     const boxes = [];
     for (let b = 0; b < 14; b++) {
       const mons = [];
-      for (let i = 0; i < 30; i++) mons.push(readMon(pc, 1 + (b * 30 + i) * 80, meta, false)); // after currentBox
+      for (let i = 0; i < 30; i++) mons.push(readMon(pc, 4 + (b * 30 + i) * 80, meta, false)); // after currentBox, padded to 4
       boxes.push({ name: text(new Uint8Array(pc.buffer, 0x8344 + b * 9, 9)) || `Box ${b + 1}`, mons });
     }
 

@@ -57,7 +57,7 @@
     <div class="scroll"><table class="where-table area-table floor-table">
       <thead><tr><th>Item</th><th>How to get it</th></tr></thead>
       <tbody>${f.items.map((it) => `
-        <tr${where(it)}${it.hidden ? ' class="is-hidden"' : ""}${got(it) ? ' class="done"' : ""}>
+        <tr${where(it)} class="${[it.hidden && "is-hidden", got(it) && "done"].filter(Boolean).join(" ")}">
           <td>${itemName(it.item)}${it.qty > 1 ? ` <span class="muted">×${it.qty}</span>` : ""}${got(it) ? ' <span class="save-tag">Picked up</span>' : ""}</td>
           <td>${it.hidden ? `<span class="kind kind-hidden">Hidden</span> <span class="muted small">${it.underfoot ? "Press A while standing on it" : "Press A facing the spot"}</span>`
             : `<span class="muted">Item ball</span>`}</td>
