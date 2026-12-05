@@ -316,7 +316,9 @@ main > .scroll { margin-top: 8px; }
 }
 
 /* Where to find */
-.where { margin-top: 16px; }
+.where { margin: 0 0 16px; }
+.where-table a { color: var(--name); text-decoration: none; }
+.where-table a:hover { text-decoration: underline; }
 .where h3:first-of-type { margin-top: 4px; }
 .where p { margin: 6px 0; }
 .where-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
