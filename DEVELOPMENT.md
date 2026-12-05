@@ -27,6 +27,7 @@ no framework. All game data is pre-extracted and committed.
 | `scripts/map_render.py` | Draws maps from layouts, tilesets and object sprites |
 | `assets/save.js` | Reads a save file in the browser (`DexSaveFile.parse`) |
 | `assets/save-page.js`, `save.html` | My save page: import, party, boxes, progress |
+| `info.html`, `assets/info.js` | Info page: how battles work (type chart, priority, natures built from `data/`) |
 | `data/save-meta.json` | Game numbers (species, items, moves), flags and EXP tables for reading saves (generated) |
 | `scripts/save_meta.py` | Builds `data/save-meta.json` from the `#define`s in pokefirered |
 | `scripts/map_data.py` | Finds items, hidden items, trainers, shops, gifts and tutors on each map |
@@ -187,6 +188,10 @@ Save files (`assets/save.js`, `scripts/save_meta.py`):
 - Progress is matched to the site's data by flag number: `save-meta.json` maps the
   `FLAG_*` names in the scripts to numbers; `areas.json` items and gifts carry a `flag`, and
   trainers carry `flag` (`TRAINER_FLAGS_START` + trainer number).
+- The save lives in `localStorage.dexSave`; `dexSaveHidden` = "1" hides its progress.
+  `Dex.save` is null while hidden (so every page drops its indicators), `Dex.storedSave` is
+  the save regardless; the My save page always uses the stored one. The header switch is
+  added by `common.js` only when a save is stored.
 - Rival variants share a fight: `Dex.trainerKey` drops the starter suffix when counting.
 
 Header search:

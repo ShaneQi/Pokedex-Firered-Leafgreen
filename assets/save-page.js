@@ -1,6 +1,9 @@
 (async function () {
   const { esc, pad } = Dex;
   const root = document.getElementById("save");
+  // This page always shows the save, even while its progress is hidden on the other pages.
+  const stored = Dex.storedSave;
+  Object.defineProperty(Dex, "save", { get: () => stored });
   const BADGES = ["Boulder", "Cascade", "Thunder", "Rainbow", "Soul", "Marsh", "Volcano", "Earth"];
 
   function importer(message = "") {
@@ -45,9 +48,9 @@
       e.preventDefault(); drop.classList.remove("over");
       if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]);
     });
+    document.getElementById("show-progress")?.addEventListener("change", (e) => Dex.setSaveHidden(!e.target.checked));
     document.getElementById("forget")?.addEventListener("click", () => {
-      localStorage.removeItem("dexSave");
-      location.reload();
+      if (confirm("Remove this save from this browser? Every page goes back to showing no progress. Your save file itself isn't touched.")) Dex.clearSave();
     });
   }
 
@@ -149,8 +152,17 @@
         </div>
       </section>
 
-      ${importer(message)}
-      <p><button type="button" class="button" id="forget">Remove this save from this browser</button></p>`;
+      <section class="panel save-controls">
+        <h2>Progress on the other pages</h2>
+        <label class="check"><input type="checkbox" id="show-progress"${Dex.saveHidden ? "" : " checked"}>
+          Show this save's progress across the site (Caught/Seen tags, items picked up, trainers beaten)</label>
+        <p class="muted small">Turn it off to browse without your progress for a while; the save stays here and you can
+          turn it back on any time, here or with the <b>Save progress</b> switch at the top of every page.</p>
+        <p><button type="button" class="button danger" id="forget">Reset: remove this save</button>
+          <span class="muted small">Clears all progress from every page. Your save file itself isn't touched.</span></p>
+      </section>
+
+      ${importer(message)}`;
     wire();
   }
   render();

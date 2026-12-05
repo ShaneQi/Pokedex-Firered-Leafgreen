@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How battles work · FireRed &amp; LeafGreen Pokédex</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="./">FireRed &amp; LeafGreen Pokédex</a>
+    <nav class="site-nav">
+      <a href="./" data-nav="pokemon">Pokémon</a>
+      <a href="moves.html" data-nav="moves">Moves</a>
+      <a href="areas.html" data-nav="areas">Areas</a>
+      <a href="info.html" data-nav="info" aria-current="page">Info</a>
+      <a href="save.html" data-nav="save">My save</a>
+    </nav>
+  </header>
+  <main class="detail info-page">
+    <h1>How battles work</h1>
+    <p class="lead">The rules FireRed and LeafGreen use in battle, as the game itself works them out. These are the
+      Generation III rules: some changed in later games, and those are pointed out.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#turns">Turn order</a><a href="#damage">Damage</a><a href="#types">Type chart</a>
+      <a href="#split">Physical or special</a><a href="#crits">Critical hits</a><a href="#stages">Stat stages</a>
+      <a href="#accuracy">Accuracy</a><a href="#status">Status</a><a href="#weather">Weather</a>
+      <a href="#stats">Stats, IVs, EVs and natures</a><a href="#exp">Experience</a><a href="#badges">Badges</a>
+      <a href="#doubles">Double battles</a><a href="#catching">Catching</a><a href="#running">Running away</a>
+      <a href="#money">Prize money</a>
+    </nav>
+
+    <section class="panel" id="turns">
+      <h2>Turn order</h2>
+      <p>Each turn both sides choose what to do, then it all happens in this order:</p>
+      <ol>
+        <li><b>Running, switching and using items</b> go before any move.</li>
+        <li><b>Moves by priority</b>: a move with higher priority always goes first, whatever the Speed. Most moves
+          have priority 0.</li>
+        <li><b>Within the same priority, the faster Pokémon goes first.</b> Speed counts its stat stages, paralysis
+          (Speed ×¼), Swift Swim or Chlorophyll in their weather (×2) and the Thunder Badge. A Quick Claw lets its
+          holder go first within its priority 20% of the time. Equal Speeds are decided at random.</li>
+      </ol>
+      <p>Pursuit is the exception: if its target switches out, it hits first, at double power.</p>
+      <h3>Moves with priority</h3>
+      <div class="scroll"><table class="where-table info-table" id="priority"></table></div>
+    </section>
+
+    <section class="panel" id="damage">
+      <h2>Damage</h2>
+      <p>A damaging move works out its damage like this, rounding down at each step:</p>
+      <pre class="formula">Base   = (2 × Level ÷ 5 + 2) × Power × Attack ÷ Defense ÷ 50
+Base   = Base × burn × screens × spread × weather × Flash Fire
+Damage = (Base + 2) × critical × STAB × type × random</pre>
+      <ul>
+        <li><b>Attack and Defense</b> are the user's Attack and the target's Defense for a physical move, or Sp. Atk and
+          Sp. Def for a special one, with their stat stages applied.</li>
+        <li><b>Burn</b> ×½ on physical moves (not with Guts). <b>Reflect / Light Screen</b> ×½ on physical / special
+          moves (×⅔ in double battles). <b>Spread</b> ×½ when a move hits more than one target in a double battle.
+          <b>Weather</b> ×1.5 or ×½ (see <a href="#weather">Weather</a>). <b>Flash Fire</b> ×1.5 on Fire moves once it
+          has been hit by one.</li>
+        <li><b>Critical hit</b> ×2. <b>STAB</b> (same-type attack bonus) ×1.5 when the move's type is one of the user's
+          types. <b>Type</b> effectiveness: ×2 or ×4 super effective, ×½ or ×¼ not very effective, ×0 no effect.</li>
+        <li><b>Random</b>: the damage is multiplied by a random 85% to 100%, so the same attack can do a little more or
+          less each time.</li>
+        <li>A move that hits always does at least 1 damage.</li>
+      </ul>
+      <h3>Abilities and items that change damage</h3>
+      <ul>
+        <li>Huge Power, Pure Power: Attack ×2. Hustle: Attack ×1.5 but physical moves are less accurate (×0.8). Guts:
+          Attack ×1.5 with a status condition.</li>
+        <li>Overgrow, Blaze, Torrent, Swarm: Grass / Fire / Water / Bug moves ×1.5 when at ⅓ HP or less.</li>
+        <li>Thick Fat: Fire and Ice moves against it do half. Marvel Scale: Defense ×1.5 with a status condition.
+          Levitate: Ground moves don't hit. Wonder Guard: only super-effective moves hit.</li>
+        <li>Intimidate: lowers the opponent's Attack one stage on entry.</li>
+        <li>Choice Band: Attack ×1.5, but locks the holder into one move. Type items (Charcoal, Mystic Water, Miracle
+          Seed, Magnet, and others): that type's moves ×1.1. Light Ball: Pikachu's Sp. Atk ×2. Thick Club: Cubone's and
+          Marowak's Attack ×2.</li>
+        <li>Charge doubles the power of the next Electric move; Helping Hand makes the partner's move ×1.5.</li>
+      </ul>
+      <p>With no PP left in any move, a Pokémon uses Struggle, and takes ¼ of the damage it deals back as recoil.</p>
+    </section>
+
+    <section class="panel" id="types">
+      <h2>Type chart</h2>
+      <p>How much a move of the attacking type (rows) does to a Pokémon of the defending type (columns). Against a
+        Pokémon with two types, both multiply: Ice on Dragon/Flying is ×4. Hover a cell to see the matchup.</p>
+      <div class="scroll"><table class="type-chart" id="type-chart"></table></div>
+      <p class="muted small">Steel resists Ghost and Dark in these games (it stopped in Generation VI). There is no
+        Fairy type yet.</p>
+    </section>
+
+    <section class="panel" id="split">
+      <h2>Physical or special</h2>
+      <p>In FireRed and LeafGreen, whether a move is physical or special depends only on its <b>type</b>, not on the
+        move. Physical moves use Attack and Defense; special moves use Sp. Atk and Sp. Def. So Fire Punch is special and
+        Shadow Ball is physical. (Each move started choosing for itself in Generation IV.)</p>
+      <div class="split" id="split-types"></div>
+    </section>
+
+    <section class="panel" id="crits">
+      <h2>Critical hits</h2>
+      <p>A critical hit does double damage. Its chance depends on the critical-hit stage:</p>
+      <table class="where-table info-table narrow">
+        <thead><tr><th>Stage</th><th>Chance</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>1/16 (6.25%)</td></tr><tr><td>+1</td><td>1/8 (12.5%)</td></tr>
+          <tr><td>+2</td><td>1/4 (25%)</td></tr><tr><td>+3</td><td>1/3 (33%)</td></tr>
+          <tr><td>+4 or more</td><td>1/2 (50%)</td></tr>
+        </tbody>
+      </table>
+      <p>Stages add up: a high-critical move such as Slash, Razor Leaf or Crabhammer +1; Focus Energy +2; Scope Lens
+        +1; Lucky Punch held by Chansey +2; Stick held by Farfetch'd +2.</p>
+      <p>A critical hit ignores Reflect and Light Screen, ignores the user's lowered Attack stages, and ignores the
+        target's raised Defense stages. Battle Armor and Shell Armor prevent critical hits.</p>
+    </section>
+
+    <section class="panel" id="stages">
+      <h2>Stat stages</h2>
+      <p>Moves like Swords Dance (+2 Attack) and Growl (−1 Attack) change a stat by stages, from −6 to +6. Stages last
+        until the Pokémon switches out (Baton Pass hands them on).</p>
+      <div class="scroll"><table class="where-table info-table" id="stage-table"></table></div>
+    </section>
+
+    <section class="panel" id="accuracy">
+      <h2>Accuracy</h2>
+      <p>The chance to hit is the move's accuracy × the user's accuracy stage ÷ the target's evasion stage (the third
+        row of the table above). Moves without an accuracy (Swift, Faint Attack, Shock Wave and others) never miss
+        and ignore both.</p>
+      <ul>
+        <li>One-hit KO moves (Fissure, Guillotine, Horn Drill, Sheer Cold) hit 30% of the time plus 1% for each level
+          the user is above the target, and always fail against a higher-level target or one with Sturdy.</li>
+        <li>Thunder never misses in rain and hits only 50% of the time in sun.</li>
+        <li>Moves can't hit a target in the middle of Fly, Dig or Dive, except for a few: Gust and Twister hit one
+          that's flying (at double power), Earthquake and Magnitude hit one that's digging (at double power).</li>
+      </ul>
+    </section>
+
+    <section class="panel" id="status">
+      <h2>Status conditions</h2>
+      <p>A Pokémon can have only one of these at a time. They stay after battle until healed.</p>
+      <table class="where-table info-table">
+        <thead><tr><th>Status</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td><b>Burn</b></td><td>Loses ⅛ of its max HP each turn; its physical moves do half damage (unless it has
+            Guts). Fire types can't be burned.</td></tr>
+          <tr><td><b>Poison</b></td><td>Loses ⅛ of its max HP each turn, and 1 HP every 4 steps outside battle. Poison
+            and Steel types can't be poisoned.</td></tr>
+          <tr><td><b>Bad poison</b> (Toxic)</td><td>Loses 1/16 of its max HP, then 2/16, 3/16… more each turn. The count
+            starts again if it switches out, and it becomes regular poison after the battle.</td></tr>
+          <tr><td><b>Paralysis</b></td><td>Speed ×¼, and a 25% chance each turn that it can't move.</td></tr>
+          <tr><td><b>Sleep</b></td><td>Can't move for 1 to 4 turns, then wakes up and moves that turn (Early Bird wakes
+            twice as fast). Sleep Talk and Snore can be used while asleep. Rest always sleeps for 2 turns.</td></tr>
+          <tr><td><b>Freeze</b></td><td>Can't move; each turn there's a 20% chance it thaws. Being hit by a Fire move
+            thaws it at once. Ice types can't be frozen, and nothing freezes in sun.</td></tr>
+        </tbody>
+      </table>
+      <h3>Conditions that end when it switches out</h3>
+      <ul>
+        <li><b>Confusion</b>: lasts 2 to 5 turns; each turn there's a 50% chance it hurts itself instead (a 40-power
+          typeless physical hit).</li>
+        <li><b>Infatuation</b> (Attract, Cute Charm): a 50% chance each turn that it won't attack. Only works on the
+          opposite gender.</li>
+        <li><b>Flinch</b>: it loses its turn, so only a move used before the target acts can make it flinch (Fake Out,
+          Bite, King's Rock…).</li>
+        <li><b>Leech Seed</b>: ⅛ of max HP drained each turn to the opponent. Grass types are immune.
+          <b>Bind, Wrap, Fire Spin, Whirlpool, Sand Tomb, Clamp</b>: 2 to 5 turns of 1/16 damage, and it can't
+          escape.</li>
+      </ul>
+    </section>
+
+    <section class="panel" id="weather">
+      <h2>Weather</h2>
+      <p>Weather from a move lasts 5 turns. Weather from an ability (Drizzle, Drought, Sand Stream) lasts until other
+        weather replaces it. Cloud Nine and Air Lock cancel the effects of weather while that Pokémon is in battle.</p>
+      <table class="where-table info-table">
+        <thead><tr><th>Weather</th><th>Effects</th></tr></thead>
+        <tbody>
+          <tr><td><b>Rain</b> (Rain Dance)</td><td>Water ×1.5, Fire ×½. Thunder never misses. Solar Beam ×½. Swift
+            Swim doubles Speed; Rain Dish heals 1/16 each turn.</td></tr>
+          <tr><td><b>Sun</b> (Sunny Day)</td><td>Fire ×1.5, Water ×½. Solar Beam needs no charging turn. Thunder 50%
+            accurate. Nothing can be frozen. Chlorophyll doubles Speed.</td></tr>
+          <tr><td><b>Sandstorm</b></td><td>1/16 damage each turn to all but Rock, Ground and Steel types. Solar Beam ×½.
+            Sand Veil raises evasion.</td></tr>
+          <tr><td><b>Hail</b></td><td>1/16 damage each turn to all but Ice types. Solar Beam ×½.</td></tr>
+        </tbody>
+      </table>
+      <p>Moonlight, Morning Sun and Synthesis heal ½ normally, ⅔ in sun, and ¼ in any other weather. Weather Ball
+        doubles in power and takes the weather's type.</p>
+    </section>
+
+    <section class="panel" id="stats">
+      <h2>Stats, IVs, EVs and natures</h2>
+      <p>Each stat comes from the species' base stat, the Pokémon's IV and EVs, its level and its nature:</p>
+      <pre class="formula">HP    = (2 × Base + IV + EV ÷ 4) × Level ÷ 100 + Level + 10
+Other = ((2 × Base + IV + EV ÷ 4) × Level ÷ 100 + 5) × Nature</pre>
+      <ul>
+        <li><b>IVs</b> (individual values) are fixed when you get the Pokémon: 0 to 31 per stat. They are why two
+          Pokémon of the same species and level can have different stats.</li>
+        <li><b>EVs</b> (effort values) are earned by defeating Pokémon: each species gives 1 to 3 points in certain
+          stats. At most 255 per stat and 510 in all; every 4 points is 1 stat point at level 100. A Macho Brace or
+          Pokérus doubles what's earned. Vitamins (HP Up, Protein, Iron, Calcium, Carbos) add 10 each, up to 100 in that
+          stat. EVs from battles show in the stats the next time it levels up, or when it's taken out of the PC.</li>
+        <li><b>Nature</b> raises one stat by 10% and lowers another by 10%; five natures change nothing. A Pokémon's
+          nature is shown on its summary page.</li>
+      </ul>
+      <h3>Natures</h3>
+      <div class="scroll"><table class="where-table info-table nature-table" id="natures"></table></div>
+    </section>
+
+    <section class="panel" id="exp">
+      <h2>Experience</h2>
+      <p>Defeating a Pokémon gives each Pokémon that took part in the battle against it:</p>
+      <pre class="formula">EXP = Base EXP yield × Level of the defeated Pokémon ÷ 7 ÷ number of Pokémon that took part</pre>
+      <ul>
+        <li>×1.5 if it was a trainer's Pokémon rather than a wild one.</li>
+        <li>×1.5 for a Pokémon you got in a trade (×1.7 if it's from a game in another language).</li>
+        <li>×1.5 when holding a Lucky Egg.</li>
+        <li>With an Exp. Share held, the Pokémon that took part split half the EXP, and those holding an Exp. Share
+          split the other half.</li>
+      </ul>
+      <p>How much EXP each level needs depends on the species' growth rate (shown on each Pokémon's page). Everyone
+        reaches level 100 at between 600,000 and 1,640,000 EXP.</p>
+    </section>
+
+    <section class="panel" id="badges">
+      <h2>Badges in battle</h2>
+      <ul>
+        <li>The Boulder Badge raises your Pokémon's Attack, the Soul Badge their Defense, the Thunder Badge their Speed,
+          and the Volcano Badge their Sp. Atk and Sp. Def, each by 10%, in battles in the game (not link battles).</li>
+        <li>Pokémon you got in a trade may ignore your orders if they're above a level set by your badges: level 10
+          with no badges, 30 from the Cascade Badge, 50 from the Rainbow Badge, 70 from the Marsh Badge, and all levels
+          from the Earth Badge.</li>
+      </ul>
+    </section>
+
+    <section class="panel" id="doubles">
+      <h2>Double battles</h2>
+      <p>Some trainers (twins, couples) fight two-on-two. Moves that hit both opponents (Surf, Earthquake, Rock Slide,
+        Razor Leaf…) do half damage to each. Earthquake, Magnitude, Explosion and Self-Destruct also hit your partner (Surf doesn't, in these games). Reflect and Light
+        Screen cut damage by a third instead of a half. Follow Me draws the opponents' single-target moves to the
+        user.</p>
+    </section>
+
+    <section class="panel" id="catching">
+      <h2>Catching Pokémon</h2>
+      <p>A thrown ball gets a catch value from the Pokémon's HP, its species' catch rate, the ball and its status:</p>
+      <pre class="formula">Catch = (3 × Max HP − 2 × Current HP) × Catch rate × Ball ÷ (3 × Max HP) × Status</pre>
+      <p>Status is ×2 for sleep or freeze and ×1.5 for paralysis, poison or burn. If the catch value is 255 or more it's
+        caught; otherwise the ball shakes up to four times, each shake a check against it, and the Pokémon breaks free
+        if one fails. Lower HP, a better ball and sleep all help a lot.</p>
+      <table class="where-table info-table">
+        <thead><tr><th>Ball</th><th>Ball bonus</th></tr></thead>
+        <tbody>
+          <tr><td>Poké Ball, Premier Ball, Luxury Ball</td><td>×1</td></tr>
+          <tr><td>Great Ball, Safari Ball</td><td>×1.5</td></tr>
+          <tr><td>Ultra Ball</td><td>×2</td></tr>
+          <tr><td>Net Ball</td><td>×3 on Water and Bug types, otherwise ×1</td></tr>
+          <tr><td>Nest Ball</td><td>Better on low levels: (40 − level) ÷ 10, at least ×1</td></tr>
+          <tr><td>Repeat Ball</td><td>×3 on species you've already caught, otherwise ×1</td></tr>
+          <tr><td>Timer Ball</td><td>Better as the battle goes on: (turns + 10) ÷ 10, up to ×4</td></tr>
+          <tr><td>Master Ball</td><td>Always catches</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="running">
+      <h2>Running away</h2>
+      <p>You can't run from a trainer battle. From a wild Pokémon, you always get away if your Pokémon is at least as
+        fast, holds a Smoke Ball or has Run Away. Otherwise the chance is</p>
+      <pre class="formula">Odds = Your Speed × 128 ÷ Wild Speed + 30 × (attempts this battle)</pre>
+      <p>out of 256, so each failed try makes the next one likelier. Mean Look, Block, Spider Web, Arena Trap and Shadow
+        Tag stop you running (Magnet Pull only stops Steel types); Bind and its kind do too while they last.</p>
+    </section>
+
+    <section class="panel" id="money">
+      <h2>Prize money</h2>
+      <p>Beating a trainer pays their class's base amount × the level of their last Pokémon; it's on each trainer in the
+        areas pages. An Amulet Coin held by a Pokémon that battled doubles it.</p>
+      <p>If all your Pokémon faint, you lose money: the level of your highest-level Pokémon × an amount set by your
+        badges (8 with none, then 16, 24, 36, 48, 64, 80, 100, and 120 with all eight).</p>
+    </section>
+  </main>
+  <footer class="foot">
+    Data extracted from <a href="https://github.com/pret/pokefirered">pret/pokefirered</a>.
+  </footer>
+  <script src="assets/common.js"></script>
+  <script src="assets/info.js"></script>
+</body>
+</html>

@@ -37,7 +37,13 @@ you see here is exactly what's in the cartridge.
   says whether you've caught it, the areas list shows items found, and each area lists what
   you've picked up and which trainers you've beaten. Your party and PC boxes are shown too.
   The file is read in your browser and never uploaded; it's kept in this browser only until
-  you remove it
+  you remove it. A **Save progress** switch at the top of every page hides or shows your
+  progress for a while without removing the save, and the My save page has a reset that
+  clears it completely
+- An **Info** tab on how battles work: turn order and move priority, the damage formula,
+  the full type chart, which types are physical or special, critical hits, stat stages,
+  accuracy, status conditions, weather, stats/IVs/EVs/natures, experience, what badges do in
+  battle, double battles, catching, running away and prize money
 - One search box at the top of every page finds Pokémon (by name or number), moves and
   areas; press `/` to jump to it
 - Weaknesses on every Pokémon page: what types hurt it (and abilities that change that),

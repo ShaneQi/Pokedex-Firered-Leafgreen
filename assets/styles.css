@@ -470,3 +470,48 @@ a.rm-cell:hover, .rm-cell.hover, .rmap.filtering .rm-cell.lit.hover { background
 .save-import .drop.over { border-color: var(--name); background: #f4f8ff; }
 .save-import .drop input { display: block; margin: 0 auto 8px; }
 .save-error { color: #b0002a; font-weight: 600; }
+
+/* Show/hide the save's progress (header switch, My save page) */
+.save-switch { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 0.85rem; font-weight: 600;
+  color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px 4px 6px; cursor: pointer; }
+.save-switch .sw { position: relative; width: 28px; height: 16px; border-radius: 999px; background: #c9ced8; transition: background 0.15s; }
+.save-switch .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%;
+  background: #fff; transition: transform 0.15s; }
+.save-switch[aria-pressed="true"] { color: #1d6b35; border-color: #b7dfc3; }
+.save-switch[aria-pressed="true"] .sw { background: #2e8b4e; }
+.save-switch[aria-pressed="true"] .sw::after { transform: translateX(12px); }
+.button { font: inherit; font-size: 0.9rem; background: #fff; border: 1px solid var(--border); border-radius: 6px;
+  padding: 6px 14px; cursor: pointer; color: var(--name); }
+.button.danger { color: #b0002a; border-color: #e8b4c0; }
+.button.danger:hover { background: #fff3f5; }
+.check { display: flex; gap: 8px; align-items: baseline; cursor: pointer; }
+.save-controls p { margin: 8px 0 0; }
+
+/* Info page (how battles work) */
+.info-page > .lead { color: var(--muted); max-width: 70ch; }
+.info-page .panel { margin-top: 16px; scroll-margin-top: 12px; }
+.info-page .panel p, .info-page .panel li { line-height: 1.55; }
+.info-page .panel ul, .info-page .panel ol { padding-left: 20px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+.toc a { font-size: 0.85rem; padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; color: var(--name); }
+.toc a:hover { background: #eef3fb; }
+.formula { background: #f6f7f9; border-radius: 8px; padding: 10px 14px; overflow-x: auto; font-size: 0.88rem; line-height: 1.6; }
+.info-table { width: 100%; }
+.info-table.narrow { width: auto; min-width: 240px; }
+.info-table th[scope="row"] { text-align: left; font-weight: 600; white-space: nowrap; }
+.info-table td { vertical-align: top; }
+#stage-table td, #stage-table th.num { text-align: center; white-space: nowrap; }
+.type-chart { border-collapse: collapse; font-size: 0.8rem; }
+.type-chart th, .type-chart td { padding: 2px; text-align: center; }
+.type-chart th[scope="row"] { text-align: right; }
+.type-chart .pill { display: inline-block; font-size: 0.72rem; padding: 2px 6px; min-width: 3.2em; }
+.type-chart td { width: 30px; height: 26px; border: 1px solid #f0f0f0; font-weight: 700; }
+.type-chart td.x2 { background: #d9f2df; color: #1d6b35; }
+.type-chart td.xh { background: #fbe3e3; color: #a0262b; }
+.type-chart td.x0 { background: #3b3b3b; color: #fff; }
+.type-chart tbody tr:hover td, .type-chart td:hover { outline: 1px solid var(--name); }
+.corner { font-size: 0.7rem; color: var(--muted); font-weight: 600; text-align: left; }
+.corner span { display: block; white-space: nowrap; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 24px; }
+.pills.wrap { flex-wrap: wrap; }
+.nature-table td, .nature-table th { text-align: center; }

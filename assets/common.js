@@ -108,9 +108,23 @@ const Dex = {
   norm: (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9#]+/g, " ").trim(),
 
   // The imported save file (see save.html), kept in this browser only; null if none.
-  save: (() => {
+  storedSave: (() => {
     try { return JSON.parse(localStorage.getItem("dexSave") || "null"); } catch { return null; }
   })(),
+  // Whether the save's progress is hidden for now (the save is kept; the toggle in the header).
+  saveHidden: (() => { try { return localStorage.getItem("dexSaveHidden") === "1"; } catch { return false; } })(),
+  // The save whose progress pages show: null if there's none or it's hidden.
+  get save() { return Dex.saveHidden ? null : Dex.storedSave; },
+  setSaveHidden(hidden) {
+    if (hidden) localStorage.setItem("dexSaveHidden", "1"); else localStorage.removeItem("dexSaveHidden");
+    location.reload();
+  },
+  // Forget the save entirely: every page goes back to showing no progress.
+  clearSave() {
+    localStorage.removeItem("dexSave");
+    localStorage.removeItem("dexSaveHidden");
+    location.reload();
+  },
   // Whether an event flag is set in the imported save (item picked up, trainer beaten…).
   saveFlag(n) {
     const s = Dex.save;
@@ -152,6 +166,21 @@ const Dex = {
     return !!s && [...Object.values(s.bag).flat(), ...s.pcItems].some(([n]) => n === name);
   },
 };
+
+// With an imported save, a switch in the header shows or hides its progress on every page.
+(function saveSwitch() {
+  const nav = document.querySelector("header.site .site-nav");
+  if (!nav || !Dex.storedSave) return;
+  const on = !Dex.saveHidden;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "save-switch";
+  b.setAttribute("aria-pressed", String(on));
+  b.title = on ? "Hide your save's progress on every page (the save is kept)" : "Show your save's progress on every page";
+  b.innerHTML = `<span class="sw" aria-hidden="true"></span>Save progress`;
+  b.addEventListener("click", () => Dex.setSaveHidden(on));
+  nav.after(b);
+})();
 
 (function siteSearch() {
   const header = document.querySelector("header.site");
