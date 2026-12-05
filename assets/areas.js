@@ -2,9 +2,17 @@
   const { esc, pad } = Dex;
   const root = document.getElementById("areas");
   const search = document.getElementById("search");
-  const [areas, list] = await Promise.all([Dex.json("data/areas.json"), Dex.json("data/pokemon.json")]);
+  const [data, list] = await Promise.all([Dex.json("data/areas.json"), Dex.json("data/pokemon.json")]);
+  const areas = data.areas;
   const mons = Object.fromEntries(list.map((p) => [p.id, p]));
+  const byName = Object.fromEntries(areas.map((a) => [a.name, a]));
   const STRIP = 8;
+
+  // Map: one tab per in-game region map; places with a page are links.
+  let mapKey = sessionStorage.getItem("areasMap") || "kanto";
+  const mapPlaces = (key) => data.places.filter((pl) => pl.key === key).map((pl) => ({
+    name: pl.name, cells: pl.cells, href: byName[pl.name] ? `area.html?id=${byName[pl.name].id}` : null,
+  }));
 
   const card = (a) => {
     const n = a.mons.length;
@@ -12,56 +20,79 @@
       `<img src="sprites/front/${pad(id)}.png" alt="" title="${esc(mons[id].name)}" width="40" height="40" loading="lazy">`).join("");
     return `<li data-id="${a.id}"><a href="area.html?id=${a.id}">
       <span class="a-name">${esc(a.name)}</span>
-      <span class="muted a-count">${n} Pokémon${a.areas.length > 1 ? ` · ${a.areas.length} areas` : ""}</span>
+      <span class="muted a-count">${a.island ? `${esc(a.island)} · ` : ""}${n} Pokémon${a.areas.length > 1 ? ` · ${a.areas.length} areas` : ""}</span>
       <span class="a-strip">${sprites}${n > STRIP ? `<span class="muted a-more">+${n - STRIP}</span>` : ""}</span>
     </a></li>`;
   };
 
-  // Kanto, then the Sevii Islands island by island, then the event islands.
-  const groups = [];
+  // Story order, one heading per chapter.
+  const chapters = [];
   for (const a of areas) {
-    const region = a.region, sub = a.island || "";
-    let g = groups.at(-1);
-    if (!g || g.region !== region || g.sub !== sub) groups.push((g = { region, sub, areas: [] }));
-    g.areas.push(a);
+    if (chapters.at(-1)?.name !== a.chapter) chapters.push({ name: a.chapter, areas: [] });
+    chapters.at(-1).areas.push(a);
   }
-  let html = "", lastRegion = "";
-  for (const g of groups) {
-    if (g.region !== lastRegion) html += `<h2 class="region" data-region="${esc(g.region)}">${esc(g.region)}</h2>`;
-    lastRegion = g.region;
-    if (g.region === "Event islands") {
-      html += `<p class="muted note" data-region="${esc(g.region)}">Only reachable with tickets that were given out at events.</p>`;
-    }
-    html += `${g.sub ? `<h3 class="island">${esc(g.sub)}</h3>` : ""}<ul class="area-list">${g.areas.map(card).join("")}</ul>`;
-  }
-  root.innerHTML = html + `<p id="empty" class="empty" hidden>No areas match.</p>`;
+  root.innerHTML = `
+    <section class="map-panel">
+      <div>
+        <div class="map-tabs" role="group" aria-label="Region map">${data.maps.map((m) =>
+          `<button type="button" data-map="${m.key}" aria-pressed="${m.key === mapKey}">${esc(m.name)}</button>`).join("")}</div>
+        <div id="map"></div>
+      </div>
+      <div class="map-side">
+        <p class="map-label" id="map-label" data-default="Pick a place on the map">Pick a place on the map</p>
+        <p class="muted note">Tap a place to see its Pokémon. Filtering lights up the places that match. Areas are listed below in the order the story reaches them.</p>
+      </div>
+    </section>
+    ${chapters.map((c) => `
+      <section class="chapter-block">
+        <h2 class="chapter">${esc(c.name)}</h2>
+        ${c.name === "Event islands" ? `<p class="muted note">Only reachable with tickets that were given out at events.</p>` : ""}
+        <ul class="area-list">${c.areas.map(card).join("")}</ul>
+      </section>`).join("")}
+    <p id="empty" class="empty" hidden>No areas match.</p>`;
 
-  const byId = Object.fromEntries(areas.map((a) => [a.id, a]));
-  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const mapEl = document.getElementById("map"), label = document.getElementById("map-label");
+  Dex.wireRegionMap(mapEl, label);
+  function drawMap() {
+    mapEl.innerHTML = Dex.regionMap({ key: mapKey, places: mapPlaces(mapKey) });
+    root.querySelectorAll(".map-tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.map === mapKey)));
+    markMatches();
+  }
+  root.querySelector(".map-tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-map]");
+    if (!b) return;
+    mapKey = b.dataset.map;
+    try { sessionStorage.setItem("areasMap", mapKey); } catch {}
+    drawMap();
+  });
+
+  const norm = Dex.norm;
+  const matches = (a, q) => !q || norm(a.name).includes(q) || a.mons.some((id) => norm(mons[id].name).includes(q));
+  // On the map: places with a page are lit; when filtering, only the matching ones.
+  function markMatches() {
+    const q = norm(search.value);
+    mapEl.querySelector(".rmap")?.classList.toggle("filtering", !!q);
+    mapEl.querySelectorAll(".rm-cell").forEach((c) => {
+      const a = byName[c.dataset.place];
+      c.classList.toggle("lit", !!a && matches(a, q));
+      c.classList.toggle("dim", !a || !matches(a, q));
+    });
+  }
   function filter() {
-    const q = norm(search.value.trim());
+    const q = norm(search.value);
     let any = false;
     root.querySelectorAll(".area-list li").forEach((li) => {
-      const a = byId[li.dataset.id];
-      const hit = !q || norm(a.name).includes(q) || a.mons.some((id) => norm(mons[id].name).includes(q));
+      const hit = matches(areas.find((a) => a.id === li.dataset.id), q);
       li.hidden = !hit;
       any ||= hit;
     });
-    // Hide headings with nothing left under them.
-    root.querySelectorAll(".area-list").forEach((ul) => {
-      const empty = ![...ul.children].some((li) => !li.hidden);
-      ul.hidden = empty;
-      if (ul.previousElementSibling?.matches("h3")) ul.previousElementSibling.hidden = empty;
-    });
-    root.querySelectorAll("h2.region").forEach((h) => {
-      const r = h.dataset.region;
-      const vis = areas.some((a) => a.region === r && !root.querySelector(`li[data-id="${a.id}"]`).hidden);
-      root.querySelectorAll(`[data-region="${r}"]`).forEach((el) => (el.hidden = !vis));
-    });
+    root.querySelectorAll(".chapter-block").forEach((s) => (s.hidden = ![...s.querySelectorAll("li")].some((li) => !li.hidden)));
     document.getElementById("empty").hidden = any;
+    markMatches();
     try { sessionStorage.setItem("areasQ", search.value); } catch {}
   }
   try { search.value = sessionStorage.getItem("areasQ") || ""; } catch {}
   search.addEventListener("input", filter);
+  drawMap();
   filter();
 })();

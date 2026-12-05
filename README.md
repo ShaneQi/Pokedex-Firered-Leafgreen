@@ -20,10 +20,14 @@ you see here is exactly what's in the cartridge.
   plus gifts, in-game trades, Game Corner prizes, one-off battles and the roaming
   legendary. Pokémon you can't catch say how to evolve or breed one, or that they have
   to be traded in from another game
-- An Areas list of every route, city, cave and island (Kanto, each Sevii Island, and the
-  event islands), searchable by place or by Pokémon; each area's page shows what you
-  can find on each floor by walking, surfing, Rock Smash and each rod, with levels and
-  chances, plus gifts, trades and prizes there
+- An Areas tab with the in-game Kanto and Sevii Islands maps: tap a place to open it.
+  Areas are listed in the order the story reaches them, chapter by chapter (badge by
+  badge, then the Sevii Islands and the post-game), and can be filtered by place or by
+  Pokémon. Each area's page shows where it is on the map and what you can find on each
+  floor by walking, surfing, Rock Smash and each rod, with levels and chances, plus
+  gifts, trades and prizes there
+- One search box at the top of every page finds Pokémon (by name or number), moves and
+  areas; press `/` to jump to it
 - Weaknesses on every Pokémon page: what types hurt it (and abilities that change that),
   plus which Pokémon can learn a move that hits it super-effectively, strongest first
 - Every Pokémon's moves: by level up, TM/HM, move tutor (including the Cape Brink

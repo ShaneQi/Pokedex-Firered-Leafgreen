@@ -2,7 +2,8 @@
   const { esc, pad, ver, levels } = Dex;
   const root = document.getElementById("detail");
   const id = new URLSearchParams(location.search).get("id");
-  const [areas, list] = await Promise.all([Dex.json("data/areas.json"), Dex.json("data/pokemon.json")]);
+  const [data, list] = await Promise.all([Dex.json("data/areas.json"), Dex.json("data/pokemon.json")]);
+  const areas = data.areas;
   const i = areas.findIndex((a) => a.id === id);
   if (i < 0) {
     root.innerHTML = `<p class="empty">No area with that name. <a href="areas.html">See all areas</a>.</p>`;
@@ -59,15 +60,31 @@
       </table></div>
     </section>`;
 
+  // The region map this area is on, with it highlighted; other places with pages are links.
+  const byName = Object.fromEntries(areas.map((x) => [x.name, x]));
+  const places = data.places.filter((pl) => pl.key === a.map.key && pl.name !== a.name)
+    .map((pl) => ({ ...pl, href: byName[pl.name] ? `area.html?id=${byName[pl.name].id}` : null }))
+    .concat([{ name: a.name, cells: a.map.cells }]);
+  const mapName = data.maps.find((m) => m.key === a.map.key).name;
+
   root.innerHTML = `
     <section class="area-hero">
-      <h1>${esc(a.name)}</h1>
-      <div class="muted">${esc(a.island && a.island !== a.name ? `${a.island}, Sevii Islands` : a.island ? "Sevii Islands" : a.region === "Kanto" ? "Kanto" : a.region)}
-        · ${a.mons.length} Pokémon</div>
+      <div>
+        <h1>${esc(a.name)}</h1>
+        <div class="muted">${esc(a.island && a.island !== a.name ? `${a.island}, Sevii Islands` : a.island ? "Sevii Islands" : a.region === "Kanto" ? "Kanto" : a.region)}
+          · ${a.mons.length} Pokémon</div>
+        <div class="muted small">${esc(a.chapter)}</div>
+      </div>
+      <figure class="area-map">
+        ${Dex.regionMap({ key: a.map.key, places, current: a.name })}
+        <figcaption class="muted small"><span id="map-label" data-default="${esc(a.name)} on the ${esc(mapName)} map">${esc(a.name)} on the ${esc(mapName)} map</span></figcaption>
+      </figure>
     </section>
     ${wild}
     ${special}
     ${a.areas.length ? `<p class="muted note">Chance is the share of encounters with that method in that area.</p>` : ""}`;
+
+  Dex.wireRegionMap(root.querySelector(".rmap"), document.getElementById("map-label"));
 
   document.addEventListener("keydown", (e) => {
     if (e.target.closest("input, select, textarea") || e.altKey || e.ctrlKey || e.metaKey) return;

@@ -53,4 +53,142 @@ const Dex = {
       ${note ? `<span class="t-how muted">${note}</span>` : ""}
     </a></li>`;
   },
+
+  // The in-game region map (images/maps/<key>.png, 192×144) with clickable places.
+  // Grid cells are 8px and start at (8, 16) on the image. `places` are
+  // {name, cells, href?}; `current` is highlighted.
+  regionMap({ key, places, current }) {
+    const cell = ([x, y]) =>
+      `left:${((8 + 8 * x) / 192) * 100}%;top:${((16 + 8 * y) / 144) * 100}%;width:${(8 / 192) * 100}%;height:${(8 / 144) * 100}%`;
+    const cells = places.map((pl) => pl.cells.map((c) => {
+      const cls = `rm-cell${pl.name === current ? " current" : ""}`;
+      return pl.href
+        ? `<a class="${cls}" href="${pl.href}" style="${cell(c)}" data-place="${Dex.esc(pl.name)}" title="${Dex.esc(pl.name)}" aria-label="${Dex.esc(pl.name)}"></a>`
+        : `<span class="${cls}" style="${cell(c)}" data-place="${Dex.esc(pl.name)}" title="${Dex.esc(pl.name)}"></span>`;
+    }).join("")).join("");
+    return `<div class="rmap"><img src="images/maps/${key}.png" alt="" width="192" height="144">${cells}</div>`;
+  },
+
+  // Hovering or focusing a place lights up all of its cells, and names it in `label`.
+  wireRegionMap(root, label) {
+    const set = (name) => {
+      root.querySelectorAll(".rm-cell.hover").forEach((c) => c.classList.remove("hover"));
+      if (name) root.querySelectorAll(`.rm-cell[data-place="${CSS.escape(name)}"]`).forEach((c) => c.classList.add("hover"));
+      if (label) label.textContent = name || label.dataset.default || "";
+    };
+    root.addEventListener("pointerover", (e) => set(e.target.closest(".rm-cell")?.dataset.place));
+    root.addEventListener("pointerleave", () => set(null));
+    root.addEventListener("focusin", (e) => set(e.target.closest(".rm-cell")?.dataset.place));
+    root.addEventListener("focusout", () => set(null));
+  },
+
+  // Site-wide search in the header. Each tab adds a source: a label and a loader that
+  // returns [{name, url, sub?, img?, keys?: extra strings to match}].
+  searchSources: [
+    {
+      label: "Pokémon",
+      load: () => Dex.json("data/pokemon.json").then((list) => list.map((p) => ({
+        name: p.name, url: `pokemon.html?id=${p.id}`, img: `sprites/front/${Dex.pad(p.id)}.png`,
+        sub: `#${Dex.pad(p.id)} · ${p.types.join(" · ")}`, keys: [String(p.id), Dex.pad(p.id), `#${Dex.pad(p.id)}`],
+      }))),
+    },
+    {
+      label: "Moves",
+      load: () => Dex.json("data/moves.json").then((moves) => Object.values(moves)
+        .filter((m) => m.id !== "struggle")
+        .map((m) => ({ name: m.name, url: `move.html?id=${m.id}`, sub: `${m.type} · ${m.category}` }))),
+    },
+    {
+      label: "Areas",
+      load: () => Dex.json("data/areas.json").then((d) => d.areas.map((a) => ({
+        name: a.name, url: `area.html?id=${a.id}`, sub: a.island || a.region,
+      }))),
+    },
+  ],
+  norm: (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9#]+/g, " ").trim(),
 };
+
+(function siteSearch() {
+  const header = document.querySelector("header.site");
+  if (!header) return;
+  const PER_GROUP = 5;
+  const form = document.createElement("form");
+  form.className = "site-search";
+  form.setAttribute("role", "search");
+  form.innerHTML = `
+    <input type="search" placeholder="Search Pokémon, moves, areas" aria-label="Search Pokémon, moves and areas"
+      autocomplete="off" role="combobox" aria-expanded="false" aria-controls="site-search-results" aria-autocomplete="list">
+    <div class="ss-results" id="site-search-results" role="listbox" hidden></div>`;
+  header.querySelector(".site-nav").before(form);
+  const input = form.querySelector("input"), box = form.querySelector(".ss-results");
+
+  let index = null;
+  const load = () => (index ??= Promise.all(Dex.searchSources.map((src) => src.load().then((items) =>
+    ({ label: src.label, items: items.map((it) => ({ ...it, _keys: [it.name, ...(it.keys || [])].map(Dex.norm) })) })))));
+
+  // Best first: exact, then starts with, then a word starts with, then contains.
+  const score = (keys, q) => {
+    let best = 0;
+    for (const k of keys) {
+      if (k === q) return 4;
+      if (k.startsWith(q)) best = Math.max(best, 3);
+      else if (k.split(" ").some((w) => w.startsWith(q))) best = Math.max(best, 2);
+      else if (k.includes(q)) best = Math.max(best, 1);
+    }
+    return best;
+  };
+
+  let active = -1, links = [];
+  const setActive = (i) => {
+    links.forEach((a, j) => a.setAttribute("aria-selected", String(j === i)));
+    active = i;
+    if (links[i]) { links[i].scrollIntoView({ block: "nearest" }); input.setAttribute("aria-activedescendant", links[i].id); }
+    else input.removeAttribute("aria-activedescendant");
+  };
+  const close = () => { box.hidden = true; input.setAttribute("aria-expanded", "false"); setActive(-1); };
+
+  async function update() {
+    const q = Dex.norm(input.value);
+    if (!q) return close();
+    const groups = await load();
+    if (Dex.norm(input.value) !== q) return; // typed on meanwhile
+    let n = 0;
+    const html = groups.map((g) => {
+      const hits = g.items.map((it) => [score(it._keys, q), it]).filter(([s]) => s)
+        .sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name));
+      if (!hits.length) return "";
+      const more = hits.length > PER_GROUP ? `<span class="muted">${hits.length}</span>` : "";
+      return `<div class="ss-group"><div class="ss-label">${g.label}${more}</div>${hits.slice(0, PER_GROUP).map(([, it]) => `
+        <a id="ss-${n++}" role="option" href="${it.url}">
+          ${it.img ? `<img src="${it.img}" alt="" width="32" height="32">` : `<span class="ss-dot"></span>`}
+          <span><span class="ss-name">${Dex.esc(it.name)}</span>${it.sub ? `<span class="ss-sub muted">${Dex.esc(it.sub)}</span>` : ""}</span>
+        </a>`).join("")}</div>`;
+    }).join("");
+    box.innerHTML = html || `<p class="ss-none muted">Nothing found.</p>`;
+    links = [...box.querySelectorAll("a")];
+    box.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    setActive(links.length ? 0 : -1);
+  }
+
+  input.addEventListener("input", update);
+  input.addEventListener("focus", () => { load(); if (input.value) update(); });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!links.length) return;
+      setActive((active + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length);
+    } else if (e.key === "Escape") {
+      close();
+    }
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (links[active]) location.href = links[active].href;
+  });
+  document.addEventListener("pointerdown", (e) => { if (!form.contains(e.target)) close(); });
+  // "/" focuses the search from anywhere.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !e.target.closest("input, select, textarea")) { e.preventDefault(); input.focus(); input.select(); }
+  });
+})();

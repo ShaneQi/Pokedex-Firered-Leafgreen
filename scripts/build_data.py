@@ -13,6 +13,7 @@ Writes:
     data/move-learners.json   which species learn each move, and how
     sprites/front/NNN.png     front sprites, normal palette
     sprites/shiny/NNN.png     front sprites, shiny palette
+    images/maps/<key>.png     the Kanto and Sevii Islands region maps
 
 Requires Pillow (pip install pillow).
 """
@@ -108,7 +109,7 @@ def clean_text(s: str) -> str:
     s = s.replace("-\\n", "-")  # word hyphenated across a line break
     s = re.sub(r"\\[np]", " ", s)
     s = s.replace("POKéMON", "Pokémon").replace("POKé", "Poké")
-    s = re.sub(r"\b[A-Z][A-Z]+\b", lambda m: recase(m.group(0)), s)
+    s = re.sub(r"\b[A-Z][A-Z']+\b", lambda m: recase(m.group(0)), s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -576,9 +577,84 @@ def special_area(place: str, names: set[str]):
     return max(hits, key=len) if hits else None
 
 
-def areas_data(rows, order, island, special, dex_num) -> list[dict]:
-    """Every location with wild Pokémon or a special encounter: Kanto in region-map order,
-    then the Sevii Islands island by island, then the event-only islands."""
+# Areas in the order the story reaches them, by chapter. Optional places sit where they
+# first become reachable.
+STORY = [
+    ("Pallet Town to the Boulder Badge", ["Pallet Town", "Route 1", "Viridian City", "Route 22", "Route 2",
+                                          "Viridian Forest", "Pewter City"]),
+    ("To the Cascade Badge", ["Route 3", "Mt. Moon", "Route 4", "Cerulean City", "Route 24", "Route 25"]),
+    ("To the Thunder Badge", ["Route 5", "Underground Path", "Route 6", "Vermilion City", "S.S. Anne", "Route 11",
+                              "Diglett's Cave"]),
+    ("To the Rainbow Badge", ["Route 9", "Route 10", "Rock Tunnel", "Route 8", "Route 7", "Celadon City"]),
+    ("To the Soul Badge", ["Pokémon Tower", "Route 12", "Route 13", "Route 14", "Route 15", "Route 16", "Route 17",
+                           "Route 18", "Fuchsia City", "Safari Zone"]),
+    ("To the Marsh Badge", ["Saffron City", "Silph Co."]),
+    ("To the Volcano Badge", ["Power Plant", "Route 19", "Route 20", "Seafoam Islands", "Route 21",
+                              "Cinnabar Island", "Pokémon Mansion"]),
+    ("Sevii Islands 1–3", ["One Island", "Kindle Road", "Treasure Beach", "Mt. Ember", "Cape Brink", "Bond Bridge",
+                           "Three Isle Port", "Berry Forest"]),
+    ("To the Pokémon League", ["Route 23", "Victory Road"]),
+    ("After the League: Sevii Islands 4–7", [
+        "Four Island", "Icefall Cave", "Five Island", "Five Isle Meadow", "Memorial Pillar", "Water Labyrinth",
+        "Resort Gorgeous", "Lost Cave", "Outcast Island", "Water Path", "Ruin Valley", "Green Path", "Pattern Bush",
+        "Altering Cave", "Canyon Entrance", "Sevault Canyon", "Tanoby Ruins", "Monean Chamber", "Liptoo Chamber",
+        "Weepth Chamber", "Dilford Chamber", "Scufib Chamber", "Rixy Chamber", "Viapois Chamber", "Trainer Tower"]),
+    ("After the League: Kanto", ["Cerulean Cave"]),
+    ("Event islands", ["Navel Rock", "Birth Island"]),
+]
+
+# The region maps: graphics/region_map/<key>.bin drawn with region_map.png, and the matching
+# layout of map sections (22x15 cells of 8px; the grid starts at (32, 32) on the screen).
+REGION_MAPS = {"kanto": "Kanto", "sevii_123": "Islands 1–3", "sevii_45": "Islands 4–5", "sevii_67": "Islands 6–7"}
+MAP_CROP = (24, 16, 216, 160)  # the map itself, without the top bar and side borders
+# Map sections that aren't on any region map, drawn at the place they belong to.
+MAP_SECTION_ALIASES = {f"{c}_CHAMBER": "TANOBY_CHAMBERS" for c in
+                       ("MONEAN", "LIPTOO", "WEEPTH", "DILFORD", "SCUFIB", "RIXY", "VIAPOIS")}
+
+
+def region_maps(src: Path) -> dict[str, tuple[str, list]]:
+    """Write images/maps/<key>.png; return MAPSEC_* -> (map key, [[x, y], ...] grid cells)."""
+    gdir = src / "graphics/region_map"
+    pal = load_jasc(gdir / "region_map.pal")
+    tiles = Image.open(gdir / "region_map.png")
+    tp, tw, th = tiles.load(), tiles.size[0] // 8, tiles.size[1]
+    cells: dict[str, tuple[str, list]] = {}
+    for key in REGION_MAPS:
+        data = (gdir / f"{key}.bin").read_bytes()
+        img = Image.new("RGB", (240, 160))
+        px = img.load()
+        for i in range(len(data) // 2):
+            e = data[2 * i] | data[2 * i + 1] << 8
+            t, hf, vf, pn = e & 0x3FF, e >> 10 & 1, e >> 11 & 1, e >> 12
+            sx, sy, tx, ty = t % tw * 8, t // tw * 8, i % 30 * 8, i // 30 * 8
+            for y in range(8):
+                for x in range(8):
+                    xx, yy = (7 - x if hf else x), (7 - y if vf else y)
+                    if sy + yy < th:
+                        c = (pn * 16 + (tp[sx + xx, sy + yy] & 15)) * 3
+                        px[tx + x, ty + y] = tuple(pal[c:c + 3])
+        img = img.crop(MAP_CROP)
+        # Paint the "switch map" button over with the sea next to it.
+        img.paste(img.crop((157, 117, 171, 131)), (173, 117))
+        out = ROOT / f"images/maps/{key}.png"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        img.save(out, optimize=True)
+        layout = read(src, f"src/data/region_map/region_map_layout_{key}.h")
+        for layer in re.findall(r"\[LAYER_\w+\]\s*=\s*\{(.*?)\n    \}", layout, re.S):
+            for y, row in enumerate(re.findall(r"\{([^{}]*)\}", layer)):
+                for x, sec in enumerate(re.findall(r"MAPSEC_(\w+)", row)):
+                    if sec != "NONE":
+                        k, cs = cells.setdefault(sec, (key, []))
+                        if [x, y] not in cs:
+                            cs.append([x, y])
+    for sec, target in MAP_SECTION_ALIASES.items():
+        cells[sec] = cells[target]
+    return cells
+
+
+def areas_data(rows, order, island, special, dex_num, map_cells) -> list[dict]:
+    """Every location with wild Pokémon or a special encounter, in story order (STORY),
+    with where it is on the region map."""
     locs: dict[str, dict] = {}
 
     def loc(name):
@@ -606,12 +682,16 @@ def areas_data(rows, order, island, special, dex_num) -> list[dict]:
                 loc(name)["special"].append({"id": dex_num[sp], **{k: v for k, v in e.items() if k != "area"}})
 
     out = []
-    regions = ["Kanto", "Sevii Islands", "Event islands"]
-    isl_order = [f"{i} Island" for i in ISLANDS]
-    for name in sorted(locs, key=lambda n: (regions.index(locs[n]["region"]),
-                                            isl_order.index(locs[n]["island"]) if locs[n]["island"] else 0,
-                                            order.get(n, 999), n)):
+    story = [(chapter, name) for chapter, names in STORY for name in names]
+    missing = set(locs) - {n for _, n in story}
+    if missing:
+        raise ValueError(f"add these areas to STORY: {sorted(missing)}")
+    for chapter, name in story:
+        if name not in locs:
+            continue  # nothing to catch or receive there
         L = locs[name]
+        L["chapter"] = chapter
+        L["map"] = map_cells.get(name)
         L["areas"] = [
             {"name": area, "methods": [
                 {"method": m, "mons": sorted(L["areas"][area][m], key=lambda r: (-r["chance"], r["versions"], r["id"]))}
@@ -695,7 +775,22 @@ def main() -> None:
     dex_num = {sp: i for i, sp in enumerate(order, start=1)}
     wild, wild_rows, place_order, island = wild_encounters(src)
     special = special_encounters()
-    areas = areas_data(wild_rows, place_order, island, special, dex_num)  # also adds "area" to special entries
+    sec_cells = region_maps(src)
+    map_cells: dict[str, dict] = {}  # location name -> {"key", "cells"}; Route 4 has two map sections
+    for sec in json.loads(read(src, "src/data/region_map/region_map_sections.json"))["map_sections"]:
+        sec_id = sec["id"].removeprefix("MAPSEC_")
+        if "name" in sec and sec_id in sec_cells:
+            key, cells = sec_cells[sec_id]
+            m = map_cells.setdefault(clean_text(sec["name"]), {"key": key, "cells": []})
+            m["cells"] += [c for c in cells if c not in m["cells"]]
+    places = [{"name": n, **m} for n, m in map_cells.items()]
+    # Places the region map has no cell for, shown where you enter them (only on their own page).
+    for name, hosts in {"S.S. Anne": ["Vermilion City"], "Silph Co.": ["Saffron City"],
+                        "Underground Path": ["Route 5", "Route 6"]}.items():
+        map_cells[name] = {"key": "kanto", "cells": [c for h in hosts for c in map_cells[h]["cells"]]}
+    areas = {"maps": [{"key": k, "name": v} for k, v in REGION_MAPS.items()],
+             "areas": areas_data(wild_rows, place_order, island, special, dex_num, map_cells),
+             "places": places}  # also adds "area" to special entries
     egg_groups = {sp: [EGG_GROUPS[e] for e in re.findall(r"EGG_GROUP_(\w+)", field(info[sp], "eggGroups"))]
                   for sp in order}
     ways = other_ways(order, wild, special, evos, pre, egg_groups)

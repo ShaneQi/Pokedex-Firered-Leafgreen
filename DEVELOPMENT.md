@@ -13,7 +13,7 @@ no framework. All game data is pre-extracted and committed.
 | `move.html`, `assets/move.js` | Move page, `move.html?id=<slug>` (e.g. `thunder-punch`) |
 | `areas.html`, `assets/areas.js` | Areas index: grouped by region/island, search by place or Pokémon |
 | `area.html`, `assets/area.js` | Area page, `area.html?id=<slug>` (e.g. `mt-moon`) |
-| `assets/common.js` | Helpers shared by every page (move rows, Kanto/National choice…) |
+| `assets/common.js` | Helpers shared by every page (move rows, Kanto/National choice, region map, header search) |
 | `assets/styles.css` | Styles for every page |
 | `data/pokemon.json` | Grid list in National Dex order (generated) |
 | `data/pokemon/NNN.json` | Per-species details (generated) |
@@ -21,6 +21,7 @@ no framework. All game data is pre-extracted and committed.
 | `data/moves.json` | Every move's details, keyed by slug (generated) |
 | `data/areas.json` | Every place with wild Pokémon or gifts/trades, and what's there (generated) |
 | `data/move-learners.json` | Which species learn each move, and how (generated) |
+| `images/maps/<key>.png` | Kanto and Sevii Islands region maps (generated) |
 | `sprites/front/NNN.png`, `sprites/shiny/NNN.png` | Front sprites, normal and shiny palettes (generated) |
 | `scripts/build_data.py` | Extracts `data/` and `sprites/` from pokefirered |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
@@ -70,6 +71,9 @@ Sources in pokefirered:
 - `data/maps/*/map.json` + `src/data/region_map/region_map_sections.json`: place names
 - `data/maps/*/scripts.inc`, `src/roamer.c`, `src/data/ingame_trades.h`: gifts, trades,
   Game Corner prizes and one-off battles, copied by hand into `SPECIAL` in the script
+- `graphics/region_map/region_map.png` + `.pal` and `kanto.bin`, `sevii_*.bin`: the region
+  map images, drawn tile by tile from the tilemaps; `src/data/region_map/region_map_layout_*.h`:
+  which map section each 8px cell belongs to (both the map and dungeon layers)
 - `graphics/pokemon/*/front.png` + `normal.pal` / `shiny.pal`: sprites, palette index 0 transparent
 
 Text conventions:
@@ -116,6 +120,13 @@ Where to find:
   method. Sevii places get their island from the map name (`FiveIsland_LostCave_*`);
   Mt. Ember is set to One Island by hand. Gifts/trades are placed by the longest
   region-map name their place starts with (`SPECIAL_AREAS` covers the exceptions).
+- Areas are ordered by `STORY` in the script (chapters by badge, then Sevii, post-game,
+  event islands); the build fails if an area is missing from it.
+- Region map: the images are cropped to the map (no top bar/borders) and the "switch map"
+  button is painted over with sea. On the cropped 192×144 image the 22×15 grid of 8px cells
+  starts at (8, 16) (on screen the cursor grid starts at (32, 32), see `region_map.c`).
+  Tanoby's seven chambers are drawn at Tanoby Chambers; S.S. Anne, Silph Co. and the
+  Underground Path have no cell, so their page highlights where you enter them.
 - Altering Cave's alternative tables are skipped: they need a Mystery Gift that was never
   released, so only Zubat appears.
 - Gifts, trades, prizes, static battles (`givemon`, `giveegg`, `setwildbattle`,
@@ -125,6 +136,12 @@ Where to find:
   the evolution is possible, or "breed X" if they are the egg species of an obtainable,
   breedable family (Azurill and Wynaut need incense FRLG doesn't have). Anything left is
   shown as trade-only.
+
+Header search:
+
+- `assets/common.js` adds the search box to every page's header and searches every entry
+  of `Dex.searchSources`. A new tab adds itself there with a label and a loader returning
+  `[{name, url, sub?, img?, keys?}]`.
 
 Weaknesses section (Pokémon page):
 
