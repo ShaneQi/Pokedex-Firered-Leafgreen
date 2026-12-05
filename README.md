@@ -11,6 +11,12 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
+## Deploy (GitHub Pages)
+
+`.github/workflows/pages.yml` publishes `index.html`, `assets/`, `data/` and
+`sprites/` on every push to `main`. One-time setup: in the repo's
+**Settings → Pages**, set **Source** to **GitHub Actions**.
+
 ## Rebuild the data
 
 `data/pokemon.json` and `sprites/` are generated from a pokefirered checkout:
