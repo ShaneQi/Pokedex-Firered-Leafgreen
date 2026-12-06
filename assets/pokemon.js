@@ -130,7 +130,7 @@
           <button type="button" data-dex="national">National</button>
         </div>
       </div>
-      <p class="muted note" id="threats-note">Pokémon that learn a move it's weak to, by level-up, TM/HM or tutor. ×4 first, then by Pokédex number. Each shows its easiest such move: the earliest level-up move, then a TM/HM, then a tutor, with the move's power and the Pokémon's base Attack or Sp. Atk (in Gen III the move's type decides which one it uses).</p>
+      <p class="muted note" id="threats-note">Pokémon that learn a move it's weak to, by level-up, TM/HM or tutor. Sorted by effectiveness × 1.5 when the move is the attacker's own type (<b>STAB</b>, the same-type attack bonus), so ×6 = ×4 with STAB and ×3 = ×2 with STAB; then by Pokédex number. Each shows its easiest such move: the earliest level-up move, then a TM/HM, then a tutor, with the move's power and the Pokémon's base Attack or Sp. Atk (in Gen III the move's type decides which one it uses).</p>
       <div id="threat-filters" class="threat-filters"></div>
       <ul id="threats" class="threats"></ul>
       <button id="threats-more" type="button" class="more" hidden></button>
@@ -345,8 +345,10 @@
     const VARIABLE = new Set(["low-kick", "reversal", "flail", "magnitude", "return", "frustration", "present"]);
     const hits = (mv) => moves[mv] && (moves[mv].rank || VARIABLE.has(mv)) && byType[moves[mv].type] > 1;
     const SRC_ORDER = { level: 0, tm: 1, tutor: 2, other: 3 };
-    // Pick the better of two options: more effective, then easier to get (level-up earliest, TM, tutor).
-    const better = (a, b) => !b || a.mult > b.mult || (a.mult === b.mult && (a.rank < b.rank || (a.rank === b.rank && (a.lv ?? 0) < (b.lv ?? 0))));
+    // total: effectiveness × 1.5 if the move is the attacker's own type (STAB, same-type attack bonus).
+    const total = (attacker, t) => byType[t] * (attacker.types.includes(t) ? 1.5 : 1);
+    // Pick the better of two options: higher total, then easier to get (level-up earliest, TM, tutor).
+    const better = (a, b) => !b || a.total > b.total || (a.total === b.total && (a.rank < b.rank || (a.rank === b.rank && (a.lv ?? 0) < (b.lv ?? 0))));
     const ways = {};
     for (const [mv, l] of Object.entries(learners)) {
       const m = moves[mv];
@@ -389,13 +391,13 @@
         for (const o of opts) {
           const t = o.m.type;
           if (!moveOk(t, o.src, o.lv)) continue;
-          const c = { ...a, mult: byType[t], rank: SRC_ORDER[o.src], lv: o.lv, type: t, move: o.m.name, how: o.label,
+          const c = { ...a, mult: byType[t], total: total(a, t), stab: a.types.includes(t), rank: SRC_ORDER[o.src], lv: o.lv, type: t, move: o.m.name, how: o.label,
             power: o.m.power, base: PHYSICAL.has(t) ? st.atk : st.spa };
           if (better(c, best)) best = c;
         }
         if (best) out.push(best);
       }
-      return out.sort((x, y) => y.mult - x.mult || x.id - y.id);
+      return out.sort((x, y) => y.total - x.total || x.id - y.id);
     }
 
     // Your Pokémon, each with every move it can use now: [{...pokemon, party, opts: [{mult, src, ...}]}].
@@ -426,6 +428,7 @@
           if (!hits(mv)) return;
           const m = moves[mv];
           opts.push({ src, lv, rank: how === "Knows it" ? 0 : src === "level" ? 1 : 2, type: m.type, move: m.name,
+            total: total(attacker, m.type), stab: attacker.types.includes(m.type),
             power: m.power, base: PHYSICAL.has(m.type) ? base.atk : base.spa,
             mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
         });
@@ -443,12 +446,12 @@
             ? f.src.length === DEFAULTS.src.length && typeOn(o.type) && f.cat.includes(catOf(o.type))
             : moveOk(o.type, o.src, 0);
           const c = { ...mon, ...o }, cur = best.get(mon.id);
-          if (ok && (!cur || c.mult > cur.mult || (c.mult === cur.mult && (c.party && !cur.party ||
+          if (ok && (!cur || c.total > cur.total || (c.total === cur.total && (c.party && !cur.party ||
               (c.party === cur.party && (c.rank < cur.rank || (c.rank === cur.rank && c.lv < cur.lv)))))))
             best.set(mon.id, c);
         }
       }
-      return [...best.values()].sort((a, b) => b.mult - a.mult || b.party - a.party || a.id - b.id);
+      return [...best.values()].sort((a, b) => b.total - a.total || b.party - a.party || a.id - b.id);
     }
 
     if (mine) {
@@ -456,7 +459,7 @@
       document.querySelector(".matchups .dex-toggle").style.display = "none"; // your own Pokémon: no Kanto/National
       document.getElementById("threats-note").innerHTML = `From your save: your party and PC boxes, each with the strongest
         move it can use now that it's weak to: one it knows, a level-up move up to its level (the Move Maniac on Two Island teaches those again for a Big Mushroom or
-        two Tiny Mushrooms), or a TM/HM you have. ×4 first, then your party, then by Pokédex number.
+        two Tiny Mushrooms), or a TM/HM you have. Sorted by effectiveness × 1.5 for <b>STAB</b> (a move of its own type), then your party, then by Pokédex number.
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
     }
 
@@ -541,11 +544,11 @@
           <li><a href="pokemon.html?id=${t.id}">
             <span class="t-sprite">
               <img src="sprites/front/${pad(t.id)}.png" alt="" width="64" height="64" loading="lazy">
-              <b class="t-mult">${label(t.mult)}</b>
+              <b class="t-mult${t.stab ? " stab" : ""}" title="${label(t.mult)} effectiveness${t.stab ? " × 1.5 same-type bonus (STAB)" : ""}">${label(t.total)}</b>
             </span>
             <span class="t-name">${esc(t.name)}</span>
             <span class="t-move type-${t.type.toLowerCase()}">${esc(t.move)}</span>
-            <span class="pill t-type type-bg-${t.type.toLowerCase()}">${t.type}</span>
+            <span class="t-tags"><span class="pill t-type type-bg-${t.type.toLowerCase()}">${t.type}</span>${t.stab ? `<span class="t-stab" title="Same-type attack bonus: ×1.5 when the move is the attacker's own type">STAB</span>` : ""}</span>
             <span class="t-stats" title="Move power · the attacker's base ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"} (Gen III: physical or special by move type)">
               <span><b>${t.power > 1 ? t.power : "—"}</b> Pow</span><span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span></span>
             <span class="t-how muted">${esc(t.how)}</span>
