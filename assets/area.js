@@ -53,6 +53,10 @@
   const money = (n) => `₽${n.toLocaleString("en-US")}`;
   const npc = (gfx) => gfx ? `<img class="npc" src="images/npcs/${gfx}.png" alt="" loading="lazy">` : "";
 
+  // Renewable hidden items: after 1,500 steps, entering a map with any of them gives each one a
+  // chance to come back.
+  const renewNote = (it) => `Comes back: after you walk 1,500 steps, entering an area with renewable items gives it a ${it.renew}% chance to reappear (each time)`;
+  const renewTag = (it) => `<span class="kind kind-renew" title="${renewNote(it)}">Renews · ${it.renew}%</span>`;
   const pickups = (f) => !f.items.length ? "" : `
     <div class="list"><h3>Items on the ground</h3>
     <div class="scroll"><table class="where-table area-table floor-table">
@@ -60,7 +64,7 @@
       <tbody>${f.items.map((it) => `
         <tr${where(it)} class="${[it.hidden && "is-hidden", got(it) && "done"].filter(Boolean).join(" ")}">
           <td>${itemName(it.item)}${it.qty > 1 ? ` <span class="muted">×${it.qty}</span>` : ""}${got(it) ? ' <span class="save-tag">Picked up</span>' : ""}</td>
-          <td>${it.hidden ? `<span class="kind kind-hidden">Hidden</span> <span class="muted small">${it.underfoot ? "Press A while standing on it" : "Press A facing the spot"}</span>`
+          <td>${it.hidden ? `<span class="kind kind-hidden">Hidden</span>${it.renew ? ` ${renewTag(it)}` : ""} <span class="muted small">${it.underfoot ? "Press A while standing on it" : "Press A facing the spot"}</span>`
             : `<span class="muted">Item ball</span>`}</td>
         </tr>`).join("")}</tbody>
     </table></div></div>`;
@@ -117,17 +121,17 @@
     const add = (o, hidden, title, todo = null) => {
       if (o.x == null) return;
       const k = `${o.x},${o.y}`;
-      const s = spots.get(k) || { x: o.x, y: o.y, hidden: false, titles: [], tracked: false, todo: false };
-      s.hidden ||= hidden; s.titles.push(title);
+      const s = spots.get(k) || { x: o.x, y: o.y, hidden: false, renew: false, titles: [], tracked: false, todo: false };
+      s.hidden ||= hidden; s.renew ||= !!o.renew; s.titles.push(title);
       if (todo !== null) { s.tracked = true; s.todo ||= todo; }
       spots.set(k, s);
     };
-    f.items.forEach((it) => add(it, it.hidden, `${it.hidden ? "Hidden " : ""}${it.item}${it.qty > 1 ? ` ×${it.qty}` : ""}`, Dex.save ? !got(it) : null));
+    f.items.forEach((it) => add(it, it.hidden, `${it.hidden ? "Hidden " : ""}${it.item}${it.qty > 1 ? ` ×${it.qty}` : ""}${it.renew ? ` (renews, ${it.renew}%)` : ""}`, Dex.save ? !got(it) : null));
     f.trainers.forEach((t) => { const i = data.trainers[t.id]; add(t, false, `${i.class} ${i.name}`.trim(), Dex.save ? !beaten(t) : null); });
     f.shops.forEach((sh) => add(sh, false, "Shop"));
     f.gifts.forEach((g) => add(g, false, `${g.who}: ${g.item}`));
     f.tutors.forEach((t) => add(t, false, `${t.who}: ${moves[t.move]?.name ?? t.move}`));
-    return [...spots.values()].map((s) => `<span class="mk${s.hidden ? " mk-hidden" : ""}${s.tracked && !s.todo ? " mk-done" : ""}" data-x="${s.x}" data-y="${s.y}"
+    return [...spots.values()].map((s) => `<span class="mk${s.hidden ? (s.renew ? " mk-hidden mk-renew" : " mk-hidden") : ""}${s.tracked && !s.todo ? " mk-done" : ""}" data-x="${s.x}" data-y="${s.y}"
       title="${esc(s.titles.join(", "))}" style="left:${(s.x / f.w) * 100}%;top:${(s.y / f.h) * 100}%;width:${100 / f.w}%;height:${100 / f.h}%"></span>`).join("");
   };
 
@@ -141,7 +145,8 @@
             <img src="images/areas/${f.map}.png" alt="Map of ${esc(f.name || a.name)}" width="${f.w * 16}" height="${f.h * 16}" loading="lazy">
             ${markers(f)}
           </div></div>
-          ${f.items.some((it) => it.hidden) ? `<figcaption class="muted small"><span class="mk-key"></span> Hidden item</figcaption>` : ""}
+          ${f.items.some((it) => it.hidden) ? `<figcaption class="muted small">${f.items.some((it) => it.hidden && !it.renew) ? `<span class="mk-key"></span> Hidden item` : ""}
+            ${f.items.some((it) => it.renew) ? `<span class="mk-key mk-renew" title="Comes back: after you walk 1,500 steps, entering an area with renewable items can make it reappear"></span> Renewable hidden item` : ""}</figcaption>` : ""}
         </figure>
         <div class="floor-lists">
           ${(f.methods || []).map((m) => `<div class="list">${methodTable(m)}</div>`).join("")}

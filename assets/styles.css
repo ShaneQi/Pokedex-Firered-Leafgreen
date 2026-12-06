@@ -399,6 +399,8 @@ main > .scroll { margin-top: 8px; }
 .mk { position: absolute; box-sizing: border-box; border-radius: 50%; pointer-events: auto; }
 .mk-hidden, .mk-key { border: 2px solid #ff2d55; box-shadow: 0 0 0 1px #fff, inset 0 0 0 1px #fff; }
 .mk-key { display: inline-block; width: 14px; height: 14px; border-radius: 50%; }
+.mk-hidden.mk-renew, .mk-key.mk-renew { border: 2px dashed #00b386; box-shadow: 0 0 0 1px #fff, inset 0 0 0 1px #fff; }
+.fmap figcaption .mk-key + .mk-key, .fmap figcaption .mk-key.mk-renew:not(:first-child) { margin-left: 10px; }
 .mk.on, .mk.flash { border: 2px solid #ffd400; box-shadow: 0 0 0 2px #000, 0 0 10px 3px #ffd400; z-index: 2; }
 .mk.flash { animation: mk-flash 0.5s 3; }
 @keyframes mk-flash { 50% { transform: scale(1.6); } }
@@ -411,6 +413,7 @@ main > .scroll { margin-top: 8px; }
 .floor-table tr.on td { background: #fff8d6; }
 .floor-table tr.is-hidden td:first-child { font-weight: 600; }
 .kind-hidden { background: #ffe3ea; color: #b0002a; }
+.kind-renew { background: #d9f6ec; color: #00704f; cursor: help; }
 .trainer { display: flex; align-items: center; gap: 8px; }
 .trainer .npc { image-rendering: pixelated; width: 32px; height: auto; flex: none; }
 .trainer b { font-weight: 600; }

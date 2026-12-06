@@ -798,16 +798,31 @@ def shown_item_names(src: Path, items: dict, move_data: dict) -> dict[str, str]:
     return shown
 
 
+def renewable_hidden_items(src: Path) -> dict[str, int]:
+    """Hidden items that come back: flag name -> the percent chance each regrows. After 1,500 steps,
+    entering one of these maps regrows each map's rare (10%), uncommon (30%) or common (60%) set."""
+    text = read(src, "src/renewable_hidden_items.c")
+    out = {}
+    for tier, chance in (("rare", 10), ("uncommon", 30), ("common", 60)):
+        for body in re.findall(rf"\.{tier}\s*=\s*\{{(.*?)\}}", text, re.S):
+            for flag in re.findall(r"HIDDEN_ID\((FLAG_\w+)\)", body):
+                out[flag] = out.get(flag, 0) + chance
+    return out
+
+
 def resolve_flags(src: Path, floors: dict, trainers: dict, flags: dict, trainers_start: int) -> None:
     """Flag names -> the numbers the save file stores them under; a trainer's flag is
     TRAINER_FLAGS_START + its number. Flags that aren't real flags (0, unset) are dropped."""
     ids = defines(src, "include/constants/opponents.h", "TRAINER_")
+    renew = renewable_hidden_items(src)
     for tid, t in trainers.items():
         t["flag"] = trainers_start + ids[tid]
     for fl in floors.values():
         for floor in fl:
             for o in floor["items"] + floor["gifts"]:
                 f = o.pop("flag", None)
+                if f in renew:
+                    o["renew"] = renew[f]
                 if f in flags:
                     o["flag"] = flags[f]
 
