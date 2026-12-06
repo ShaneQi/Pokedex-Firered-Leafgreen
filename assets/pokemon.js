@@ -130,7 +130,7 @@
           <button type="button" data-dex="national">National</button>
         </div>
       </div>
-      <p class="muted note" id="threats-note">Pokémon that learn a move it's weak to, by level-up, TM/HM or tutor. ×4 first, then by Pokédex number. Each shows its easiest such move: the earliest level-up move, then a TM/HM, then a tutor.</p>
+      <p class="muted note" id="threats-note">Pokémon that learn a move it's weak to, by level-up, TM/HM or tutor. ×4 first, then by Pokédex number. Each shows its easiest such move: the earliest level-up move, then a TM/HM, then a tutor, with the move's power and the Pokémon's base Attack or Sp. Atk (in Gen III the move's type decides which one it uses).</p>
       <div id="threat-filters" class="threat-filters"></div>
       <ul id="threats" class="threats"></ul>
       <button id="threats-more" type="button" class="more" hidden></button>
@@ -389,7 +389,8 @@
         for (const o of opts) {
           const t = o.m.type;
           if (!moveOk(t, o.src, o.lv)) continue;
-          const c = { ...a, mult: byType[t], rank: SRC_ORDER[o.src], lv: o.lv, type: t, move: o.m.name, how: o.label };
+          const c = { ...a, mult: byType[t], rank: SRC_ORDER[o.src], lv: o.lv, type: t, move: o.m.name, how: o.label,
+            power: o.m.power, base: PHYSICAL.has(t) ? st.atk : st.spa };
           if (better(c, best)) best = c;
         }
         if (best) out.push(best);
@@ -425,6 +426,7 @@
           if (!hits(mv)) return;
           const m = moves[mv];
           opts.push({ src, lv, rank: how === "Knows it" ? 0 : src === "level" ? 1 : 2, type: m.type, move: m.name,
+            power: m.power, base: PHYSICAL.has(m.type) ? base.atk : base.spa,
             mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
         });
         if (opts.length) out.push({ ...attacker, nickname: mon.nickname, party: where === "Party", opts });
@@ -544,6 +546,8 @@
             <span class="t-name">${esc(t.name)}</span>
             <span class="t-move type-${t.type.toLowerCase()}">${esc(t.move)}</span>
             <span class="pill t-type type-bg-${t.type.toLowerCase()}">${t.type}</span>
+            <span class="t-stats" title="Move power · the attacker's base ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"} (Gen III: physical or special by move type)">
+              <span><b>${t.power > 1 ? t.power : "—"}</b> Pow</span><span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span></span>
             <span class="t-how muted">${esc(t.how)}</span>
           </a></li>`).join("");
       }
