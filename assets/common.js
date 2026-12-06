@@ -325,3 +325,24 @@ const Dex = {
     if (e.key === "/" && !e.target.closest("input, select, textarea")) { e.preventDefault(); input.focus(); input.select(); }
   });
 })();
+
+// Footer button: forget this site's remembered choices (filters, Kanto/National, searches, the
+// Save progress switch). The imported save itself is kept. Only this site's own keys are removed,
+// since other sites on the same domain share the browser's storage.
+(function resetPrefs() {
+  const foot = document.querySelector(".foot");
+  if (!foot) return;
+  const LOCAL = ["dexThreatFilters", "dexSaveHidden", "dexTmFirst", "dexLvOnly"];
+  const SESSION = ["grid", "gridScroll", "areasMap", "areasQ"];
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "link-btn foot-reset";
+  b.textContent = "Reset preferences";
+  b.title = "Forget filters, Kanto/National, searches and the Save progress switch. Your imported save is kept.";
+  b.addEventListener("click", () => {
+    if (!confirm("Reset preferences? Filters, Kanto/National, searches and the Save progress switch go back to their defaults. Your imported save is kept.")) return;
+    try { LOCAL.forEach((k) => localStorage.removeItem(k)); SESSION.forEach((k) => sessionStorage.removeItem(k)); } catch {}
+    location.reload();
+  });
+  foot.append(" · ", b);
+})();
