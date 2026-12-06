@@ -7,6 +7,7 @@ Usage:
 Writes:
     data/pokemon.json         species list for the grid, National Dex order
     data/pokemon/NNN.json     per-species details for the detail page
+    data/base-stats.json      base stats and abilities, for a saved Pokémon's stats
     data/matchups.json        type chart + each species' best damaging move per type
     data/moves.json           every move's details
     data/areas.json           every place with wild Pokémon or gifts/trades, and what's there
@@ -348,6 +349,13 @@ def best_moves_by_type(ls: dict, move_data: dict) -> dict[str, list]:
         if power and (m["type"] not in best or power > best[m["type"]][1]):
             best[m["type"]] = [m["name"], power, how]
     return best
+
+
+def base_stats_entry(detail: dict) -> dict:
+    """What the My save page needs to work out a Pokémon's stats: base stats in the order
+    HP, Attack, Defense, Sp. Atk, Sp. Def, Speed, and its abilities in slot order."""
+    order = ["HP", "Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed"]
+    return {"stats": [detail["stats"][k] for k in order], "abilities": [a["name"] for a in detail["abilities"]]}
 
 
 def height_imperial(dm: int) -> str:
@@ -907,6 +915,7 @@ def main() -> None:
     learners = {m["id"]: {"levelUp": [], "tmhm": [], "tutor": [], "egg": []} for m in move_data.values()}
 
     grid = []
+    base_stats = {}  # for working out a saved Pokémon's stats in the browser
     for num, name in enumerate(order, start=1):
         si, de = info[name], entries[name]
 
@@ -978,6 +987,7 @@ def main() -> None:
         out.write_text(json.dumps(detail, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
         grid.append({"id": num, "name": detail["name"], "types": types, "kanto": num <= 151})
+        base_stats[num] = base_stats_entry(detail)
         matchups["species"].append({
             "id": num,
             "atk": detail["stats"]["Attack"],
@@ -998,6 +1008,8 @@ def main() -> None:
     out.write_text(json.dumps(areas, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     out = ROOT / "data/save-meta.json"
     out.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    out = ROOT / "data/base-stats.json"
+    out.write_text(json.dumps(base_stats, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     out = ROOT / "data/matchups.json"
     out.write_text(json.dumps(matchups, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Wrote {len(grid)} species")

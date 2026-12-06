@@ -36,7 +36,9 @@ you see here is exactly what's in the cartridge.
   the site shows your progress. Pokédex entries are marked Caught or Seen, the Pokémon page
   says whether you've caught it, the areas list shows how many of each area's Pokémon you've
   caught and items you've found, and each area marks its Pokémon (and the trainers' Pokémon) Caught or Seen and lists what
-  you've picked up and which trainers you've beaten. Each Pokémon's Weaknesses section lists
+  you've picked up and which trainers you've beaten. The My save page has a stats table for all your
+  Pokémon: their stats, IVs (with Hidden Power's type and power) and EVs, with nature effects
+  marked, sortable by any column. Each Pokémon's Weaknesses section lists
   your own Pokémon that can hit it super-effectively, with the best move each can use now (one it
   knows, one it can relearn, or a TM/HM you have). Your party and PC boxes are shown too.
   The file is read in your browser and never uploaded; it's kept in this browser only until

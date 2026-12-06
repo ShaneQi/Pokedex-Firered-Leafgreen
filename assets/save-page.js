@@ -63,7 +63,109 @@
 
   const [areasData, list] = await Promise.all([Dex.json("data/areas.json"), Dex.json("data/pokemon.json")]);
   const mons = Object.fromEntries(list.map((p) => [p.id, p]));
-  const moves = await Dex.json("data/moves.json");
+  const [moves, base] = await Promise.all([Dex.json("data/moves.json"), Dex.json("data/base-stats.json")]);
+
+  // ----- Pokémon stats: worked out the game's way (Gen III) -----
+  const STAT_NAMES = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"];
+  const NATURES = ["Hardy", "Lonely", "Brave", "Adamant", "Naughty", "Bold", "Docile", "Relaxed", "Impish", "Lax",
+    "Timid", "Hasty", "Serious", "Jolly", "Naive", "Modest", "Mild", "Quiet", "Bashful", "Rash",
+    "Calm", "Gentle", "Sassy", "Careful", "Quirky"];
+  // A nature raises one of Atk, Def, Spe, SpA, SpD (row) and lowers another (column); index in STAT_NAMES.
+  const NATURE_STATS = [1, 2, 5, 3, 4];
+  const natureEffect = (name) => {
+    const i = NATURES.indexOf(name);
+    if (i < 0 || i % 6 === 0) return { up: -1, down: -1 }; // the five neutral natures
+    return { up: NATURE_STATS[Math.floor(i / 5)], down: NATURE_STATS[i % 5] };
+  };
+  // Stats from base stats, IVs, EVs, level and nature (CalculateMonStats).
+  const calcStats = (m) => {
+    const b = base[m.species]?.stats, nat = natureEffect(m.nature);
+    if (!b || !m.ivs) return null;
+    return b.map((bs, i) => {
+      const core = Math.floor(((2 * bs + m.ivs[i] + Math.floor(m.evs[i] / 4)) * m.level) / 100);
+      if (i === 0) return m.species === 292 ? 1 : core + m.level + 10; // Shedinja always has 1 HP
+      const v = core + 5;
+      return i === nat.up ? Math.floor((v * 110) / 100) : i === nat.down ? Math.floor((v * 90) / 100) : v;
+    });
+  };
+  // Hidden Power's type and power come from the IVs' lowest two bits (HP, Atk, Def, Spe, SpA, SpD).
+  const HP_TYPES = ["Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel",
+    "Fire", "Water", "Grass", "Electric", "Psychic", "Ice", "Dragon", "Dark"];
+  const hiddenPower = (ivs) => {
+    const order = [0, 1, 2, 5, 3, 4]; // HP, Atk, Def, Spe, SpA, SpD
+    const bits = (k) => order.reduce((n, i, j) => n + (((ivs[i] >> k) & 1) << j), 0);
+    return { type: HP_TYPES[Math.floor((bits(0) * 15) / 63)], power: Math.floor((bits(1) * 40) / 63) + 30 };
+  };
+  const statRows = () => Dex.saveMons().filter(({ mon }) => !mon.egg && mons[mon.species]).map(({ mon, where }, n) => {
+    const computed = calcStats(mon);
+    return { mon, where, n, p: mons[mon.species], nat: natureEffect(mon.nature),
+      stats: mon.stats || computed, statsComputed: !mon.stats,
+      ability: mon.abilitySlot != null ? (base[mon.species]?.abilities[mon.abilitySlot] ?? base[mon.species]?.abilities[0]) : null,
+      hp: mon.ivs ? hiddenPower(mon.ivs) : null };
+  });
+  let statView = "stats", statSort = null; // statSort: {key, dir}
+  function statsTable() {
+    const rows = statRows();
+    if (!rows.length) return `<p class="muted">No Pokémon in this save.</p>`;
+    if (!rows[0].mon.ivs) return `<p class="muted">This save was imported before IVs and EVs were read.
+      <b>Import it again</b> below to see them.</p>`;
+    const vals = (r) => statView === "ivs" ? r.mon.ivs : statView === "evs" ? r.mon.evs : r.stats;
+    const total = (r) => vals(r).reduce((a, b) => a + b, 0);
+    const key = (r, k) => k === "name" ? r.p.name : k === "level" ? r.mon.level : k === "total" ? total(r) : vals(r)[k];
+    if (statSort) {
+      const { key: k, dir } = statSort;
+      rows.sort((a, b) => (k === "name" ? key(a, k).localeCompare(key(b, k)) : key(a, k) - key(b, k)) * dir || a.n - b.n);
+    }
+    const head = (k, label, cls = "num") => {
+      const on = statSort?.key === k;
+      return `<th class="${cls}" aria-sort="${on ? (statSort.dir > 0 ? "ascending" : "descending") : "none"}">
+        <button type="button" data-sort="${k}">${label}${on ? (statSort.dir > 0 ? " ▲" : " ▼") : ""}</button></th>`;
+    };
+    const cell = (r, i) => {
+      const v = vals(r)[i];
+      const mark = i === r.nat.up ? '<span class="nat up" title="Raised by its nature">↑</span>'
+        : i === r.nat.down ? '<span class="nat down" title="Lowered by its nature">↓</span>' : "";
+      const cls = statView === "ivs" ? (v === 31 ? "iv-best" : v >= 26 ? "iv-good" : v <= 5 ? "iv-low" : "")
+        : statView === "evs" ? (v ? "ev-some" : "muted") : "";
+      return `<td class="num ${cls}">${v}${mark}</td>`;
+    };
+    return `<div class="scroll"><table class="where-table stat-table">
+      <thead><tr>${head("name", "Pokémon", "")}${head("level", "Lv.")}<th>Nature</th>
+        ${STAT_NAMES.map((nm, i) => head(i, nm)).join("")}${head("total", "Total")}
+        ${statView === "ivs" ? "<th>Hidden Power</th>" : statView === "stats" ? "<th>Ability</th>" : ""}</tr></thead>
+      <tbody>${rows.map((r) => `<tr>
+        <td><a class="stat-mon" href="pokemon.html?id=${r.p.id}"><img src="sprites/${r.mon.shiny ? "shiny" : "front"}/${pad(r.p.id)}.png" alt="" width="32" height="32" loading="lazy">
+          <span><b>${esc(r.mon.nickname || r.p.name)}</b>${r.mon.nickname && r.mon.nickname.toLowerCase() !== r.p.name.toLowerCase() ? ` <span class="muted small">${esc(r.p.name)}</span>` : ""}
+          <span class="muted small">${esc(r.where)}</span></span></a></td>
+        <td class="num">${r.mon.level}</td>
+        <td>${esc(r.mon.nature)}</td>
+        ${STAT_NAMES.map((_, i) => cell(r, i)).join("")}
+        <td class="num"><b>${total(r)}</b>${statView === "ivs" ? '<span class="muted small">/186</span>' : statView === "evs" ? '<span class="muted small">/510</span>' : ""}</td>
+        ${statView === "ivs" ? `<td>${Dex.typeLink(r.hp.type)} <span class="muted small">${r.hp.power}</span></td>`
+          : statView === "stats" ? `<td class="small">${esc(r.ability ?? "")}</td>` : ""}
+      </tr>`).join("")}</tbody></table></div>`;
+  }
+  function drawStats() {
+    const box = document.getElementById("stat-box");
+    if (!box) return;
+    box.innerHTML = statsTable();
+    document.querySelectorAll("#stat-view button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === statView)));
+    document.getElementById("stat-note").innerHTML = {
+      stats: "Party Pokémon show the stats stored in the save; boxed ones are worked out the game's way from base stats, IVs, EVs, level and nature.",
+      ivs: "IVs (0–31 per stat) are fixed when you get the Pokémon. <span class=\"iv-best\">31</span> is the best. Hidden Power's type and power come from them.",
+      evs: "EVs come from battles and vitamins: up to 255 in a stat and 510 in all; every 4 is +1 to the stat at level 100.",
+    }[statView] + ' <span class="nat up">↑</span><span class="nat down">↓</span> mark the stats its nature raises and lowers.';
+  }
+  root.addEventListener("click", (e) => {
+    const v = e.target.closest("#stat-view button");
+    if (v) { statView = v.dataset.view; drawStats(); return; }
+    const sb = e.target.closest(".stat-table th button");
+    if (sb) {
+      const k = /^\d$/.test(sb.dataset.sort) ? +sb.dataset.sort : sb.dataset.sort;
+      statSort = statSort?.key === k ? (statSort.dir < 0 ? { key: k, dir: 1 } : null) : { key: k, dir: k === "name" ? 1 : -1 };
+      drawStats();
+    }
+  });
 
   function render(message = "") {
     const time = `${s.playTime.h}:${String(s.playTime.m).padStart(2, "0")}`;
@@ -132,6 +234,19 @@
           }).join("")}</div>`).join("")}
       </section>` : ""}
 
+      <section class="panel area-part" id="stats">
+        <div class="threats-head">
+          <h2>Pokémon stats</h2>
+          <div class="dex-toggle small" role="group" aria-label="Show" id="stat-view">
+            <button type="button" data-view="stats">Stats</button>
+            <button type="button" data-view="ivs">IVs</button>
+            <button type="button" data-view="evs">EVs</button>
+          </div>
+        </div>
+        <p class="muted small" id="stat-note"></p>
+        <div id="stat-box"></div>
+      </section>
+
       <section class="panel area-part">
         <h2>Still to do</h2>
         ${left.length ? `<p class="muted small">Areas with items not yet found or trainers not yet beaten, in story order.</p>
@@ -164,6 +279,7 @@
 
       ${importer(message)}`;
     wire();
+    drawStats();
   }
   render();
 })();

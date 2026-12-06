@@ -31,6 +31,7 @@ no framework. All game data is pre-extracted and committed.
 | `type.html`, `assets/type.js` | A type's page (`?id=fire`): matchups, its Pokémon, its moves |
 | `info.html`, `assets/info.js` | Info page: how battles work (priority, physical/special and natures built from `data/`) |
 | `data/save-meta.json` | Game numbers (species, items, moves), flags and EXP tables for reading saves (generated) |
+| `data/base-stats.json` | Base stats (HP, Atk, Def, SpA, SpD, Spe) and abilities, for a saved Pokémon's stats (generated) |
 | `scripts/stamp_assets.py` | Version-stamps scripts, styles and data URLs; **run before every commit** |
 | `scripts/save_meta.py` | Builds `data/save-meta.json` from the `#define`s in pokefirered |
 | `scripts/map_data.py` | Finds items, hidden items, trainers, shops, gifts and tutors on each map |

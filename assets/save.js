@@ -86,7 +86,7 @@ const DexSaveFile = (() => {
     for (let i = 0; i < 48; i += 2) sum = (sum + secure.getUint16(i, true)) & 0xFFFF;
     if (sum !== v.getUint16(off + 28, true)) return null; // checksum mismatch: corrupt
     const at = ORDER[personality % 24].map((p) => p * 12);
-    const [g, a, , m] = at;
+    const [g, a, e, m] = at;
     const internal = secure.getUint16(g, true);
     const national = meta.species[internal] || 0;
     const exp = secure.getUint32(g + 4, true);
@@ -101,6 +101,13 @@ const DexSaveFile = (() => {
       level -= 1;
     }
     const tid = otId & 0xFFFF, sid = otId >>> 16;
+    // Stats in the order HP, Attack, Defense, Sp. Atk, Sp. Def, Speed. IVs are 5 bits each,
+    // packed HP, Atk, Def, Speed, SpA, SpD; EVs are a byte each in that same order.
+    const iv = (i) => (ivs >>> (5 * i)) & 31, ev = (i) => secure.getUint8(e + i);
+    const SAVE_ORDER = [0, 1, 2, 4, 5, 3]; // HP, Atk, Def, SpA, SpD, Spe <- HP, Atk, Def, Spe, SpA, SpD
+    const ivList = SAVE_ORDER.map(iv), evList = SAVE_ORDER.map(ev);
+    // A party Pokémon also stores its stats: current HP, then max HP, Atk, Def, Speed, SpA, SpD.
+    const stats = party ? [88, 90, 92, 96, 98, 94].map((o) => v.getUint16(off + o, true)) : null;
     const moves = [0, 2, 4, 6].map((i) => meta.moves[secure.getUint16(a + i, true)]).filter(Boolean);
     return {
       species: national,
@@ -110,6 +117,8 @@ const DexSaveFile = (() => {
       nature: NATURES[personality % 25],
       shiny: ((tid ^ sid ^ (personality >>> 16) ^ (personality & 0xFFFF)) >>> 0) < 8,
       ot: text(new Uint8Array(v.buffer, v.byteOffset + off + 20, 7)),
+      ivs: ivList, evs: evList, abilitySlot: (ivs >>> 31) & 1,
+      stats, hp: party ? v.getUint16(off + 86, true) : null,
       metLevel: origins & 0x7F,
       ball: BALLS[(origins >> 11) & 0xF] || null,
     };
@@ -155,7 +164,7 @@ const DexSaveFile = (() => {
 
     const n = meta.species.reduce((a, b) => Math.max(a, b), 0);
     return {
-      version: 1,
+      version: 2, // 2: Pokémon have ivs, evs, abilitySlot (and stats/hp in the party)
       name: text(new Uint8Array(sb2.buffer, 0, 8)),
       gender: sb2.getUint8(8) ? "female" : "male",
       tid: otId & 0xFFFF,
