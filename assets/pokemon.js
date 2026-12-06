@@ -130,7 +130,7 @@
           <button type="button" data-dex="national">National</button>
         </div>
       </div>
-      <p class="muted note" id="threats-note">Pokémon that learn a move it's weak to, by level-up, TM/HM or tutor. Sorted by effectiveness × 1.5 when the move is the attacker's own type (<b>STAB</b>, the same-type attack bonus), so ×6 = ×4 with STAB and ×3 = ×2 with STAB. Ties go to move power × base Attack or Sp. Atk; moves whose power <b>varies</b> come first. Each shows its best such move by the same order (then the easiest to learn), with the move's power and the Pokémon's base Attack or Sp. Atk (in Gen III the move's type decides which one it uses).</p>
+      <p class="muted note" id="threats-note">Pokémon that learn a move it's weak to, by level-up, TM/HM or tutor. Sorted by effectiveness × 1.5 when the move is the attacker's own type (<b>STAB</b>, the same-type attack bonus), so ×6 = ×4 with STAB and ×3 = ×2 with STAB. Ties go to move power × base Attack or Sp. Atk (multi-hit moves × their average hits, e.g. 25×3); moves whose power <b>varies</b> come first. Each shows its best such move by the same order (then the easiest to learn), with the move's power and the Pokémon's base Attack or Sp. Atk (in Gen III the move's type decides which one it uses).</p>
       <div id="threat-filters" class="threat-filters"></div>
       <ul id="threats" class="threats"></ul>
       <button id="threats-more" type="button" class="more" hidden></button>
@@ -347,6 +347,9 @@
     const SRC_ORDER = { level: 0, tm: 1, tutor: 2, other: 3 };
     // total: effectiveness × 1.5 if the move is the attacker's own type (STAB, same-type attack bonus).
     const total = (attacker, t) => byType[t] * (attacker.types.includes(t) ? 1.5 : 1);
+    // Multi-hit moves count their average hits: 2–5 hits average 3; Triple Kick hits for 10, 20 and 30.
+    const hitsNote = (t) => t.hits === 6 ? `${t.power}, ${2 * t.power} and ${3 * t.power} power: ${6 * t.power} if all three hit`
+      : t.hits === 2 ? `${t.power} power, hits twice` : `${t.power} power, hits 2–5 times: 3 on average`;
     // Strength, for ties in total: move power × the attacker's base Attack or Sp. Atk. Moves without a
     // fixed power (Low Kick, Magnitude…) count as strongest.
     const strength = (power, base) => (power > 1 ? power * base : Infinity);
@@ -398,8 +401,8 @@
           const t = o.m.type;
           if (!moveOk(t, o.src, o.lv)) continue;
           const c = { ...a, mult: byType[t], total: total(a, t), stab: a.types.includes(t), rank: SRC_ORDER[o.src], lv: o.lv, type: t, move: o.m.name, how: o.label,
-            power: o.m.power, base: PHYSICAL.has(t) ? st.atk : st.spa };
-          c.strength = strength(c.power, c.base);
+            power: o.m.power, hits: o.m.hits, base: PHYSICAL.has(t) ? st.atk : st.spa };
+          c.strength = strength(c.power * (c.hits || 1), c.base);
           if (better(c, best)) best = c;
         }
         if (best) out.push(best);
@@ -436,8 +439,8 @@
           const m = moves[mv];
           opts.push({ src, lv, rank: how === "Knows it" ? 0 : src === "level" ? 1 : 2, type: m.type, move: m.name,
             total: total(attacker, m.type), stab: attacker.types.includes(m.type),
-            power: m.power, base: PHYSICAL.has(m.type) ? base.atk : base.spa,
-            strength: strength(m.power, PHYSICAL.has(m.type) ? base.atk : base.spa),
+            power: m.power, hits: m.hits, base: PHYSICAL.has(m.type) ? base.atk : base.spa,
+            strength: strength(m.power * (m.hits || 1), PHYSICAL.has(m.type) ? base.atk : base.spa),
             mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
         });
         if (opts.length) out.push({ ...attacker, nickname: mon.nickname, party: where === "Party", opts });
@@ -559,7 +562,7 @@
             <span class="t-move type-${t.type.toLowerCase()}">${esc(t.move)}</span>
             <span class="t-tags"><span class="pill t-type type-bg-${t.type.toLowerCase()}">${t.type}</span>${t.stab ? `<span class="t-stab" title="Same-type attack bonus: ×1.5 when the move is the attacker's own type">STAB</span>` : ""}</span>
             <span class="t-stats" title="Move power · the attacker's base ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"} (Gen III: physical or special by move type)">
-              ${t.power > 1 ? `<span><b>${t.power}</b> Pow</span>` : `<span class="t-varies" title="Its power depends on the battle (Low Kick: the target's weight; Magnitude: random; Flail and Reversal: the user's HP; Return and Frustration: friendship; Present: random), so it's listed first among equal multipliers">Varies</span>`}<span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span></span>
+              ${t.power > 1 ? `<span${t.hits ? ` title="${hitsNote(t)}"` : ""}><b>${t.power}${t.hits ? `×${t.hits}` : ""}</b> Pow</span>` : `<span class="t-varies" title="Its power depends on the battle (Low Kick: the target's weight; Magnitude: random; Flail and Reversal: the user's HP; Return and Frustration: friendship; Present: random), so it's listed first among equal multipliers">Varies</span>`}<span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span></span>
             <span class="t-how muted">${esc(t.how)}</span>
           </a></li>`).join("");
       }
