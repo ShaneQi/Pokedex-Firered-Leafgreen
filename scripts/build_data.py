@@ -337,6 +337,16 @@ def learnsets(src: Path) -> dict[str, dict]:
     return learn
 
 
+LEGENDARIES = {144, 145, 146, 150, 151, 243, 244, 245, 249, 250, 251, *range(377, 387)}
+
+
+def evolves_further(tree: dict, num: int) -> bool:
+    """Whether species num has an evolution in this evolution tree."""
+    if tree["id"] == num:
+        return bool(tree["next"])
+    return any(evolves_further(t, num) for t in tree["next"])
+
+
 def best_moves_by_type(ls: dict, move_data: dict) -> dict[str, list]:
     """Type -> [move name, ranking power, how learned] of the strongest damaging move of each type.
     Egg moves are not counted."""
@@ -879,6 +889,7 @@ def main() -> None:
     move_data = all_moves(src)
     learned = learnsets(src)
     matchups = {"typeChart": type_chart(src), "species": []}
+    wheres = {}
     evos = evolutions(src, items)
     pre = pre_evolutions(src)
     dex_num = {sp: i for i, sp in enumerate(order, start=1)}
@@ -993,7 +1004,22 @@ def main() -> None:
             "atk": detail["stats"]["Attack"],
             "spa": detail["stats"]["Sp. Atk"],
             "moves": best_moves_by_type(learned[name], move_data),
+            "final": not detail["evolution"] or not evolves_further(detail["evolution"], num),
+            "legendary": num in LEGENDARIES,
         })
+        wheres[num] = detail["where"]
+
+    # Obtainable in FireRed/LeafGreen: found, given, bought or traded for in the game, or evolved
+    # or bred from a Pokémon that is.
+    obtainable = {n for n, w in wheres.items() if w["wild"] or w["special"]}
+    while True:
+        more = {n for n, w in wheres.items() if n not in obtainable and (
+            ("evolve" in w and w["evolve"]["from"] in obtainable) or any(b in obtainable for b in w.get("breed", [])))}
+        if not more:
+            break
+        obtainable |= more
+    for s in matchups["species"]:
+        s["obtainable"] = s["id"] in obtainable
 
     out = ROOT / "data/pokemon.json"
     out.write_text(json.dumps(grid, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

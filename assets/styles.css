@@ -217,8 +217,25 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 16px 32px; }
 .note { font-size: 0.9rem; margin: 6px 0; }
 .threats-head { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-top: 16px; }
 .threats-head h3 { margin: 0; }
-.threats-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.threats-controls .lv-switch { margin-left: 0; }
+/* Weaknesses list filters */
+.threat-filters { display: grid; gap: 8px; margin: 10px 0 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #f7f8fb; }
+.frow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 0.85rem; }
+.flabel { width: 82px; flex: none; font-weight: 600; color: var(--muted); }
+.fchip { font: inherit; font-size: 0.8rem; font-weight: 600; padding: 3px 11px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); color: var(--muted); }
+.fchip:not(.ftype) { background: #fff; }
+.fchip:not(.ftype)[aria-pressed="true"] { background: var(--name); border-color: var(--name); color: #fff; }
+.fchip.ftype { color: #fff; border-color: transparent; }
+.fchip.ftype[aria-pressed="false"] { background: #fff; color: var(--muted); border-color: var(--border); text-decoration: line-through; }
+.threat-filters[hidden] { display: none; }
+.fsep { width: 1px; height: 18px; background: var(--border); margin: 0 2px; }
+.fcheck, .flv { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; margin-right: 6px; }
+.flv { margin-left: 6px; color: var(--muted); }
+.flv input { width: 4.2em; font: inherit; padding: 2px 6px; border: 1px solid var(--border); border-radius: 6px; }
+.fcount { justify-content: space-between; }
+.link-btn { font: inherit; font-size: 0.85rem; background: none; border: 0; padding: 0; color: var(--name); cursor: pointer; text-decoration: underline; }
+.link-btn[hidden] { display: none; }
+@media (max-width: 480px) { .flabel { width: 100%; } }
 .dex-toggle.small button { padding: 4px 10px; font-size: 0.85rem; }
 .threats { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
 .threats a {
@@ -488,8 +505,7 @@ a.rm-cell:hover, .rm-cell.hover, .rmap.filtering .rm-cell.lit.hover { background
 .save-switch[aria-pressed="true"] .sw { background: #2e8b4e; }
 .save-switch[aria-pressed="true"] .sw::after { transform: translateX(12px); }
 /* Phones: just the switch (its name stays in the tooltip), so it keeps to the tabs' line. */
-@media (max-width: 480px) { .save-switch { padding: 4px 6px; } .save-switch .sw-label { display: none; }
-  .save-switch.lv-switch { padding: 4px 12px 4px 6px; } .lv-switch .sw-label { display: inline; } }
+@media (max-width: 480px) { .save-switch { padding: 4px 6px; } .save-switch .sw-label { display: none; } }
 .button { font: inherit; font-size: 0.9rem; background: #fff; border: 1px solid var(--border); border-radius: 6px;
   padding: 6px 14px; cursor: pointer; color: var(--name); }
 .button.danger { color: #b0002a; border-color: #e8b4c0; }
