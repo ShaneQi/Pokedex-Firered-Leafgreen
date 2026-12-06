@@ -97,11 +97,6 @@
       ${evolution(p)}
     </section>
 
-    <section class="panel where">
-      <h2>Where to find</h2>
-      ${whereToFind(p.where)}
-    </section>
-
     <div class="panels">
       <section class="panel">
         <h2>Profile</h2>
@@ -123,6 +118,24 @@
         </table>
       </section>
 
+    </div>
+
+    <section class="panel matchups">
+      <h2>Weaknesses</h2>
+      <div id="type-matchups"></div>
+      <div class="threats-head">
+        <h3 id="threats-title">Pokémon that can hit it super-effectively</h3>
+        <div class="dex-toggle small" role="group" aria-label="Which Pokémon to list">
+          <button type="button" data-dex="kanto">Kanto</button>
+          <button type="button" data-dex="national">National</button>
+        </div>
+      </div>
+      <p class="muted note" id="threats-note">Strongest first: move power × weakness × the attacker's Attack or Sp. Atk (Gen III splits these by move type), with a ×1.5 same-type bonus. Two-turn moves and Focus Punch count at half power. Counts moves learned by level-up, TM/HM or tutor.</p>
+      <ul id="threats" class="threats"></ul>
+      <button id="threats-more" type="button" class="more" hidden></button>
+    </section>
+
+    <div class="panels">
       <section class="panel">
         <h2>Training</h2>
         <table class="facts">
@@ -144,19 +157,9 @@
       </section>
     </div>
 
-    <section class="panel matchups">
-      <h2>Weaknesses</h2>
-      <div id="type-matchups"></div>
-      <div class="threats-head">
-        <h3 id="threats-title">Pokémon that can hit it super-effectively</h3>
-        <div class="dex-toggle small" role="group" aria-label="Which Pokémon to list">
-          <button type="button" data-dex="kanto">Kanto</button>
-          <button type="button" data-dex="national">National</button>
-        </div>
-      </div>
-      <p class="muted note" id="threats-note">Strongest first: move power × weakness × the attacker's Attack or Sp. Atk (Gen III splits these by move type), with a ×1.5 same-type bonus. Two-turn moves and Focus Punch count at half power. Counts moves learned by level-up, TM/HM or tutor.</p>
-      <ul id="threats" class="threats"></ul>
-      <button id="threats-more" type="button" class="more" hidden></button>
+    <section class="panel where">
+      <h2>Where to find</h2>
+      ${whereToFind(p.where)}
     </section>
 
     <section class="panel moves-panel">

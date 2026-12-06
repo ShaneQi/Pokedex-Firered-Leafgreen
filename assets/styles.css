@@ -207,6 +207,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 16px 32px; }
 
 /* Weaknesses */
 .matchups { margin-top: 16px; }
+/* Pokémon page: Weaknesses sits between the two panel grids, Where to find after the second */
+.matchups + .panels, .panels + .where { margin-top: 16px; }
 .mu-row { display: flex; gap: 8px 16px; padding: 6px 0; align-items: baseline; flex-wrap: wrap; }
 .mu-label { color: var(--muted); width: 90px; flex: none; }
 .mu-chips { display: flex; flex-wrap: wrap; gap: 6px 10px; flex: 1; min-width: 0; }
