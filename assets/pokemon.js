@@ -369,7 +369,7 @@
 
     // Filters, kept between pages. types lists the move types switched off, so every weakness shows by default.
     const DEFAULTS = { src: ["level", "tm", "tutor"], maxLv: "", types: [], cat: ["physical", "special"],
-      final: false, noLegend: false, obtainable: false, party: false };
+      final: false, noLegend: false, obtainable: false, party: false, saveSrc: ["known", "relearn"] };
     let f;
     try { f = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("dexThreatFilters") || "{}") }; } catch { f = { ...DEFAULTS }; }
     const saveF = () => { try { localStorage.setItem("dexThreatFilters", JSON.stringify(f)); } catch {} };
@@ -404,18 +404,27 @@
 
     // Your Pokémon, each with every move it can use now: [{...pokemon, party, opts: [{mult, src, ...}]}].
     function saveOptions() {
+      const byLevel = {};
+      for (const [mv, l] of Object.entries(learners)) for (const [id, lv] of l.levelUp) (byLevel[id] ??= []).push([mv, lv]);
       const out = [];
       for (const { mon, where } of Dex.saveMons()) {
         const attacker = names[mon.species], base = stats[mon.species];
         if (mon.egg || !attacker || !base) continue;
-        // Only the moves it knows now.
+        const L = mon.level || 1;
+        // The moves it knows, and level-up moves up to its level it could relearn (the Move Maniac
+        // on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms).
+        const options = [
+          ...mon.moves.map((mv) => [mv, "known", "Knows it"]),
+          ...(byLevel[mon.species] || []).filter(([mv, lv]) => lv <= L && !mon.moves.includes(mv))
+            .map(([mv, lv]) => [mv, "relearn", `Relearn (Lv. ${lv})`, lv]),
+        ];
         const opts = [];
-        for (const mv of mon.moves) {
+        for (const [mv, src, how, lv] of options) {
           if (!hits(mv)) continue;
           const m = moves[mv], b = PHYSICAL.has(m.type) ? base.atk : base.spa;
-          opts.push({ rank: 0, type: m.type, move: m.name, total: total(attacker, m.type), stab: attacker.types.includes(m.type),
-            power: m.power, hits: m.hits, base: b, score: score(m.power, m.hits, b, total(attacker, m.type)),
-            mult: byType[m.type], how: `Lv. ${mon.level || 1} · ${where}` });
+          opts.push({ src, lv, rank: src === "known" ? 0 : 1, type: m.type, move: m.name, total: total(attacker, m.type),
+            stab: attacker.types.includes(m.type), power: m.power, hits: m.hits, base: b,
+            score: score(m.power, m.hits, b, total(attacker, m.type)), mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
         }
         if (opts.length) out.push({ ...attacker, nickname: mon.nickname, party: where === "Party", opts });
       }
@@ -426,7 +435,7 @@
       for (const { opts, ...mon } of mine) {
         if (f.party && !mon.party) continue;
         for (const o of opts) {
-          const ok = typeOn(o.type) && f.cat.includes(catOf(o.type));
+          const ok = f.saveSrc.includes(o.src) && typeOn(o.type) && f.cat.includes(catOf(o.type));
           const c = { ...mon, ...o }, cur = best.get(mon.id);
           if (ok && (!cur || c.score > cur.score || (c.score === cur.score && (c.party > cur.party ||
               (c.party === cur.party && order(c, cur) < 0)))))
@@ -440,7 +449,7 @@
       document.getElementById("threats-title").textContent = "Your Pokémon that can hit it super-effectively";
       document.querySelector(".matchups .dex-toggle").style.display = "none"; // your own Pokémon: no Kanto/National
       document.getElementById("threats-note").innerHTML = `From your save: your party and PC boxes, each with the strongest
-        move it knows now that it's weak to. Ranked by move power × base Attack or Sp. Atk × effectiveness × 1.5 for <b>STAB</b> (a move of its own type); moves whose power <b>varies</b> count as 9999.
+        move it's weak to that it knows, or could relearn: a level-up move up to its current level (the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms). Ranked by move power × base Attack or Sp. Atk × effectiveness × 1.5 for <b>STAB</b> (a move of its own type); moves whose power <b>varies</b> count as 9999.
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
     }
 
@@ -452,7 +461,9 @@
     const filters = document.getElementById("threat-filters");
     function drawFilters() {
       filters.innerHTML = `
-        ${mine ? "" : `<div class="frow"><span class="flabel">Learned by</span>
+        ${mine ? `<div class="frow"><span class="flabel">Moves</span>
+          ${chip("saveSrc", "known", "Known", f.saveSrc.includes("known"))}${chip("saveSrc", "relearn", "Relearnable", f.saveSrc.includes("relearn"))}
+        </div>` : `<div class="frow"><span class="flabel">Learned by</span>
           ${chip("src", "level", "Level-up", f.src.includes("level"))}${chip("src", "tm", mine ? "Your TMs/HMs" : "TM/HM", f.src.includes("tm"))}${mine ? "" : chip("src", "tutor", "Tutor", f.src.includes("tutor"))}
           ${mine ? "" : `<label class="flv" title="Only count level-up moves learned by this level">by Lv. <input type="number" min="1" max="100" inputmode="numeric" placeholder="any" data-key="maxLv" value="${esc(f.maxLv)}"></label>`}
         </div>`}
@@ -472,8 +483,8 @@
     }
     const changed = () => {
       // Only the filters shown count: with a save, the move types, physical/special and party only.
-      const relevant = (o) => mine ? { types: o.types.filter((t) => weak.includes(t)), cat: o.cat, party: o.party }
-        : { ...o, types: o.types.filter((t) => weak.includes(t)), party: false };
+      const relevant = (o) => mine ? { types: o.types.filter((t) => weak.includes(t)), cat: o.cat, party: o.party, saveSrc: o.saveSrc }
+        : { ...o, types: o.types.filter((t) => weak.includes(t)), party: false, saveSrc: [] };
       return JSON.stringify(relevant(f)) !== JSON.stringify(relevant(DEFAULTS));
     };
     filters.addEventListener("click", (e) => {
