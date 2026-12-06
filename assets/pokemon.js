@@ -126,15 +126,15 @@
       <div class="threats-head">
         <h3 id="threats-title">Pokémon that can hit it super-effectively</h3>
         <div class="threats-controls">
-          <button type="button" class="save-switch tm-switch" aria-pressed="false"
-            title="List Pokémon that can use a TM or HM move it's weak to first, with that move"><span class="sw"></span><span class="sw-label">TM/HM first</span></button>
+          <button type="button" class="save-switch lv-switch" aria-pressed="false"
+            title="Only count moves learned by leveling up"><span class="sw"></span><span class="sw-label">Level-up moves only</span></button>
           <div class="dex-toggle small" role="group" aria-label="Which Pokémon to list">
             <button type="button" data-dex="kanto">Kanto</button>
             <button type="button" data-dex="national">National</button>
           </div>
         </div>
       </div>
-      <p class="muted note" id="threats-note">Strongest first: move power × weakness × the attacker's Attack or Sp. Atk (Gen III splits these by move type), with a ×1.5 same-type bonus. Two-turn moves and Focus Punch count at half power. Counts moves learned by level-up, TM/HM or tutor. <b>TM/HM first</b> lists the Pokémon that can use a TM or HM it's weak to first, with that move.</p>
+      <p class="muted note" id="threats-note">Strongest first: move power × weakness × the attacker's Attack or Sp. Atk (Gen III splits these by move type), with a ×1.5 same-type bonus. Two-turn moves and Focus Punch count at half power. Counts moves learned by level-up, TM/HM or tutor. <b>Level-up moves only</b> leaves out TMs/HMs and tutors.</p>
       <ul id="threats" class="threats"></ul>
       <button id="threats-more" type="button" class="more" hidden></button>
     </section>
@@ -357,36 +357,34 @@
     // Every species' moves by how they're learned (loaded when needed).
     let learnersP = null;
     const loadLearners = () => (learnersP ??= Dex.json("data/move-learners.json"));
-    const isTm = (how) => /^(Your )?(TM|HM)\d\d/.test(how);
 
-    // Each species' best TM/HM move it's weak to: species id -> {score, type, move, how, mult}.
-    let tmBest = null;
-    async function loadTmBest() {
-      if (tmBest) return tmBest;
+    // Each species' best level-up move it's weak to: species id -> {score, type, move, how, mult}.
+    let lvBest = null;
+    async function loadLvBest() {
+      if (lvBest) return lvBest;
       const learners = await loadLearners(), stats = Object.fromEntries(species.map((x) => [x.id, x]));
-      tmBest = new Map();
+      lvBest = new Map();
       for (const [mv, l] of Object.entries(learners)) {
         const m = moves[mv];
         if (!m?.rank || !(byType[m.type] > 1)) continue;
-        for (const [id, label] of l.tmhm) {
+        for (const [id, lv] of l.levelUp) {
           const a = names[id], st = stats[id];
           if (!a || !st) continue;
           const score = m.rank * (a.types.includes(m.type) ? 1.5 : 1) * byType[m.type] * (PHYSICAL.has(m.type) ? st.atk : st.spa);
-          if (!tmBest.has(id) || score > tmBest.get(id).score) tmBest.set(id, { score, type: m.type, move: m.name, how: label, mult: byType[m.type] });
+          const cur = lvBest.get(id);
+          if (!cur || score > cur.score || (score === cur.score && lv < cur.lv))
+            lvBest.set(id, { score, lv, type: m.type, move: m.name, how: lv ? `Lv. ${lv}` : "Start", mult: byType[m.type] });
         }
       }
-      return tmBest;
+      return lvBest;
     }
 
-    // TM/HM first: Pokémon that can use a TM/HM move it's weak to come first, shown with that move,
-    // then the rest with their best move. list entries may carry .tm (their best TM/HM option).
-    let tmFirst = false;
-    try { tmFirst = localStorage.getItem("dexTmFirst") === "1"; } catch {}
-    const ordered = (list) => {
-      if (!tmFirst) return list;
-      const withTm = list.filter((t) => t.tm).map((t) => ({ ...t, ...t.tm })).sort((a, b) => b.score - a.score || a.id - b.id);
-      return [...withTm, ...list.filter((t) => !t.tm)];
-    };
+    // Level-up moves only: just the Pokémon that learn a move it's weak to by leveling up,
+    // shown with that move. List entries may carry .lv (their best level-up option).
+    let lvOnly = false;
+    try { lvOnly = localStorage.getItem("dexLvOnly") === "1"; } catch {}
+    const filtered = (list) => !lvOnly ? list
+      : list.filter((t) => t.lv).map((t) => ({ ...t, ...t.lv })).sort((a, b) => b.score - a.score || a.id - b.id);
 
     // With save progress on: only your own Pokémon, with moves you can use now.
     const mine = Dex.save ? await saveThreats() : null;
@@ -397,7 +395,7 @@
         move it can use now: one it knows, a level-up move up to its level (the Move Maniac on Two Island teaches those again for a Big Mushroom or
         two Tiny Mushrooms), or a TM/HM
         you have. Ranked by move power × weakness × its Attack or Sp. Atk at its level, with the ×1.5 same-type bonus.
-        <b>TM/HM first</b> lists the ones that can use one of your TMs/HMs first, with that move.
+        <b>Level-up moves only</b> leaves out TMs/HMs and moves taught by tutors.
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
     }
     async function saveThreats() {
@@ -413,16 +411,18 @@
       const have = new Set([...(s.bag.tms || []), ...(s.pcItems || [])].map(([n]) => /^(TM|HM)\d\d/.exec(n)?.[0]).filter(Boolean));
       const stats = Object.fromEntries(species.map((x) => [x.id, x]));
       const best = new Map(); // species -> its best-scoring individual
-      const bestTm = new Map(); // species -> its best option using one of your TMs/HMs
+      const bestLv = new Map(); // species -> its best option using a level-up move
       for (const { mon, where } of Dex.saveMons()) {
         const attacker = names[mon.species], base = stats[mon.species];
         if (mon.egg || !attacker || !base) continue;
         const L = mon.level || 1;
+        const levelUp = (byLevel[mon.species] || []).filter(([, lv]) => lv <= L);
+        const lvMoves = new Set(levelUp.map(([mv]) => mv));
         // What it can use: moves it knows, level-up moves up to its level (the Move Maniac on
         // Two Island teaches those again), and TMs/HMs you have.
         const options = [
           ...mon.moves.map((mv) => [mv, "Knows it"]),
-          ...(byLevel[mon.species] || []).filter(([, lv]) => lv <= L).map(([mv, lv]) => [mv, `Relearn (Lv. ${lv})`]),
+          ...levelUp.map(([mv, lv]) => [mv, `Relearn (Lv. ${lv})`]),
           ...(byTm[mon.species] || []).filter(([, label]) => have.has(label)).map(([mv, label]) => [mv, `Your ${label}`]),
         ];
         for (const [mv, how] of options) {
@@ -432,15 +432,11 @@
           const stat = (2 * (PHYSICAL.has(m.type) ? base.atk : base.spa) * L) / 100 + 5; // its stat at this level, roughly
           const score = m.rank * stab * byType[m.type] * stat * ((2 * L) / 5 + 2);
           const entry = { score, type: m.type, move: m.name, mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}`, nickname: mon.nickname };
-          if (isTm(how) && !(bestTm.get(mon.species)?.score >= score)) bestTm.set(mon.species, entry);
-          const cur = best.get(mon.species);
-          if (!cur || score > cur.score) {
-            best.set(mon.species, { ...attacker, score, type: m.type, move: m.name, mult: byType[m.type],
-              how: `${how} · Lv. ${L} · ${where}`, nickname: mon.nickname });
-          }
+          if (!how.startsWith("Your ") && lvMoves.has(mv) && !(bestLv.get(mon.species)?.score >= score)) bestLv.set(mon.species, entry);
+          if (!(best.get(mon.species)?.score >= score)) best.set(mon.species, { ...attacker, ...entry });
         }
       }
-      for (const [id, tm] of bestTm) best.get(id).tm = tm;
+      for (const [id, lv] of bestLv) best.get(id).lv = lv;
       return [...best.values()].sort((a, b) => b.score - a.score || a.id - b.id);
     }
 
@@ -454,13 +450,13 @@
 
     function draw() {
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
-      const shown = ordered(mine ?? general.filter((t) => dex === "national" || t.kanto));
+      const shown = filtered(mine ?? general.filter((t) => dex === "national" || t.kanto));
       if (!weak.length) {
         ul.innerHTML = `<li class="none">It has no weaknesses.</li>`;
       } else if (!shown.length) {
         ul.innerHTML = mine
-          ? `<li class="none">None of your Pokémon can hit it super-effectively with the moves they have now.</li>`
-          : `<li class="none">No ${dex === "kanto" ? "Kanto " : ""}Pokémon learn a move it's weak to.</li>`;
+          ? `<li class="none">None of your Pokémon can hit it super-effectively with the ${lvOnly ? "level-up " : ""}moves they have now.</li>`
+          : `<li class="none">No ${dex === "kanto" ? "Kanto " : ""}Pokémon learn a move it's weak to${lvOnly ? " by leveling up" : ""}.</li>`;
       } else {
         ul.innerHTML = (expanded ? shown : shown.slice(0, SHOW)).map((t) => `
           <li><a href="pokemon.html?id=${t.id}">
@@ -478,23 +474,24 @@
       more.textContent = expanded ? "Show fewer" : `Show all ${shown.length}`;
     }
     buttons.forEach((b) => b.addEventListener("click", () => { dex = b.dataset.dex; Dex.setDex(dex); draw(); }));
-    // The general list gets each Pokémon's best TM/HM option once the switch is first turned on.
+    // The general list gets each Pokémon's best level-up option once the switch is first turned on.
     let general = threats;
-    async function withTm() {
+    async function withLv() {
       if (mine || general !== threats) return;
-      const tb = await loadTmBest();
-      general = threats.map((t) => (tb.has(t.id) ? { ...t, tm: tb.get(t.id) } : t));
+      const lb = await loadLvBest();
+      general = threats.map((t) => (lb.has(t.id) ? { ...t, lv: lb.get(t.id) } : t));
     }
-    const tmSwitch = document.querySelector(".matchups .tm-switch");
-    tmSwitch.setAttribute("aria-pressed", String(tmFirst));
-    tmSwitch.addEventListener("click", async () => {
-      tmFirst = !tmFirst;
-      try { localStorage.setItem("dexTmFirst", tmFirst ? "1" : "0"); } catch {}
-      tmSwitch.setAttribute("aria-pressed", String(tmFirst));
-      if (tmFirst) await withTm();
+    const lvSwitch = document.querySelector(".matchups .lv-switch");
+    lvSwitch.setAttribute("aria-pressed", String(lvOnly));
+    lvSwitch.addEventListener("click", async () => {
+      lvOnly = !lvOnly;
+      try { localStorage.setItem("dexLvOnly", lvOnly ? "1" : "0"); } catch {}
+      lvSwitch.setAttribute("aria-pressed", String(lvOnly));
+      if (lvOnly) await withLv();
+      expanded = false;
       draw();
     });
-    if (tmFirst) await withTm();
+    if (lvOnly) await withLv();
     more.addEventListener("click", () => { expanded = !expanded; draw(); });
     draw();
   }
