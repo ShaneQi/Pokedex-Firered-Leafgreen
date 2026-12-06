@@ -217,6 +217,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 16px 32px; }
 .note { font-size: 0.9rem; margin: 6px 0; }
 .threats-head { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-top: 16px; }
 .threats-head h3 { margin: 0; }
+.threats-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.threats-controls .tm-switch { margin-left: 0; }
 .dex-toggle.small button { padding: 4px 10px; font-size: 0.85rem; }
 .threats { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
 .threats a {
@@ -485,7 +487,8 @@ a.rm-cell:hover, .rm-cell.hover, .rmap.filtering .rm-cell.lit.hover { background
 .save-switch[aria-pressed="true"] .sw { background: #2e8b4e; }
 .save-switch[aria-pressed="true"] .sw::after { transform: translateX(12px); }
 /* Phones: just the switch (its name stays in the tooltip), so it keeps to the tabs' line. */
-@media (max-width: 480px) { .save-switch { padding: 4px 6px; } .save-switch .sw-label { display: none; } }
+@media (max-width: 480px) { .save-switch { padding: 4px 6px; } .save-switch .sw-label { display: none; }
+  .save-switch.tm-switch { padding: 4px 12px 4px 6px; } .tm-switch .sw-label { display: inline; } }
 .button { font: inherit; font-size: 0.9rem; background: #fff; border: 1px solid var(--border); border-radius: 6px;
   padding: 6px 14px; cursor: pointer; color: var(--name); }
 .button.danger { color: #b0002a; border-color: #e8b4c0; }
