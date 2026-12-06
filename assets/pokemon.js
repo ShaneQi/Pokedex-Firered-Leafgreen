@@ -470,6 +470,7 @@
             </span>
             <span class="t-name">${esc(t.name)}</span>
             <span class="t-move type-${t.type.toLowerCase()}">${esc(t.move)}</span>
+            <span class="pill t-type type-bg-${t.type.toLowerCase()}">${t.type}</span>
             <span class="t-how muted">${esc(t.how)}</span>
           </a></li>`).join("");
       }
