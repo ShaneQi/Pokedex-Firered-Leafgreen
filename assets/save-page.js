@@ -107,9 +107,10 @@
   function statsTable() {
     const rows = statRows();
     if (!rows.length) return `<p class="muted">No Pokémon in this save.</p>`;
-    if (!rows[0].mon.ivs) return `<p class="muted">This save was imported before IVs and EVs were read.
+    if (!rows[0].mon.ivs && statView !== "base") return `<p class="muted">This save was imported before IVs and EVs were read.
       <b>Import it again</b> below to see them.</p>`;
-    const vals = (r) => statView === "ivs" ? r.mon.ivs : statView === "evs" ? r.mon.evs : r.stats;
+    const vals = (r) => statView === "ivs" ? r.mon.ivs : statView === "evs" ? r.mon.evs
+      : statView === "base" ? base[r.mon.species].stats : r.stats;
     const total = (r) => vals(r).reduce((a, b) => a + b, 0);
     const key = (r, k) => k === "name" ? r.p.name : k === "level" ? r.mon.level : k === "total" ? total(r) : vals(r)[k];
     if (statSort) {
@@ -123,10 +124,12 @@
     };
     const cell = (r, i) => {
       const v = vals(r)[i];
-      const mark = i === r.nat.up ? '<span class="nat up" title="Raised by its nature">↑</span>'
+      const mark = statView === "base" ? "" // base stats belong to the species: no nature
+        : i === r.nat.up ? '<span class="nat up" title="Raised by its nature">↑</span>'
         : i === r.nat.down ? '<span class="nat down" title="Lowered by its nature">↓</span>' : "";
       const cls = statView === "ivs" ? (v === 31 ? "iv-best" : v >= 26 ? "iv-good" : v <= 5 ? "iv-low" : "")
-        : statView === "evs" ? (v ? "ev-some" : "muted") : "";
+        : statView === "evs" ? (v ? "ev-some" : "muted")
+        : statView === "base" ? (v >= 100 ? "iv-best" : v < 50 ? "iv-low" : "") : "";
       return `<td class="num ${cls}">${v}${mark}</td>`;
     };
     return `<div class="scroll"><table class="where-table stat-table">
@@ -152,9 +155,10 @@
     document.querySelectorAll("#stat-view button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === statView)));
     document.getElementById("stat-note").innerHTML = {
       stats: "Party Pokémon show the stats stored in the save; boxed ones are worked out the game's way from base stats, IVs, EVs, level and nature.",
+      base: "The species' base stats, the same for every Pokémon of that species. <span class=\"iv-best\">100</span> or more is high, <span class=\"iv-low\">under 50</span> low.",
       ivs: "IVs (0–31 per stat) are fixed when you get the Pokémon. <span class=\"iv-best\">31</span> is the best. Hidden Power's type and power come from them.",
       evs: "EVs come from battles and vitamins: up to 255 in a stat and 510 in all; every 4 is +1 to the stat at level 100.",
-    }[statView] + ' <span class="nat up">↑</span><span class="nat down">↓</span> mark the stats its nature raises and lowers.';
+    }[statView] + (statView === "base" ? "" : ' <span class="nat up">↑</span><span class="nat down">↓</span> mark the stats its nature raises and lowers.');
   }
   root.addEventListener("click", (e) => {
     const v = e.target.closest("#stat-view button");
@@ -239,6 +243,7 @@
           <h2>Pokémon stats</h2>
           <div class="dex-toggle small" role="group" aria-label="Show" id="stat-view">
             <button type="button" data-view="stats">Stats</button>
+            <button type="button" data-view="base">Base</button>
             <button type="button" data-view="ivs">IVs</button>
             <button type="button" data-view="evs">EVs</button>
           </div>
