@@ -369,7 +369,7 @@
 
     // Filters, kept between pages. types lists the move types switched off, so every weakness shows by default.
     const DEFAULTS = { src: ["level", "tm", "tutor"], maxLv: "", types: [], cat: ["physical", "special"],
-      final: false, noLegend: false, obtainable: false, party: false, saveSrc: ["known", "relearn", "tm"] };
+      final: false, legend: true, unobtainable: true, party: false, saveSrc: ["known", "relearn", "tm"] };
     let f;
     try { f = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("dexThreatFilters") || "{}") }; } catch { f = { ...DEFAULTS }; }
     const saveF = () => { try { localStorage.setItem("dexThreatFilters", JSON.stringify(f)); } catch {} };
@@ -387,7 +387,7 @@
         const a = names[id], st = stats[id];
         if (!a || !st) continue;
         if (dex === "kanto" && !a.kanto) continue;
-        if ((f.final && !st.final) || (f.noLegend && st.legendary) || (f.obtainable && !st.obtainable)) continue;
+        if ((f.final && !st.final) || (!f.legend && st.legendary) || (!f.unobtainable && !st.obtainable)) continue;
         let best = null;
         for (const o of opts) {
           const t = o.m.type;
@@ -483,8 +483,8 @@
         <div class="frow"><span class="flabel">Pokémon</span>
           ${mine ? box("party", "Party only", "Leave out your PC boxes")
             : box("final", "Fully evolved", "Leave out Pokémon that can still evolve") +
-              box("noLegend", "No legendaries", `Leave out ${LEGEND_NOTE}`) +
-              box("obtainable", "Obtainable in FR/LG", "Leave out Pokémon that have to be traded in from another game")}
+              box("legend", "Legendaries", `Include ${LEGEND_NOTE}`) +
+              box("unobtainable", "Not obtainable in FR/LG", "Include Pokémon that have to be traded in from another game")}
         </div>
         <div class="frow fcount"><span id="threats-count" class="muted"></span>
           <button type="button" class="link-btn" id="threats-reset">Reset filters</button></div>`;
