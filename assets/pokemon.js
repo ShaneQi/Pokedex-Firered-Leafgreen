@@ -130,7 +130,7 @@
           <button type="button" data-dex="national">National</button>
         </div>
       </div>
-      <p class="muted note" id="threats-note">Strongest first: move power × weakness × the attacker's Attack or Sp. Atk (Gen III splits these by move type), with a ×1.5 same-type bonus. Two-turn moves and Focus Punch count at half power. Counts moves learned by level-up, TM/HM or tutor.</p>
+      <p class="muted note" id="threats-note">Pokémon that learn a move it's weak to, by level-up, TM/HM or tutor. ×4 first, then by Pokédex number. Each shows its easiest such move: the earliest level-up move, then a TM/HM, then a tutor.</p>
       <div id="threat-filters" class="threat-filters"></div>
       <ul id="threats" class="threats"></ul>
       <button id="threats-more" type="button" class="more" hidden></button>
@@ -340,10 +340,17 @@
 
     // Every way each Pokémon can hit it super-effectively: species id -> [{m, src, lv, label}].
     // src is "level", "tm" or "tutor" (egg moves aren't counted).
+    // Damaging moves whose damage depends on type: ranked ones plus variable-power ones (fixed-damage
+    // moves like Seismic Toss ignore type; Hidden Power's type varies).
+    const VARIABLE = new Set(["low-kick", "reversal", "flail", "magnitude", "return", "frustration", "present"]);
+    const hits = (mv) => moves[mv] && (moves[mv].rank || VARIABLE.has(mv)) && byType[moves[mv].type] > 1;
+    const SRC_ORDER = { level: 0, tm: 1, tutor: 2, other: 3 };
+    // Pick the better of two options: more effective, then easier to get (level-up earliest, TM, tutor).
+    const better = (a, b) => !b || a.mult > b.mult || (a.mult === b.mult && (a.rank < b.rank || (a.rank === b.rank && (a.lv ?? 0) < (b.lv ?? 0))));
     const ways = {};
     for (const [mv, l] of Object.entries(learners)) {
       const m = moves[mv];
-      if (!m?.rank || !(byType[m.type] > 1)) continue;
+      if (!hits(mv)) continue;
       for (const [id, lv] of l.levelUp) (ways[id] ??= []).push({ m, src: "level", lv, label: lv ? `Lv. ${lv}` : "Start" });
       for (const [id, tm] of l.tmhm) (ways[id] ??= []).push({ m, src: "tm", label: tm });
       for (const id of l.tutor) (ways[id] ??= []).push({ m, src: "tutor", label: "Tutor" });
@@ -382,16 +389,15 @@
         for (const o of opts) {
           const t = o.m.type;
           if (!moveOk(t, o.src, o.lv)) continue;
-          const score = o.m.rank * (a.types.includes(t) ? 1.5 : 1) * byType[t] * (PHYSICAL.has(t) ? st.atk : st.spa);
-          if (!best || score > best.score || (score === best.score && (o.lv ?? 999) < (best.lv ?? 999)))
-            best = { ...a, score, lv: o.lv, type: t, move: o.m.name, how: o.label, mult: byType[t] };
+          const c = { ...a, mult: byType[t], rank: SRC_ORDER[o.src], lv: o.lv, type: t, move: o.m.name, how: o.label };
+          if (better(c, best)) best = c;
         }
         if (best) out.push(best);
       }
-      return out.sort((x, y) => y.score - x.score || x.id - y.id);
+      return out.sort((x, y) => y.mult - x.mult || x.id - y.id);
     }
 
-    // Your Pokémon, each with every move it can use now: [{...pokemon, party, opts: [{score, src, ...}]}].
+    // Your Pokémon, each with every move it can use now: [{...pokemon, party, opts: [{mult, src, ...}]}].
     function saveOptions() {
       const byLevel = {}, byTm = {};
       for (const [mv, l] of Object.entries(learners)) {
@@ -414,40 +420,41 @@
           ...(byTm[mon.species] || []).filter(([, label]) => have.has(label)).map(([mv, label]) => [mv, `Your ${label}`, "tm"]),
         ];
         const opts = [];
-        for (const [mv, how, src, lv] of options) {
+        // Easiest first: a move it knows, then one to relearn (earliest level), then your TM/HM.
+        options.forEach(([mv, how, src, lv]) => {
+          if (!hits(mv)) return;
           const m = moves[mv];
-          if (!m?.rank || !(byType[m.type] > 1)) continue;
-          const stab = attacker.types.includes(m.type) ? 1.5 : 1;
-          const stat = (2 * (PHYSICAL.has(m.type) ? base.atk : base.spa) * L) / 100 + 5; // its stat at this level, roughly
-          const score = m.rank * stab * byType[m.type] * stat * ((2 * L) / 5 + 2);
-          opts.push({ src, lv, score, type: m.type, move: m.name, mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
-        }
+          opts.push({ src, lv, rank: how === "Knows it" ? 0 : src === "level" ? 1 : 2, type: m.type, move: m.name,
+            mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
+        });
         if (opts.length) out.push({ ...attacker, nickname: mon.nickname, party: where === "Party", opts });
       }
       return out;
     }
     function saveList() {
-      const best = new Map(); // species -> its best-scoring individual and move
+      const best = new Map(); // species -> its best individual and move
       for (const { opts, ...mon } of mine) {
         if (f.party && !mon.party) continue;
         for (const o of opts) {
           // A move it knows from an egg or an event shows only when every source does.
           const ok = o.src === "other"
             ? f.src.length === DEFAULTS.src.length && typeOn(o.type) && f.cat.includes(catOf(o.type))
-            : moveOk(o.type, o.src, o.src === "level" ? 0 : undefined);
-          if (ok && !(best.get(mon.id)?.score >= o.score)) best.set(mon.id, { ...mon, ...o });
+            : moveOk(o.type, o.src, 0);
+          const c = { ...mon, ...o }, cur = best.get(mon.id);
+          if (ok && (!cur || c.mult > cur.mult || (c.mult === cur.mult && (c.party && !cur.party ||
+              (c.party === cur.party && (c.rank < cur.rank || (c.rank === cur.rank && c.lv < cur.lv)))))))
+            best.set(mon.id, c);
         }
       }
-      return [...best.values()].sort((a, b) => b.score - a.score || a.id - b.id);
+      return [...best.values()].sort((a, b) => b.mult - a.mult || b.party - a.party || a.id - b.id);
     }
 
     if (mine) {
       document.getElementById("threats-title").textContent = "Your Pokémon that can hit it super-effectively";
       document.querySelector(".matchups .dex-toggle").style.display = "none"; // your own Pokémon: no Kanto/National
       document.getElementById("threats-note").innerHTML = `From your save: your party and PC boxes, each with the strongest
-        move it can use now: one it knows, a level-up move up to its level (the Move Maniac on Two Island teaches those again for a Big Mushroom or
-        two Tiny Mushrooms), or a TM/HM
-        you have. Ranked by move power × weakness × its Attack or Sp. Atk at its level, with the ×1.5 same-type bonus.
+        move it can use now that it's weak to: one it knows, a level-up move up to its level (the Move Maniac on Two Island teaches those again for a Big Mushroom or
+        two Tiny Mushrooms), or a TM/HM you have. ×4 first, then your party, then by Pokédex number.
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
     }
 
