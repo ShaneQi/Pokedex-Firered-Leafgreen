@@ -130,7 +130,7 @@
           <button type="button" data-dex="national">National</button>
         </div>
       </div>
-      <p class="muted note" id="threats-note">Pokémon that learn a move it's weak to, by level-up, TM/HM or tutor. Sorted by effectiveness × 1.5 when the move is the attacker's own type (<b>STAB</b>, the same-type attack bonus), so ×6 = ×4 with STAB and ×3 = ×2 with STAB. Ties go to move power × base Attack or Sp. Atk (multi-hit moves × their average hits, e.g. 25×3); moves whose power <b>varies</b> come first. Each shows its best such move by the same order (then the easiest to learn), with the move's power and the Pokémon's base Attack or Sp. Atk (in Gen III the move's type decides which one it uses).</p>
+      <p class="muted note" id="threats-note">Pokémon that learn a move it's weak to, by level-up, TM/HM or tutor. Ranked by move power × base Attack or Sp. Atk (in Gen III the move's type decides which) × effectiveness × 1.5 if the move is the attacker's own type (<b>STAB</b>). The badge shows effectiveness × STAB: ×6 is ×4 with STAB, ×3 is ×2 with STAB. Multi-hit moves count their average hits (25×3); moves whose power <b>varies</b> count as 9999, so they come first. Each shows its best move by the same score (on a tie, the easiest to learn).</p>
       <div id="threat-filters" class="threat-filters"></div>
       <ul id="threats" class="threats"></ul>
       <button id="threats-more" type="button" class="more" hidden></button>
@@ -350,13 +350,13 @@
     // Multi-hit moves count their average hits: 2–5 hits average 3; Triple Kick hits for 10, 20 and 30.
     const hitsNote = (t) => t.hits === 6 ? `${t.power}, ${2 * t.power} and ${3 * t.power} power: ${6 * t.power} if all three hit`
       : t.hits === 2 ? `${t.power} power, hits twice` : `${t.power} power, hits 2–5 times: 3 on average`;
-    // Strength, for ties in total: move power × the attacker's base Attack or Sp. Atk. Moves without a
-    // fixed power (Low Kick, Magnitude…) count as strongest.
-    const strength = (power, base) => (power > 1 ? power * base : Infinity);
+    // The ranking score: move power (× average hits; 9999 if its power varies, like Low Kick or
+    // Magnitude) × the attacker's base Attack or Sp. Atk × STAB × effectiveness (total).
+    const VARIES = 9999;
+    const score = (power, hits, base, total) => (power > 1 ? power * (hits || 1) : VARIES) * base * total;
     const cmp = (x, y) => (x === y ? 0 : x > y ? 1 : -1);
-    // Order of two entries, best first: higher total, then strength, then easier to get
-    // (level-up earliest, TM, tutor).
-    const order = (a, b) => cmp(b.total, a.total) || cmp(b.strength, a.strength) || a.rank - b.rank || (a.lv ?? 0) - (b.lv ?? 0);
+    // Order of two entries, best first: higher score, then easier to get (level-up earliest, TM, tutor).
+    const order = (a, b) => cmp(b.score, a.score) || a.rank - b.rank || (a.lv ?? 0) - (b.lv ?? 0);
     const better = (a, b) => !b || order(a, b) < 0;
     const ways = {};
     for (const [mv, l] of Object.entries(learners)) {
@@ -402,12 +402,12 @@
           if (!moveOk(t, o.src, o.lv)) continue;
           const c = { ...a, mult: byType[t], total: total(a, t), stab: a.types.includes(t), rank: SRC_ORDER[o.src], lv: o.lv, type: t, move: o.m.name, how: o.label,
             power: o.m.power, hits: o.m.hits, base: PHYSICAL.has(t) ? st.atk : st.spa };
-          c.strength = strength(c.power * (c.hits || 1), c.base);
+          c.score = score(c.power, c.hits, c.base, c.total);
           if (better(c, best)) best = c;
         }
         if (best) out.push(best);
       }
-      return out.sort((x, y) => cmp(y.total, x.total) || cmp(y.strength, x.strength) || y.base - x.base || x.id - y.id);
+      return out.sort((x, y) => cmp(y.score, x.score) || x.id - y.id);
     }
 
     // Your Pokémon, each with every move it can use now: [{...pokemon, party, opts: [{mult, src, ...}]}].
@@ -440,7 +440,7 @@
           opts.push({ src, lv, rank: how === "Knows it" ? 0 : src === "level" ? 1 : 2, type: m.type, move: m.name,
             total: total(attacker, m.type), stab: attacker.types.includes(m.type),
             power: m.power, hits: m.hits, base: PHYSICAL.has(m.type) ? base.atk : base.spa,
-            strength: strength(m.power * (m.hits || 1), PHYSICAL.has(m.type) ? base.atk : base.spa),
+            score: score(m.power, m.hits, PHYSICAL.has(m.type) ? base.atk : base.spa, total(attacker, m.type)),
             mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
         });
         if (opts.length) out.push({ ...attacker, nickname: mon.nickname, party: where === "Party", opts });
@@ -457,13 +457,12 @@
             ? f.src.length === DEFAULTS.src.length && typeOn(o.type) && f.cat.includes(catOf(o.type))
             : moveOk(o.type, o.src, 0);
           const c = { ...mon, ...o }, cur = best.get(mon.id);
-          if (ok && (!cur || cmp(c.total, cur.total) > 0 || (c.total === cur.total &&
-              (cmp(c.strength, cur.strength) > 0 || (c.strength === cur.strength && (c.party > cur.party ||
-              (c.party === cur.party && order(c, cur) < 0)))))))
+          if (ok && (!cur || c.score > cur.score || (c.score === cur.score && (c.party > cur.party ||
+              (c.party === cur.party && order(c, cur) < 0)))))
             best.set(mon.id, c);
         }
       }
-      return [...best.values()].sort((a, b) => cmp(b.total, a.total) || cmp(b.strength, a.strength) || b.base - a.base || b.party - a.party || a.id - b.id);
+      return [...best.values()].sort((a, b) => cmp(b.score, a.score) || b.party - a.party || a.id - b.id);
     }
 
     if (mine) {
@@ -471,7 +470,7 @@
       document.querySelector(".matchups .dex-toggle").style.display = "none"; // your own Pokémon: no Kanto/National
       document.getElementById("threats-note").innerHTML = `From your save: your party and PC boxes, each with the strongest
         move it can use now that it's weak to: one it knows, a level-up move up to its level (the Move Maniac on Two Island teaches those again for a Big Mushroom or
-        two Tiny Mushrooms), or a TM/HM you have. Sorted by effectiveness × 1.5 for <b>STAB</b> (a move of its own type), then move power × base Attack or Sp. Atk (moves whose power <b>varies</b> first), then your party.
+        two Tiny Mushrooms), or a TM/HM you have. Ranked by move power × base Attack or Sp. Atk × effectiveness × 1.5 for <b>STAB</b> (a move of its own type); moves whose power <b>varies</b> count as 9999.
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
     }
 
@@ -562,7 +561,7 @@
             <span class="t-move type-${t.type.toLowerCase()}">${esc(t.move)}</span>
             <span class="t-tags"><span class="pill t-type type-bg-${t.type.toLowerCase()}">${t.type}</span>${t.stab ? `<span class="t-stab" title="Same-type attack bonus: ×1.5 when the move is the attacker's own type">STAB</span>` : ""}</span>
             <span class="t-stats" title="Move power · the attacker's base ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"} (Gen III: physical or special by move type)">
-              ${t.power > 1 ? `<span${t.hits ? ` title="${hitsNote(t)}"` : ""}><b>${t.power}${t.hits ? `×${t.hits}` : ""}</b> Pow</span>` : `<span class="t-varies" title="Its power depends on the battle (Low Kick: the target's weight; Magnitude: random; Flail and Reversal: the user's HP; Return and Frustration: friendship; Present: random), so it's listed first among equal multipliers">Varies</span>`}<span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span></span>
+              ${t.power > 1 ? `<span${t.hits ? ` title="${hitsNote(t)}"` : ""}><b>${t.power}${t.hits ? `×${t.hits}` : ""}</b> Pow</span>` : `<span class="t-varies" title="Its power depends on the battle (Low Kick: the target's weight; Magnitude: random; Flail and Reversal: the user's HP; Return and Frustration: friendship; Present: random), so it's ranked as power 9999">Varies</span>`}<span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span></span>
             <span class="t-how muted">${esc(t.how)}</span>
           </a></li>`).join("");
       }
