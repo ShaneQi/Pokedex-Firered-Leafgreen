@@ -452,6 +452,7 @@ a.rm-cell:hover, .rm-cell.hover, .rmap.filtering .rm-cell.lit.hover { background
 .save-state.save-seen { color: #3a4a66; }
 .save-state.save-unseen { color: var(--muted); }
 .card.save-unseen img { filter: brightness(0); opacity: 0.25; }
+.save-page > .panel { margin-top: 16px; }
 .save-page .save-hero { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start; }
 .save-page .badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .save-page .badge { font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: #f0f1f4; color: var(--muted); }
