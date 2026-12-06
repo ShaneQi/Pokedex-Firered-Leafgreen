@@ -369,7 +369,7 @@
 
     // Filters, kept between pages. types lists the move types switched off, so every weakness shows by default.
     const DEFAULTS = { src: ["level", "tm", "tutor"], maxLv: "", types: [], cat: ["physical", "special"],
-      final: false, legend: true, unobtainable: true, party: false, saveSrc: ["known", "relearn", "tm"] };
+      final: true, legend: true, unobtainable: true, party: false, saveSrc: ["known", "relearn", "tm"] };
     let f;
     try { f = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("dexThreatFilters") || "{}") }; } catch { f = { ...DEFAULTS }; }
     const saveF = () => { try { localStorage.setItem("dexThreatFilters", JSON.stringify(f)); } catch {} };
