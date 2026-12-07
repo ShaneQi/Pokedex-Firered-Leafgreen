@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Moves · FireRed &amp; LeafGreen Pokédex</title>
-  <link rel="stylesheet" href="assets/styles.css?v=0b1e4155e8">
+  <link rel="stylesheet" href="assets/styles.css?v=ed61d852fd">
 </head>
 <body>
   <header class="site">
@@ -22,15 +22,14 @@
   <header class="top">
     <h1>Moves</h1>
     <div class="controls">
-      <div class="dex-toggle" role="group" aria-label="Which moves to list">
-        <button type="button" data-dex="kanto" title="Moves at least one of the 151 Kanto Pokémon can learn">Kanto</button>
-        <button type="button" data-dex="national" title="Every move in the game">National</button>
-      </div>
+      <select id="type" aria-label="Filter by type"><option value="">All types</option></select>
+      <select id="cat" aria-label="Filter by category">
+        <option value="">All categories</option><option>Physical</option><option>Special</option><option>Status</option>
+      </select>
       <input id="search" type="search" placeholder="Filter moves" aria-label="Filter moves" autocomplete="off">
     </div>
   </header>
   <main>
-    <div id="move-filters" class="threat-filters move-filters"></div>
     <div class="scroll">
       <table class="moves-table sortable" id="moves">
         <thead><tr>
