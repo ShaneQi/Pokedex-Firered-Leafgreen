@@ -538,6 +538,7 @@ a.rm-cell:hover, .rm-cell.hover, .rmap.filtering .rm-cell.lit.hover { background
 .save-mon { display: flex; gap: 10px; align-items: center; padding: 8px; border: 1px solid var(--border); border-radius: 10px; }
 .save-mon img { image-rendering: pixelated; }
 .save-mon .mon-moves a { color: inherit; }
+.save-mon .mon-moves { list-style: none; padding: 0; margin: 4px 0 0; line-height: 1.5; }
 .box-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; margin-bottom: 12px; }
 .box-grid a { display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; color: inherit; text-decoration: none; min-height: 48px; }
 .box-grid img { image-rendering: pixelated; }

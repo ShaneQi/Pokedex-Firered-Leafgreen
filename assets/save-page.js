@@ -172,7 +172,7 @@
             ${m.shiny ? '<span class="kind" title="Shiny">★ Shiny</span>' : ""}</div>
           <div class="muted small">${m.egg ? `${esc(p.name)} egg` : `${m.nickname && m.nickname.toLowerCase() !== p.name.toLowerCase() ? `${esc(p.name)} · ` : ""}Lv. ${m.level} · ${m.nature}`}</div>
           ${m.item ? `<div class="muted small">Holds ${esc(m.item)}</div>` : ""}
-          ${m.egg ? "" : `<div class="small mon-moves">${m.moves.map((id) => `<a href="move.html?id=${id}">${esc(moves[id]?.name ?? id)}</a>`).join(" · ")}</div>`}
+          ${m.egg ? "" : `<ul class="small mon-moves">${m.moves.map((id) => `<li><a href="move.html?id=${id}">${esc(moves[id]?.name ?? id)}</a></li>`).join("")}</ul>`}
         </div>
       </li>`;
     };
