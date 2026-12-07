@@ -134,7 +134,7 @@
           <button type="button" data-dex="national">National</button>
         </div>
       </div>
-      <p class="muted note" id="threats-note">Every Pokémon, ranked by its strongest move against this one that it can learn by level-up, TM/HM or tutor (on a tie, the easiest to learn). Any move it isn't immune to counts, not only super-effective ones: a strong ×1 move can out-damage a weak ×2 one. The badge shows effectiveness, including the ×1.5 <b>STAB</b> (same-type attack bonus) when the move is the attacker's own type: ×6 is ×4 with STAB, ×3 is ×2 with STAB. Multi-hit moves count their average hits (25×3); moves whose power <b>varies</b> count at their average (~): Magnitude 71, Reversal 56, and Low Kick by this Pokémon's weight.</p>
+      <p class="muted note" id="threats-note">Every Pokémon, ranked by its strongest move against this one that it can learn by level-up, TM/HM or tutor (on a tie, the easiest to learn). Any move it isn't immune to counts, not only super-effective ones: a strong ×1 move can out-damage a weak ×2 one. The badge shows effectiveness, including the ×1.5 <b>STAB</b> (same-type attack bonus) when the move is the attacker's own type: ×6 is ×4 with STAB, ×3 is ×2 with STAB. Multi-hit moves count their average hits (25×3); moves whose power <b>varies</b> count at their average (~): Magnitude 71, Reversal 56, and Low Kick by this Pokémon's weight. Moves that cost a turn (Hyper Beam and the other recharge moves, Solar Beam and the other charge moves) and Focus Punch count at half power (150÷2).</p>
       <div id="threat-filters" class="threat-filters"></div>
       <p class="threats-formula"><b>Score = move power × hits × base Attack or Sp. Atk ÷ the target's base Defense or Sp. Def × type effectiveness × STAB (1.5)</b></p>
       <div id="party-threats" hidden></div>
@@ -376,7 +376,17 @@
       "return": [102, "Power at full friendship (it's lower with less)"],
       "frustration": [102, "Power at zero friendship (it's lower with more)"],
     };
-    const powerOf = (m) => VARIES[m.id] ? { power: VARIES[m.id][0], varies: VARIES[m.id][1] } : { power: m.power };
+    // Moves that cost an extra turn count at half power (moves.json's rank): eff is the power the score uses.
+    const HALF = {
+      "hyper-beam": "the user must recharge next turn", "blast-burn": "the user must recharge next turn",
+      "hydro-cannon": "the user must recharge next turn", "frenzy-plant": "the user must recharge next turn",
+      "solar-beam": "it charges for a turn first (not in sunshine)", "razor-wind": "it charges for a turn first",
+      "skull-bash": "it charges for a turn first", "sky-attack": "it charges for a turn first",
+      "focus-punch": "it moves last and fails if the user is hit first",
+    };
+    const powerOf = (m) => VARIES[m.id] ? { power: VARIES[m.id][0], eff: VARIES[m.id][0], varies: VARIES[m.id][1] }
+      : HALF[m.id] ? { power: m.power, eff: m.power / 2, half: `${m.power} power, counted at half (${m.power / 2}): ${HALF[m.id]}` }
+      : { power: m.power, eff: m.power };
     const cmp = (x, y) => (x === y ? 0 : x > y ? 1 : -1);
     // Order of two entries, best first: higher score, then easier to get (level-up earliest, TM, tutor).
     const order = (a, b) => cmp(b.score, a.score) || a.rank - b.rank || (a.lv ?? 0) - (b.lv ?? 0);
@@ -424,7 +434,7 @@
           if (!moveOk(t, o.src, o.lv)) continue;
           const c = { ...a, mult: byType[t], total: total(a, t), stab: a.types.includes(t), rank: SRC_ORDER[o.src], lv: o.lv, type: t, move: o.m.name, moveId: o.m.id, how: o.label,
             ...powerOf(o.m), hits: o.m.hits, base: PHYSICAL.has(t) ? st.atk : st.spa };
-          c.score = score(c.power, c.hits, c.base, c.total, t);
+          c.score = score(c.eff, c.hits, c.base, c.total, t);
           if (better(c, best)) best = c;
         }
         out.push(best || { ...a, none: true, score: 0 });
@@ -462,7 +472,7 @@
           const m = moves[mv], b = PHYSICAL.has(m.type) ? base.atk : base.spa;
           opts.push({ src, lv, rank: { known: 0, relearn: 1, tm: 2 }[src], type: m.type, move: m.name, moveId: m.id, total: total(attacker, m.type),
             stab: attacker.types.includes(m.type), ...powerOf(m), hits: m.hits, base: b,
-            score: score(powerOf(m).power, m.hits, b, total(attacker, m.type), m.type), mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
+            score: score(powerOf(m).eff, m.hits, b, total(attacker, m.type), m.type), mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
         }
         out.push({ ...attacker, slot, level: L, nickname: mon.nickname, party: where === "Party", opts });
       }
@@ -483,7 +493,7 @@
       document.getElementById("party-threats").hidden = document.getElementById("pc-title").hidden = false;
       document.querySelector(".matchups .dex-toggle").style.display = "none"; // your own Pokémon: no Kanto/National
       document.getElementById("threats-note").innerHTML = `From your save: every Pokémon in your party and PC with its strongest
-        move against it, strongest first by the score below (the badge is effectiveness × STAB, the ×1.5 same-type attack bonus). Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~).
+        move against it, strongest first by the score below (the badge is effectiveness × STAB, the ×1.5 same-type attack bonus). Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~); charge and recharge moves and Focus Punch at half (÷2).
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
     }
 
@@ -560,7 +570,8 @@
             <span class="t-move type-${t.type.toLowerCase()}" data-move="${t.moveId}" role="button" tabindex="0" title="About ${esc(t.move)}">${esc(t.move)}</span>
             <span class="t-tags"><span class="pill t-type type-bg-${t.type.toLowerCase()}">${t.type}</span>${t.stab ? `<span class="t-stab" title="Same-type attack bonus: ×1.5 when the move is the attacker's own type">STAB</span>` : ""}</span>
             <span class="t-stats" title="Move power · the attacker's base ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"} (Gen III: physical or special by move type)">
-              ${t.varies ? `<span class="t-varies" title="${esc(t.varies)}"><b>${t.varies.startsWith("Average") ? "~" : ""}${t.power}</b> Pow</span>`
+              ${t.half ? `<span class="t-varies" title="${esc(t.half)}"><b>${t.power}÷2</b> Pow</span>`
+                : t.varies ? `<span class="t-varies" title="${esc(t.varies)}"><b>${t.varies.startsWith("Average") ? "~" : ""}${t.power}</b> Pow</span>`
                 : `<span${t.hits ? ` title="${hitsNote(t)}"` : ""}><b>${t.power}${t.hits ? `×${t.hits}` : ""}</b> Pow</span>`}<span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span></span>
             <span class="t-how muted">${esc(t.how)}</span>
           </a></li>`;

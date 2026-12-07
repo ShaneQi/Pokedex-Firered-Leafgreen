@@ -223,7 +223,7 @@ Weaknesses section (Pokémon page):
 - Left out: moves whose damage ignores type (Seismic Toss, Dragon Rage, Super Fang…),
   one-hit KOs, Hidden Power, Dream Eater, Snore, and variable-power moves listed with
   power 1 (Low Kick, Return…), and egg moves. Multi-hit moves count their typical total; charge/recharge
-  moves and Focus Punch count at half power.
+  moves and Focus Punch count at half power (`HALF` in `assets/pokemon.js`).
 
 Status conditions (`scripts/status_data.py`):
 
