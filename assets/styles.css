@@ -571,6 +571,36 @@ body.has-save-switch.has-to-top { padding-bottom: 128px; }
   .to-top { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
   body.has-save-switch .to-top { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 }
+/* "On this page" outline (Info, Status): a round button always in view, between the Save progress switch and Back to
+   top, and a panel of the page's sections that opens above it. */
+.outline-btn { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
+  color: var(--name); background: #fff; border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14); }
+.outline-btn:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); }
+.outline-btn[aria-expanded="true"] { background: var(--name); color: #fff; border-color: var(--name); }
+body.has-save-switch .outline-btn { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+body.has-outline .to-top { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+body.has-outline.has-save-switch .to-top { bottom: calc(128px + env(safe-area-inset-bottom, 0px)); }
+body.has-outline.has-save-switch.has-to-top { padding-bottom: 184px; }
+body.has-outline.has-to-top { padding-bottom: 128px; }
+.outline-panel { position: fixed; right: 16px; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); z-index: 45;
+  width: min(300px, calc(100vw - 32px)); max-height: min(70vh, calc(100vh - 120px)); overflow-y: auto; overscroll-behavior: contain;
+  background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2); padding: 8px 0; }
+body.has-save-switch .outline-panel { bottom: calc(128px + env(safe-area-inset-bottom, 0px)); }
+.outline-panel[hidden] { display: none; }
+.outline-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 4px 16px 6px; }
+.outline-group { font-size: 0.75rem; font-weight: 600; color: var(--muted); padding: 10px 16px 2px; border-top: 1px solid var(--border); margin-top: 4px; }
+.outline-panel a { display: block; padding: 7px 16px; font-size: 0.92rem; color: var(--name); text-decoration: none; border-left: 3px solid transparent; }
+.outline-panel a:hover { background: #eef3fb; }
+.outline-panel a[aria-current] { font-weight: 600; border-left-color: var(--name); background: #f4f8ff; }
+@media (max-width: 480px) {
+  .outline-btn { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  body.has-save-switch .outline-btn { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  body.has-outline .to-top { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  body.has-outline.has-save-switch .to-top { bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
+  .outline-panel { right: 12px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); width: min(300px, calc(100vw - 24px)); }
+  body.has-save-switch .outline-panel { bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
+}
 .button { font: inherit; font-size: 0.9rem; background: #fff; border: 1px solid var(--border); border-radius: 6px;
   padding: 6px 14px; cursor: pointer; color: var(--name); }
 .button.danger { color: #b0002a; border-color: #e8b4c0; }
