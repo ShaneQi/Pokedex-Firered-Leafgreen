@@ -386,12 +386,11 @@
 
     // Filters, kept between pages.
     const DEFAULTS = { src: ["level", "tm", "tutor"], maxLv: "", cat: ["physical", "special"],
-      final: true, evolving: true, legend: true, unobtainable: true, show: ["party", "pc"] };
+      legend: true, unobtainable: true, show: ["party", "pc"] };
     let f;
     try {
       const saved = JSON.parse(localStorage.getItem("dexThreatFilters") || "{}");
-      // Older saves: "final" used to mean only fully evolved; it now means include them.
-      if (!("evolving" in saved)) delete saved.final;
+      delete saved.final; delete saved.evolving; // retired evolution filters
       delete saved.types; // an old move-type filter, since removed
       f = { ...DEFAULTS, ...saved };
     } catch { f = { ...DEFAULTS }; }
@@ -409,7 +408,7 @@
         const a = names[id], st = stats[id];
         if (!a || !st) continue;
         if (dex === "kanto" && !a.kanto) continue;
-        if ((!f.final && st.final) || (!f.evolving && !st.final) || (!f.legend && st.legendary) || (!f.unobtainable && !st.obtainable)) continue;
+        if ((!f.legend && st.legendary) || (!f.unobtainable && !st.obtainable)) continue;
         let best = null;
         for (const o of opts) {
           const t = o.m.type;
@@ -497,9 +496,7 @@
           ${chip("cat", "physical", "Physical", f.cat.includes("physical"))}${chip("cat", "special", "Special", f.cat.includes("special"))}
         </div>
         <div class="frow"><span class="flabel">Pokémon</span>
-          ${box("final", "Fully evolved", "Include Pokémon that can't evolve any further") +
-              box("evolving", "Not fully evolved", "Include Pokémon that can still evolve") +
-              box("legend", "Legendaries", `Include ${LEGEND_NOTE}`) +
+          ${box("legend", "Legendaries", `Include ${LEGEND_NOTE}`) +
               box("unobtainable", "Not obtainable in FR/LG", "Include Pokémon that have to be traded in from another game")}
         </div>`}
         <div class="frow fcount"><span id="threats-count" class="muted"></span>
