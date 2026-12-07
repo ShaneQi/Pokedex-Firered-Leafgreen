@@ -218,7 +218,7 @@ Weaknesses section (Pokémon page):
   ability, and mentioned otherwise (see `ABILITY_EFFECTS` in `assets/pokemon.js`).
 - Every attacker with a damaging move the target isn't immune to is listed (not only
   super-effective ones), ranked by its best move's score (no move-type filter). The list shows 12, then "Show all".
-- Attackers are ranked by move power × multiplier × Attack or Sp. Atk (Gen III decides
+- Attackers are ranked by move power × multiplier × Attack or Sp. Atk ÷ the target's base Defense or Sp. Def (Gen III decides
   physical/special by move type) × 1.5 for same-type moves.
 - Left out: moves whose damage ignores type (Seismic Toss, Dragon Rage, Super Fang…),
   one-hit KOs, Hidden Power, Dream Eater, Snore, and variable-power moves listed with

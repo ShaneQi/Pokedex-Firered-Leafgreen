@@ -136,7 +136,7 @@
       </div>
       <p class="muted note" id="threats-note">Every Pokémon, ranked by its strongest move against this one that it can learn by level-up, TM/HM or tutor (on a tie, the easiest to learn). Any move it isn't immune to counts, not only super-effective ones: a strong ×1 move can out-damage a weak ×2 one. The badge shows effectiveness, including the ×1.5 <b>STAB</b> (same-type attack bonus) when the move is the attacker's own type: ×6 is ×4 with STAB, ×3 is ×2 with STAB. Multi-hit moves count their average hits (25×3); moves whose power <b>varies</b> count at their average (~): Magnitude 71, Reversal 56, and Low Kick by this Pokémon's weight.</p>
       <div id="threat-filters" class="threat-filters"></div>
-      <p class="threats-formula"><b>Score = move power × hits × base Attack or Sp. Atk × type effectiveness × STAB (1.5)</b></p>
+      <p class="threats-formula"><b>Score = move power × hits × base Attack or Sp. Atk ÷ the target's base Defense or Sp. Def × type effectiveness × STAB (1.5)</b></p>
       <div id="party-threats" hidden></div>
       <h4 id="pc-title" class="threats-sub" hidden>Your PC</h4>
       <ul id="threats" class="threats"></ul>
@@ -360,7 +360,10 @@
       : t.hits === 2 ? `${t.power} power, hits twice` : `${t.power} power, hits 2–5 times: 3 on average`;
     // The ranking score: move power (× average hits; the average power if it varies, like
     // Magnitude) × the attacker's base Attack or Sp. Atk × STAB × effectiveness (total).
-    const score = (power, hits, base, total) => power * (hits || 1) * base * total;
+    // ÷ this Pokémon's base Defense (physical) or Sp. Def (special), as in the game's damage formula,
+    // so physical and special attackers compare fairly.
+    const defOf = (t) => (PHYSICAL.has(t) ? p.stats.Defense : p.stats["Sp. Def"]);
+    const score = (power, hits, base, total, type) => (power * (hits || 1) * base * total) / defOf(type);
     // Moves whose power varies, at their average (Low Kick: exact, from this Pokémon's weight).
     const kg = p.weight.kg;
     const lowKick = kg < 10 ? 20 : kg < 25 ? 40 : kg < 50 ? 60 : kg < 100 ? 80 : kg < 200 ? 100 : 120;
@@ -421,7 +424,7 @@
           if (!moveOk(t, o.src, o.lv)) continue;
           const c = { ...a, mult: byType[t], total: total(a, t), stab: a.types.includes(t), rank: SRC_ORDER[o.src], lv: o.lv, type: t, move: o.m.name, moveId: o.m.id, how: o.label,
             ...powerOf(o.m), hits: o.m.hits, base: PHYSICAL.has(t) ? st.atk : st.spa };
-          c.score = score(c.power, c.hits, c.base, c.total);
+          c.score = score(c.power, c.hits, c.base, c.total, t);
           if (better(c, best)) best = c;
         }
         out.push(best || { ...a, none: true, score: 0 });
@@ -459,7 +462,7 @@
           const m = moves[mv], b = PHYSICAL.has(m.type) ? base.atk : base.spa;
           opts.push({ src, lv, rank: { known: 0, relearn: 1, tm: 2 }[src], type: m.type, move: m.name, moveId: m.id, total: total(attacker, m.type),
             stab: attacker.types.includes(m.type), ...powerOf(m), hits: m.hits, base: b,
-            score: score(powerOf(m).power, m.hits, b, total(attacker, m.type)), mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
+            score: score(powerOf(m).power, m.hits, b, total(attacker, m.type), m.type), mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
         }
         out.push({ ...attacker, slot, level: L, nickname: mon.nickname, party: where === "Party", opts });
       }
