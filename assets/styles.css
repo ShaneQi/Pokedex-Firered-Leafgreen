@@ -705,3 +705,10 @@ a.st:hover { filter: brightness(0.95); }
 .ability-status { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 a.st:hover, .where-table a.st:hover { text-decoration: none; }
 @media (max-width: 600px) { .toc-label { flex-basis: 100%; } }
+/* Moves tab filters: no chip pressed means all; once some are, the rest fade. */
+.move-filters { margin: 0 0 12px; }
+.move-filters .fchip.ftype { text-decoration: none; }
+.move-filters .frow.picking .fchip[aria-pressed="false"] { opacity: 0.45; }
+.move-filters .frow:not(.picking) .fchip:not(.ftype) { background: #fff; color: var(--text); border-color: var(--border); }
+.move-filters .frow.picking .fchip.ftype[aria-pressed="false"] { background: #fff; color: var(--muted); border-color: var(--border); }
+.move-filters .frow:not(.picking) .fchip.ftype { background: var(--c); color: #fff; border-color: transparent; }

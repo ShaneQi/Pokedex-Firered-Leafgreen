@@ -9,7 +9,7 @@ no framework. All game data is pre-extracted and committed.
 | --- | --- |
 | `index.html`, `assets/app.js` | Grid page: Kanto/National filter, search |
 | `pokemon.html`, `assets/pokemon.js` | Pokémon page, `pokemon.html?id=N` |
-| `moves.html`, `assets/moves.js` | Moves index: search, type/category filters, sorting |
+| `moves.html`, `assets/moves.js` | Moves index: search, Kanto/National, type and category filter chips, sorting |
 | `move.html`, `assets/move.js` | Move page, `move.html?id=<slug>` (e.g. `thunder-punch`) |
 | `areas.html`, `assets/areas.js` | Areas index: grouped by region/island, search by place or Pokémon |
 | `area.html`, `assets/area.js` | Area page, `area.html?id=<slug>` (e.g. `mt-moon`) |
