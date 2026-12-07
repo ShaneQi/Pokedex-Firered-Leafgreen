@@ -493,22 +493,22 @@
       }
       return out;
     }
-    // With a save: each of your Pokémon with its strongest move against this one (any effectiveness).
-    // ...and every other damaging move it can use, strongest first (each move once).
-    const withBest = ({ opts, ...mon }) => {
+    // With a save: one card for each damaging move each of your Pokémon can use against this one
+    // (any effectiveness; each move once), all ranked by score. A Pokémon with none gets one card.
+    const withMoves = ({ opts, ...mon }) => {
       const seen = new Set(), all = opts.filter((o) => f.have.includes(o.src)).sort(order).filter((o) => !seen.has(o.moveId) && seen.add(o.moveId));
-      return { ...mon, ...all[0], none: !all.length, others: all.slice(1) };
+      return all.length ? all.map((o) => ({ ...mon, ...o })) : [{ ...mon, none: true }];
     };
     const byScore = (a, b) => cmp(b.score ?? -1, a.score ?? -1) || a.slot - b.slot;
-    const partyList = () => mine.filter((m) => m.party).map(withBest).sort(byScore);
-    const saveList = () => mine.filter((m) => !m.party).map(withBest).sort(byScore);
+    const partyList = () => mine.filter((m) => m.party).flatMap(withMoves).sort(byScore);
+    const saveList = () => mine.filter((m) => !m.party).flatMap(withMoves).sort(byScore);
 
     if (mine) {
       document.getElementById("threats-title").textContent = "Your Pokémon against it";
       document.getElementById("party-threats").hidden = document.getElementById("pc-title").hidden = false;
       document.querySelector(".matchups .dex-toggle").style.display = "none"; // your own Pokémon: no Kanto/National
-      document.getElementById("threats-note").innerHTML = `From your save: every Pokémon in your party and PC with its strongest
-        move against it, strongest first by the score below (the badge is effectiveness × STAB, the ×1.5 same-type attack bonus). Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~); charge and recharge moves and Focus Punch at half (÷2).
+      document.getElementById("threats-note").innerHTML = `From your save: every damaging move each Pokémon in your party and PC can use against it, one card per move,
+        strongest first by the score below (the first 12, then Show all) (the badge is effectiveness × STAB, the ×1.5 same-type attack bonus). Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~); charge and recharge moves and Focus Punch at half (÷2).
         It uses each Pokémon's level and its real Attack or Sp. Atk (with its IVs, EVs and nature), as the game does.
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
       document.querySelector(".threats-formula").innerHTML = `<b>Score = move power × hits × (2 × level ÷ 5 + 2) × its Attack (× 2 for Huge Power or Pure Power, × 1.5 for Hustle) or Sp. Atk ÷ the target's base Defense or Sp. Def × type effectiveness × STAB (1.5)</b>`;
@@ -551,7 +551,7 @@
         f = { ...DEFAULTS };
         drawFilters();
       } else return;
-      saveF(); expanded = false; draw();
+      saveF(); expanded = partyExpanded = false; draw();
     });
     const onField = (e) => {
       const k = e.target.dataset.key;
@@ -566,7 +566,7 @@
     const more = document.getElementById("threats-more");
     const buttons = document.querySelectorAll(".matchups .dex-toggle button");
     const SHOW = 12;
-    let dex, expanded = false;
+    let dex, expanded = false, partyExpanded = false;
     try { dex = JSON.parse(sessionStorage.getItem("grid") || "{}").dex; } catch {}
     dex = dex === "national" ? "national" : "kanto";
 
@@ -592,18 +592,15 @@
                 : `<span${t.hits ? ` title="${hitsNote(t)}"` : ""}><b>${t.power}${t.hits ? `×${t.hits}` : ""}</b> Pow</span>`}${t.abMult ? `<span class="t-varies" title="${esc(t.abilityNote)}"><b>${t.base}×${t.abMult}</b> Atk</span>` : `<span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span>`}</span>
             <span class="t-how muted">${esc(t.how)}</span>
             <span class="t-score muted" title="Score (see the formula above)">Score ${Math.round(t.score).toLocaleString()}</span>
-            ${t.others?.length ? `<span class="t-others">${t.others.map((o) => `
-              <span class="t-orow" title="${esc(o.move)}: ${esc(o.type)}, ${label(o.mult)} effectiveness${o.stab ? " × 1.5 STAB" : ""} · ${esc(o.how)}">
-                <span class="t-omove type-${o.type.toLowerCase()}" data-move="${o.moveId}" role="button" tabindex="0">${esc(o.move)}</span>
-<span class="t-osc">${Math.round(o.score).toLocaleString()}</span>
-                <span class="t-osrc muted">${label(o.total)}${o.short ? ` · ${esc(o.short)}` : ""}</span>
-              </span>`).join("")}</span>` : ""}
           </a></li>`;
     function drawParty() {
       const box = document.getElementById("party-threats"), party = partyList();
       const on = (k) => f.show.includes(k);
       box.innerHTML = !on("party") ? "" : `<h4 class="threats-sub">Your party</h4>
-        ${party.length ? `<ul class="threats">${party.map(card).join("")}</ul>` : `<p class="muted">Your party is empty.</p>`}`;
+        ${party.length ? `<ul class="threats">${(partyExpanded ? party : party.slice(0, SHOW)).map(card).join("")}</ul>
+          ${party.length > SHOW ? `<button type="button" class="more" id="party-more">${partyExpanded ? "Show fewer" : `Show all ${party.length}`}</button>` : ""}`
+          : `<p class="muted">Your party is empty.</p>`}`;
+      document.getElementById("party-more")?.addEventListener("click", () => { partyExpanded = !partyExpanded; draw(); });
       document.getElementById("pc-title").hidden = ul.hidden = !on("pc");
     }
     function draw() {
@@ -616,7 +613,7 @@
         return;
       }
       const shown = mine ? saveList() : generalList();
-      document.getElementById("threats-count").textContent = mine ? `${partyList().length} in your party · ${shown.length} in your PC` : `${shown.length} Pokémon`;
+      document.getElementById("threats-count").textContent = mine ? `${mine.filter((m) => m.party).length} in your party · ${mine.length - mine.filter((m) => m.party).length} in your PC` : `${shown.length} Pokémon`;
       document.getElementById("threats-reset").hidden = !changed();
       if (!shown.length) {
         ul.innerHTML = changed()
