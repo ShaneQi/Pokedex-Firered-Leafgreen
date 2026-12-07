@@ -234,6 +234,22 @@ const Dex = {
   },
 };
 
+// A floating "back to top" button (bottom right, above the Save progress switch), shown once the page is scrolled.
+(function toTop() {
+  if (!document.querySelector("header.site")) return;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "to-top";
+  b.title = b.ariaLabel = "Back to top";
+  b.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  b.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  const update = () => b.classList.toggle("shown", window.scrollY > window.innerHeight * 0.6);
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+  document.body.append(b);
+  document.body.classList.add("has-to-top");
+})();
+
 // With an imported save, a floating switch (bottom right, always in view) shows or hides its progress on every page.
 (function saveSwitch() {
   if (!document.querySelector("header.site") || !Dex.storedSave) return;

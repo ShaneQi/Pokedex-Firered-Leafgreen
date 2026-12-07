@@ -540,6 +540,20 @@ body.has-save-switch { padding-bottom: 72px; }
 @media (max-width: 480px) {
   .save-switch { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); font-size: 0.8rem; padding: 7px 12px 7px 8px; }
 }
+/* Back to top: a round button floating at the bottom right, stacked above the Save progress switch. */
+.to-top { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
+  color: var(--name); background: #fff; border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; }
+.to-top.shown { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); }
+body.has-save-switch .to-top { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+body.has-to-top { padding-bottom: 72px; }
+body.has-save-switch.has-to-top { padding-bottom: 128px; }
+@media (max-width: 480px) {
+  .to-top { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  body.has-save-switch .to-top { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+}
 .button { font: inherit; font-size: 0.9rem; background: #fff; border: 1px solid var(--border); border-radius: 6px;
   padding: 6px 14px; cursor: pointer; color: var(--name); }
 .button.danger { color: #b0002a; border-color: #e8b4c0; }
