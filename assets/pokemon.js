@@ -134,7 +134,7 @@
       <div id="threat-filters" class="threat-filters"></div>
       <p class="threats-formula"><b>Score = move power × hits × base Attack or Sp. Atk × type effectiveness × STAB (1.5)</b></p>
       <div id="party-threats" hidden></div>
-      <h4 id="pc-title" class="threats-sub" hidden>Your PC: effective (above ×1 after STAB)</h4>
+      <h4 id="pc-title" class="threats-sub" hidden>Your PC</h4>
       <ul id="threats" class="threats"></ul>
       <button id="threats-more" type="button" class="more" hidden></button>
     </section>
@@ -385,7 +385,7 @@
 
     // Filters, kept between pages. types lists the move types switched off, so every weakness shows by default.
     const DEFAULTS = { src: ["level", "tm", "tutor"], maxLv: "", types: [], cat: ["physical", "special"],
-      final: true, legend: true, unobtainable: true, party: false, saveSrc: ["known", "relearn", "tm"], sections: ["se", "rest", "pc"] };
+      final: true, legend: true, unobtainable: true, show: ["party", "pc"] };
     let f;
     try { f = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("dexThreatFilters") || "{}") }; } catch { f = { ...DEFAULTS }; }
     const saveF = () => { try { localStorage.setItem("dexThreatFilters", JSON.stringify(f)); } catch {} };
@@ -454,37 +454,22 @@
       }
       return out;
     }
-    const optOk = (o) => f.saveSrc.includes(o.src) && typeOn(o.type) && f.cat.includes(catOf(o.type));
-    // Your party, each with its strongest move against this Pokémon (any effectiveness), strongest first.
-    function partyList() {
-      return mine.filter((m) => m.party).map(({ opts, ...mon }) => {
-        let best = null;
-        for (const o of opts) if (optOk(o) && (!best || order(o, best) < 0)) best = o;
-        return { ...mon, ...best, none: !best };
-      }).sort((a, b) => cmp(b.score ?? -1, a.score ?? -1) || a.slot - b.slot);
-    }
-    // Your PC Pokémon that hit it effectively (above ×1 after STAB): the best of each species.
-    function saveList() {
-      const best = new Map(); // species -> its best individual and move
-      for (const { opts, ...mon } of mine) {
-        if (mon.party) continue;
-        for (const o of opts) {
-          const ok = o.total > 1 && optOk(o);
-          const c = { ...mon, ...o }, cur = best.get(mon.id);
-          if (ok && (!cur || c.score > cur.score || (c.score === cur.score && (c.party > cur.party ||
-              (c.party === cur.party && order(c, cur) < 0)))))
-            best.set(mon.id, c);
-        }
-      }
-      return [...best.values()].sort((a, b) => cmp(b.score, a.score) || b.party - a.party || a.id - b.id);
-    }
+    // With a save: each of your Pokémon with its strongest move against this one (any effectiveness).
+    const withBest = ({ opts, ...mon }) => {
+      let best = null;
+      for (const o of opts) if (!best || order(o, best) < 0) best = o;
+      return { ...mon, ...best, none: !best };
+    };
+    const byScore = (a, b) => cmp(b.score ?? -1, a.score ?? -1) || a.slot - b.slot;
+    const partyList = () => mine.filter((m) => m.party).map(withBest).sort(byScore);
+    const saveList = () => mine.filter((m) => !m.party).map(withBest).sort(byScore);
 
     if (mine) {
       document.getElementById("threats-title").textContent = "Your Pokémon against it";
       document.getElementById("party-threats").hidden = document.getElementById("pc-title").hidden = false;
       document.querySelector(".matchups .dex-toggle").style.display = "none"; // your own Pokémon: no Kanto/National
-      document.getElementById("threats-note").innerHTML = `From your save. <b>Your party</b>: every Pokémon with its strongest
-        move against it, strongest first; <b>effective</b> means above ×1 after STAB (the ×1.5 same-type attack bonus). <b>Your PC</b>: the effective ones, the best of each species. Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~).
+      document.getElementById("threats-note").innerHTML = `From your save: every Pokémon in your party and PC with its strongest
+        move against it, strongest first by the score below (the badge is effectiveness × STAB, the ×1.5 same-type attack bonus). Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~).
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
     }
 
@@ -497,20 +482,17 @@
     function drawFilters() {
       filters.innerHTML = `
         ${mine ? `<div class="frow"><span class="flabel">Show</span>
-          ${chip("sections", "se", "Party: effective", f.sections.includes("se"))}${chip("sections", "rest", "Party: not effective", f.sections.includes("rest"))}${chip("sections", "pc", "PC", f.sections.includes("pc"))}
-        </div>
-        <div class="frow"><span class="flabel">Moves</span>
-          ${chip("saveSrc", "known", "Known", f.saveSrc.includes("known"))}${chip("saveSrc", "relearn", "Relearnable", f.saveSrc.includes("relearn"))}${chip("saveSrc", "tm", "Your TMs/HMs", f.saveSrc.includes("tm"))}
+          ${chip("show", "party", "Party", f.show.includes("party"))}${chip("show", "pc", "PC", f.show.includes("pc"))}
         </div>` : `<div class="frow"><span class="flabel">Learned by</span>
           ${chip("src", "level", "Level-up", f.src.includes("level"))}${chip("src", "tm", mine ? "Your TMs/HMs" : "TM/HM", f.src.includes("tm"))}${mine ? "" : chip("src", "tutor", "Tutor", f.src.includes("tutor"))}
           ${mine ? "" : `<label class="flv" title="Only count level-up moves learned by this level">by Lv. <input type="number" min="1" max="100" inputmode="numeric" placeholder="any" data-key="maxLv" value="${esc(f.maxLv)}"></label>`}
-        </div>`}
+        </div>
         <div class="frow"><span class="flabel">Move</span>
           ${weak.map((t) => chip("types", t, t, typeOn(t), `ftype type-bg-${t.toLowerCase()}`)).join("")}
           <span class="fsep"></span>
           ${chip("cat", "physical", "Physical", f.cat.includes("physical"))}${chip("cat", "special", "Special", f.cat.includes("special"))}
         </div>
-        ${mine ? "" : `<div class="frow"><span class="flabel">Pokémon</span>
+        <div class="frow"><span class="flabel">Pokémon</span>
           ${box("final", "Fully evolved", "Leave out Pokémon that can still evolve") +
               box("legend", "Legendaries", `Include ${LEGEND_NOTE}`) +
               box("unobtainable", "Not obtainable in FR/LG", "Include Pokémon that have to be traded in from another game")}
@@ -519,9 +501,9 @@
           <button type="button" class="link-btn" id="threats-reset">Reset filters</button></div>`;
     }
     const changed = () => {
-      // Only the filters shown count: with a save, the move types, physical/special and party only.
-      const relevant = (o) => mine ? { types: o.types.filter((t) => weak.includes(t)), cat: o.cat, saveSrc: o.saveSrc, sections: o.sections }
-        : { ...o, types: o.types.filter((t) => weak.includes(t)), party: false, saveSrc: [], sections: [] };
+      // Only the filters shown count: with a save, just Party/PC.
+      const relevant = (o) => mine ? { show: o.show }
+        : { ...o, types: o.types.filter((t) => weak.includes(t)), show: [] };
       return JSON.stringify(relevant(f)) !== JSON.stringify(relevant(DEFAULTS));
     };
     filters.addEventListener("click", (e) => {
@@ -576,16 +558,11 @@
             <span class="t-how muted">${esc(t.how)}</span>
           </a></li>`;
     function drawParty() {
-      const box = document.getElementById("party-threats");
-      const party = partyList(), se = party.filter((t) => t.total > 1), rest = party.filter((t) => !(t.total > 1));
-      const on = (k) => f.sections.includes(k);
-      box.innerHTML = !party.length ? (on("se") || on("rest") ? `<h4 class="threats-sub">Your party</h4><p class="muted">Your party is empty.</p>` : "") : `
-        ${on("se") ? `<h4 class="threats-sub">Your party: effective (above ×1 after STAB)</h4>
-        ${se.length ? `<ul class="threats">${se.map(card).join("")}</ul>` : `<p class="muted">None of your party can hit it above ×1${changed() ? " with these filters" : ""}.</p>`}` : ""}
-        ${on("rest") && rest.length ? `<h4 class="threats-sub">Your party: not effective (×1 or less)</h4><ul class="threats dim">${rest.map(card).join("")}</ul>` : ""}`;
-      const pc = on("pc");
-      document.getElementById("pc-title").hidden = !pc;
-      ul.hidden = !pc;
+      const box = document.getElementById("party-threats"), party = partyList();
+      const on = (k) => f.show.includes(k);
+      box.innerHTML = !on("party") ? "" : `<h4 class="threats-sub">Your party</h4>
+        ${party.length ? `<ul class="threats">${party.map(card).join("")}</ul>` : `<p class="muted">Your party is empty.</p>`}`;
+      document.getElementById("pc-title").hidden = ul.hidden = !on("pc");
     }
     function draw() {
       if (mine) drawParty();
@@ -597,13 +574,13 @@
         return;
       }
       const shown = mine ? saveList() : generalList();
-      document.getElementById("threats-count").textContent = mine ? `${shown.length} in your PC` : `${shown.length} Pokémon`;
+      document.getElementById("threats-count").textContent = mine ? `${partyList().length} in your party · ${shown.length} in your PC` : `${shown.length} Pokémon`;
       document.getElementById("threats-reset").hidden = !changed();
       if (!shown.length) {
         ul.innerHTML = changed()
           ? `<li class="none">Nothing matches these filters.</li>`
           : mine
-            ? `<li class="none">None of your PC Pokémon can hit it above ×1.</li>`
+            ? `<li class="none">Your PC is empty.</li>`
             : `<li class="none">No ${dex === "kanto" ? "Kanto " : ""}Pokémon learn a move it's weak to.</li>`;
       } else {
         ul.innerHTML = (expanded ? shown : shown.slice(0, SHOW)).map(card).join("");
