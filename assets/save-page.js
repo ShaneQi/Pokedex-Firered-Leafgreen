@@ -65,29 +65,9 @@
   const mons = Object.fromEntries(list.map((p) => [p.id, p]));
   const [moves, base] = await Promise.all([Dex.json("data/moves.json"), Dex.json("data/base-stats.json")]);
 
-  // ----- Pokémon stats: worked out the game's way (Gen III) -----
-  const STAT_NAMES = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"];
-  const NATURES = ["Hardy", "Lonely", "Brave", "Adamant", "Naughty", "Bold", "Docile", "Relaxed", "Impish", "Lax",
-    "Timid", "Hasty", "Serious", "Jolly", "Naive", "Modest", "Mild", "Quiet", "Bashful", "Rash",
-    "Calm", "Gentle", "Sassy", "Careful", "Quirky"];
-  // A nature raises one of Atk, Def, Spe, SpA, SpD (row) and lowers another (column); index in STAT_NAMES.
-  const NATURE_STATS = [1, 2, 5, 3, 4];
-  const natureEffect = (name) => {
-    const i = NATURES.indexOf(name);
-    if (i < 0 || i % 6 === 0) return { up: -1, down: -1 }; // the five neutral natures
-    return { up: NATURE_STATS[Math.floor(i / 5)], down: NATURE_STATS[i % 5] };
-  };
-  // Stats from base stats, IVs, EVs, level and nature (CalculateMonStats).
-  const calcStats = (m) => {
-    const b = base[m.species]?.stats, nat = natureEffect(m.nature);
-    if (!b || !m.ivs) return null;
-    return b.map((bs, i) => {
-      const core = Math.floor(((2 * bs + m.ivs[i] + Math.floor(m.evs[i] / 4)) * m.level) / 100);
-      if (i === 0) return m.species === 292 ? 1 : core + m.level + 10; // Shedinja always has 1 HP
-      const v = core + 5;
-      return i === nat.up ? Math.floor((v * 110) / 100) : i === nat.down ? Math.floor((v * 90) / 100) : v;
-    });
-  };
+  // ----- Pokémon stats: worked out the game's way (Gen III), in common.js -----
+  const STAT_NAMES = Dex.STAT_NAMES, natureEffect = Dex.natureEffect;
+  const calcStats = (m) => Dex.calcStats(m, base[m.species]?.stats);
   // Hidden Power's type and power come from the IVs' lowest two bits (HP, Atk, Def, Spe, SpA, SpD).
   const HP_TYPES = ["Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel",
     "Fire", "Water", "Grass", "Electric", "Psychic", "Ice", "Dragon", "Dark"];

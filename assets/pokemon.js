@@ -418,6 +418,8 @@
       !(src === "level" && f.maxLv && lv > +f.maxLv);
 
     // With save progress on: only your own Pokémon, with moves you can use now.
+    // Base stats with all six values, to work out a save Pokémon's real stats.
+    const baseStats = Dex.save ? await Dex.json("data/base-stats.json") : null;
     const mine = Dex.save ? saveOptions() : null;
 
     function generalList() {
@@ -457,6 +459,11 @@
         const attacker = names[mon.species], base = stats[mon.species];
         if (mon.egg || !attacker || !base) continue;
         const L = mon.level || 1;
+        // Its real Attack and Sp. Atk: stored for party Pokémon, worked out for boxed ones (base
+        // stats if the save predates IVs). The level factor (2 × level ÷ 5 + 2) is the game's.
+        const real = mon.stats || Dex.calcStats(mon, baseStats[mon.species]?.stats);
+        const atk = real ? real[1] : base.atk, spa = real ? real[3] : base.spa;
+        const lvFactor = Math.floor((2 * L) / 5) + 2;
         // The moves it knows, level-up moves up to its level it could relearn (the Move Maniac
         // on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), and TMs/HMs you have.
         const options = [
@@ -469,10 +476,10 @@
         const opts = [];
         for (const [mv, src, how, lv] of options) {
           if (!damaging(mv)) continue;
-          const m = moves[mv], b = PHYSICAL.has(m.type) ? base.atk : base.spa;
+          const m = moves[mv], b = PHYSICAL.has(m.type) ? atk : spa;
           opts.push({ src, lv, rank: { known: 0, relearn: 1, tm: 2 }[src], type: m.type, move: m.name, moveId: m.id, total: total(attacker, m.type),
-            stab: attacker.types.includes(m.type), ...powerOf(m), hits: m.hits, base: b,
-            score: score(powerOf(m).eff, m.hits, b, total(attacker, m.type), m.type), mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
+            stab: attacker.types.includes(m.type), ...powerOf(m), hits: m.hits, base: b, real: !!real, level: L,
+            score: lvFactor * score(powerOf(m).eff, m.hits, b, total(attacker, m.type), m.type), mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
         }
         out.push({ ...attacker, slot, level: L, nickname: mon.nickname, party: where === "Party", opts });
       }
@@ -494,7 +501,9 @@
       document.querySelector(".matchups .dex-toggle").style.display = "none"; // your own Pokémon: no Kanto/National
       document.getElementById("threats-note").innerHTML = `From your save: every Pokémon in your party and PC with its strongest
         move against it, strongest first by the score below (the badge is effectiveness × STAB, the ×1.5 same-type attack bonus). Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~); charge and recharge moves and Focus Punch at half (÷2).
+        It uses each Pokémon's level and its real Attack or Sp. Atk (with its IVs, EVs and nature), as the game does.
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
+      document.querySelector(".threats-formula").innerHTML = `<b>Score = move power × hits × (2 × level ÷ 5 + 2) × its Attack or Sp. Atk ÷ the target's base Defense or Sp. Def × type effectiveness × STAB (1.5)</b>`;
     }
 
     // The filter bar.
@@ -569,7 +578,7 @@
             <span class="t-name">${esc(t.name)}${nick(t)}</span>
             <span class="t-move type-${t.type.toLowerCase()}" data-move="${t.moveId}" role="button" tabindex="0" title="About ${esc(t.move)}">${esc(t.move)}</span>
             <span class="t-tags"><span class="pill t-type type-bg-${t.type.toLowerCase()}">${t.type}</span>${t.stab ? `<span class="t-stab" title="Same-type attack bonus: ×1.5 when the move is the attacker's own type">STAB</span>` : ""}</span>
-            <span class="t-stats" title="Move power · the attacker's base ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"} (Gen III: physical or special by move type)">
+            <span class="t-stats" title="Move power · ${t.real ? `its ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"} stat at Lv. ${t.level}` : `the attacker's base ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"}`} (Gen III: physical or special by move type)">
               ${t.half ? `<span class="t-varies" title="${esc(t.half)}"><b>${t.power}÷2</b> Pow</span>`
                 : t.varies ? `<span class="t-varies" title="${esc(t.varies)}"><b>${t.varies.startsWith("Average") ? "~" : ""}${t.power}</b> Pow</span>`
                 : `<span${t.hits ? ` title="${hitsNote(t)}"` : ""}><b>${t.power}${t.hits ? `×${t.hits}` : ""}</b> Pow</span>`}<span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span></span>

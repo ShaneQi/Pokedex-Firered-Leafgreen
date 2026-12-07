@@ -200,7 +200,7 @@ Save files (`assets/save.js`, `scripts/save_meta.py`):
   `Dex.save` is null while hidden (so every page drops its indicators), `Dex.storedSave` is
   the save regardless; the My save page always uses the stored one. The header switch is
   added by `common.js` only when a save is stored.
-- Weaknesses with a save: `renderMatchups` lists only the save's Pokémon, scoring each move it
+- Weaknesses with a save: `renderMatchups` lists only the save's Pokémon (score × the level factor 2L/5+2, with real Atk/Sp. Atk from `Dex.calcStats` or the party's stored stats), scoring each move it
   knows, level-up moves up to its level and TMs/HMs in the bag or PC (`move-learners.json`),
   using `moves.json`'s `rank` (the same `ranking_power` as `best_moves_by_type`).
 - Rival variants share a fight: `Dex.trainerKey` drops the starter suffix when counting.

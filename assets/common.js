@@ -208,6 +208,30 @@ const Dex = {
   // "3/14 caught · 2/5 items found"-style progress, leaving out counts with nothing to count.
   // parts: [[done, total, words], …]
   saveCounts: (parts) => parts.filter(([, total]) => total).map(([done, total, w]) => `${done}/${total} ${w}`).join(" · "),
+  // ----- Pokémon stats, worked out the game's way (Gen III) -----
+  STAT_NAMES: ["HP", "Atk", "Def", "SpA", "SpD", "Spe"],
+  // A nature raises one of Atk, Def, Spe, SpA, SpD (row) and lowers another (column); index in STAT_NAMES.
+  natureEffect(name) {
+    const NATURES = ["Hardy", "Lonely", "Brave", "Adamant", "Naughty", "Bold", "Docile", "Relaxed", "Impish", "Lax",
+      "Timid", "Hasty", "Serious", "Jolly", "Naive", "Modest", "Mild", "Quiet", "Bashful", "Rash",
+      "Calm", "Gentle", "Sassy", "Careful", "Quirky"];
+    const NATURE_STATS = [1, 2, 5, 3, 4];
+    const i = NATURES.indexOf(name);
+    if (i < 0 || i % 6 === 0) return { up: -1, down: -1 }; // the five neutral natures
+    return { up: NATURE_STATS[Math.floor(i / 5)], down: NATURE_STATS[i % 5] };
+  },
+  // A save Pokémon's stats [HP, Atk, Def, SpA, SpD, Spe] from its species' base stats (base-stats.json),
+  // IVs, EVs, level and nature (CalculateMonStats). null without IVs.
+  calcStats(m, b) {
+    const nat = Dex.natureEffect(m.nature);
+    if (!b || !m.ivs) return null;
+    return b.map((bs, i) => {
+      const core = Math.floor(((2 * bs + m.ivs[i] + Math.floor(m.evs[i] / 4)) * m.level) / 100);
+      if (i === 0) return m.species === 292 ? 1 : core + m.level + 10; // Shedinja always has 1 HP
+      const v = core + 5;
+      return i === nat.up ? Math.floor((v * 110) / 100) : i === nat.down ? Math.floor((v * 90) / 100) : v;
+    });
+  },
   // Every Pokémon the save holds, party then boxes: [{mon, where}].
   saveMons() {
     const s = Dex.save;
