@@ -827,6 +827,58 @@ def resolve_flags(src: Path, floors: dict, trainers: dict, flags: dict, trainers
                     o["flag"] = flags[f]
 
 
+def link_floors(floors: dict, warps: dict) -> None:
+    """Number the ways between a location's maps: each floor gets "links": [{x, y, n, to, oneway?}].
+    Warps that lead to each other share n (a wide doorway of several warp tiles counts once).
+    A one-way warp (a hole you fall through) gets its landing spot's n, with oneway: true.
+    n is only an id: the site renumbers them in the order the maps are shown."""
+    parent: dict = {}
+    def find(a):
+        while parent.setdefault(a, a) != a:
+            a = parent[a]
+        return a
+    def target(mid, i):
+        w = warps[mid][2][i]
+        dest = warps.get(w["dest_map"])
+        if dest and dest[0] == warps[mid][0] and str(w["dest_warp_id"]).isdigit() and int(w["dest_warp_id"]) < len(dest[2]):
+            return (w["dest_map"], int(w["dest_warp_id"]))
+        return None
+    oneway = []
+    for mid, (loc, _, ws) in warps.items():
+        for i in range(len(ws)):
+            t = target(mid, i)
+            if not t or t[0] == mid:
+                continue
+            if warps[t[0]][2][t[1]]["dest_map"] == mid:  # the way back leads to this map: a pair
+                parent[find((mid, i))] = find(t)
+            else:
+                oneway.append(((mid, i), t))
+                find(t)
+    groups: dict = {}
+    for node in list(parent):
+        groups.setdefault(find(node), []).append(node)
+    numbered, count = {}, {}
+    for root, g in groups.items():
+        if len({m for m, _ in g}) > 1 or any(t in g for _, t in oneway):
+            loc = warps[root[0]][0]
+            count[loc] = count.get(loc, 0) + 1
+            for nd in g:
+                numbered[nd] = (count[loc], g)
+    for mid, (loc, floor, ws) in warps.items():
+        floor["links"] = []
+    def add(mid, i, entry):
+        floor, w = warps[mid][1], warps[mid][2][i]
+        if not any(l["x"] == w["x"] and l["y"] == w["y"] for l in floor["links"]):
+            floor["links"].append({"x": w["x"], "y": w["y"], **entry})
+    name = lambda m: warps[m][1]["name"] or warps[m][1]["map"]
+    for nd, (n, g) in numbered.items():
+        to = sorted({name(m) for m, _ in g if m != nd[0]})
+        add(*nd, {"n": n, "to": to} if to else {"n": n, "to": [], "landing": True})
+    for src, t in oneway:
+        if t in numbered:
+            add(*src, {"n": numbered[t][0], "to": [name(t[0])], "oneway": True})
+
+
 def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
     """Render every map worth showing to images/areas/<Map>.png and list what's on it.
 
@@ -844,6 +896,7 @@ def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
     all_trainers = trainers_info(src, read, clean_text, title)
     renderer = MapRenderer(src)
     floors: dict[str, list] = {}
+    warps: dict[str, tuple] = {}  # map id -> (location, its floor, its warps)
     used_trainers, used_gfx = {}, set()
     out_dir = ROOT / "images/areas"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -865,6 +918,8 @@ def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
                 used_gfx.add(t["gfx"])
         floors.setdefault(loc, []).append({"map": mj["name"], "name": area, "w": img.size[0] // 16,
                                            "h": img.size[1] // 16, **c})
+        warps[mj["id"]] = (loc, floors[loc][-1], mj.get("warp_events") or [])
+    link_floors(floors, warps)
     npc_dir = ROOT / "images/npcs"
     npc_dir.mkdir(parents=True, exist_ok=True)
     for gfx in used_gfx:

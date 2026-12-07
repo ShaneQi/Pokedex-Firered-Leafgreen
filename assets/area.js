@@ -135,6 +135,22 @@
       title="${esc(s.titles.join(", "))}" style="left:${(s.x / f.w) * 100}%;top:${(s.y / f.h) * 100}%;width:${100 / f.w}%;height:${100 / f.h}%"></span>`).join("");
   };
 
+  // Ways between this area's maps: the same number marks both ends of a staircase, ladder or hole.
+  // Numbered in the order the maps are shown, top to bottom.
+  const linkNo = new Map();
+  for (const f of a.areas) {
+    for (const l of [...(f.links || [])].sort((p, q) => p.y - q.y || p.x - q.x)) {
+      if (!linkNo.has(l.n)) linkNo.set(l.n, linkNo.size + 1);
+    }
+  }
+  const linkTitle = (l, n) => l.oneway ? `${n}: one way, down to ${n} on ${l.to.join(", ")}`
+    : l.landing ? `${n}: where you land from ${n}` : `${n}: to ${n} on ${l.to.join(", ")}`;
+  const linkMarkers = (f) => (a.areas.length > 1 ? f.links || [] : []).map((l) => {
+    const n = linkNo.get(l.n);
+    return `<button type="button" class="mk-link${l.oneway ? " oneway" : ""}" data-link="${n}" title="${esc(linkTitle(l, n))}"
+      style="left:${((l.x + 0.5) / f.w) * 100}%;top:${((l.y + 0.5) / f.h) * 100}%">${l.oneway ? "↓" : ""}${n}</button>`;
+  }).join("");
+
   const floorTitle = (f) => f.name || (a.areas.length > 1 ? a.name : "");
   const floors = a.areas.map((f) => `
     <section class="panel area-part floor">
@@ -143,8 +159,9 @@
         <figure class="fmap">
           <div class="fmap-scroll"><div class="fmap-inner" style="width:min(100%, ${f.w * 32}px);aspect-ratio:${f.w}/${f.h}">
             <img src="images/areas/${f.map}.png" alt="Map of ${esc(f.name || a.name)}" width="${f.w * 16}" height="${f.h * 16}" loading="lazy">
-            ${markers(f)}
+            ${markers(f)}${linkMarkers(f)}
           </div></div>
+          ${a.areas.length > 1 && f.links?.length ? `<figcaption class="muted small"><span class="mk-link key">1</span> Stairs, ladders and holes: the same number on another map is where it leads${f.links.some((l) => l.oneway) ? " (↓ one way)" : ""}. Click one to jump there.</figcaption>` : ""}
           ${f.items.some((it) => it.hidden) ? `<figcaption class="muted small">${f.items.some((it) => it.hidden && !it.renew) ? `<span class="mk-key"></span> Hidden item` : ""}
             ${f.items.some((it) => it.renew) ? `<span class="mk-key mk-renew" title="Comes back: after you walk 1,500 steps, entering an area with renewable items can make it reappear"></span> Renewable hidden item` : ""}</figcaption>` : ""}
         </figure>
@@ -223,6 +240,25 @@
       m.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" });
       m.classList.remove("flash"); void m.offsetWidth; m.classList.add("flash");
     });
+  });
+
+  // A numbered way lights up its other end(s); clicking jumps there.
+  const ends = (n) => root.querySelectorAll(`.mk-link[data-link="${n}"]`);
+  root.addEventListener("mouseover", (e) => {
+    const b = e.target.closest(".mk-link[data-link]");
+    root.querySelectorAll(".mk-link.on").forEach((x) => x.classList.remove("on"));
+    if (b) ends(b.dataset.link).forEach((x) => x.classList.add("on"));
+  });
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest(".mk-link[data-link]");
+    if (!b) return;
+    const all = [...ends(b.dataset.link)], fl = b.closest(".floor");
+    const other = all.find((x) => x.closest(".floor") !== fl) || b;
+    other.closest(".floor").scrollIntoView({ block: "start", behavior: "smooth" });
+    setTimeout(() => {
+      other.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      all.forEach((x) => { x.classList.remove("flash"); void x.offsetWidth; x.classList.add("flash", "on"); });
+    }, 350);
   });
 
   Dex.wireRegionMap(root.querySelector(".rmap"), document.getElementById("map-label"));
