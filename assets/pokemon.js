@@ -418,6 +418,11 @@
       !(src === "level" && f.maxLv && lv > +f.maxLv);
 
     // With save progress on: only your own Pokémon, with moves you can use now.
+    // Abilities that always multiply Attack (CalculateBaseDamage): [multiplier, note].
+    const ATK_ABILITY = {
+      "Huge Power": [2, "doubles its Attack"], "Pure Power": [2, "doubles its Attack"],
+      "Hustle": [1.5, "raises its Attack by half (its physical moves are 20% less accurate)"],
+    };
     // Base stats with all six values, to work out a save Pokémon's real stats.
     const baseStats = Dex.save ? await Dex.json("data/base-stats.json") : null;
     const mine = Dex.save ? saveOptions() : null;
@@ -464,6 +469,9 @@
         const real = mon.stats || Dex.calcStats(mon, baseStats[mon.species]?.stats);
         const atk = real ? real[1] : base.atk, spa = real ? real[3] : base.spa;
         const lvFactor = Math.floor((2 * L) / 5) + 2;
+        // Abilities that always boost its Attack (the save says which of its species' abilities it has).
+        const ability = baseStats[mon.species]?.abilities[mon.abilitySlot ?? 0] ?? baseStats[mon.species]?.abilities[0];
+        const boost = ATK_ABILITY[ability];
         // The moves it knows, level-up moves up to its level it could relearn (the Move Maniac
         // on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), and TMs/HMs you have.
         const options = [
@@ -476,10 +484,11 @@
         const opts = [];
         for (const [mv, src, how, lv] of options) {
           if (!damaging(mv)) continue;
-          const m = moves[mv], b = PHYSICAL.has(m.type) ? atk : spa;
+          const m = moves[mv], phys = PHYSICAL.has(m.type), b = phys ? atk : spa, ab = phys && boost ? boost : null;
           opts.push({ src, lv, rank: { known: 0, relearn: 1, tm: 2 }[src], type: m.type, move: m.name, moveId: m.id, total: total(attacker, m.type),
             stab: attacker.types.includes(m.type), ...powerOf(m), hits: m.hits, base: b, real: !!real, level: L,
-            score: lvFactor * score(powerOf(m).eff, m.hits, b, total(attacker, m.type), m.type), mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
+            score: lvFactor * (ab ? ab[0] : 1) * score(powerOf(m).eff, m.hits, b, total(attacker, m.type), m.type),
+            abMult: ab ? ab[0] : null, abilityNote: ab ? `${ability}: ${ab[1]}` : null, mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
         }
         out.push({ ...attacker, slot, level: L, nickname: mon.nickname, party: where === "Party", opts });
       }
@@ -503,7 +512,7 @@
         move against it, strongest first by the score below (the badge is effectiveness × STAB, the ×1.5 same-type attack bonus). Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~); charge and recharge moves and Focus Punch at half (÷2).
         It uses each Pokémon's level and its real Attack or Sp. Atk (with its IVs, EVs and nature), as the game does.
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
-      document.querySelector(".threats-formula").innerHTML = `<b>Score = move power × hits × (2 × level ÷ 5 + 2) × its Attack or Sp. Atk ÷ the target's base Defense or Sp. Def × type effectiveness × STAB (1.5)</b>`;
+      document.querySelector(".threats-formula").innerHTML = `<b>Score = move power × hits × (2 × level ÷ 5 + 2) × its Attack (× 2 for Huge Power or Pure Power, × 1.5 for Hustle) or Sp. Atk ÷ the target's base Defense or Sp. Def × type effectiveness × STAB (1.5)</b>`;
     }
 
     // The filter bar.
@@ -581,8 +590,9 @@
             <span class="t-stats" title="Move power · ${t.real ? `its ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"} stat at Lv. ${t.level}` : `the attacker's base ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"}`} (Gen III: physical or special by move type)">
               ${t.half ? `<span class="t-varies" title="${esc(t.half)}"><b>${t.power}÷2</b> Pow</span>`
                 : t.varies ? `<span class="t-varies" title="${esc(t.varies)}"><b>${t.varies.startsWith("Average") ? "~" : ""}${t.power}</b> Pow</span>`
-                : `<span${t.hits ? ` title="${hitsNote(t)}"` : ""}><b>${t.power}${t.hits ? `×${t.hits}` : ""}</b> Pow</span>`}<span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span></span>
+                : `<span${t.hits ? ` title="${hitsNote(t)}"` : ""}><b>${t.power}${t.hits ? `×${t.hits}` : ""}</b> Pow</span>`}${t.abMult ? `<span class="t-varies" title="${esc(t.abilityNote)}"><b>${t.base}×${t.abMult}</b> Atk</span>` : `<span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span>`}</span>
             <span class="t-how muted">${esc(t.how)}</span>
+            <span class="t-score muted" title="Score (see the formula above)">Score ${Math.round(t.score).toLocaleString()}</span>
           </a></li>`;
     function drawParty() {
       const box = document.getElementById("party-threats"), party = partyList();
