@@ -132,6 +132,8 @@
       </div>
       <p class="muted note" id="threats-note">Pokémon that learn a move it's weak to, by level-up, TM/HM or tutor. Ranked by move power × base Attack or Sp. Atk (in Gen III the move's type decides which) × effectiveness × 1.5 if the move is the attacker's own type (<b>STAB</b>). The badge shows effectiveness × STAB: ×6 is ×4 with STAB, ×3 is ×2 with STAB. Multi-hit moves count their average hits (25×3); moves whose power <b>varies</b> count at their average (~): Magnitude 71, Reversal 56, and Low Kick by this Pokémon's weight. Each shows its best move by the same score (on a tie, the easiest to learn).</p>
       <div id="threat-filters" class="threat-filters"></div>
+      <div id="party-threats" hidden></div>
+      <h4 id="pc-title" class="threats-sub" hidden>Your PC Pokémon that can hit it super-effectively</h4>
       <ul id="threats" class="threats"></ul>
       <button id="threats-more" type="button" class="more" hidden></button>
     </section>
@@ -343,7 +345,8 @@
     // Damaging moves whose damage depends on type: ranked ones plus variable-power ones (fixed-damage
     // moves like Seismic Toss ignore type; Hidden Power's type varies).
     const VARIABLE = new Set(["low-kick", "reversal", "flail", "magnitude", "return", "frustration", "present"]);
-    const hits = (mv) => moves[mv] && (moves[mv].rank || VARIABLE.has(mv)) && byType[moves[mv].type] > 1;
+    const damaging = (mv) => moves[mv] && (moves[mv].rank || VARIABLE.has(mv));
+    const hits = (mv) => damaging(mv) && byType[moves[mv].type] > 1;
     const SRC_ORDER = { level: 0, tm: 1, tutor: 2, other: 3 };
     // total: effectiveness × 1.5 if the move is the attacker's own type (STAB, same-type attack bonus).
     const total = (attacker, t) => byType[t] * (attacker.types.includes(t) ? 1.5 : 1);
@@ -425,7 +428,7 @@
       const sv = Dex.save;
       const have = new Set([...(sv.bag.tms || []), ...(sv.pcItems || [])].map(([n]) => /^(TM|HM)\d\d/.exec(n)?.[0]).filter(Boolean));
       const out = [];
-      for (const { mon, where } of Dex.saveMons()) {
+      for (const [slot, { mon, where }] of Dex.saveMons().entries()) {
         const attacker = names[mon.species], base = stats[mon.species];
         if (mon.egg || !attacker || !base) continue;
         const L = mon.level || 1;
@@ -440,22 +443,32 @@
         ];
         const opts = [];
         for (const [mv, src, how, lv] of options) {
-          if (!hits(mv)) continue;
+          if (!damaging(mv)) continue;
           const m = moves[mv], b = PHYSICAL.has(m.type) ? base.atk : base.spa;
           opts.push({ src, lv, rank: { known: 0, relearn: 1, tm: 2 }[src], type: m.type, move: m.name, total: total(attacker, m.type),
             stab: attacker.types.includes(m.type), ...powerOf(m), hits: m.hits, base: b,
             score: score(powerOf(m).power, m.hits, b, total(attacker, m.type)), mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
         }
-        if (opts.length) out.push({ ...attacker, nickname: mon.nickname, party: where === "Party", opts });
+        out.push({ ...attacker, slot, level: L, nickname: mon.nickname, party: where === "Party", opts });
       }
       return out;
     }
+    const optOk = (o) => f.saveSrc.includes(o.src) && typeOn(o.type) && f.cat.includes(catOf(o.type));
+    // Your party, each with its strongest move against this Pokémon (any effectiveness), strongest first.
+    function partyList() {
+      return mine.filter((m) => m.party).map(({ opts, ...mon }) => {
+        let best = null;
+        for (const o of opts) if (optOk(o) && (!best || order(o, best) < 0)) best = o;
+        return { ...mon, ...best, none: !best };
+      }).sort((a, b) => cmp(b.score ?? -1, a.score ?? -1) || a.slot - b.slot);
+    }
+    // Your PC Pokémon that can hit it super-effectively: the best of each species.
     function saveList() {
       const best = new Map(); // species -> its best individual and move
       for (const { opts, ...mon } of mine) {
-        if (f.party && !mon.party) continue;
+        if (mon.party) continue;
         for (const o of opts) {
-          const ok = f.saveSrc.includes(o.src) && typeOn(o.type) && f.cat.includes(catOf(o.type));
+          const ok = o.mult > 1 && optOk(o);
           const c = { ...mon, ...o }, cur = best.get(mon.id);
           if (ok && (!cur || c.score > cur.score || (c.score === cur.score && (c.party > cur.party ||
               (c.party === cur.party && order(c, cur) < 0)))))
@@ -466,10 +479,11 @@
     }
 
     if (mine) {
-      document.getElementById("threats-title").textContent = "Your Pokémon that can hit it super-effectively";
+      document.getElementById("threats-title").textContent = "Your Pokémon against it";
+      document.getElementById("party-threats").hidden = document.getElementById("pc-title").hidden = false;
       document.querySelector(".matchups .dex-toggle").style.display = "none"; // your own Pokémon: no Kanto/National
-      document.getElementById("threats-note").innerHTML = `From your save: your party and PC boxes, each with the strongest
-        move it's weak to that it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Ranked by move power × base Attack or Sp. Atk × effectiveness × 1.5 for <b>STAB</b> (a move of its own type); moves whose power <b>varies</b> count at their average (~).
+      document.getElementById("threats-note").innerHTML = `From your save. <b>Your party</b>: every Pokémon with its strongest
+        move against it, super-effective ones first. <b>Your PC</b>: the Pokémon with a move it's weak to. Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Ranked by move power × base Attack or Sp. Atk × effectiveness × 1.5 for <b>STAB</b> (a move of its own type); moves whose power <b>varies</b> count at their average (~).
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
     }
 
@@ -492,18 +506,17 @@
           <span class="fsep"></span>
           ${chip("cat", "physical", "Physical", f.cat.includes("physical"))}${chip("cat", "special", "Special", f.cat.includes("special"))}
         </div>
-        <div class="frow"><span class="flabel">Pokémon</span>
-          ${mine ? box("party", "Party only", "Leave out your PC boxes")
-            : box("final", "Fully evolved", "Leave out Pokémon that can still evolve") +
+        ${mine ? "" : `<div class="frow"><span class="flabel">Pokémon</span>
+          ${box("final", "Fully evolved", "Leave out Pokémon that can still evolve") +
               box("legend", "Legendaries", `Include ${LEGEND_NOTE}`) +
               box("unobtainable", "Not obtainable in FR/LG", "Include Pokémon that have to be traded in from another game")}
-        </div>
+        </div>`}
         <div class="frow fcount"><span id="threats-count" class="muted"></span>
           <button type="button" class="link-btn" id="threats-reset">Reset filters</button></div>`;
     }
     const changed = () => {
       // Only the filters shown count: with a save, the move types, physical/special and party only.
-      const relevant = (o) => mine ? { types: o.types.filter((t) => weak.includes(t)), cat: o.cat, party: o.party, saveSrc: o.saveSrc }
+      const relevant = (o) => mine ? { types: o.types.filter((t) => weak.includes(t)), cat: o.cat, saveSrc: o.saveSrc }
         : { ...o, types: o.types.filter((t) => weak.includes(t)), party: false, saveSrc: [] };
       return JSON.stringify(relevant(f)) !== JSON.stringify(relevant(DEFAULTS));
     };
@@ -537,7 +550,37 @@
     try { dex = JSON.parse(sessionStorage.getItem("grid") || "{}").dex; } catch {}
     dex = dex === "national" ? "national" : "kanto";
 
+    // A nickname that isn't just the species name.
+    const nick = (t) => t.nickname && Dex.norm(t.nickname) !== Dex.norm(t.name) ? ` <span class="t-nick">“${esc(t.nickname)}”</span>` : "";
+    const card = (t) => t.none ? `
+          <li><a href="pokemon.html?id=${t.id}" class="t-none">
+            <span class="t-sprite"><img src="sprites/front/${pad(t.id)}.png" alt="" width="64" height="64" loading="lazy"></span>
+            <span class="t-name">${esc(t.name)}${nick(t)}</span>
+            <span class="t-how muted">No damaging move${changed() ? " with these filters" : ""} · Lv. ${t.level}</span>
+          </a></li>` : `
+          <li><a href="pokemon.html?id=${t.id}">
+            <span class="t-sprite">
+              <img src="sprites/front/${pad(t.id)}.png" alt="" width="64" height="64" loading="lazy">
+              <b class="t-mult${t.stab ? " stab" : ""}" title="${label(t.mult)} effectiveness${t.stab ? " × 1.5 same-type bonus (STAB)" : ""}">${label(t.total)}</b>
+            </span>
+            <span class="t-name">${esc(t.name)}${nick(t)}</span>
+            <span class="t-move type-${t.type.toLowerCase()}">${esc(t.move)}</span>
+            <span class="t-tags"><span class="pill t-type type-bg-${t.type.toLowerCase()}">${t.type}</span>${t.stab ? `<span class="t-stab" title="Same-type attack bonus: ×1.5 when the move is the attacker's own type">STAB</span>` : ""}</span>
+            <span class="t-stats" title="Move power · the attacker's base ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"} (Gen III: physical or special by move type)">
+              ${t.varies ? `<span class="t-varies" title="${esc(t.varies)}"><b>${t.varies.startsWith("Average") ? "~" : ""}${t.power}</b> Pow</span>`
+                : `<span${t.hits ? ` title="${hitsNote(t)}"` : ""}><b>${t.power}${t.hits ? `×${t.hits}` : ""}</b> Pow</span>`}<span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span></span>
+            <span class="t-how muted">${esc(t.how)}</span>
+          </a></li>`;
+    function drawParty() {
+      const box = document.getElementById("party-threats");
+      const party = partyList(), se = party.filter((t) => t.mult > 1), rest = party.filter((t) => !(t.mult > 1));
+      box.innerHTML = !party.length ? `<h4 class="threats-sub">Your party</h4><p class="muted">Your party is empty.</p>` : `
+        <h4 class="threats-sub">Your party: super-effective</h4>
+        ${se.length ? `<ul class="threats">${se.map(card).join("")}</ul>` : `<p class="muted">None of your party can hit it super-effectively${changed() ? " with these filters" : ""}.</p>`}
+        ${rest.length ? `<h4 class="threats-sub">Your party: not super-effective</h4><ul class="threats dim">${rest.map(card).join("")}</ul>` : ""}`;
+    }
     function draw() {
+      if (mine) drawParty();
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
       if (!weak.length) {
         ul.innerHTML = `<li class="none">It has no weaknesses.</li>`;
@@ -545,29 +588,16 @@
         return;
       }
       const shown = mine ? saveList() : generalList();
-      document.getElementById("threats-count").textContent = `${shown.length} Pokémon`;
+      document.getElementById("threats-count").textContent = mine ? `${shown.length} in your PC` : `${shown.length} Pokémon`;
       document.getElementById("threats-reset").hidden = !changed();
       if (!shown.length) {
         ul.innerHTML = changed()
           ? `<li class="none">Nothing matches these filters.</li>`
           : mine
-            ? `<li class="none">None of your Pokémon can hit it super-effectively with the moves they have now.</li>`
+            ? `<li class="none">None of your PC Pokémon can hit it super-effectively.</li>`
             : `<li class="none">No ${dex === "kanto" ? "Kanto " : ""}Pokémon learn a move it's weak to.</li>`;
       } else {
-        ul.innerHTML = (expanded ? shown : shown.slice(0, SHOW)).map((t) => `
-          <li><a href="pokemon.html?id=${t.id}">
-            <span class="t-sprite">
-              <img src="sprites/front/${pad(t.id)}.png" alt="" width="64" height="64" loading="lazy">
-              <b class="t-mult${t.stab ? " stab" : ""}" title="${label(t.mult)} effectiveness${t.stab ? " × 1.5 same-type bonus (STAB)" : ""}">${label(t.total)}</b>
-            </span>
-            <span class="t-name">${esc(t.name)}</span>
-            <span class="t-move type-${t.type.toLowerCase()}">${esc(t.move)}</span>
-            <span class="t-tags"><span class="pill t-type type-bg-${t.type.toLowerCase()}">${t.type}</span>${t.stab ? `<span class="t-stab" title="Same-type attack bonus: ×1.5 when the move is the attacker's own type">STAB</span>` : ""}</span>
-            <span class="t-stats" title="Move power · the attacker's base ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"} (Gen III: physical or special by move type)">
-              ${t.varies ? `<span class="t-varies" title="${esc(t.varies)}"><b>${t.varies.startsWith("Average") ? "~" : ""}${t.power}</b> Pow</span>`
-                : `<span${t.hits ? ` title="${hitsNote(t)}"` : ""}><b>${t.power}${t.hits ? `×${t.hits}` : ""}</b> Pow</span>`}<span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span></span>
-            <span class="t-how muted">${esc(t.how)}</span>
-          </a></li>`).join("");
+        ul.innerHTML = (expanded ? shown : shown.slice(0, SHOW)).map(card).join("");
       }
       more.hidden = shown.length <= SHOW;
       more.textContent = expanded ? "Show fewer" : `Show all ${shown.length}`;
