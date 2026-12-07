@@ -253,6 +253,73 @@ const Dex = {
   document.body.classList.add("has-to-top");
 })();
 
+// On long reading pages (Info, Status), a floating "On this page" button (bottom right, under Back to top) opens an
+// outline of the page's sections to jump to. Built from the page's headings when opened, so it covers sections that
+// scripts render later and works with any version of the page's HTML.
+(function outline() {
+  const main = document.querySelector("main.info-page, main.status-page");
+  if (!document.querySelector("header.site") || !main) return;
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "outline-btn";
+  b.title = "On this page";
+  b.setAttribute("aria-label", "On this page");
+  b.setAttribute("aria-expanded", "false");
+  b.setAttribute("aria-controls", "outline-panel");
+  b.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.5" fill="currentColor"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="4.5" cy="18" r="1.5" fill="currentColor"/></svg>`;
+  const panel = document.createElement("nav");
+  panel.className = "outline-panel";
+  panel.id = "outline-panel";
+  panel.setAttribute("aria-label", "On this page");
+  panel.hidden = true;
+
+  // Sections are <section id> elements holding an h2; an h2 outside one (like Status's group titles) is a label.
+  const entries = () => [...main.querySelectorAll("h2")].map((h) => {
+    const sec = h.closest("section[id]");
+    const c = h.cloneNode(true);
+    c.querySelectorAll(".st").forEach((x) => x.remove()); // Status's abbreviation badges (BRN, PSN…)
+    const text = c.textContent.replace(/\s+/g, " ").trim();
+    return sec && main.contains(sec) && sec !== main ? { id: sec.id, el: sec, text } : { text };
+  }).filter((e) => e.text);
+  const current = (list) => {
+    let cur = null;
+    for (const e of list) if (e.el && e.el.getBoundingClientRect().top <= 80) cur = e;
+    return cur || list.find((e) => e.el);
+  };
+  const close = (focus) => {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    b.setAttribute("aria-expanded", "false");
+    if (focus) b.focus();
+  };
+  const open = () => {
+    const list = entries();
+    const cur = current(list);
+    panel.innerHTML = `<div class="outline-title">On this page</div>` + list.map((e) => e.el
+      ? `<a href="#${Dex.esc(e.id)}"${e === cur ? ` aria-current="true"` : ""}>${Dex.esc(e.text)}</a>`
+      : `<div class="outline-group">${Dex.esc(e.text)}</div>`).join("");
+    panel.hidden = false;
+    b.setAttribute("aria-expanded", "true");
+    panel.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
+  };
+  b.addEventListener("click", (ev) => { ev.stopPropagation(); panel.hidden ? open() : close(); });
+  panel.addEventListener("click", (ev) => {
+    const a = ev.target.closest("a[href^='#']");
+    if (!a) return;
+    const el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!el) return;
+    ev.preventDefault();
+    close();
+    history.replaceState(null, "", a.hash);
+    el.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" });
+  });
+  document.addEventListener("click", (ev) => { if (!panel.contains(ev.target)) close(); });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !panel.hidden) close(true); });
+  document.body.append(b, panel);
+  document.body.classList.add("has-outline");
+})();
+
 // With an imported save, a floating switch (bottom right, always in view) shows or hides its progress on every page.
 (function saveSwitch() {
   if (!document.querySelector("header.site") || !Dex.storedSave) return;
