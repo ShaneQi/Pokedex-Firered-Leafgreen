@@ -601,7 +601,7 @@
             </span>
             <span class="t-name">${esc(t.name)}${nick(t)}</span>
             <span class="t-move type-${t.type.toLowerCase()}" data-move="${t.moveId}" role="button" tabindex="0" title="About ${esc(t.move)}">${esc(t.move)}</span>
-            <span class="t-tags"><span class="pill t-type type-bg-${t.type.toLowerCase()}">${t.type}</span>${t.stab ? `<span class="t-stab" title="Same-type attack bonus: ×1.5 when the move is the attacker's own type">STAB</span>` : ""}</span>
+            <span class="t-tags"><span class="pill t-type type-bg-${t.type.toLowerCase()}">${t.type}</span></span>
             <span class="t-stats" title="Move power · ${t.real ? `its ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"} stat at Lv. ${t.level}` : `the attacker's base ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"}`} (Gen III: physical or special by move type)">
               ${t.half ? `<span class="t-varies" title="${esc(t.half)}"><b>${t.power}÷2</b> Pow</span>`
                 : t.varies ? `<span class="t-varies" title="${esc(t.varies)}"><b>${t.varies.startsWith("Average") ? "~" : ""}${t.power}</b> Pow</span>`

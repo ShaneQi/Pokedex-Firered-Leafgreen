@@ -258,7 +258,6 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 16px 32px; }
 .t-score { font-size: 0.66rem; font-variant-numeric: tabular-nums; margin-top: 2px; }
 .t-tags { display: flex; align-items: center; gap: 4px; margin: 2px 0; }
 .threats .t-tags .t-type { margin: 0; }
-.t-stab { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.03em; padding: 1px 5px; border-radius: 4px; color: #8a5a00; background: #fff1cc; border: 1px solid #f0d58a; }
 .t-mult.stab { background: #fff1cc; border-color: #f0d58a; }
 .t-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; font-size: 0.72rem; color: var(--muted); margin-bottom: 1px; }
 .t-stats b { color: var(--text); }
