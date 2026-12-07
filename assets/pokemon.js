@@ -485,7 +485,7 @@
         for (const [mv, src, how, lv] of options) {
           if (!damaging(mv)) continue;
           const m = moves[mv], phys = PHYSICAL.has(m.type), b = phys ? atk : spa, ab = phys && boost ? boost : null;
-          opts.push({ src, lv, rank: { known: 0, relearn: 1, tm: 2 }[src], type: m.type, move: m.name, moveId: m.id, total: total(attacker, m.type),
+          opts.push({ src, lv, short: src === "known" ? "" : src === "relearn" ? "Relearn" : how.replace(/^Your /, ""), rank: { known: 0, relearn: 1, tm: 2 }[src], type: m.type, move: m.name, moveId: m.id, total: total(attacker, m.type),
             stab: attacker.types.includes(m.type), ...powerOf(m), hits: m.hits, base: b, real: !!real, level: L,
             score: lvFactor * (ab ? ab[0] : 1) * score(powerOf(m).eff, m.hits, b, total(attacker, m.type), m.type),
             abMult: ab ? ab[0] : null, abilityNote: ab ? `${ability}: ${ab[1]}` : null, mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
@@ -495,10 +495,10 @@
       return out;
     }
     // With a save: each of your Pokémon with its strongest move against this one (any effectiveness).
+    // ...and every other damaging move it can use, strongest first (each move once).
     const withBest = ({ opts, ...mon }) => {
-      let best = null;
-      for (const o of opts) if (!best || order(o, best) < 0) best = o;
-      return { ...mon, ...best, none: !best };
+      const seen = new Set(), all = [...opts].sort(order).filter((o) => !seen.has(o.moveId) && seen.add(o.moveId));
+      return { ...mon, ...all[0], none: !all.length, others: all.slice(1) };
     };
     const byScore = (a, b) => cmp(b.score ?? -1, a.score ?? -1) || a.slot - b.slot;
     const partyList = () => mine.filter((m) => m.party).map(withBest).sort(byScore);
@@ -593,6 +593,12 @@
                 : `<span${t.hits ? ` title="${hitsNote(t)}"` : ""}><b>${t.power}${t.hits ? `×${t.hits}` : ""}</b> Pow</span>`}${t.abMult ? `<span class="t-varies" title="${esc(t.abilityNote)}"><b>${t.base}×${t.abMult}</b> Atk</span>` : `<span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span>`}</span>
             <span class="t-how muted">${esc(t.how)}</span>
             <span class="t-score muted" title="Score (see the formula above)">Score ${Math.round(t.score).toLocaleString()}</span>
+            ${t.others?.length ? `<span class="t-others">${t.others.map((o) => `
+              <span class="t-orow" title="${esc(o.move)}: ${esc(o.type)}, ${label(o.mult)} effectiveness${o.stab ? " × 1.5 STAB" : ""} · ${esc(o.how)}">
+                <span class="t-omove type-${o.type.toLowerCase()}" data-move="${o.moveId}" role="button" tabindex="0">${esc(o.move)}</span>
+<span class="t-osc">${Math.round(o.score).toLocaleString()}</span>
+                <span class="t-osrc muted">${label(o.total)}${o.short ? ` · ${esc(o.short)}` : ""}</span>
+              </span>`).join("")}</span>` : ""}
           </a></li>`;
     function drawParty() {
       const box = document.getElementById("party-threats"), party = partyList();
