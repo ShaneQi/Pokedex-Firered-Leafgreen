@@ -190,7 +190,23 @@
     const on = shiny.getAttribute("aria-pressed") !== "true";
     shiny.setAttribute("aria-pressed", String(on));
     sprite.src = `sprites/${on ? "shiny" : "front"}/${pad(p.id)}.png`;
+    if (badge) badge.querySelector("img").src = sprite.src;
   });
+
+  // A small floating badge (bottom left) with this Pokémon's icon, number and name, shown once the hero scrolls out of
+  // view so long sections like Weaknesses still say whose page this is. Tapping it goes back to the top.
+  const hero = root.querySelector(".hero");
+  const badge = hero && "IntersectionObserver" in window ? document.createElement("button") : null;
+  if (badge) {
+    badge.type = "button";
+    badge.className = "mon-badge";
+    badge.title = "Back to top";
+    badge.setAttribute("aria-label", `${p.name}, #${pad(p.id)}. Back to top`);
+    badge.innerHTML = `<img src="${sprite.src}" alt="" width="64" height="64"><span class="mb-text"><span class="mb-num">#${pad(p.id)}</span><span class="mb-name">${esc(p.name)}</span></span>`;
+    badge.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+    document.body.append(badge);
+    new IntersectionObserver(([e]) => badge.classList.toggle("shown", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(hero);
+  }
 
   function evolution(p) {
     const mons = Object.fromEntries(list.map((s) => [s.id, s]));

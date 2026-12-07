@@ -765,3 +765,20 @@ a.st:hover, .where-table a.st:hover { text-decoration: none; }
 .move-filters .frow:not(.picking) .fchip:not(.ftype) { background: #fff; color: var(--text); border-color: var(--border); }
 .move-filters .frow.picking .fchip.ftype[aria-pressed="false"] { background: #fff; color: var(--muted); border-color: var(--border); }
 .move-filters .frow:not(.picking) .fchip.ftype { background: var(--c); color: #fff; border-color: transparent; }
+/* Pokémon page: a floating badge at the bottom left (icon, number, name), shown once the hero scrolls out of view.
+   Same layer as the bottom-right buttons (z-index 40), under popovers. */
+.mon-badge { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  display: inline-flex; align-items: center; gap: 6px; max-width: calc(50vw - 24px); font: inherit; text-align: left;
+  color: inherit; background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 2px 14px 2px 2px;
+  cursor: pointer; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; }
+.mon-badge.shown { opacity: 1; visibility: visible; transform: none; }
+.mon-badge:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); }
+.mon-badge img { width: 40px; height: 40px; margin: -2px 0; image-rendering: pixelated; flex: none; }
+.mon-badge .mb-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.mon-badge .mb-num { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+.mon-badge .mb-name { font-size: 0.92rem; font-weight: 700; color: var(--name); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) {
+  .mon-badge { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding-right: 12px; }
+  .mon-badge img { width: 36px; height: 36px; }
+}
