@@ -37,6 +37,7 @@ no framework. All game data is pre-extracted and committed.
 | `data/base-stats.json` | Base stats (HP, Atk, Def, SpA, SpD, Spe) and abilities, for a saved Pokémon's stats (generated) |
 | `scripts/stamp_assets.py` | Version-stamps scripts, styles and data URLs; **run before every commit** |
 | `scripts/save_meta.py` | Builds `data/save-meta.json` from the `#define`s in pokefirered |
+| `scripts/exit_data.py` | Adds each map's exits (doors, cave mouths, map edges to other places) to `data/areas.json` (`python3 scripts/exit_data.py /tmp/pokefirered`, after `build_data.py`) |
 | `scripts/map_data.py` | Finds items, hidden items, trainers, shops, gifts and tutors on each map |
 | `sprites/front/NNN.png`, `sprites/shiny/NNN.png` | Front sprites, normal and shiny palettes (generated) |
 | `scripts/build_data.py` | Extracts `data/` and `sprites/` from pokefirered |

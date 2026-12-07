@@ -4,7 +4,7 @@ const Dex = {
   esc: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
   // Data files carry the data's version, so a browser fetches them again after an update
   // (scripts/stamp_assets.py sets DATA_VERSION).
-  DATA_VERSION: "1fea39f9fc",
+  DATA_VERSION: "a1d5e5a162",
   json: (url) => fetch(Dex.DATA_VERSION ? `${url}?v=${Dex.DATA_VERSION}` : url).then((r) => r.json()),
 
   // Kanto/National choice, shared by every page.
@@ -426,8 +426,14 @@ const Dex = {
     document.body.append(pop);
     pop.querySelector(".mp-close").addEventListener("click", () => close(true));
     place();
-    pop.querySelector(".mp-link").focus({ preventScroll: true });
+    pop.querySelector(".mp-link")?.focus({ preventScroll: true });
   }
+  // Any page can show its own card in the same popover (e.g. where a map's exit leads).
+  Dex.popover = (el, label, html) => {
+    if (pop && anchor === el) return close(true);
+    close();
+    show(el, label, html);
+  };
 
   async function openStatus(el, id) {
     const s = (await Dex.statuses()).find((x) => x.id === id);

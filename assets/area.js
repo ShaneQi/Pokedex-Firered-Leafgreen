@@ -151,17 +151,39 @@
       style="left:${((l.x + 0.5) / f.w) * 100}%;top:${((l.y + 0.5) / f.h) * 100}%">${l.oneway ? "↓" : ""}${n}</button>`;
   }).join("");
 
+  // Ways out to other places: doors and cave mouths (a door icon) and map edges (an arrow and
+  // the neighbour's name). Tapping one opens a card with where it leads and a link to that page.
+  const door = '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 11V1.5h7V11M1 11h10" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.6" cy="6.6" r="0.9" fill="currentColor"/></svg>';
+  const arrow = { up: "▲", down: "▼", left: "◀", right: "▶" };
+  const exitMarkers = (f, fi) => (f.exits || []).map((e, i) => `<button type="button" class="mk-exit${e.edge ? ` edge edge-${e.edge}` : ""}" data-f="${fi}" data-exit="${i}"
+      aria-label="${esc(`To ${e.to}`)}" title="${esc(`To ${e.to}`)}" style="left:${((e.x + 0.5) / f.w) * 100}%;top:${((e.y + 0.5) / f.h) * 100}%">${e.edge
+        ? `<span aria-hidden="true">${arrow[e.edge]}</span> ${esc(e.to)}` : door}</button>`).join("");
+  const byId = Object.fromEntries(areas.map((x) => [x.id, x]));
+  const exitCard = (e) => {
+    const dest = e.area && byId[e.area];
+    const how = e.edge ? `Walk off the ${{ up: "top", down: "bottom", left: "left", right: "right" }[e.edge]} edge of this map`
+      : e.via ? `Through ${esc(e.via)}` : "";
+    const go = dest ? `<a class="mp-link" href="area.html?id=${dest.id}${e.map && dest.areas.length > 1 ? `#map-${e.map}` : ""}">Go to ${esc(dest.name)} →</a>`
+      : e.map ? `<button type="button" class="mp-link mp-jump" data-map="${esc(e.map)}">Show that map ↓</button>`
+      : `<p class="mp-desc small muted">Nothing to catch, pick up or battle in there, so it has no map on this site.</p>`;
+    return `<div class="mp-head"><b class="mp-name">${esc(e.to)}</b>
+        <button type="button" class="mp-close" aria-label="Close">×</button></div>
+      ${how ? `<p class="mp-desc small muted">${how}</p>` : ""}${go}`;
+  };
+
   const floorTitle = (f) => f.name || (a.areas.length > 1 ? a.name : "");
-  const floors = a.areas.map((f) => `
-    <section class="panel area-part floor">
+  const floors = a.areas.map((f, fi) => `
+    <section class="panel area-part floor" id="map-${esc(f.map)}">
       ${floorTitle(f) ? `<h2>${esc(floorTitle(f))}</h2>` : ""}
       <div class="floor-body">
         <figure class="fmap">
           <div class="fmap-scroll"><div class="fmap-inner" style="width:min(100%, ${f.w * 32}px);aspect-ratio:${f.w}/${f.h}">
             <img src="images/areas/${f.map}.png" alt="Map of ${esc(f.name || a.name)}" width="${f.w * 16}" height="${f.h * 16}" loading="lazy">
-            ${markers(f)}${linkMarkers(f)}
+            ${markers(f)}${linkMarkers(f)}${exitMarkers(f, fi)}
           </div></div>
           ${a.areas.length > 1 && f.links?.length ? `<figcaption class="muted small"><span class="mk-link key">1</span> Stairs, ladders and holes: the same number on another map is where it leads${f.links.some((l) => l.oneway) ? " (↓ one way)" : ""}. Click one to jump there.</figcaption>` : ""}
+          ${f.exits?.length ? `<figcaption class="muted small exit-key">${[f.exits.some((e) => !e.edge) && `<span class="mk-exit key">${door}</span> Door or entrance`,
+            f.exits.some((e) => e.edge) && `<span class="mk-exit key edge">▲</span> Edge of the map`].filter(Boolean).join(" · ")}: tap one to see where it goes.</figcaption>` : ""}
           ${f.items.some((it) => it.hidden) ? `<figcaption class="muted small">${f.items.some((it) => it.hidden && !it.renew) ? `<span class="mk-key"></span> Hidden item` : ""}
             ${f.items.some((it) => it.renew) ? `<span class="mk-key mk-renew" title="Comes back: after you walk 1,500 steps, entering an area with renewable items can make it reappear"></span> Renewable hidden item` : ""}</figcaption>` : ""}
         </figure>
@@ -260,6 +282,24 @@
       all.forEach((x) => { x.classList.remove("flash"); void x.offsetWidth; x.classList.add("flash", "on"); });
     }, 350);
   });
+
+  // An exit opens a card naming where it leads, with a link to that place's page.
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest(".mk-exit[data-exit]");
+    if (!b) return;
+    const x = a.areas[b.dataset.f].exits[b.dataset.exit];
+    if (Dex.popover) return Dex.popover(b, x.to, exitCard(x));
+    if (x.area) location.href = `area.html?id=${x.area}`;
+  });
+  document.addEventListener("click", (e) => {
+    const j = e.target.closest(".mp-jump");
+    if (!j) return;
+    const fl = document.getElementById(`map-${j.dataset.map}`);
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    fl?.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+  // Arriving from another place's exit (#map-<Map>): show that map.
+  if (location.hash.startsWith("#map-")) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: "start" });
 
   Dex.wireRegionMap(root.querySelector(".rmap"), document.getElementById("map-label"));
 
