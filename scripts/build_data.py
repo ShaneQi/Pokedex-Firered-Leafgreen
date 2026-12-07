@@ -225,6 +225,12 @@ def all_moves(src: Path) -> dict[str, dict]:
             "effectChance": int(field(b, "secondaryEffectChance")),
             "target": TARGETS[field(b, "target").removeprefix("MOVE_TARGET_")],
             "contact": "FLAG_MAKES_CONTACT" in field(b, "flags"),
+            # The other move flags, from include/constants/pokemon.h.
+            "protect": "FLAG_PROTECT_AFFECTED" in field(b, "flags"),
+            "magicCoat": "FLAG_MAGIC_COAT_AFFECTED" in field(b, "flags"),
+            "snatch": "FLAG_SNATCH_AFFECTED" in field(b, "flags"),
+            "mirrorMove": "FLAG_MIRROR_MOVE_AFFECTED" in field(b, "flags"),
+            "kingsRock": "FLAG_KINGS_ROCK_AFFECTED" in field(b, "flags"),
             "description": clean_text(descs[desc_vars[key]]) if key in desc_vars else "",
             "_effect": field(b, "effect").removeprefix("EFFECT_"),
         }

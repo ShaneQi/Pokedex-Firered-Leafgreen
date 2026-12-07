@@ -16,6 +16,7 @@
   const who = learners[m.id];
 
   const row = (label, value) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`;
+  const yes = (b) => (b ? "Yes" : "No");
   const priority = m.priority > 0 ? `+${m.priority}` : String(m.priority);
 
   root.innerHTML = `
@@ -35,7 +36,12 @@
           ${m.effectChance ? row("Effect chance", `${m.effectChance}%`) : ""}
           ${row("Priority", priority)}
           ${row("Target", esc(m.target))}
-          ${row("Makes contact", m.contact ? "Yes" : "No")}
+          ${row("Makes contact", yes(m.contact))}
+          ${row("Blocked by Protect", yes(m.protect))}
+          ${row("Reflected by Magic Coat", yes(m.magicCoat))}
+          ${row("Stolen by Snatch", yes(m.snatch))}
+          ${row("Copied by Mirror Move", yes(m.mirrorMove))}
+          ${row("King's Rock can flinch", yes(m.kingsRock))}
         </table>
         <p class="muted note">${m.category === "Status" ? "Status moves deal no direct damage."
           : `In FireRed and LeafGreen every ${m.type}-type move is ${m.category.toLowerCase()}: it uses ${m.category === "Physical" ? "Attack and Defense" : "Sp. Atk and Sp. Def"}.`}</p>
