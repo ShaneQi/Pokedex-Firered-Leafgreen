@@ -384,20 +384,20 @@
       for (const id of l.tutor) (ways[id] ??= []).push({ m, src: "tutor", label: "Tutor" });
     }
 
-    // Filters, kept between pages. types lists the move types switched off, so every type shows by default.
-    const DEFAULTS = { src: ["level", "tm", "tutor"], maxLv: "", types: [], cat: ["physical", "special"],
+    // Filters, kept between pages.
+    const DEFAULTS = { src: ["level", "tm", "tutor"], maxLv: "", cat: ["physical", "special"],
       final: true, evolving: true, legend: true, unobtainable: true, show: ["party", "pc"] };
     let f;
     try {
       const saved = JSON.parse(localStorage.getItem("dexThreatFilters") || "{}");
       // Older saves: "final" used to mean only fully evolved; it now means include them.
       if (!("evolving" in saved)) delete saved.final;
+      delete saved.types; // an old move-type filter, since removed
       f = { ...DEFAULTS, ...saved };
     } catch { f = { ...DEFAULTS }; }
     const saveF = () => { try { localStorage.setItem("dexThreatFilters", JSON.stringify(f)); } catch {} };
-    const typeOn = (t) => !f.types.includes(t);
     const catOf = (t) => (PHYSICAL.has(t) ? "physical" : "special");
-    const moveOk = (type, src, lv) => f.src.includes(src) && typeOn(type) && f.cat.includes(catOf(type)) &&
+    const moveOk = (type, src, lv) => f.src.includes(src) && f.cat.includes(catOf(type)) &&
       !(src === "level" && f.maxLv && lv > +f.maxLv);
 
     // With save progress on: only your own Pokémon, with moves you can use now.
@@ -494,8 +494,6 @@
           ${mine ? "" : `<label class="flv" title="Only count level-up moves learned by this level">by Lv. <input type="number" min="1" max="100" inputmode="numeric" placeholder="any" data-key="maxLv" value="${esc(f.maxLv)}"></label>`}
         </div>
         <div class="frow"><span class="flabel">Move</span>
-          ${hurt.map((t) => chip("types", t, t, typeOn(t), `ftype type-bg-${t.toLowerCase()}`)).join("")}
-          <span class="fsep"></span>
           ${chip("cat", "physical", "Physical", f.cat.includes("physical"))}${chip("cat", "special", "Special", f.cat.includes("special"))}
         </div>
         <div class="frow"><span class="flabel">Pokémon</span>
@@ -510,16 +508,15 @@
     const changed = () => {
       // Only the filters shown count: with a save, just Party/PC.
       const relevant = (o) => mine ? { show: o.show }
-        : { ...o, types: o.types.filter((t) => hurt.includes(t)), show: [] };
+        : { ...o, show: [] };
       return JSON.stringify(relevant(f)) !== JSON.stringify(relevant(DEFAULTS));
     };
     filters.addEventListener("click", (e) => {
       const b = e.target.closest(".fchip");
       if (b) {
         const { group, value } = b.dataset;
-        if (group === "types") f.types = typeOn(value) ? [...f.types, value] : f.types.filter((t) => t !== value);
-        else f[group] = f[group].includes(value) ? f[group].filter((v) => v !== value) : [...f[group], value];
-        b.setAttribute("aria-pressed", String(group === "types" ? typeOn(value) : f[group].includes(value)));
+        f[group] = f[group].includes(value) ? f[group].filter((v) => v !== value) : [...f[group], value];
+        b.setAttribute("aria-pressed", String(f[group].includes(value)));
       } else if (e.target.id === "threats-reset") {
         f = { ...DEFAULTS };
         drawFilters();
