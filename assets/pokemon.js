@@ -384,7 +384,7 @@
 
     // Filters, kept between pages. types lists the move types switched off, so every weakness shows by default.
     const DEFAULTS = { src: ["level", "tm", "tutor"], maxLv: "", types: [], cat: ["physical", "special"],
-      final: true, legend: true, unobtainable: true, party: false, saveSrc: ["known", "relearn", "tm"] };
+      final: true, legend: true, unobtainable: true, party: false, saveSrc: ["known", "relearn", "tm"], sections: ["se", "rest", "pc"] };
     let f;
     try { f = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("dexThreatFilters") || "{}") }; } catch { f = { ...DEFAULTS }; }
     const saveF = () => { try { localStorage.setItem("dexThreatFilters", JSON.stringify(f)); } catch {} };
@@ -495,7 +495,10 @@
     const filters = document.getElementById("threat-filters");
     function drawFilters() {
       filters.innerHTML = `
-        ${mine ? `<div class="frow"><span class="flabel">Moves</span>
+        ${mine ? `<div class="frow"><span class="flabel">Show</span>
+          ${chip("sections", "se", "Party: super-effective", f.sections.includes("se"))}${chip("sections", "rest", "Party: not super-effective", f.sections.includes("rest"))}${chip("sections", "pc", "PC", f.sections.includes("pc"))}
+        </div>
+        <div class="frow"><span class="flabel">Moves</span>
           ${chip("saveSrc", "known", "Known", f.saveSrc.includes("known"))}${chip("saveSrc", "relearn", "Relearnable", f.saveSrc.includes("relearn"))}${chip("saveSrc", "tm", "Your TMs/HMs", f.saveSrc.includes("tm"))}
         </div>` : `<div class="frow"><span class="flabel">Learned by</span>
           ${chip("src", "level", "Level-up", f.src.includes("level"))}${chip("src", "tm", mine ? "Your TMs/HMs" : "TM/HM", f.src.includes("tm"))}${mine ? "" : chip("src", "tutor", "Tutor", f.src.includes("tutor"))}
@@ -516,8 +519,8 @@
     }
     const changed = () => {
       // Only the filters shown count: with a save, the move types, physical/special and party only.
-      const relevant = (o) => mine ? { types: o.types.filter((t) => weak.includes(t)), cat: o.cat, saveSrc: o.saveSrc }
-        : { ...o, types: o.types.filter((t) => weak.includes(t)), party: false, saveSrc: [] };
+      const relevant = (o) => mine ? { types: o.types.filter((t) => weak.includes(t)), cat: o.cat, saveSrc: o.saveSrc, sections: o.sections }
+        : { ...o, types: o.types.filter((t) => weak.includes(t)), party: false, saveSrc: [], sections: [] };
       return JSON.stringify(relevant(f)) !== JSON.stringify(relevant(DEFAULTS));
     };
     filters.addEventListener("click", (e) => {
@@ -574,10 +577,14 @@
     function drawParty() {
       const box = document.getElementById("party-threats");
       const party = partyList(), se = party.filter((t) => t.mult > 1), rest = party.filter((t) => !(t.mult > 1));
-      box.innerHTML = !party.length ? `<h4 class="threats-sub">Your party</h4><p class="muted">Your party is empty.</p>` : `
-        <h4 class="threats-sub">Your party: super-effective</h4>
-        ${se.length ? `<ul class="threats">${se.map(card).join("")}</ul>` : `<p class="muted">None of your party can hit it super-effectively${changed() ? " with these filters" : ""}.</p>`}
-        ${rest.length ? `<h4 class="threats-sub">Your party: not super-effective</h4><ul class="threats dim">${rest.map(card).join("")}</ul>` : ""}`;
+      const on = (k) => f.sections.includes(k);
+      box.innerHTML = !party.length ? (on("se") || on("rest") ? `<h4 class="threats-sub">Your party</h4><p class="muted">Your party is empty.</p>` : "") : `
+        ${on("se") ? `<h4 class="threats-sub">Your party: super-effective</h4>
+        ${se.length ? `<ul class="threats">${se.map(card).join("")}</ul>` : `<p class="muted">None of your party can hit it super-effectively${changed() ? " with these filters" : ""}.</p>`}` : ""}
+        ${on("rest") && rest.length ? `<h4 class="threats-sub">Your party: not super-effective</h4><ul class="threats dim">${rest.map(card).join("")}</ul>` : ""}`;
+      const pc = on("pc");
+      document.getElementById("pc-title").hidden = !pc;
+      ul.hidden = !pc;
     }
     function draw() {
       if (mine) drawParty();
@@ -599,7 +606,7 @@
       } else {
         ul.innerHTML = (expanded ? shown : shown.slice(0, SHOW)).map(card).join("");
       }
-      more.hidden = shown.length <= SHOW;
+      more.hidden = shown.length <= SHOW || ul.hidden;
       more.textContent = expanded ? "Show fewer" : `Show all ${shown.length}`;
     }
     buttons.forEach((b) => b.addEventListener("click", () => { dex = b.dataset.dex; Dex.setDex(dex); expanded = false; draw(); }));
