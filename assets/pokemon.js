@@ -409,8 +409,9 @@
 
     function generalList() {
       const out = [];
-      for (const [id, opts] of Object.entries(ways)) {
-        const a = names[id], st = stats[id];
+      // Every species: one with no usable damaging move still shows, at score 0.
+      for (const id of Object.keys(names)) {
+        const a = names[id], st = stats[id], opts = ways[id] || [];
         if (!a || !st) continue;
         if (dex === "kanto" && !a.kanto) continue;
         if (!f.pool.includes("unobtainable") && !st.obtainable) continue;
@@ -423,7 +424,7 @@
           c.score = score(c.power, c.hits, c.base, c.total);
           if (better(c, best)) best = c;
         }
-        if (best) out.push(best);
+        out.push(best || { ...a, none: true, score: 0 });
       }
       return out.sort((x, y) => cmp(y.score, x.score) || x.id - y.id);
     }
@@ -545,7 +546,7 @@
           <li><a href="pokemon.html?id=${t.id}" class="t-none">
             <span class="t-sprite"><img src="sprites/front/${pad(t.id)}.png" alt="" width="64" height="64" loading="lazy"></span>
             <span class="t-name">${esc(t.name)}${nick(t)}</span>
-            <span class="t-how muted">No damaging move${changed() ? " with these filters" : ""} · Lv. ${t.level}</span>
+            <span class="t-how muted">No damaging move${changed() ? " with these filters" : ""}${t.level ? ` · Lv. ${t.level}` : ""}</span>
           </a></li>` : `
           <li><a href="pokemon.html?id=${t.id}">
             <span class="t-sprite">
