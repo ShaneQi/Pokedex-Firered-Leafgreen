@@ -265,6 +265,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 16px 32px; }
 .threats .t-type { font-size: 0.68rem; padding: 1px 8px; margin: 2px 0; }
 .threats .none { color: var(--muted); }
 .threats[hidden] { display: none; }
+.threats-formula { margin: -4px 0 12px; font-size: 0.9rem; }
 .threats-sub { margin: 14px 0 8px; font-size: 0.92rem; }
 #party-threats .threats-sub:first-child { margin-top: 4px; }
 .threats.dim a { background: #fafafa; }

@@ -130,10 +130,11 @@
           <button type="button" data-dex="national">National</button>
         </div>
       </div>
-      <p class="muted note" id="threats-note">Pokémon that learn a move it's weak to, by level-up, TM/HM or tutor. Ranked by move power × base Attack or Sp. Atk (in Gen III the move's type decides which) × effectiveness × 1.5 if the move is the attacker's own type (<b>STAB</b>). The badge shows effectiveness × STAB: ×6 is ×4 with STAB, ×3 is ×2 with STAB. Multi-hit moves count their average hits (25×3); moves whose power <b>varies</b> count at their average (~): Magnitude 71, Reversal 56, and Low Kick by this Pokémon's weight. Each shows its best move by the same score (on a tie, the easiest to learn).</p>
+      <p class="muted note" id="threats-note">Pokémon that learn a move it's weak to, by level-up, TM/HM or tutor, strongest first, each with its best such move (on a tie, the easiest to learn). The badge shows effectiveness, including the ×1.5 <b>STAB</b> (same-type attack bonus) when the move is the attacker's own type: ×6 is ×4 with STAB, ×3 is ×2 with STAB. Multi-hit moves count their average hits (25×3); moves whose power <b>varies</b> count at their average (~): Magnitude 71, Reversal 56, and Low Kick by this Pokémon's weight.</p>
       <div id="threat-filters" class="threat-filters"></div>
+      <p class="threats-formula"><b>Score = move power × hits × base Attack or Sp. Atk × type effectiveness × STAB (1.5)</b></p>
       <div id="party-threats" hidden></div>
-      <h4 id="pc-title" class="threats-sub" hidden>Your PC Pokémon that can hit it super-effectively</h4>
+      <h4 id="pc-title" class="threats-sub" hidden>Your PC: effective (above ×1 after STAB)</h4>
       <ul id="threats" class="threats"></ul>
       <button id="threats-more" type="button" class="more" hidden></button>
     </section>
@@ -462,13 +463,13 @@
         return { ...mon, ...best, none: !best };
       }).sort((a, b) => cmp(b.score ?? -1, a.score ?? -1) || a.slot - b.slot);
     }
-    // Your PC Pokémon that can hit it super-effectively: the best of each species.
+    // Your PC Pokémon that hit it effectively (above ×1 after STAB): the best of each species.
     function saveList() {
       const best = new Map(); // species -> its best individual and move
       for (const { opts, ...mon } of mine) {
         if (mon.party) continue;
         for (const o of opts) {
-          const ok = o.mult > 1 && optOk(o);
+          const ok = o.total > 1 && optOk(o);
           const c = { ...mon, ...o }, cur = best.get(mon.id);
           if (ok && (!cur || c.score > cur.score || (c.score === cur.score && (c.party > cur.party ||
               (c.party === cur.party && order(c, cur) < 0)))))
@@ -483,7 +484,7 @@
       document.getElementById("party-threats").hidden = document.getElementById("pc-title").hidden = false;
       document.querySelector(".matchups .dex-toggle").style.display = "none"; // your own Pokémon: no Kanto/National
       document.getElementById("threats-note").innerHTML = `From your save. <b>Your party</b>: every Pokémon with its strongest
-        move against it, super-effective ones first. <b>Your PC</b>: the Pokémon with a move it's weak to. Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Ranked by move power × base Attack or Sp. Atk × effectiveness × 1.5 for <b>STAB</b> (a move of its own type); moves whose power <b>varies</b> count at their average (~).
+        move against it, strongest first; <b>effective</b> means above ×1 after STAB (the ×1.5 same-type attack bonus). <b>Your PC</b>: the effective ones, the best of each species. Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~).
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
     }
 
@@ -496,7 +497,7 @@
     function drawFilters() {
       filters.innerHTML = `
         ${mine ? `<div class="frow"><span class="flabel">Show</span>
-          ${chip("sections", "se", "Party: super-effective", f.sections.includes("se"))}${chip("sections", "rest", "Party: not super-effective", f.sections.includes("rest"))}${chip("sections", "pc", "PC", f.sections.includes("pc"))}
+          ${chip("sections", "se", "Party: effective", f.sections.includes("se"))}${chip("sections", "rest", "Party: not effective", f.sections.includes("rest"))}${chip("sections", "pc", "PC", f.sections.includes("pc"))}
         </div>
         <div class="frow"><span class="flabel">Moves</span>
           ${chip("saveSrc", "known", "Known", f.saveSrc.includes("known"))}${chip("saveSrc", "relearn", "Relearnable", f.saveSrc.includes("relearn"))}${chip("saveSrc", "tm", "Your TMs/HMs", f.saveSrc.includes("tm"))}
@@ -576,12 +577,12 @@
           </a></li>`;
     function drawParty() {
       const box = document.getElementById("party-threats");
-      const party = partyList(), se = party.filter((t) => t.mult > 1), rest = party.filter((t) => !(t.mult > 1));
+      const party = partyList(), se = party.filter((t) => t.total > 1), rest = party.filter((t) => !(t.total > 1));
       const on = (k) => f.sections.includes(k);
       box.innerHTML = !party.length ? (on("se") || on("rest") ? `<h4 class="threats-sub">Your party</h4><p class="muted">Your party is empty.</p>` : "") : `
-        ${on("se") ? `<h4 class="threats-sub">Your party: super-effective</h4>
-        ${se.length ? `<ul class="threats">${se.map(card).join("")}</ul>` : `<p class="muted">None of your party can hit it super-effectively${changed() ? " with these filters" : ""}.</p>`}` : ""}
-        ${on("rest") && rest.length ? `<h4 class="threats-sub">Your party: not super-effective</h4><ul class="threats dim">${rest.map(card).join("")}</ul>` : ""}`;
+        ${on("se") ? `<h4 class="threats-sub">Your party: effective (above ×1 after STAB)</h4>
+        ${se.length ? `<ul class="threats">${se.map(card).join("")}</ul>` : `<p class="muted">None of your party can hit it above ×1${changed() ? " with these filters" : ""}.</p>`}` : ""}
+        ${on("rest") && rest.length ? `<h4 class="threats-sub">Your party: not effective (×1 or less)</h4><ul class="threats dim">${rest.map(card).join("")}</ul>` : ""}`;
       const pc = on("pc");
       document.getElementById("pc-title").hidden = !pc;
       ul.hidden = !pc;
@@ -589,9 +590,10 @@
     function draw() {
       if (mine) drawParty();
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
-      if (!weak.length) {
+      if (!weak.length && !mine) {
         ul.innerHTML = `<li class="none">It has no weaknesses.</li>`;
         filters.hidden = more.hidden = true;
+        document.querySelector(".threats-formula").hidden = true;
         return;
       }
       const shown = mine ? saveList() : generalList();
@@ -601,7 +603,7 @@
         ul.innerHTML = changed()
           ? `<li class="none">Nothing matches these filters.</li>`
           : mine
-            ? `<li class="none">None of your PC Pokémon can hit it super-effectively.</li>`
+            ? `<li class="none">None of your PC Pokémon can hit it above ×1.</li>`
             : `<li class="none">No ${dex === "kanto" ? "Kanto " : ""}Pokémon learn a move it's weak to.</li>`;
       } else {
         ul.innerHTML = (expanded ? shown : shown.slice(0, SHOW)).map(card).join("");
