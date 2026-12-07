@@ -177,6 +177,7 @@
       ${floorTitle(f) ? `<h2>${esc(floorTitle(f))}</h2>` : ""}
       <div class="floor-body">
         <figure class="fmap">
+          ${/class="mk/.test(markers(f) + linkMarkers(f) + exitMarkers(f, fi)) ? `<button type="button" class="fmap-toggle" aria-pressed="true" title="Show or hide the markers on this map">Markers: on</button>` : ""}
           <div class="fmap-scroll"><div class="fmap-inner" style="width:min(100%, ${f.w * 32}px);aspect-ratio:${f.w}/${f.h}">
             <img src="images/areas/${f.map}.png" alt="Map of ${esc(f.name || a.name)}" width="${f.w * 16}" height="${f.h * 16}" loading="lazy">
             ${markers(f)}${linkMarkers(f)}${exitMarkers(f, fi)}
@@ -283,6 +284,17 @@
     }, 350);
   });
 
+  // Each map's toggle shows or hides everything drawn over it.
+  root.addEventListener("click", (e) => {
+    const t = e.target.closest(".fmap-toggle");
+    if (!t) return;
+    const on = t.getAttribute("aria-pressed") !== "true";
+    t.setAttribute("aria-pressed", on);
+    t.textContent = `Markers: ${on ? "on" : "off"}`;
+    t.closest(".fmap").classList.toggle("bare", !on);
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  });
+
   // An exit opens a card naming where it leads, with a link to that place's page.
   root.addEventListener("click", (e) => {
     const b = e.target.closest(".mk-exit[data-exit]");
@@ -295,7 +307,7 @@
     const j = e.target.closest(".mp-jump");
     if (!j) return;
     const fl = document.getElementById(`map-${j.dataset.map}`);
-    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     fl?.scrollIntoView({ block: "start", behavior: "smooth" });
   });
   // Arriving from another place's exit (#map-<Map>): show that map.
