@@ -402,9 +402,11 @@ main > .scroll { margin-top: 8px; }
 .floor-body { display: flex; flex-direction: column; gap: 16px; }
 .fmap { margin: 0; position: relative; }
 /* Per-map toggle (area.js): hides every marker drawn over the map */
-.fmap-toggle { position: absolute; top: 8px; right: 8px; z-index: 5; border: 1px solid rgba(255,255,255,.7); border-radius: 999px;
-  background: rgba(20,20,20,.72); color: #fff; font: 600 12px/1 system-ui, sans-serif; padding: 6px 10px; cursor: pointer; }
-.fmap-toggle[aria-pressed="false"] { background: rgba(255,255,255,.9); color: #222; border-color: #999; }
+.floor-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.floor-head h2 { margin: 0; }
+.fmap-toggle { flex: none; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--text);
+  font: 600 12px/1 system-ui, sans-serif; padding: 6px 10px; cursor: pointer; }
+.fmap-toggle[aria-pressed="true"] { background: #1f4fbf; border-color: #1f4fbf; color: #fff; }
 .fmap.bare .fmap-inner > :not(img) { display: none; }
 .fmap-scroll { max-height: 75vh; overflow: auto; border-radius: 8px; background: #1b1b1b; }
 .fmap-inner { position: relative; margin: 0 auto; }

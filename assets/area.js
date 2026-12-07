@@ -174,10 +174,14 @@
   const floorTitle = (f) => f.name || (a.areas.length > 1 ? a.name : "");
   const floors = a.areas.map((f, fi) => `
     <section class="panel area-part floor" id="map-${esc(f.map)}">
-      ${floorTitle(f) ? `<h2>${esc(floorTitle(f))}</h2>` : ""}
+      ${(() => {
+        const toggle = /class="mk/.test(markers(f) + linkMarkers(f) + exitMarkers(f, fi))
+          ? `<button type="button" class="fmap-toggle" aria-pressed="true" title="Show or hide the markers on this map">Markers: on</button>` : "";
+        const title = floorTitle(f) ? `<h2>${esc(floorTitle(f))}</h2>` : "";
+        return toggle ? `<div class="floor-head">${title || "<span></span>"}${toggle}</div>` : title;
+      })()}
       <div class="floor-body">
         <figure class="fmap">
-          ${/class="mk/.test(markers(f) + linkMarkers(f) + exitMarkers(f, fi)) ? `<button type="button" class="fmap-toggle" aria-pressed="true" title="Show or hide the markers on this map">Markers: on</button>` : ""}
           <div class="fmap-scroll"><div class="fmap-inner" style="width:min(100%, ${f.w * 32}px);aspect-ratio:${f.w}/${f.h}">
             <img src="images/areas/${f.map}.png" alt="Map of ${esc(f.name || a.name)}" width="${f.w * 16}" height="${f.h * 16}" loading="lazy">
             ${markers(f)}${linkMarkers(f)}${exitMarkers(f, fi)}
@@ -291,7 +295,7 @@
     const on = t.getAttribute("aria-pressed") !== "true";
     t.setAttribute("aria-pressed", on);
     t.textContent = `Markers: ${on ? "on" : "off"}`;
-    t.closest(".fmap").classList.toggle("bare", !on);
+    t.closest(".floor").querySelector(".fmap").classList.toggle("bare", !on);
     document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   });
 
