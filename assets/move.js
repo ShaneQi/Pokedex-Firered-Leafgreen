@@ -3,8 +3,9 @@
   const root = document.getElementById("detail");
   const id = new URLSearchParams(location.search).get("id");
 
-  const [moves, learners, list] = await Promise.all([
+  const [moves, learners, list, inflicts] = await Promise.all([
     Dex.json("data/moves.json"), Dex.json("data/move-learners.json"), Dex.json("data/pokemon.json"),
+    Dex.movesStatuses(id),
   ]);
   const m = moves[id];
   if (!m) {
@@ -35,6 +36,9 @@
           ${row("Accuracy", m.accuracy ? `${m.accuracy}%` : "—")}
           ${row("PP", `${m.pp} <span class="muted">(max ${Math.floor(m.pp * 1.6)} with PP Ups)</span>`)}
           ${m.effectChance ? row("Effect chance", `${m.effectChance}%`) : ""}
+          ${inflicts.length ? row("Causes", `<div class="st-list">${inflicts.map((x) =>
+            Dex.statusChip(x.status, Dex.chanceText(x.chance))).join("")}</div>${[...new Set(inflicts.map((x) => x.note).filter(Boolean))]
+            .map((n) => `<div class="muted small">${esc(n)}</div>`).join("")}`) : ""}
           ${row("Priority", priority)}
           ${row("Target", esc(m.target))}
           ${row(flag("Makes contact", "FLAG_MAKES_CONTACT"), yes(m.contact))}

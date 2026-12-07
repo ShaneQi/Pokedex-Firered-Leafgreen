@@ -59,8 +59,12 @@
       <div class="gender-text">${m ? `<span class="male">♂ ${m}%</span>` : ""}${m && f ? " · " : ""}${f ? `<span class="female">♀ ${f}%</span>` : ""}</div>`;
   }
 
+  // Statuses an ability causes, prevents or changes (data/statuses.json), as chips that open the status popover.
+  const abilityStatus = {};
+  for (const s of await Dex.statuses()) for (const a of s.abilities) (abilityStatus[a.name] ??= []).push([s, a.text]);
   const abilities = p.abilities.map((a) => `
-      <div class="ability"><strong>${esc(a.name)}</strong><span>${esc(a.description)}</span></div>`).join("");
+      <div class="ability"><strong>${esc(a.name)}</strong><span>${esc(a.description)}</span>${abilityStatus[a.name]
+        ? `<div class="ability-status">${abilityStatus[a.name].map(([s, text]) => Dex.statusChip(s).replace(/title="[^"]*"/, `title="${esc(text)}"`)).join("")}</div>` : ""}</div>`).join("");
 
   const held = p.heldItems.length
     ? p.heldItems.map((h) => `${esc(h.item)} <span class="muted">(${h.chance}%)</span>`).join("<br>")

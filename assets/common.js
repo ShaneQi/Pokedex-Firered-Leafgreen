@@ -4,7 +4,7 @@ const Dex = {
   esc: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
   // Data files carry the data's version, so a browser fetches them again after an update
   // (scripts/stamp_assets.py sets DATA_VERSION).
-  DATA_VERSION: "3b771add86",
+  DATA_VERSION: "1fea39f9fc",
   json: (url) => fetch(Dex.DATA_VERSION ? `${url}?v=${Dex.DATA_VERSION}` : url).then((r) => r.json()),
 
   // Kanto/National choice, shared by every page.
@@ -133,12 +133,32 @@ const Dex = {
       load: () => Promise.resolve(Dex.TYPES.map((t) => ({ name: t, url: Dex.typeUrl(t), sub: `${t} type` }))),
     },
     {
+      label: "Status",
+      load: () => Dex.statuses().then((list) => list.map((s) => ({
+        name: s.name, url: Dex.statusUrl(s.id), sub: s.kind === "major" ? `Status condition${s.abbr ? ` · ${s.abbr}` : ""}` : "Battle condition",
+      }))),
+    },
+    {
       label: "Areas",
       load: () => Dex.json("data/areas.json").then((d) => d.areas.map((a) => ({
         name: a.name, url: `area.html?id=${a.id}`, sub: a.island || a.region,
       }))),
     },
   ],
+  // Status conditions (data/statuses.json, a list), loaded once.
+  statuses: () => (Dex._statuses ??= Dex.json("data/statuses.json")),
+  statusUrl: (id) => `status.html#${id}`,
+  // A status chip linking to its section of the Status tab; tapping it opens the status popover.
+  // `extra` is shown after the name (a chance, for example).
+  statusChip: (s, extra = "") => `<a class="st st-${s.id}${s.kind === "major" ? " st-major" : ""}" href="${Dex.statusUrl(s.id)}"
+    title="${Dex.esc(s.summary)}">${Dex.esc(s.name)}${extra ? ` <span class="st-extra">${extra}</span>` : ""}</a>`,
+  // Which statuses a move can cause: [{status, chance, note}].
+  async movesStatuses(id) {
+    const list = await Dex.statuses();
+    return list.flatMap((s) => s.moves.filter((m) => m.id === id).map((m) => ({ status: s, chance: m.chance, note: m.note })));
+  },
+  chanceText: (c) => (c >= 100 ? "" : `${c}%`),
+
   norm: (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9#]+/g, " ").trim(),
 
   // The imported save file (see save.html), kept in this browser only; null if none.
@@ -348,11 +368,13 @@ const Dex = {
 })();
 
 // Tapping a move anywhere (a link to its page, or anything with data-move="<slug>") opens a
-// popover with its basic info and a link to its page. Ctrl/Cmd/Shift-click still opens the page.
+// popover with its basic info and a link to its page. Status conditions work the same way
+// (a link to status.html#<id>, or data-status="<id>"). Ctrl/Cmd/Shift-click still opens the page.
 (function movePopover() {
   if (!document.querySelector("header.site")) return;
   let pop = null, anchor = null, moves = null;
   const slugOf = (el) => el.dataset.move || new URL(el.href, location.href).searchParams.get("id");
+  const statusOf = (el) => el.dataset.status || (el.matches('a[href^="status.html#"]') ? new URL(el.href, location.href).hash.slice(1) : null);
 
   const close = (refocus) => {
     if (!pop) return;
@@ -374,22 +396,48 @@ const Dex = {
     pop.style.setProperty("--arrow", `${Math.min(Math.max(16, r.left + r.width / 2 - left), w - 16)}px`);
   }
 
-  async function open(el) {
-    const id = slugOf(el);
-    if (pop && anchor === el) return close(true);
-    close();
-    moves ??= await Dex.json("data/moves.json");
-    const m = moves[id];
-    if (!m) { location.href = `move.html?id=${id}`; return; }
+  function show(el, label, html) {
     anchor = el;
     el.setAttribute("aria-expanded", "true");
-    const stat = (label, v) => `<div><dt>${label}</dt><dd>${v}</dd></div>`;
-    const prio = m.priority ? stat("Priority", m.priority > 0 ? `+${m.priority}` : m.priority) : "";
     pop = document.createElement("div");
     pop.className = "move-pop";
     pop.setAttribute("role", "dialog");
-    pop.setAttribute("aria-label", m.name);
-    pop.innerHTML = `
+    pop.setAttribute("aria-label", label);
+    pop.innerHTML = html;
+    document.body.append(pop);
+    pop.querySelector(".mp-close").addEventListener("click", () => close(true));
+    place();
+    pop.querySelector(".mp-link").focus({ preventScroll: true });
+  }
+
+  async function openStatus(el, id) {
+    const s = (await Dex.statuses()).find((x) => x.id === id);
+    if (!s) { location.href = Dex.statusUrl(id); return; }
+    const immune = s.immune.length ? `<p class="mp-desc small"><b>Can't get it:</b> ${Dex.esc(s.immune.join(", "))}</p>` : "";
+    show(el, s.name, `
+      <div class="mp-head"><b class="mp-name">${Dex.esc(s.name)}</b>
+        <button type="button" class="mp-close" aria-label="Close">×</button></div>
+      <div class="mp-pills"><span class="st st-${s.id}${s.kind === "major" ? " st-major" : ""}">${s.abbr || Dex.esc(s.name)}</span>
+        <span class="muted small">${s.kind === "major" ? "Stays after battle" : "Ends when it switches out"}</span></div>
+      <p class="mp-desc">${Dex.esc(s.summary)}</p>${immune}
+      <a class="mp-link" href="${Dex.statusUrl(s.id)}">Status details →</a>`);
+  }
+
+  async function open(el) {
+    if (pop && anchor === el) return close(true);
+    const sid = statusOf(el);
+    // A chip inside an open popover opens its own popover in the same place.
+    if (pop?.contains(el)) el = anchor;
+    close();
+    if (sid) return openStatus(el, sid);
+    const id = slugOf(el);
+    moves ??= await Dex.json("data/moves.json");
+    const m = moves[id];
+    if (!m) { location.href = `move.html?id=${id}`; return; }
+    const inflicts = await Dex.movesStatuses(id);
+    const stat = (label, v) => `<div><dt>${label}</dt><dd>${v}</dd></div>`;
+    const prio = m.priority ? stat("Priority", m.priority > 0 ? `+${m.priority}` : m.priority) : "";
+    show(el, m.name, `
       <div class="mp-head"><b class="mp-name">${Dex.esc(m.name)}</b>
         <button type="button" class="mp-close" aria-label="Close">×</button></div>
       <div class="mp-pills">${Dex.typePill(m.type)} ${Dex.category(m.category)}</div>
@@ -400,16 +448,13 @@ const Dex = {
         ${m.effectChance ? stat("Effect", `${m.effectChance}%`) : ""}${prio}
       </dl>
       <p class="mp-desc">${Dex.esc(m.description)}</p>
-      <a class="mp-link" href="move.html?id=${m.id}">Move details →</a>`;
-    document.body.append(pop);
-    pop.querySelector(".mp-close").addEventListener("click", () => close(true));
-    place();
-    pop.querySelector(".mp-link").focus({ preventScroll: true });
+      ${inflicts.length ? `<div class="mp-status">${inflicts.map((x) => Dex.statusChip(x.status, Dex.chanceText(x.chance))).join("")}</div>` : ""}
+      <a class="mp-link" href="move.html?id=${m.id}">Move details →</a>`);
   }
 
   const target = (e) => {
-    const el = e.target.closest?.('a[href^="move.html?id="], [data-move]');
-    if (!el || el.closest(".move-pop, .ss-results")) return null;
+    const el = e.target.closest?.('a[href^="move.html?id="], [data-move], a[href^="status.html#"], [data-status]');
+    if (!el || el.matches(".mp-link") || el.closest(".ss-results")) return null;
     return el;
   };
   document.addEventListener("click", (e) => {
@@ -422,7 +467,7 @@ const Dex = {
   // data-move elements inside other links act as buttons for the keyboard.
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && pop) return close(true);
-    const el = e.target.closest?.("[data-move]");
+    const el = e.target.closest?.("[data-move], [data-status]");
     if (el && (e.key === "Enter" || e.key === " ") && target(e)) { e.preventDefault(); e.stopPropagation(); open(el); }
   }, true);
   document.addEventListener("pointerdown", (e) => {

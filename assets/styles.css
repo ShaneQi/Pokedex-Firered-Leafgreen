@@ -651,3 +651,39 @@ a.pill:hover { filter: brightness(1.08); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1
 .mp-desc { margin: 8px 0; color: var(--text); }
 .mp-link { font-weight: 600; color: var(--name); text-decoration: none; }
 .mp-link:hover { text-decoration: underline; }
+
+/* Status conditions (status.html, and chips anywhere a status is mentioned) */
+.st {
+  display: inline-block; font-size: 0.78rem; font-weight: 600; line-height: 1.3; padding: 1px 8px; border-radius: 4px;
+  background: #eef0f4; color: #3a4150; border: 1px solid #d9dde5; text-decoration: none; white-space: nowrap;
+}
+a.st { cursor: pointer; }
+a.st:hover { filter: brightness(0.95); }
+.st.st-major { color: #fff; border-color: transparent; letter-spacing: 0.02em; }
+.st-sleep { background: #8a8f99; }
+.st-poison { background: #a03f9b; }
+.st-bad-poison { background: #6e2a7a; }
+.st-burn { background: #e0582b; }
+.st-freeze { background: #3e9fcf; }
+.st-paralysis { background: #c99a00; }
+.st .st-extra { font-weight: 500; opacity: 0.85; margin-left: 2px; }
+.st-list { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; }
+.mp-status { display: flex; flex-wrap: wrap; gap: 4px; margin: -2px 0 8px; }
+.mp-desc.small { font-size: 0.85rem; }
+.status-page > .lead { color: var(--muted); max-width: 70ch; }
+.status-page .toc { align-items: center; }
+.toc-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-right: 4px; min-width: 9.5em; }
+.status-group { margin: 28px 0 0; }
+.status-group + p { margin: 4px 0 0; }
+.status-card { margin-top: 14px; scroll-margin-top: 12px; }
+.status-card h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; }
+.status-card h2 .st { font-size: 0.85rem; }
+.status-summary { font-weight: 600; margin: 4px 0 8px; }
+.status-card ul { padding-left: 20px; margin: 6px 0; }
+.status-card li + li { margin-top: 3px; }
+.status-card h3 { margin: 16px 0 6px; font-size: 1rem; }
+.status-moves td { vertical-align: middle; }
+.status-moves .pill { font-size: 0.72rem; padding: 2px 8px; }
+.ability-status { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+a.st:hover, .where-table a.st:hover { text-decoration: none; }
+@media (max-width: 600px) { .toc-label { flex-basis: 100%; } }
