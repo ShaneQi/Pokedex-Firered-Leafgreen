@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Moves · FireRed &amp; LeafGreen Pokédex</title>
-  <link rel="stylesheet" href="assets/styles.css?v=b0e863a74c">
+  <link rel="stylesheet" href="assets/styles.css?v=0b1e4155e8">
 </head>
 <body>
   <header class="site">
@@ -22,14 +22,15 @@
   <header class="top">
     <h1>Moves</h1>
     <div class="controls">
-      <select id="type" aria-label="Filter by type"><option value="">All types</option></select>
-      <select id="cat" aria-label="Filter by category">
-        <option value="">All categories</option><option>Physical</option><option>Special</option><option>Status</option>
-      </select>
+      <div class="dex-toggle" role="group" aria-label="Which moves to list">
+        <button type="button" data-dex="kanto" title="Moves at least one of the 151 Kanto Pokémon can learn">Kanto</button>
+        <button type="button" data-dex="national" title="Every move in the game">National</button>
+      </div>
       <input id="search" type="search" placeholder="Filter moves" aria-label="Filter moves" autocomplete="off">
     </div>
   </header>
   <main>
+    <div id="move-filters" class="threat-filters move-filters"></div>
     <div class="scroll">
       <table class="moves-table sortable" id="moves">
         <thead><tr>
@@ -45,7 +46,7 @@
   <footer class="foot">
     Data extracted from <a href="https://github.com/pret/pokefirered">pret/pokefirered</a>.
   </footer>
-  <script src="assets/common.js?v=08af744930"></script>
-  <script src="assets/moves.js?v=30b611d275"></script>
+  <script src="assets/common.js?v=3b9e4f2010"></script>
+  <script src="assets/moves.js?v=3e7184cc61"></script>
 </body>
 </html>
