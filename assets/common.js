@@ -346,3 +346,87 @@ const Dex = {
   });
   foot.append(" · ", b);
 })();
+
+// Tapping a move anywhere (a link to its page, or anything with data-move="<slug>") opens a
+// popover with its basic info and a link to its page. Ctrl/Cmd/Shift-click still opens the page.
+(function movePopover() {
+  if (!document.querySelector("header.site")) return;
+  let pop = null, anchor = null, moves = null;
+  const slugOf = (el) => el.dataset.move || new URL(el.href, location.href).searchParams.get("id");
+
+  const close = (refocus) => {
+    if (!pop) return;
+    pop.remove();
+    pop = null;
+    anchor?.removeAttribute("aria-expanded");
+    if (refocus) anchor?.focus();
+    anchor = null;
+  };
+
+  function place() {
+    if (!pop || !anchor) return;
+    const r = anchor.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, vw = document.documentElement.clientWidth;
+    const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), vw - w - 8);
+    const below = r.bottom + 8 + h <= window.innerHeight || r.top - 8 - h < 0;
+    pop.style.left = `${left + window.scrollX}px`;
+    pop.style.top = `${(below ? r.bottom + 8 : r.top - 8 - h) + window.scrollY}px`;
+    pop.classList.toggle("above", !below);
+    pop.style.setProperty("--arrow", `${Math.min(Math.max(16, r.left + r.width / 2 - left), w - 16)}px`);
+  }
+
+  async function open(el) {
+    const id = slugOf(el);
+    if (pop && anchor === el) return close(true);
+    close();
+    moves ??= await Dex.json("data/moves.json");
+    const m = moves[id];
+    if (!m) { location.href = `move.html?id=${id}`; return; }
+    anchor = el;
+    el.setAttribute("aria-expanded", "true");
+    const stat = (label, v) => `<div><dt>${label}</dt><dd>${v}</dd></div>`;
+    const prio = m.priority ? stat("Priority", m.priority > 0 ? `+${m.priority}` : m.priority) : "";
+    pop = document.createElement("div");
+    pop.className = "move-pop";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-label", m.name);
+    pop.innerHTML = `
+      <div class="mp-head"><b class="mp-name">${Dex.esc(m.name)}</b>
+        <button type="button" class="mp-close" aria-label="Close">×</button></div>
+      <div class="mp-pills">${Dex.typePill(m.type)} ${Dex.category(m.category)}</div>
+      <dl class="mp-stats">
+        ${stat("Power", m.power > 1 ? m.power : m.power === 1 ? "Varies" : "—")}
+        ${stat("Acc.", Dex.accuracy(m))}
+        ${stat("PP", m.pp)}
+        ${m.effectChance ? stat("Effect", `${m.effectChance}%`) : ""}${prio}
+      </dl>
+      <p class="mp-desc">${Dex.esc(m.description)}</p>
+      <a class="mp-link" href="move.html?id=${m.id}">Move details →</a>`;
+    document.body.append(pop);
+    pop.querySelector(".mp-close").addEventListener("click", () => close(true));
+    place();
+    pop.querySelector(".mp-link").focus({ preventScroll: true });
+  }
+
+  const target = (e) => {
+    const el = e.target.closest?.('a[href^="move.html?id="], [data-move]');
+    if (!el || el.closest(".move-pop, .ss-results")) return null;
+    return el;
+  };
+  document.addEventListener("click", (e) => {
+    const el = target(e);
+    if (!el || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    e.stopPropagation();
+    open(el);
+  }, true);
+  // data-move elements inside other links act as buttons for the keyboard.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && pop) return close(true);
+    const el = e.target.closest?.("[data-move]");
+    if (el && (e.key === "Enter" || e.key === " ") && target(e)) { e.preventDefault(); e.stopPropagation(); open(el); }
+  }, true);
+  document.addEventListener("pointerdown", (e) => {
+    if (pop && !pop.contains(e.target) && !anchor?.contains(e.target)) close();
+  });
+  window.addEventListener("resize", () => close());
+})();

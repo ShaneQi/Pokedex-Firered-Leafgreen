@@ -408,7 +408,7 @@
         for (const o of opts) {
           const t = o.m.type;
           if (!moveOk(t, o.src, o.lv)) continue;
-          const c = { ...a, mult: byType[t], total: total(a, t), stab: a.types.includes(t), rank: SRC_ORDER[o.src], lv: o.lv, type: t, move: o.m.name, how: o.label,
+          const c = { ...a, mult: byType[t], total: total(a, t), stab: a.types.includes(t), rank: SRC_ORDER[o.src], lv: o.lv, type: t, move: o.m.name, moveId: o.m.id, how: o.label,
             ...powerOf(o.m), hits: o.m.hits, base: PHYSICAL.has(t) ? st.atk : st.spa };
           c.score = score(c.power, c.hits, c.base, c.total);
           if (better(c, best)) best = c;
@@ -446,7 +446,7 @@
         for (const [mv, src, how, lv] of options) {
           if (!damaging(mv)) continue;
           const m = moves[mv], b = PHYSICAL.has(m.type) ? base.atk : base.spa;
-          opts.push({ src, lv, rank: { known: 0, relearn: 1, tm: 2 }[src], type: m.type, move: m.name, total: total(attacker, m.type),
+          opts.push({ src, lv, rank: { known: 0, relearn: 1, tm: 2 }[src], type: m.type, move: m.name, moveId: m.id, total: total(attacker, m.type),
             stab: attacker.types.includes(m.type), ...powerOf(m), hits: m.hits, base: b,
             score: score(powerOf(m).power, m.hits, b, total(attacker, m.type)), mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
         }
@@ -550,7 +550,7 @@
               <b class="t-mult${t.stab ? " stab" : ""}" title="${label(t.mult)} effectiveness${t.stab ? " × 1.5 same-type bonus (STAB)" : ""}">${label(t.total)}</b>
             </span>
             <span class="t-name">${esc(t.name)}${nick(t)}</span>
-            <span class="t-move type-${t.type.toLowerCase()}">${esc(t.move)}</span>
+            <span class="t-move type-${t.type.toLowerCase()}" data-move="${t.moveId}" role="button" tabindex="0" title="About ${esc(t.move)}">${esc(t.move)}</span>
             <span class="t-tags"><span class="pill t-type type-bg-${t.type.toLowerCase()}">${t.type}</span>${t.stab ? `<span class="t-stab" title="Same-type attack bonus: ×1.5 when the move is the attacker's own type">STAB</span>` : ""}</span>
             <span class="t-stats" title="Move power · the attacker's base ${PHYSICAL.has(t.type) ? "Attack" : "Sp. Atk"} (Gen III: physical or special by move type)">
               ${t.varies ? `<span class="t-varies" title="${esc(t.varies)}"><b>${t.varies.startsWith("Average") ? "~" : ""}${t.power}</b> Pow</span>`

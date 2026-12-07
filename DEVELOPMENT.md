@@ -13,7 +13,7 @@ no framework. All game data is pre-extracted and committed.
 | `move.html`, `assets/move.js` | Move page, `move.html?id=<slug>` (e.g. `thunder-punch`) |
 | `areas.html`, `assets/areas.js` | Areas index: grouped by region/island, search by place or Pokémon |
 | `area.html`, `assets/area.js` | Area page, `area.html?id=<slug>` (e.g. `mt-moon`) |
-| `assets/common.js` | Helpers shared by every page (move rows, Kanto/National choice, region map, header search) |
+| `assets/common.js` | Helpers shared by every page (move rows, Kanto/National choice, region map, header search, the move popover: tapping any `move.html?id=` link or `[data-move]` element shows its info) |
 | `assets/styles.css` | Styles for every page |
 | `data/pokemon.json` | Grid list in National Dex order (generated) |
 | `data/pokemon/NNN.json` | Per-species details (generated) |

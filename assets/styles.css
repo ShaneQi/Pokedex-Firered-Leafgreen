@@ -624,3 +624,29 @@ a.pill:hover { filter: brightness(1.08); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1
 .ev-some { font-weight: 600; }
 #stats .threats-head { margin-bottom: 4px; }
 #stat-note { margin: 0 0 8px; }
+
+/* Move popover (common.js): opens when a move is tapped. */
+[data-move] { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 2px; }
+[data-move]:hover { text-decoration-style: solid; }
+.move-pop {
+  position: absolute; z-index: 50; width: min(300px, calc(100vw - 16px));
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16); padding: 10px 12px 12px; font-size: 0.9rem; line-height: 1.35;
+}
+.move-pop::before {
+  content: ""; position: absolute; left: var(--arrow, 50%); top: -6px; width: 10px; height: 10px; margin-left: -5px;
+  background: #fff; border-left: 1px solid var(--border); border-top: 1px solid var(--border); transform: rotate(45deg);
+}
+.move-pop.above::before { top: auto; bottom: -6px; transform: rotate(225deg); }
+.mp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mp-name { font-size: 1.05rem; }
+.mp-close { border: 0; background: none; font-size: 1.3rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 0 4px; }
+.mp-pills { display: flex; gap: 6px; align-items: center; margin: 6px 0 8px; }
+.mp-pills .pill { font-size: 0.75rem; padding: 2px 9px; }
+.mp-stats { display: flex; gap: 6px; margin: 0; }
+.mp-stats div { flex: 1; background: #f5f6f8; border-radius: 6px; padding: 4px 6px; text-align: center; }
+.mp-stats dt { font-size: 0.7rem; color: var(--muted); }
+.mp-stats dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mp-desc { margin: 8px 0; color: var(--text); }
+.mp-link { font-weight: 600; color: var(--name); text-decoration: none; }
+.mp-link:hover { text-decoration: underline; }
