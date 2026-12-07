@@ -216,8 +216,7 @@ Weaknesses section (Pokémon page):
   Water Absorb, Thick Fat and Wonder Guard are applied when they are the Pokémon's only
   ability, and mentioned otherwise (see `ABILITY_EFFECTS` in `assets/pokemon.js`).
 - Every attacker with a damaging move the target isn't immune to is listed (not only
-  super-effective ones), ranked by its best move's score; the move-type chips cover every type
-  that can hurt it, most effective first. The list shows 12, then "Show all".
+  super-effective ones), ranked by its best move's score (no move-type filter). The list shows 12, then "Show all".
 - Attackers are ranked by move power × multiplier × Attack or Sp. Atk (Gen III decides
   physical/special by move type) × 1.5 for same-type moves.
 - Left out: moves whose damage ignores type (Seismic Toss, Dragon Rage, Super Fang…),

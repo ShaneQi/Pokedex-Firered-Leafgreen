@@ -234,10 +234,9 @@ const Dex = {
   },
 };
 
-// With an imported save, a switch in the header shows or hides its progress on every page.
+// With an imported save, a floating switch (bottom right, always in view) shows or hides its progress on every page.
 (function saveSwitch() {
-  const nav = document.querySelector("header.site .site-nav");
-  if (!nav || !Dex.storedSave) return;
+  if (!document.querySelector("header.site") || !Dex.storedSave) return;
   const on = !Dex.saveHidden;
   const b = document.createElement("button");
   b.type = "button";
@@ -247,7 +246,8 @@ const Dex = {
   b.setAttribute("aria-label", "Save progress");
   b.innerHTML = `<span class="sw" aria-hidden="true"></span><span class="sw-label">Save progress</span>`;
   b.addEventListener("click", () => Dex.setSaveHidden(on));
-  nav.append(b); // on the nav's line, after My save
+  document.body.append(b);
+  document.body.classList.add("has-save-switch"); // leaves room at the page's end so it covers nothing
 })();
 
 (function siteSearch() {

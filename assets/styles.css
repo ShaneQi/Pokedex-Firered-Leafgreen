@@ -523,17 +523,23 @@ a.rm-cell:hover, .rm-cell.hover, .rmap.filtering .rm-cell.lit.hover { background
 .save-import .drop input { display: block; margin: 0 auto 8px; }
 .save-error { color: #b0002a; font-weight: 600; }
 
-/* Show/hide the save's progress (header switch, My save page) */
-.save-switch { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 0.85rem; font-weight: 600;
-  color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px 4px 6px; margin-left: auto; cursor: pointer; white-space: nowrap; }
+/* Show/hide the save's progress: a switch floating at the bottom right of every page.
+   Under the move popover (z-index 50); the body gets room at its end so the switch covers no content. */
+.save-switch { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 0.85rem; font-weight: 600;
+  color: var(--muted); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px 8px 10px;
+  cursor: pointer; white-space: nowrap; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14); }
+.save-switch:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); }
 .save-switch .sw { position: relative; width: 28px; height: 16px; border-radius: 999px; background: #c9ced8; transition: background 0.15s; }
 .save-switch .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%;
   background: #fff; transition: transform 0.15s; }
-.save-switch[aria-pressed="true"] { color: #1d6b35; border-color: #b7dfc3; }
+.save-switch[aria-pressed="true"] { color: #1d6b35; border-color: #b7dfc3; background: #f3fbf5; }
 .save-switch[aria-pressed="true"] .sw { background: #2e8b4e; }
 .save-switch[aria-pressed="true"] .sw::after { transform: translateX(12px); }
-/* Phones: just the switch (its name stays in the tooltip), so it keeps to the tabs' line. */
-@media (max-width: 480px) { .save-switch { padding: 4px 6px; } .save-switch .sw-label { display: none; } }
+body.has-save-switch { padding-bottom: 72px; }
+@media (max-width: 480px) {
+  .save-switch { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); font-size: 0.8rem; padding: 7px 12px 7px 8px; }
+}
 .button { font: inherit; font-size: 0.9rem; background: #fff; border: 1px solid var(--border); border-radius: 6px;
   padding: 6px 14px; cursor: pointer; color: var(--name); }
 .button.danger { color: #b0002a; border-color: #e8b4c0; }
