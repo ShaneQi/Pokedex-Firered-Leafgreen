@@ -13,6 +13,7 @@ connections (direction, offset and the neighbouring map). Each floor gets
   map: its floor (on that page, or on this one when area is left out), when it has its own map
 - via: a building with no map here that you walk through to get there (a gate)
 - edge: "up", "down", "left" or "right" for a map edge; left out for a warp.
+Ways into a building with no map on the site are left out.
 Warps already numbered as ways between this page's own maps ("links") are skipped.
 """
 import json
@@ -135,7 +136,7 @@ def main() -> None:
                     continue
                 d = dest(area, c["map"])
                 exits.append({"x": x, "y": y, **d, "edge": c["direction"]})
-            fl["exits"] = exits
+            fl["exits"] = [e for e in exits if e.get("area") or e.get("map")]  # only ways to a map shown here
             count += len(exits)
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{count} exits")

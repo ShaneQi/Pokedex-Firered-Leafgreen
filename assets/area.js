@@ -155,7 +155,7 @@
   // the neighbour's name). Tapping one opens a card with where it leads and a link to that page.
   const door = '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 11V1.5h7V11M1 11h10" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.6" cy="6.6" r="0.9" fill="currentColor"/></svg>';
   const arrow = { up: "▲", down: "▼", left: "◀", right: "▶" };
-  const exitMarkers = (f, fi) => (f.exits || []).map((e, i) => `<button type="button" class="mk-exit${e.edge ? ` edge edge-${e.edge}` : ""}" data-f="${fi}" data-exit="${i}"
+  const exitMarkers = (f, fi) => (f.exits || []).map((e, i) => !e.area && !e.map ? "" : `<button type="button" class="mk-exit${e.edge ? ` edge edge-${e.edge}` : ""}" data-f="${fi}" data-exit="${i}"
       aria-label="${esc(`To ${e.to}`)}" title="${esc(`To ${e.to}`)}" style="left:${((e.x + 0.5) / f.w) * 100}%;top:${((e.y + 0.5) / f.h) * 100}%">${e.edge
         ? `<span aria-hidden="true">${arrow[e.edge]}</span> ${esc(e.to)}` : door}</button>`).join("");
   const byId = Object.fromEntries(areas.map((x) => [x.id, x]));
@@ -182,7 +182,7 @@
             ${markers(f)}${linkMarkers(f)}${exitMarkers(f, fi)}
           </div></div>
           ${a.areas.length > 1 && f.links?.length ? `<figcaption class="muted small"><span class="mk-link key">1</span> Stairs, ladders and holes: the same number on another map is where it leads${f.links.some((l) => l.oneway) ? " (↓ one way)" : ""}. Click one to jump there.</figcaption>` : ""}
-          ${f.exits?.length ? `<figcaption class="muted small exit-key">${[f.exits.some((e) => !e.edge) && `<span class="mk-exit key">${door}</span> Door or entrance`,
+          ${f.exits?.some((e) => e.area || e.map) ? `<figcaption class="muted small exit-key">${[f.exits.some((e) => !e.edge && (e.area || e.map)) && `<span class="mk-exit key">${door}</span> Door or entrance`,
             f.exits.some((e) => e.edge) && `<span class="mk-exit key edge">▲</span> Edge of the map`].filter(Boolean).join(" · ")}: tap one to see where it goes.</figcaption>` : ""}
           ${f.items.some((it) => it.hidden) ? `<figcaption class="muted small">${f.items.some((it) => it.hidden && !it.renew) ? `<span class="mk-key"></span> Hidden item` : ""}
             ${f.items.some((it) => it.renew) ? `<span class="mk-key mk-renew" title="Comes back: after you walk 1,500 steps, entering an area with renewable items can make it reappear"></span> Renewable hidden item` : ""}</figcaption>` : ""}

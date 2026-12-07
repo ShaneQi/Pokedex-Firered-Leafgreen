@@ -4,7 +4,7 @@ const Dex = {
   esc: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
   // Data files carry the data's version, so a browser fetches them again after an update
   // (scripts/stamp_assets.py sets DATA_VERSION).
-  DATA_VERSION: "a1d5e5a162",
+  DATA_VERSION: "ddb5ef80fd",
   json: (url) => fetch(Dex.DATA_VERSION ? `${url}?v=${Dex.DATA_VERSION}` : url).then((r) => r.json()),
 
   // Kanto/National choice, shared by every page.
