@@ -190,6 +190,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 16px 32px; }
 .facts th, .stats th { text-align: left; font-weight: 500; color: var(--muted); padding: 6px 12px 6px 0; vertical-align: top; white-space: nowrap; }
 .facts td { padding: 6px 0; }
 .facts tr + tr, .stats tr + tr { border-top: 1px solid #f0f0f0; }
+.facts .flag-code { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; }
 
 .stat-num { text-align: right; width: 3ch; padding: 6px 12px 6px 0; font-variant-numeric: tabular-nums; font-weight: 600; }
 .stat-bar { width: 100%; padding: 6px 0; }

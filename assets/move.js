@@ -16,6 +16,7 @@
   const who = learners[m.id];
 
   const row = (label, value) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`;
+  const flag = (label, code) => `${label}<span class="flag-code">(${code})</span>`;
   const yes = (b) => (b ? "Yes" : "No");
   const priority = m.priority > 0 ? `+${m.priority}` : String(m.priority);
 
@@ -36,12 +37,12 @@
           ${m.effectChance ? row("Effect chance", `${m.effectChance}%`) : ""}
           ${row("Priority", priority)}
           ${row("Target", esc(m.target))}
-          ${row("Makes contact", yes(m.contact))}
-          ${row("Blocked by Protect", yes(m.protect))}
-          ${row("Reflected by Magic Coat", yes(m.magicCoat))}
-          ${row("Stolen by Snatch", yes(m.snatch))}
-          ${row("Copied by Mirror Move", yes(m.mirrorMove))}
-          ${row("King's Rock can flinch", yes(m.kingsRock))}
+          ${row(flag("Makes contact", "FLAG_MAKES_CONTACT"), yes(m.contact))}
+          ${row(flag("Blocked by Protect", "FLAG_PROTECT_AFFECTED"), yes(m.protect))}
+          ${row(flag("Reflected by Magic Coat", "FLAG_MAGIC_COAT_AFFECTED"), yes(m.magicCoat))}
+          ${row(flag("Stolen by Snatch", "FLAG_SNATCH_AFFECTED"), yes(m.snatch))}
+          ${row(flag("Copied by Mirror Move", "FLAG_MIRROR_MOVE_AFFECTED"), yes(m.mirrorMove))}
+          ${row(flag("King's Rock can flinch", "FLAG_KINGS_ROCK_AFFECTED"), yes(m.kingsRock))}
         </table>
         <p class="muted note">${m.category === "Status" ? "Status moves deal no direct damage."
           : `In FireRed and LeafGreen every ${m.type}-type move is ${m.category.toLowerCase()}: it uses ${m.category === "Physical" ? "Attack and Defense" : "Sp. Atk and Sp. Def"}.`}</p>
