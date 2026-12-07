@@ -6,7 +6,13 @@
   const tbody = document.querySelector("#moves tbody");
   const search = document.getElementById("search");
   const empty = document.getElementById("empty");
-  const filters = document.getElementById("move-filters");
+  // A cached older moves.html may lack the filter box: add it, so the list still shows.
+  let filters = document.getElementById("move-filters");
+  if (!filters) {
+    filters = Object.assign(document.createElement("div"), { id: "move-filters", className: "threat-filters move-filters" });
+    document.querySelector("main .scroll").before(filters);
+    document.querySelectorAll(".top select").forEach((s) => s.remove());
+  }
   const dexButtons = document.querySelectorAll(".top .dex-toggle button");
 
   // Kanto: moves that at least one of the 151 Kanto Pokémon learns (level-up, TM/HM, tutor or egg).
