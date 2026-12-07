@@ -39,7 +39,7 @@ you see here is exactly what's in the cartridge.
   you've picked up and which trainers you've beaten. The My save page has a stats table for all your
   Pokémon: their stats, their species' base stats, IVs (with Hidden Power's type and power) and EVs, with nature effects
   marked, sortable by any column. Each Pokémon's Weaknesses section lists
-  your own Pokémon that can hit it super-effectively, with the best move each can use now (one it
+  all your own Pokémon ranked by the best move each can use now against it (one it
   knows, one it can relearn, or a TM/HM you have). Your party and PC boxes are shown too.
   The file is read in your browser and never uploaded; it's kept in this browser only until
   you remove it. A **Save progress** switch at the top of every page hides or shows your
@@ -56,7 +56,8 @@ you see here is exactly what's in the cartridge.
 - One search box at the top of every page finds Pokémon (by name or number), moves and
   areas; press `/` to jump to it
 - Weaknesses on every Pokémon page: what types hurt it (and abilities that change that),
-  plus which Pokémon can learn a move that hits it super-effectively, strongest first
+  plus every Pokémon ranked by the strongest move it can learn against it (any effectiveness, so a
+  strong ×1 move can beat a weak ×2 one)
 - Every Pokémon's moves: by level up, TM/HM, move tutor (including the Cape Brink
   starter moves) and egg moves
 - A Moves list to search, filter by type or category, and sort; each move has its own

@@ -124,13 +124,13 @@
       <h2>Weaknesses</h2>
       <div id="type-matchups"></div>
       <div class="threats-head">
-        <h3 id="threats-title">Pokémon that can hit it super-effectively</h3>
+        <h3 id="threats-title">Pokémon that hit it hardest</h3>
         <div class="dex-toggle small" role="group" aria-label="Which Pokémon to list">
           <button type="button" data-dex="kanto">Kanto</button>
           <button type="button" data-dex="national">National</button>
         </div>
       </div>
-      <p class="muted note" id="threats-note">Pokémon that learn a move it's weak to, by level-up, TM/HM or tutor, strongest first, each with its best such move (on a tie, the easiest to learn). The badge shows effectiveness, including the ×1.5 <b>STAB</b> (same-type attack bonus) when the move is the attacker's own type: ×6 is ×4 with STAB, ×3 is ×2 with STAB. Multi-hit moves count their average hits (25×3); moves whose power <b>varies</b> count at their average (~): Magnitude 71, Reversal 56, and Low Kick by this Pokémon's weight.</p>
+      <p class="muted note" id="threats-note">Every Pokémon, ranked by its strongest move against this one that it can learn by level-up, TM/HM or tutor (on a tie, the easiest to learn). Any move it isn't immune to counts, not only super-effective ones: a strong ×1 move can out-damage a weak ×2 one. The badge shows effectiveness, including the ×1.5 <b>STAB</b> (same-type attack bonus) when the move is the attacker's own type: ×6 is ×4 with STAB, ×3 is ×2 with STAB. Multi-hit moves count their average hits (25×3); moves whose power <b>varies</b> count at their average (~): Magnitude 71, Reversal 56, and Low Kick by this Pokémon's weight.</p>
       <div id="threat-filters" class="threat-filters"></div>
       <p class="threats-formula"><b>Score = move power × hits × base Attack or Sp. Atk × type effectiveness × STAB (1.5)</b></p>
       <div id="party-threats" hidden></div>
@@ -321,7 +321,7 @@
       }
     }
 
-    const label = (m) => ({ 4: "×4", 2: "×2", 0.5: "×½", 0.25: "×¼", 0: "×0" })[m] ?? `×${m}`;
+    const label = (m) => ({ 4: "×4", 2: "×2", 0.5: "×½", 0.25: "×¼", 0.75: "×¾", 0.375: "×⅜", 0: "×0" })[m] ?? `×${m}`;
     const group = (title, test) => {
       const ts = TYPES.filter((t) => test(byType[t])).sort((a, b) => byType[b] - byType[a]);
       if (!ts.length) return "";
@@ -335,19 +335,20 @@
       group("Immune to", (m) => m === 0) +
       abilityNotes.map((n) => `<p class="note">${n}</p>`).join("");
 
-    const weak = TYPES.filter((t) => byType[t] > 1);
+    // Move types that can hurt it (anything it isn't immune to), most effective first.
+    const hurt = TYPES.filter((t) => byType[t] > 0).sort((a, b) => byType[b] - byType[a]);
     const names = Object.fromEntries(list.map((s) => [s.id, s]));
     const stats = Object.fromEntries(species.map((x) => [x.id, x]));
     const learners = await Dex.json("data/move-learners.json");
     const LEGEND_NOTE = "Mewtwo, Mew, the legendary birds and beasts, Lugia, Ho-Oh, Celebi and Hoenn's legendaries";
 
-    // Every way each Pokémon can hit it super-effectively: species id -> [{m, src, lv, label}].
+    // Every way each Pokémon can hurt it (any effectiveness above ×0): species id -> [{m, src, lv, label}].
     // src is "level", "tm" or "tutor" (egg moves aren't counted).
     // Damaging moves whose damage depends on type: ranked ones plus variable-power ones (fixed-damage
     // moves like Seismic Toss ignore type; Hidden Power's type varies).
     const VARIABLE = new Set(["low-kick", "reversal", "flail", "magnitude", "return", "frustration", "present"]);
     const damaging = (mv) => moves[mv] && (moves[mv].rank || VARIABLE.has(mv));
-    const hits = (mv) => damaging(mv) && byType[moves[mv].type] > 1;
+    const hits = (mv) => damaging(mv) && byType[moves[mv].type] > 0;
     const SRC_ORDER = { level: 0, tm: 1, tutor: 2, other: 3 };
     // total: effectiveness × 1.5 if the move is the attacker's own type (STAB, same-type attack bonus).
     const total = (attacker, t) => byType[t] * (attacker.types.includes(t) ? 1.5 : 1);
@@ -383,7 +384,7 @@
       for (const id of l.tutor) (ways[id] ??= []).push({ m, src: "tutor", label: "Tutor" });
     }
 
-    // Filters, kept between pages. types lists the move types switched off, so every weakness shows by default.
+    // Filters, kept between pages. types lists the move types switched off, so every type shows by default.
     const DEFAULTS = { src: ["level", "tm", "tutor"], maxLv: "", types: [], cat: ["physical", "special"],
       final: true, legend: true, unobtainable: true, show: ["party", "pc"] };
     let f;
@@ -488,7 +489,7 @@
           ${mine ? "" : `<label class="flv" title="Only count level-up moves learned by this level">by Lv. <input type="number" min="1" max="100" inputmode="numeric" placeholder="any" data-key="maxLv" value="${esc(f.maxLv)}"></label>`}
         </div>
         <div class="frow"><span class="flabel">Move</span>
-          ${weak.map((t) => chip("types", t, t, typeOn(t), `ftype type-bg-${t.toLowerCase()}`)).join("")}
+          ${hurt.map((t) => chip("types", t, t, typeOn(t), `ftype type-bg-${t.toLowerCase()}`)).join("")}
           <span class="fsep"></span>
           ${chip("cat", "physical", "Physical", f.cat.includes("physical"))}${chip("cat", "special", "Special", f.cat.includes("special"))}
         </div>
@@ -503,7 +504,7 @@
     const changed = () => {
       // Only the filters shown count: with a save, just Party/PC.
       const relevant = (o) => mine ? { show: o.show }
-        : { ...o, types: o.types.filter((t) => weak.includes(t)), show: [] };
+        : { ...o, types: o.types.filter((t) => hurt.includes(t)), show: [] };
       return JSON.stringify(relevant(f)) !== JSON.stringify(relevant(DEFAULTS));
     };
     filters.addEventListener("click", (e) => {
@@ -567,8 +568,8 @@
     function draw() {
       if (mine) drawParty();
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
-      if (!weak.length && !mine) {
-        ul.innerHTML = `<li class="none">It has no weaknesses.</li>`;
+      if (!hurt.length && !mine) {
+        ul.innerHTML = `<li class="none">No move can hurt it.</li>`;
         filters.hidden = more.hidden = true;
         document.querySelector(".threats-formula").hidden = true;
         return;
@@ -581,7 +582,7 @@
           ? `<li class="none">Nothing matches these filters.</li>`
           : mine
             ? `<li class="none">Your PC is empty.</li>`
-            : `<li class="none">No ${dex === "kanto" ? "Kanto " : ""}Pokémon learn a move it's weak to.</li>`;
+            : `<li class="none">No ${dex === "kanto" ? "Kanto " : ""}Pokémon learn a damaging move that can hurt it.</li>`;
       } else {
         ul.innerHTML = (expanded ? shown : shown.slice(0, SHOW)).map(card).join("");
       }
