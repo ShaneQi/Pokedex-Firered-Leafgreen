@@ -401,20 +401,19 @@
     }
 
     // Filters, kept between pages.
-    const DEFAULTS = { src: ["level", "tm", "tutor"], maxLv: "", cat: ["physical", "special"],
-      pool: ["unobtainable"], show: ["party", "pc"] };
+    const DEFAULTS = { src: ["level", "tm", "tutor"], maxLv: "",
+      pool: ["unobtainable"], show: ["party", "pc"], have: ["known", "relearn", "tm"] };
     let f;
     try {
       const saved = JSON.parse(localStorage.getItem("dexThreatFilters") || "{}");
       delete saved.final; delete saved.evolving; // retired evolution filters
-      delete saved.types; // an old move-type filter, since removed
+      delete saved.types; delete saved.cat; // old move-type and physical/special filters, since removed
       if (saved.unobtainable === false) saved.pool = []; // was a checkbox
       delete saved.legend; delete saved.unobtainable; // retired checkboxes
       f = { ...DEFAULTS, ...saved };
     } catch { f = { ...DEFAULTS }; }
     const saveF = () => { try { localStorage.setItem("dexThreatFilters", JSON.stringify(f)); } catch {} };
-    const catOf = (t) => (PHYSICAL.has(t) ? "physical" : "special");
-    const moveOk = (type, src, lv) => f.src.includes(src) && f.cat.includes(catOf(type)) &&
+    const moveOk = (type, src, lv) => f.src.includes(src) &&
       !(src === "level" && f.maxLv && lv > +f.maxLv);
 
     // With save progress on: only your own Pokémon, with moves you can use now.
@@ -497,7 +496,7 @@
     // With a save: each of your Pokémon with its strongest move against this one (any effectiveness).
     // ...and every other damaging move it can use, strongest first (each move once).
     const withBest = ({ opts, ...mon }) => {
-      const seen = new Set(), all = [...opts].sort(order).filter((o) => !seen.has(o.moveId) && seen.add(o.moveId));
+      const seen = new Set(), all = opts.filter((o) => f.have.includes(o.src)).sort(order).filter((o) => !seen.has(o.moveId) && seen.add(o.moveId));
       return { ...mon, ...all[0], none: !all.length, others: all.slice(1) };
     };
     const byScore = (a, b) => cmp(b.score ?? -1, a.score ?? -1) || a.slot - b.slot;
@@ -523,12 +522,12 @@
       filters.innerHTML = `
         ${mine ? `<div class="frow"><span class="flabel">Show</span>
           ${chip("show", "party", "Party", f.show.includes("party"))}${chip("show", "pc", "PC", f.show.includes("pc"))}
+        </div>
+        <div class="frow"><span class="flabel">Moves</span>
+          ${chip("have", "known", "Knows it", f.have.includes("known"))}${chip("have", "relearn", "Relearn", f.have.includes("relearn"))}${chip("have", "tm", "Your TMs/HMs", f.have.includes("tm"))}
         </div>` : `<div class="frow"><span class="flabel">Learned by</span>
           ${chip("src", "level", "Level-up", f.src.includes("level"))}${chip("src", "tm", mine ? "Your TMs/HMs" : "TM/HM", f.src.includes("tm"))}${mine ? "" : chip("src", "tutor", "Tutor", f.src.includes("tutor"))}
           ${mine ? "" : `<label class="flv" title="Only count level-up moves learned by this level">by Lv. <input type="number" min="1" max="100" inputmode="numeric" placeholder="any" data-key="maxLv" value="${esc(f.maxLv)}"></label>`}
-        </div>
-        <div class="frow"><span class="flabel">Move</span>
-          ${chip("cat", "physical", "Physical", f.cat.includes("physical"))}${chip("cat", "special", "Special", f.cat.includes("special"))}
         </div>
         <div class="frow"><span class="flabel">Pokémon</span>
           ${chip("pool", "unobtainable", "Not obtainable in FR/LG", f.pool.includes("unobtainable"))}
@@ -537,9 +536,9 @@
           <button type="button" class="link-btn" id="threats-reset">Reset filters</button></div>`;
     }
     const changed = () => {
-      // Only the filters shown count: with a save, just Party/PC.
-      const relevant = (o) => mine ? { show: o.show }
-        : { ...o, show: [] };
+      // Only the filters shown count: with a save, Party/PC and where its moves come from.
+      const relevant = (o) => mine ? { show: o.show, have: o.have }
+        : { ...o, show: [], have: [] };
       return JSON.stringify(relevant(f)) !== JSON.stringify(relevant(DEFAULTS));
     };
     filters.addEventListener("click", (e) => {
