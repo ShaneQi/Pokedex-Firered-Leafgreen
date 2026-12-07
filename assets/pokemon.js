@@ -386,9 +386,14 @@
 
     // Filters, kept between pages. types lists the move types switched off, so every type shows by default.
     const DEFAULTS = { src: ["level", "tm", "tutor"], maxLv: "", types: [], cat: ["physical", "special"],
-      final: true, legend: true, unobtainable: true, show: ["party", "pc"] };
+      final: true, evolving: true, legend: true, unobtainable: true, show: ["party", "pc"] };
     let f;
-    try { f = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("dexThreatFilters") || "{}") }; } catch { f = { ...DEFAULTS }; }
+    try {
+      const saved = JSON.parse(localStorage.getItem("dexThreatFilters") || "{}");
+      // Older saves: "final" used to mean only fully evolved; it now means include them.
+      if (!("evolving" in saved)) delete saved.final;
+      f = { ...DEFAULTS, ...saved };
+    } catch { f = { ...DEFAULTS }; }
     const saveF = () => { try { localStorage.setItem("dexThreatFilters", JSON.stringify(f)); } catch {} };
     const typeOn = (t) => !f.types.includes(t);
     const catOf = (t) => (PHYSICAL.has(t) ? "physical" : "special");
@@ -404,7 +409,7 @@
         const a = names[id], st = stats[id];
         if (!a || !st) continue;
         if (dex === "kanto" && !a.kanto) continue;
-        if ((f.final && !st.final) || (!f.legend && st.legendary) || (!f.unobtainable && !st.obtainable)) continue;
+        if ((!f.final && st.final) || (!f.evolving && !st.final) || (!f.legend && st.legendary) || (!f.unobtainable && !st.obtainable)) continue;
         let best = null;
         for (const o of opts) {
           const t = o.m.type;
@@ -494,7 +499,8 @@
           ${chip("cat", "physical", "Physical", f.cat.includes("physical"))}${chip("cat", "special", "Special", f.cat.includes("special"))}
         </div>
         <div class="frow"><span class="flabel">Pokémon</span>
-          ${box("final", "Fully evolved", "Leave out Pokémon that can still evolve") +
+          ${box("final", "Fully evolved", "Include Pokémon that can't evolve any further") +
+              box("evolving", "Not fully evolved", "Include Pokémon that can still evolve") +
               box("legend", "Legendaries", `Include ${LEGEND_NOTE}`) +
               box("unobtainable", "Not obtainable in FR/LG", "Include Pokémon that have to be traded in from another game")}
         </div>`}
