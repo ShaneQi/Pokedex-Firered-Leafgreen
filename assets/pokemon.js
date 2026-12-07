@@ -344,7 +344,6 @@
     const names = Object.fromEntries(list.map((s) => [s.id, s]));
     const stats = Object.fromEntries(species.map((x) => [x.id, x]));
     const learners = await Dex.json("data/move-learners.json");
-    const LEGEND_NOTE = "Mewtwo, Mew, the legendary birds and beasts, Lugia, Ho-Oh, Celebi and Hoenn's legendaries";
 
     // Every way each Pokémon can hurt it (any effectiveness above ×0): species id -> [{m, src, lv, label}].
     // src is "level", "tm" or "tutor" (egg moves aren't counted).
@@ -390,12 +389,14 @@
 
     // Filters, kept between pages.
     const DEFAULTS = { src: ["level", "tm", "tutor"], maxLv: "", cat: ["physical", "special"],
-      legend: true, unobtainable: true, show: ["party", "pc"] };
+      pool: ["unobtainable"], show: ["party", "pc"] };
     let f;
     try {
       const saved = JSON.parse(localStorage.getItem("dexThreatFilters") || "{}");
       delete saved.final; delete saved.evolving; // retired evolution filters
       delete saved.types; // an old move-type filter, since removed
+      if (saved.unobtainable === false) saved.pool = []; // was a checkbox
+      delete saved.legend; delete saved.unobtainable; // retired checkboxes
       f = { ...DEFAULTS, ...saved };
     } catch { f = { ...DEFAULTS }; }
     const saveF = () => { try { localStorage.setItem("dexThreatFilters", JSON.stringify(f)); } catch {} };
@@ -412,7 +413,7 @@
         const a = names[id], st = stats[id];
         if (!a || !st) continue;
         if (dex === "kanto" && !a.kanto) continue;
-        if ((!f.legend && st.legendary) || (!f.unobtainable && !st.obtainable)) continue;
+        if (!f.pool.includes("unobtainable") && !st.obtainable) continue;
         let best = null;
         for (const o of opts) {
           const t = o.m.type;
@@ -485,8 +486,6 @@
     // The filter bar.
     const chip = (group, value, text, on, cls = "") =>
       `<button type="button" class="fchip ${cls}" data-group="${group}" data-value="${value}" aria-pressed="${on}">${text}</button>`;
-    const box = (key, text, title) =>
-      `<label class="fcheck" title="${title}"><input type="checkbox" data-key="${key}"${f[key] ? " checked" : ""}> ${text}</label>`;
     const filters = document.getElementById("threat-filters");
     function drawFilters() {
       filters.innerHTML = `
@@ -500,8 +499,7 @@
           ${chip("cat", "physical", "Physical", f.cat.includes("physical"))}${chip("cat", "special", "Special", f.cat.includes("special"))}
         </div>
         <div class="frow"><span class="flabel">Pokémon</span>
-          ${box("legend", "Legendaries", `Include ${LEGEND_NOTE}`) +
-              box("unobtainable", "Not obtainable in FR/LG", "Include Pokémon that have to be traded in from another game")}
+          ${chip("pool", "unobtainable", "Not obtainable in FR/LG", f.pool.includes("unobtainable"))}
         </div>`}
         <div class="frow fcount"><span id="threats-count" class="muted"></span>
           <button type="button" class="link-btn" id="threats-reset">Reset filters</button></div>`;
