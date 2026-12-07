@@ -31,15 +31,18 @@ const Dex = {
   effectiveness: (chart, attack, defend) => [].concat(defend).reduce((m, d) => m * (chart[attack]?.[d] ?? 1), 1),
   multText: (m) => ({ 4: "×4", 2: "×2", 1: "×1", 0.5: "×½", 0.25: "×¼", 0: "×0" })[m] ?? `×${m}`,
 
-  // The full type chart: attacking types as rows, defending types as columns; types link to their pages.
-  typeChartTable(chart) {
+  // The full type chart: attacking types as rows and defending types as columns, or the other way round when
+  // `flipped`; types link to their pages.
+  typeChartTable(chart, flipped = false) {
     const T = Dex.TYPES;
     const cls = (v) => v === 1 ? "" : v === 0 ? "x0" : v > 1 ? "x2" : "xh";
     const cell = (v) => v === 1 ? "" : v === 0 ? "0" : v === 2 ? "2" : "½";
+    const [down, across] = flipped ? ["Defend", "Attack"] : ["Attack", "Defend"];
     return `<table class="type-chart">
-      <thead><tr><th class="corner"><span>Attack ↓</span><span>Defend →</span></th>${T.map((t) =>
+      <thead><tr><th class="corner"><span>${down} ↓</span><span>${across} →</span></th>${T.map((t) =>
         `<th scope="col">${Dex.typeLink(t, t.slice(0, 3))}</th>`).join("")}</tr></thead>
-      <tbody>${T.map((a) => `<tr><th scope="row">${Dex.typeLink(a)}</th>${T.map((d) => {
+      <tbody>${T.map((r) => `<tr><th scope="row">${Dex.typeLink(r)}</th>${T.map((c) => {
+        const [a, d] = flipped ? [c, r] : [r, c];
         const v = Dex.effectiveness(chart, a, d);
         return `<td class="${cls(v)}" title="${a} → ${d}: ${Dex.multText(v)}">${cell(v)}</td>`;
       }).join("")}</tr>`).join("")}</tbody>

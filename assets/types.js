@@ -13,5 +13,19 @@
       <span class="small">${strong.length ? `Strong against ${strong.join(", ")}` : "Strong against nothing"}</span>
     </a></li>`;
   }).join("");
-  document.getElementById("type-chart").innerHTML = Dex.typeChartTable(typeChart);
+  // The chart, with a button that swaps attacking and defending types between rows and columns (remembered).
+  const flipBtn = document.getElementById("chart-flip");
+  let flipped = localStorage.getItem("typeChartFlipped") === "1";
+  const drawChart = () => {
+    document.getElementById("type-chart").innerHTML = Dex.typeChartTable(typeChart, flipped);
+    document.getElementById("chart-att").textContent = flipped ? "columns" : "rows";
+    document.getElementById("chart-def").textContent = flipped ? "rows" : "columns";
+    flipBtn.setAttribute("aria-pressed", String(flipped));
+  };
+  flipBtn.addEventListener("click", () => {
+    flipped = !flipped;
+    localStorage.setItem("typeChartFlipped", flipped ? "1" : "0");
+    drawChart();
+  });
+  drawChart();
 })();

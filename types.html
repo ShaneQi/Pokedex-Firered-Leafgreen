@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Types · FireRed &amp; LeafGreen Pokédex</title>
-  <link rel="stylesheet" href="assets/styles.css?v=1d809eb853">
+  <link rel="stylesheet" href="assets/styles.css?v=b0e863a74c">
 </head>
 <body>
   <header class="site">
@@ -25,8 +25,13 @@
       against every other type.</p>
     <ul class="type-cards" id="type-cards"></ul>
     <section class="panel" id="chart">
-      <h2>Type chart</h2>
-      <p>How much a move of the attacking type (rows) does to a Pokémon of the defending type (columns). Against a
+      <div class="chart-head">
+        <h2>Type chart</h2>
+        <button type="button" class="button" id="chart-flip" aria-pressed="false"
+          title="Swap rows and columns">⇄ Flip: attack ↔ defend</button>
+      </div>
+      <p>How much a move of the attacking type (<span id="chart-att">rows</span>) does to a Pokémon of the defending
+        type (<span id="chart-def">columns</span>). Against a
         Pokémon with two types, both multiply: Ice on Dragon/Flying is ×4. Hover a cell to see the matchup; tap a type
         to open it.</p>
       <div class="scroll" id="type-chart"></div>
@@ -37,7 +42,7 @@
   <footer class="foot">
     Data extracted from <a href="https://github.com/pret/pokefirered">pret/pokefirered</a>.
   </footer>
-  <script src="assets/common.js?v=e1c775b033"></script>
-  <script src="assets/types.js?v=89d179ccce"></script>
+  <script src="assets/common.js?v=08af744930"></script>
+  <script src="assets/types.js?v=1e7cc2ff91"></script>
 </body>
 </html>

@@ -584,6 +584,9 @@ body.has-save-switch.has-to-top { padding-bottom: 128px; }
 .type-chart td.xh { background: #fbe3e3; color: #a0262b; }
 .type-chart td.x0 { background: #3b3b3b; color: #fff; }
 .type-chart tbody tr:hover td, .type-chart td:hover { outline: 1px solid var(--name); }
+.chart-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.chart-head h2 { margin: 0; }
+.chart-head .button[aria-pressed="true"] { border-color: var(--name); color: var(--name); }
 .corner { font-size: 0.7rem; color: var(--muted); font-weight: 600; text-align: left; }
 .corner span { display: block; white-space: nowrap; }
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 24px; }
