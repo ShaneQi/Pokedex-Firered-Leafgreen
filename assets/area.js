@@ -2,7 +2,8 @@
   const { esc, pad, ver, levels } = Dex;
   const root = document.getElementById("detail");
   const id = new URLSearchParams(location.search).get("id");
-  const [data, list, moves] = await Promise.all([Dex.json("data/areas.json"), Dex.json("data/pokemon.json"), Dex.json("data/moves.json")]);
+  const [data, list, moves, itemsByName] = await Promise.all([Dex.json("data/areas.json"), Dex.json("data/pokemon.json"),
+    Dex.json("data/moves.json"), Dex.itemsByName()]);
   const areas = data.areas;
   const i = areas.findIndex((a) => a.id === id);
   if (i < 0) {
@@ -42,8 +43,12 @@
   // Each floor: the whole map, with what's on it listed beside it. A hidden item is marked
   // with a circle; anything else is ringed while its row is hovered.
   const moveByName = Object.fromEntries(Object.values(moves).map((m) => [m.name, m.id]));
+  // An item links to its page (tapping opens the item popover); a TM's move also opens its own popover.
   const itemName = (name) => {
+    const it = itemsByName.get(name);
     const m = /^(TM|HM)\d\d (.+)$/.exec(name);
+    if (it && m && moveByName[m[2]]) return `${Dex.itemLink(it, `${m[1]}${name.slice(2, 4)}`)} <a href="move.html?id=${moveByName[m[2]]}">${esc(m[2])}</a>`;
+    if (it) return Dex.itemLink(it);
     return m && moveByName[m[2]] ? `<a href="move.html?id=${moveByName[m[2]]}">${esc(name)}</a>` : esc(name);
   };
   // With an imported save: what's been picked up and beaten.

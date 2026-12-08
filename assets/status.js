@@ -1,7 +1,8 @@
 // The Status tab: every status condition, from data/statuses.json (scripts/status_data.py).
 (async function () {
   const { esc } = Dex;
-  const [list, moves] = await Promise.all([Dex.statuses(), Dex.json("data/moves.json")]);
+  const [list, moves, itemsByName] = await Promise.all([Dex.statuses(), Dex.json("data/moves.json"), Dex.itemsByName()]);
+  const itemName = (name) => { const it = itemsByName.get(name); return it ? Dex.itemLink(it) : esc(name); };
   const groups = [
     ["major", "Status conditions", "A Pokémon can have only one of these at a time. They stay after battle until healed, and show next to its HP bar."],
     ["volatile", "Battle conditions", "These come on top of a status condition and end when the Pokémon switches out or the battle ends."],
@@ -34,7 +35,7 @@
       ${s.abilities.length ? `<h3>Abilities</h3><ul class="status-abilities">${s.abilities.map((a) =>
         `<li><b>${esc(a.name)}</b>: ${esc(a.text)}</li>`).join("")}</ul>` : ""}
       ${items.length ? `<h3>Items</h3><ul class="status-abilities">${items.map((i) =>
-        `<li><b>${esc(i.name)}</b>: ${esc(i.how)}</li>`).join("")}</ul>` : ""}
+        `<li><b>${itemName(i.name)}</b>: ${esc(i.how)}</li>`).join("")}</ul>` : ""}
     </section>`;
   };
 

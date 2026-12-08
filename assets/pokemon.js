@@ -66,8 +66,9 @@
       <div class="ability"><strong>${esc(a.name)}</strong><span>${esc(a.description)}</span>${abilityStatus[a.name]
         ? `<div class="ability-status">${abilityStatus[a.name].map(([s, text]) => Dex.statusChip(s).replace(/title="[^"]*"/, `title="${esc(text)}"`)).join("")}</div>` : ""}</div>`).join("");
 
+  const itemsByName = p.heldItems.length ? await Dex.itemsByName() : new Map();
   const held = p.heldItems.length
-    ? p.heldItems.map((h) => `${esc(h.item)} <span class="muted">(${h.chance}%)</span>`).join("<br>")
+    ? p.heldItems.map((h) => `${itemsByName.has(h.item) ? Dex.itemLink(itemsByName.get(h.item)) : esc(h.item)} <span class="muted">(${h.chance}%)</span>`).join("<br>")
     : "None";
 
   const ev = Object.entries(p.evYield).map(([k, v]) => `${v} ${k}`).join(", ");

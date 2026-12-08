@@ -4,7 +4,7 @@ const Dex = {
   esc: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
   // Data files carry the data's version, so a browser fetches them again after an update
   // (scripts/stamp_assets.py sets DATA_VERSION).
-  DATA_VERSION: "ddb5ef80fd",
+  DATA_VERSION: "be29d6e1f3",
   json: (url) => fetch(Dex.DATA_VERSION ? `${url}?v=${Dex.DATA_VERSION}` : url).then((r) => r.json()),
 
   // Kanto/National choice, shared by every page.
@@ -132,6 +132,13 @@ const Dex = {
         .map((m) => ({ name: m.name, url: `move.html?id=${m.id}`, sub: `${m.type} · ${m.category}` }))),
     },
     {
+      label: "Items",
+      load: () => Dex.items().then((list) => list.filter((it) => it.obtainable).map((it) => ({
+        name: it.name, url: Dex.itemUrl(it.id), img: Dex.itemIcon(it.id),
+        sub: it.move ? `${it.category} · ${it.moveName}` : it.category, keys: it.key ? [it.key] : [],
+      }))),
+    },
+    {
       label: "Types",
       load: () => Promise.resolve(Dex.TYPES.map((t) => ({ name: t, url: Dex.typeUrl(t), sub: `${t} type` }))),
     },
@@ -155,6 +162,34 @@ const Dex = {
   // `extra` is shown after the name (a chance, for example).
   statusChip: (s, extra = "") => `<a class="st st-${s.id}${s.kind === "major" ? " st-major" : ""}" href="${Dex.statusUrl(s.id)}"
     title="${Dex.esc(s.summary)}">${Dex.esc(s.name)}${extra ? ` <span class="st-extra">${extra}</span>` : ""}</a>`,
+  // Items (data/items.json, a list in the game's order), loaded once. TMs and HMs get their move's name (moveName).
+  items: () => (Dex._itemsP ??= Promise.all([Dex.json("data/items.json"), Dex.json("data/moves.json")]).then(([list, moves]) => {
+    list.forEach((it) => { if (it.move && moves[it.move]) it.moveName = moves[it.move].name; });
+    return list;
+  })),
+  // name -> item, by its shown name and by the name the areas and saves use ("TM26 Earthquake", "Hp Up").
+  itemsByName: () => (Dex._itemsByName ??= Dex.items().then((list) =>
+    new Map(list.flatMap((it) => [[it.name, it], ...(it.key ? [[it.key, it]] : [])])))),
+  itemUrl: (id) => `item.html?id=${id}`,
+  itemIcon: (id) => `images/items/${id}.png`,
+  // An item's name linking to its page (tapping it opens the item popover); `label` to show other text.
+  itemLink: (it, label = it.name) => `<a class="item-link" href="${Dex.itemUrl(it.id)}">${Dex.esc(label)}</a>`,
+  money: (n) => `₽${n.toLocaleString("en-US")}`,
+  // Short lines on how to get an item: ["Marts: Celadon City, …", …].
+  itemWays(it) {
+    const places = (list) => {
+      const names = [...new Set(list.map((x) => x.place))];
+      return names.length > 3 ? `${names.slice(0, 3).join(", ")} and ${names.length - 3} more` : names.join(", ");
+    };
+    const out = [];
+    if (it.shops) out.push(["Buy", places(it.shops)]);
+    if (it.found) out.push(["Find", places(it.found)]);
+    if (it.gifts) out.push(["Gift", places(it.gifts)]);
+    if (it.prizes) out.push(["Prize", it.prizes.map((p) => `${p.place} Game Corner, ${p.coins.toLocaleString("en-US")} coins`).join("; ")]);
+    if (it.wild) out.push(["Wild", `held by ${it.wild.length} Pokémon`]);
+    if (it.note) out.push(["How", it.note]);
+    return out;
+  },
   // Which statuses a move can cause: [{status, chance, note}].
   async movesStatuses(id) {
     const list = await Dex.statuses();
@@ -368,7 +403,7 @@ const Dex = {
   form.className = "site-search";
   form.setAttribute("role", "search");
   form.innerHTML = `
-    <input type="search" placeholder="Search Pokémon, moves, areas" aria-label="Search Pokémon, moves and areas"
+    <input type="search" placeholder="Search Pokémon, moves, items" aria-label="Search Pokémon, moves, items and areas"
       autocomplete="off" role="combobox" aria-expanded="false" aria-controls="site-search-results" aria-autocomplete="list">
     <div class="ss-results" id="site-search-results" role="listbox" hidden></div>`;
   header.querySelector(".site-nav").before(form);
@@ -463,7 +498,7 @@ const Dex = {
   const foot = document.querySelector(".foot");
   if (!foot) return;
   const LOCAL = ["dexThreatFilters", "dexSaveHidden", "dexTmFirst", "dexLvOnly"];
-  const SESSION = ["grid", "gridScroll", "areasMap", "areasQ", "movesFilters"];
+  const SESSION = ["grid", "gridScroll", "areasMap", "areasQ", "movesFilters", "itemsFilters"];
   const b = document.createElement("button");
   b.type = "button";
   b.className = "link-btn foot-reset";
@@ -484,6 +519,7 @@ const Dex = {
   if (!document.querySelector("header.site")) return;
   let pop = null, anchor = null, moves = null;
   const slugOf = (el) => el.dataset.move || new URL(el.href, location.href).searchParams.get("id");
+  const itemOf = (el) => el.dataset.item || (el.matches('a[href^="item.html?id="]') ? new URL(el.href, location.href).searchParams.get("id") : null);
   const statusOf = (el) => el.dataset.status || (el.matches('a[href^="status.html#"]') ? new URL(el.href, location.href).hash.slice(1) : null);
 
   const close = (refocus) => {
@@ -539,8 +575,37 @@ const Dex = {
       <a class="mp-link" href="${Dex.statusUrl(s.id)}">Status details →</a>`);
   }
 
+  async function openItem(el, id) {
+    const it = (await Dex.items()).find((x) => x.id === id);
+    if (!it) { location.href = Dex.itemUrl(id); return; }
+    const stat = (label, v) => `<div><dt>${label}</dt><dd>${v}</dd></div>`;
+    const ways = Dex.itemWays(it);
+    let evo = "";
+    if (it.evolves) {
+      const mons = Object.fromEntries((await Dex.json("data/pokemon.json")).map((p) => [p.id, p.name]));
+      evo = `<p class="mp-desc small"><b>Evolves:</b> ${it.evolves.map((e) => `${Dex.esc(mons[e.from])} → ${Dex.esc(mons[e.to])}${e.trade ? " (trade)" : ""}`).join(", ")}</p>`;
+    }
+    show(el, it.name, `
+      <div class="mp-head"><b class="mp-name"><img class="item-icon" src="${Dex.itemIcon(it.id)}" alt="" width="24" height="24"> ${Dex.esc(it.name)}</b>
+        <button type="button" class="mp-close" aria-label="Close">×</button></div>
+      <div class="mp-pills"><span class="item-kind">${Dex.esc(it.category)}</span>
+        ${it.move ? `<a class="item-move" href="move.html?id=${it.move}">${Dex.esc(it.moveName || it.move)}</a>` : ""}</div>
+      ${it.price ? `<dl class="mp-stats">${stat("Price", Dex.money(it.price))}${stat("Sells for", Dex.money(it.price / 2))}</dl>` : ""}
+      <p class="mp-desc">${Dex.esc(it.description)}</p>
+      ${it.hold ? `<p class="mp-desc small"><b>Held:</b> ${Dex.esc(it.hold)}</p>` : ""}${evo}
+      ${ways.length ? `<p class="mp-desc small item-ways">${ways.map(([k, v]) => `<b>${k}:</b> ${Dex.esc(v)}`).join("<br>")}</p>`
+        : `<p class="mp-desc small muted">No way to get it in FireRed or LeafGreen.</p>`}
+      <a class="mp-link" href="${Dex.itemUrl(it.id)}">Item details →</a>`);
+  }
+
   async function open(el) {
     if (pop && anchor === el) return close(true);
+    const iid = itemOf(el);
+    if (iid) {
+      if (pop?.contains(el)) el = anchor;
+      close();
+      return openItem(el, iid);
+    }
     const sid = statusOf(el);
     // A chip inside an open popover opens its own popover in the same place.
     if (pop?.contains(el)) el = anchor;
@@ -569,7 +634,7 @@ const Dex = {
   }
 
   const target = (e) => {
-    const el = e.target.closest?.('a[href^="move.html?id="], [data-move], a[href^="status.html#"], [data-status]');
+    const el = e.target.closest?.('a[href^="move.html?id="], [data-move], a[href^="status.html#"], [data-status], a[href^="item.html?id="], [data-item]');
     if (!el || el.matches(".mp-link") || el.closest(".ss-results")) return null;
     return el;
   };
@@ -583,7 +648,7 @@ const Dex = {
   // data-move elements inside other links act as buttons for the keyboard.
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && pop) return close(true);
-    const el = e.target.closest?.("[data-move], [data-status]");
+    const el = e.target.closest?.("[data-move], [data-status], [data-item]");
     if (el && (e.key === "Enter" || e.key === " ") && target(e)) { e.preventDefault(); e.stopPropagation(); open(el); }
   }, true);
   document.addEventListener("pointerdown", (e) => {

@@ -1,0 +1,94 @@
+(async function () {
+  const { esc } = Dex;
+  const all = await Dex.items();
+  const tbody = document.querySelector("#items tbody");
+  const search = document.getElementById("search");
+  const empty = document.getElementById("empty");
+  const filters = document.getElementById("item-filters");
+
+  // Kinds, in roughly the order of the bag's pockets.
+  const KINDS = ["Medicine", "Poké Balls", "Hold items", "Battle items", "Evolution", "Berries", "TM", "HM",
+    "Key Items", "Field items", "Mail", "Other"];
+  const LABEL = { TM: "TMs", HM: "HMs" };
+  const WAYS = [["shops", "Buy"], ["found", "Find"], ["gifts", "Gift"], ["prizes", "Prize"], ["wild", "Wild"]];
+
+  // Filters, kept for the visit: picked kinds (none = all), and whether to list items with no way to get them.
+  let f = { kinds: [], all: false };
+  try { const s = JSON.parse(sessionStorage.getItem("itemsFilters") || "{}"); f = { kinds: s.kinds || [], all: !!s.all }; search.value = s.q || ""; } catch {}
+
+  const chip = (value, text) =>
+    `<button type="button" class="fchip" data-value="${esc(value)}" aria-pressed="${f.kinds.includes(value)}">${esc(text)}</button>`;
+  function drawFilters() {
+    filters.innerHTML = `
+      <div class="frow${f.kinds.length ? " picking" : ""}"><span class="flabel">Kind</span>
+        ${KINDS.map((k) => chip(k, LABEL[k] || k)).join("")}
+      </div>
+      <div class="frow"><label class="fcheck"><input type="checkbox" id="items-all"${f.all ? " checked" : ""}>
+        Include items you can't get in FireRed or LeafGreen</label></div>
+      <div class="frow fcount"><span id="items-count" class="muted"></span>
+        <button type="button" class="link-btn" id="items-reset"${f.kinds.length || f.all ? "" : " hidden"}>Clear filters</button></div>`;
+  }
+  filters.addEventListener("click", (e) => {
+    const b = e.target.closest(".fchip");
+    if (b) {
+      const v = b.dataset.value;
+      f.kinds = f.kinds.includes(v) ? f.kinds.filter((x) => x !== v) : [...f.kinds, v];
+    } else if (e.target.id === "items-reset") {
+      f = { kinds: [], all: false };
+    } else return;
+    drawFilters(); render();
+  });
+  filters.addEventListener("change", (e) => {
+    if (e.target.id !== "items-all") return;
+    f.all = e.target.checked;
+    drawFilters(); render();
+  });
+
+  // Default order: the bag's (kind), then the game's own item order within it.
+  let sortKey = "category", dir = 1;
+  all.forEach((it, i) => { it.order = i; it.kindOrder = KINDS.indexOf(it.category); it.ways = WAYS.filter(([k]) => it[k]).map(([, w]) => w).join(", "); });
+  const headers = document.querySelectorAll("#items th[data-sort]");
+  const cmp = {
+    category: (a, b) => a.kindOrder - b.kindOrder || a.order - b.order,
+    name: (a, b) => a.name.localeCompare(b.name),
+    price: (a, b) => a.price - b.price || a.name.localeCompare(b.name),
+    ways: (a, b) => (a.ways || "~").localeCompare(b.ways || "~") || a.name.localeCompare(b.name),
+  };
+  const inSave = (it) => Dex.save && (Dex.saveHasItem(it.name) || (it.key && Dex.saveHasItem(it.key)));
+
+  function render() {
+    const q = Dex.norm(search.value);
+    const pool = all.filter((it) => f.all || it.obtainable);
+    const rows = pool
+      .filter((it) => (!f.kinds.length || f.kinds.includes(it.category))
+        && (!q || Dex.norm(`${it.name} ${it.moveName || ""}`).includes(q)))
+      .sort((a, b) => cmp[sortKey](a, b) * dir);
+    tbody.innerHTML = rows.map((it) => `<tr${it.obtainable ? "" : ' class="unobtainable"'}>
+      <td class="mv-name it-name"><img class="item-icon" src="${Dex.itemIcon(it.id)}" alt="" width="24" height="24" loading="lazy">
+        <span>${Dex.itemLink(it)}${it.moveName ? ` <span class="muted small">${esc(it.moveName)}</span>` : ""}${inSave(it) ? ' <span class="save-tag">In bag</span>' : ""}</span></td>
+      <td class="kind-col"><span class="item-kind">${esc(it.category)}</span></td>
+      <td class="num">${it.price ? Dex.money(it.price) : "—"}</td>
+      <td class="small">${it.ways ? esc(it.ways) : it.note ? "Story" : '<span class="muted">—</span>'}</td>
+      <td class="desc-col muted">${esc(it.description)}</td>
+    </tr>`).join("");
+    empty.hidden = rows.length > 0;
+    document.getElementById("items-count").textContent = `${rows.length} of ${pool.length} items`;
+    headers.forEach((h) => h.setAttribute("aria-sort", h.dataset.sort === sortKey ? (dir > 0 ? "ascending" : "descending") : "none"));
+    try { sessionStorage.setItem("itemsFilters", JSON.stringify({ ...f, q: search.value })); } catch {}
+  }
+
+  headers.forEach((h) => {
+    h.tabIndex = 0;
+    const go = () => {
+      const k = h.dataset.sort;
+      dir = k === sortKey ? -dir : (k === "price" ? -1 : 1); // price starts high-to-low
+      sortKey = k;
+      render();
+    };
+    h.addEventListener("click", go);
+    h.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), go()));
+  });
+  search.addEventListener("input", render);
+  drawFilters();
+  render();
+})();
