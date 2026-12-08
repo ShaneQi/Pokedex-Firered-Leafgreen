@@ -205,7 +205,57 @@
     badge.innerHTML = `<img src="${sprite.src}" alt="" width="64" height="64"><span class="mb-text"><span class="mb-num">#${pad(p.id)}</span><span class="mb-name">${esc(p.name)}</span></span>`;
     badge.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
     document.body.append(badge);
-    new IntersectionObserver(([e]) => badge.classList.toggle("shown", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(hero);
+    new IntersectionObserver(([e]) => {
+      const shown = !e.isIntersecting && e.boundingClientRect.top < 0;
+      badge.classList.toggle("shown", shown);
+      document.body.classList.toggle("mon-badge-up", shown);
+    }).observe(hero);
+  }
+
+  recentDrawer();
+
+  // Recently visited Pokémon: kept in localStorage (most recent first, no repeats, capped), listed in a drawer that
+  // opens from a round button at the bottom left, stacked above the badge. The current Pokémon is left out of the list.
+  function recentDrawer() {
+    const KEY = "recentPokemon", CAP = 12, SHOWN = 10;
+    let ids = [];
+    try { ids = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+    ids = [p.id, ...ids.filter((n) => Number.isInteger(n) && n >= 1 && n <= COUNT && n !== p.id)].slice(0, CAP);
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+    const others = ids.filter((n) => n !== p.id).slice(0, SHOWN);
+    if (!others.length) return;
+    const mons = Object.fromEntries(list.map((s) => [s.id, s]));
+
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "recent-btn";
+    b.title = "Recently viewed";
+    b.setAttribute("aria-label", "Recently viewed Pokémon");
+    b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-controls", "recent-panel");
+    b.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4v4.5H8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const panel = document.createElement("nav");
+    panel.className = "recent-panel";
+    panel.id = "recent-panel";
+    panel.setAttribute("aria-label", "Recently viewed Pokémon");
+    panel.hidden = true;
+    panel.innerHTML = `<div class="recent-title">Recently viewed</div>` + others.map((n) => `
+      <a href="pokemon.html?id=${n}"><img src="sprites/front/${pad(n)}.png" alt="" width="64" height="64" loading="lazy"><span class="mb-num">#${pad(n)}</span><span class="rp-name">${esc(mons[n].name)}</span></a>`).join("");
+    const close = (focus) => {
+      if (panel.hidden) return;
+      panel.hidden = true;
+      b.setAttribute("aria-expanded", "false");
+      if (focus) b.focus();
+    };
+    b.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      panel.hidden = !panel.hidden;
+      b.setAttribute("aria-expanded", String(!panel.hidden));
+    });
+    document.addEventListener("click", (ev) => { if (!panel.contains(ev.target)) close(); });
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !panel.hidden) close(true); });
+    document.body.append(b, panel);
+    document.body.classList.add("has-recent");
   }
 
   function evolution(p) {

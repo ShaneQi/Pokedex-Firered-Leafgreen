@@ -784,3 +784,30 @@ a.st:hover, .where-table a.st:hover { text-decoration: none; }
   .mon-badge { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding-right: 12px; }
   .mon-badge img { width: 36px; height: 36px; }
 }
+/* Recently viewed Pokémon: a round button at the bottom left that sits where the badge would be, and moves up to stack
+   above it while the badge is shown. Its drawer opens above the button. */
+.recent-btn { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
+  color: var(--name); background: #fff; border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  transition: bottom 0.15s; }
+.recent-btn:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); }
+.recent-btn[aria-expanded="true"] { background: var(--name); color: #fff; border-color: var(--name); }
+body.mon-badge-up .recent-btn { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+body.has-recent { padding-bottom: 128px; }
+.recent-panel { position: fixed; left: 16px; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); z-index: 45;
+  width: min(260px, calc(100vw - 32px)); max-height: min(70vh, calc(100vh - 140px)); overflow-y: auto; overscroll-behavior: contain;
+  background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2); padding: 8px 0; }
+body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-bottom, 0px)); }
+.recent-panel[hidden] { display: none; }
+.recent-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 4px 16px 6px; }
+.recent-panel a { display: flex; align-items: center; gap: 8px; padding: 2px 16px 2px 8px; text-decoration: none; color: var(--name); }
+.recent-panel a:hover { background: #eef3fb; }
+.recent-panel img { width: 40px; height: 40px; image-rendering: pixelated; flex: none; }
+.recent-panel .mb-num { font-size: 0.75rem; font-weight: 600; color: var(--muted); min-width: 2.6em; }
+.recent-panel .rp-name { font-size: 0.92rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) {
+  .recent-btn { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  body.mon-badge-up .recent-btn { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .recent-panel { left: 12px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); width: min(260px, calc(100vw - 24px)); }
+  body.mon-badge-up .recent-panel { bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
+}
