@@ -493,6 +493,88 @@
     const baseStats = Dex.save ? await Dex.json("data/base-stats.json") : null;
     const mine = Dex.save ? saveOptions() : null;
 
+    // ---- Real damage (save on): pret/pokefirered CalculateBaseDamage (src/pokemon.c), then damagecalc,
+    // typecalc and adjustnormaldamage (src/battle_script_commands.c), with every integer division in place.
+    // No critical hit, weather, screens, stat stages or status. Random factor fixed at 90 (it's 85–100).
+    // This Pokémon is the target, treated as wild: neutral nature, all IVs 15, no EVs, no held item.
+    // The game's type table (gTypeEffectiveness), in its order: each matching entry rounds down in turn.
+    const TYPE_TABLE = ("Normal>Rock5 Normal>Steel5 Fire>Fire5 Fire>Water5 Fire>Grass20 Fire>Ice20 Fire>Bug20 Fire>Rock5 Fire>Dragon5 Fire>Steel20 " +
+      "Water>Fire20 Water>Water5 Water>Grass5 Water>Ground20 Water>Rock20 Water>Dragon5 Electric>Water20 Electric>Electric5 Electric>Grass5 " +
+      "Electric>Ground0 Electric>Flying20 Electric>Dragon5 Grass>Fire5 Grass>Water20 Grass>Grass5 Grass>Poison5 Grass>Ground20 Grass>Flying5 " +
+      "Grass>Bug5 Grass>Rock20 Grass>Dragon5 Grass>Steel5 Ice>Water5 Ice>Grass20 Ice>Ice5 Ice>Ground20 Ice>Flying20 Ice>Dragon20 Ice>Steel5 " +
+      "Ice>Fire5 Fighting>Normal20 Fighting>Ice20 Fighting>Poison5 Fighting>Flying5 Fighting>Psychic5 Fighting>Bug5 Fighting>Rock20 " +
+      "Fighting>Dark20 Fighting>Steel20 Poison>Grass20 Poison>Poison5 Poison>Ground5 Poison>Rock5 Poison>Ghost5 Poison>Steel0 Ground>Fire20 " +
+      "Ground>Electric20 Ground>Grass5 Ground>Poison20 Ground>Flying0 Ground>Bug5 Ground>Rock20 Ground>Steel20 Flying>Electric5 Flying>Grass20 " +
+      "Flying>Fighting20 Flying>Bug20 Flying>Rock5 Flying>Steel5 Psychic>Fighting20 Psychic>Poison20 Psychic>Psychic5 Psychic>Dark0 " +
+      "Psychic>Steel5 Bug>Fire5 Bug>Grass20 Bug>Fighting5 Bug>Poison5 Bug>Flying5 Bug>Psychic20 Bug>Ghost5 Bug>Dark20 Bug>Steel5 Rock>Fire20 " +
+      "Rock>Ice20 Rock>Fighting5 Rock>Ground5 Rock>Flying20 Rock>Bug20 Rock>Steel5 Ghost>Normal0 Ghost>Psychic20 Ghost>Dark5 Ghost>Steel5 " +
+      "Ghost>Ghost20 Dragon>Dragon20 Dragon>Steel5 Dark>Fighting5 Dark>Psychic20 Dark>Ghost20 Dark>Dark5 Dark>Steel5 Steel>Fire5 Steel>Water5 " +
+      "Steel>Electric5 Steel>Ice20 Steel>Rock20 Steel>Steel5 Normal>Ghost0 Fighting>Ghost0")
+      .split(" ").map((e) => { const [, a, d, m] = /^(\w+)>(\w+?)(\d+)$/.exec(e); return [a, d, +m]; });
+    // Held items that raise the user's stat for one move type by 10% (Sea Incense 5%): name -> [type, %].
+    const TYPE_ITEMS = { "SilverPowder": ["Bug", 10], "Metal Coat": ["Steel", 10], "Soft Sand": ["Ground", 10], "Hard Stone": ["Rock", 10],
+      "Miracle Seed": ["Grass", 10], "BlackGlasses": ["Dark", 10], "Black Belt": ["Fighting", 10], "Magnet": ["Electric", 10],
+      "Mystic Water": ["Water", 10], "Sharp Beak": ["Flying", 10], "Poison Barb": ["Poison", 10], "NeverMeltIce": ["Ice", 10],
+      "Spell Tag": ["Ghost", 10], "TwistedSpoon": ["Psychic", 10], "Charcoal": ["Fire", 10], "Dragon Fang": ["Dragon", 10],
+      "Silk Scarf": ["Normal", 10], "Sea Incense": ["Water", 5] };
+    const ff = Math.floor;
+    const thickFat = p.abilities.length === 1 && p.abilities[0].name === "Thick Fat";
+    // The target's level: remembered per Pokémon; by default your party's highest level.
+    const wildLvs = (p.where?.wild || []).flatMap((r) => r.levels);
+    const partyLvs = Dex.save ? Dex.save.party.filter((m) => !m.egg).map((m) => m.level) : [];
+    let enemyLvs = {};
+    try { enemyLvs = JSON.parse(localStorage.getItem("enemyLevels") || "{}"); } catch {}
+    let enemyLv = +enemyLvs[p.id] || (partyLvs.length ? Math.max(...partyLvs) : 50);
+    const targetStats = () => Dex.calcStats({ species: p.id, level: enemyLv, ivs: [15, 15, 15, 15, 15, 15], evs: [0, 0, 0, 0, 0, 0], nature: "Hardy" },
+      baseStats[p.id].stats);
+    let tgt = Dex.save ? targetStats() : null;
+    // One hit's damage (and the modifiers used, for the tooltip).
+    function hitDamage(mon, o, power) {
+      const sv = Dex.save, type = o.type, phys = PHYSICAL.has(type), notes = [];
+      let atk = mon.atk, spa = mon.spa, def = tgt[2], spd = tgt[4];
+      if (mon.ability === "Huge Power" || mon.ability === "Pure Power") { atk *= 2; if (phys) notes.push(`${mon.ability} ×2 Atk`); }
+      if (sv.badges?.[0]) { atk = ff((110 * atk) / 100); if (phys) notes.push("Boulder Badge ×1.1 Atk"); }
+      if (sv.badges?.[6]) { spa = ff((110 * spa) / 100); if (!phys) notes.push("Volcano Badge ×1.1 Sp. Atk"); }
+      const ti = TYPE_ITEMS[mon.item];
+      if (ti && ti[0] === type) {
+        if (phys) atk = ff((atk * (ti[1] + 100)) / 100); else spa = ff((spa * (ti[1] + 100)) / 100);
+        notes.push(`${mon.item} ×${1 + ti[1] / 100}`);
+      }
+      if (mon.item === "Choice Band") { atk = ff((150 * atk) / 100); if (phys) notes.push("Choice Band ×1.5 Atk"); }
+      if (mon.item === "Soul Dew" && (mon.species === 380 || mon.species === 381)) { spa = ff((150 * spa) / 100); if (!phys) notes.push("Soul Dew ×1.5 Sp. Atk"); }
+      if (mon.item === "DeepSeaTooth" && mon.species === 366) { spa *= 2; if (!phys) notes.push("DeepSeaTooth ×2 Sp. Atk"); }
+      if (mon.item === "Light Ball" && mon.species === 25) { spa *= 2; if (!phys) notes.push("Light Ball ×2 Sp. Atk"); }
+      if (mon.item === "Thick Club" && (mon.species === 104 || mon.species === 105)) { atk *= 2; if (phys) notes.push("Thick Club ×2 Atk"); }
+      if (thickFat && (type === "Fire" || type === "Ice")) { spa = ff(spa / 2); notes.push("its Thick Fat ×½"); }
+      if (mon.ability === "Hustle") { atk = ff((150 * atk) / 100); if (phys) notes.push("Hustle ×1.5 Atk"); }
+      if (o.moveId === "explosion" || o.moveId === "self-destruct") { def = ff(def / 2); notes.push("halves its Defense"); }
+      const lvf = ff((2 * mon.level) / 5) + 2;
+      let d;
+      if (phys) { d = ff(ff((atk * power * lvf) / def) / 50); if (d === 0) d = 1; }
+      else d = ff(ff((spa * power * lvf) / spd) / 50);
+      d += 2;
+      if (o.stab) d = ff((d * 15) / 10);
+      if (byType[type] === 0) return { d: 0, notes }; // immune (by type or its ability)
+      for (const [a, df, m] of TYPE_TABLE) {
+        if (a !== type || !p.types.includes(df)) continue;
+        d = ff((d * m) / 10);
+        if (d === 0 && m !== 0) d = 1;
+      }
+      d = ff((d * 90) / 100); // the random factor, fixed at 90%
+      return { d: Math.max(d, 1), notes };
+    }
+    // Damage per use: multi-hit moves count their average hits (Triple Kick: 10, 20 and 30 power).
+    function damageOf(mon, o) {
+      const hp = tgt[0];
+      const powers = o.hits === 6 ? [o.power, 2 * o.power, 3 * o.power] : Array(o.hits || 1).fill(o.power);
+      let notes = [], per = 0;
+      for (const pw of powers) { const h = hitDamage(mon, o, pw); per += h.d; notes = h.notes; }
+      const one = o.hits && o.hits !== 6 ? per / powers.length : null;
+      return { dmg: per, perHit: one, hp, pct: (100 * per) / hp, toKo: per ? Math.ceil(hp / per) : Infinity, dmgNotes: notes,
+        // Ranking: moves that cost an extra turn count at half, as in the score.
+        score: o.half ? per / 2 : per };
+    }
+
     function generalList() {
       const out = [];
       // Every species: one with no usable damaging move still shows, at score 0.
@@ -556,13 +638,15 @@
             score: lvFactor * (ab ? ab[0] : 1) * score(powerOf(m).eff, m.hits, b, total(attacker, m.type), m.type),
             abMult: ab ? ab[0] : null, abilityNote: ab ? `${ability}: ${ab[1]}` : null, mult: byType[m.type], how: `${how} · Lv. ${L} · ${where}` });
         }
-        out.push({ ...attacker, slot, level: L, nickname: mon.nickname, party: where === "Party", opts });
+        out.push({ ...attacker, slot, level: L, nickname: mon.nickname, party: where === "Party", opts,
+          atk, spa, item: mon.item, ability, species: mon.species });
       }
       return out;
     }
     // With a save: one card for each damaging move each of your Pokémon can use against this one
     // (any effectiveness; each move once), all ranked by score. A Pokémon with none gets one card.
     const withMoves = ({ opts, ...mon }) => {
+      for (const o of opts) Object.assign(o, damageOf(mon, o));
       const seen = new Set(), all = opts.filter((o) => f.have.includes(o.src)).sort(order).filter((o) => !seen.has(o.moveId) && seen.add(o.moveId));
       return all.length ? all.map((o) => ({ ...mon, ...o })) : [{ ...mon, none: true }];
     };
@@ -575,10 +659,13 @@
       document.getElementById("party-threats").hidden = document.getElementById("pc-title").hidden = false;
       document.querySelector(".matchups .dex-toggle").style.display = "none"; // your own Pokémon: no Kanto/National
       document.getElementById("threats-note").innerHTML = `From your save: every damaging move each Pokémon in your party and PC can use against it, one card per move,
-        strongest first by the score below (the first 12, then Show all) (the badge is effectiveness × STAB, the ×1.5 same-type attack bonus). Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~); charge and recharge moves and Focus Punch at half (÷2).
-        It uses each Pokémon's level and its real Attack or Sp. Atk (with its IVs, EVs and nature), as the game does.
+        strongest first by the damage below (the first 12, then Show all) (the badge is effectiveness × STAB, the ×1.5 same-type attack bonus). Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~); charge and recharge moves and Focus Punch at half (÷2).
+        Each card shows the <b>real damage</b> one use does, worked out with the game's own formula: your Pokémon's level and real Attack or Sp. Atk (with its IVs, EVs and nature), its held item, its ability and your badges.
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
-      document.querySelector(".threats-formula").innerHTML = `<b>Score = move power × hits × (2 × level ÷ 5 + 2) × its Attack (× 2 for Huge Power or Pure Power, × 1.5 for Hustle) or Sp. Atk ÷ the target's base Defense or Sp. Def × type effectiveness × STAB (1.5)</b>`;
+      document.querySelector(".threats-formula").innerHTML = `<b>Damage = ((Attack × power × (2 × level ÷ 5 + 2) ÷ Defense) ÷ 50 + 2) × STAB 1.5 × type effectiveness × 90%</b>, rounded down after each step as in the game.
+        Attack or Sp. Atk includes Huge Power/Pure Power ×2, Hustle ×1.5, the Boulder Badge (Attack) and Volcano Badge (Sp. Atk) ×1.1, a type item like Charcoal ×1.1, Choice Band ×1.5, and Light Ball or Thick Club ×2.
+        The target is treated as a wild ${esc(p.name)}: neutral nature, every IV 15, no EVs. The 90% is the random roll (85–100%) fixed; no critical hits, weather, screens or stat changes.
+        Charge and recharge moves and Focus Punch show their full damage but rank at half.`;
     }
 
     // The filter bar.
@@ -599,6 +686,10 @@
         <div class="frow"><span class="flabel">Pokémon</span>
           ${chip("pool", "unobtainable", "Not obtainable in FR/LG", f.pool.includes("unobtainable"))}
         </div>`}
+        ${mine ? `<div class="frow"><span class="flabel">Target</span>
+          <label class="flv tgt-lv">Wild ${esc(p.name)} Lv. <input type="number" min="1" max="100" inputmode="numeric" data-key="enemyLv" value="${enemyLv}"></label>
+          <span class="muted small" id="tgt-info"></span>
+        </div>` : ""}
         <div class="frow fcount"><span id="threats-count" class="muted"></span>
           <button type="button" class="link-btn" id="threats-reset">Reset filters</button></div>`;
     }
@@ -623,6 +714,13 @@
     const onField = (e) => {
       const k = e.target.dataset.key;
       if (!k) return;
+      if (k === "enemyLv") {
+        const v = +e.target.value;
+        if (!(v >= 1 && v <= 100)) return;
+        enemyLv = v; enemyLvs[p.id] = v; tgt = targetStats();
+        try { localStorage.setItem("enemyLevels", JSON.stringify(enemyLvs)); } catch {}
+        draw(); return;
+      }
       f[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value.replace(/\D/g, "");
       saveF(); expanded = false; draw();
     };
@@ -658,8 +756,15 @@
                 : t.varies ? `<span class="t-varies" title="${esc(t.varies)}"><b>${t.varies.startsWith("Average") ? "~" : ""}${t.power}</b> Pow</span>`
                 : `<span${t.hits ? ` title="${hitsNote(t)}"` : ""}><b>${t.power}${t.hits ? `×${t.hits}` : ""}</b> Pow</span>`}${t.abMult ? `<span class="t-varies" title="${esc(t.abilityNote)}"><b>${t.base}×${t.abMult}</b> Atk</span>` : `<span><b>${t.base}</b> ${PHYSICAL.has(t.type) ? "Atk" : "Sp. Atk"}</span>`}</span>
             <span class="t-how muted">${esc(t.how)}</span>
-            <span class="t-score muted" title="Score (see the formula above)">Score ${Math.round(t.score).toLocaleString()}</span>
+            ${t.dmg != null ? dmgLine(t) : `<span class="t-score muted" title="Score (see the formula above)">Score ${Math.round(t.score).toLocaleString()}</span>`}
           </a></li>`;
+    // Real damage on a card: HP taken, share of its HP, and how many uses to knock it out.
+    const dmgLine = (t) => {
+      const ko = t.toKo === 1, title = [`${t.dmg} of its ${t.hp} HP at Lv. ${enemyLv}${t.perHit != null ? ` (${t.perHit} per hit × ${t.hits === 2 ? 2 : 3} hits)` : t.hits === 6 ? " (all three kicks)" : ""}`,
+        ...t.dmgNotes, ...(t.half ? [`${HALF[t.moveId]}: ranked at half`] : []), "Random factor 90% (it rolls 85–100%), no critical hit"].join(" · ");
+      return `<span class="t-dmg${ko ? " ko" : ""}" title="${esc(title)}"><b>${t.dmg}</b> dmg · ${Math.min(100, Math.round(t.pct))}%${
+        !t.dmg ? "" : ko ? ` · <b>KO</b>` : ` · ${t.toKo} hits`}</span>`;
+    };
     function drawParty() {
       const box = document.getElementById("party-threats"), party = partyList();
       const on = (k) => f.show.includes(k);
@@ -671,7 +776,11 @@
       document.getElementById("pc-title").hidden = ul.hidden = !on("pc");
     }
     function draw() {
-      if (mine) drawParty();
+      if (mine) {
+        const info = document.getElementById("tgt-info");
+        if (info) info.textContent = `${tgt[0]} HP · Def ${tgt[2]} · Sp. Def ${tgt[4]}${wildLvs.length ? ` · wild at Lv. ${Math.min(...wildLvs)}–${Math.max(...wildLvs)}` : ""}`;
+        drawParty();
+      }
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
       if (!hurt.length && !mine) {
         ul.innerHTML = `<li class="none">No move can hurt it.</li>`;

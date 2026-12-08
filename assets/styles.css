@@ -844,3 +844,7 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
   .items-table .it-name { min-width: 0; }
   .items-table td.small { white-space: normal; }
 }
+.t-dmg { font-size: 0.72rem; font-variant-numeric: tabular-nums; margin-top: 2px; color: var(--muted); }
+.t-dmg b { color: var(--text, inherit); }
+.t-dmg.ko b { color: #c0392b; }
+.tgt-lv { margin-left: 0; }
