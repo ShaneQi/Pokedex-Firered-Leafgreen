@@ -234,6 +234,22 @@ def main() -> None:
         if note[1]:
             it["gifts"] = it.get("gifts", []) + [note[1]]
 
+    # Items a Pokémon with Pickup can find after a battle (sPickupItems: cumulative chances out of 100;
+    # the loop stops at index 15, so the last entry gets whatever is left).
+    table = re.search(r"sPickupItems\[\] =\s*\{(.*?)\};", read(src, "src/battle_script_commands.c"), re.S).group(1)
+    prev = 0
+    for const, chance in re.findall(r"\{\s*ITEM_(\w+),\s*(\d+)\s*\}", table):
+        share = int(chance) - prev if int(chance) > prev else 100 - prev
+        prev = max(prev, int(chance))
+        it = by_shown.get(shown.get(const, names.get(const)))
+        if it and share > 0:
+            it["pickup"] = it.get("pickup", 0) + share
+    pickers = [int(f.stem) for f in sorted((ROOT / "data/pokemon").glob("*.json"))
+               if any(a["name"] == "Pickup" for a in json.loads(f.read_text())["abilities"])]
+    for it in items:
+        if it.get("pickup"):
+            it["pickupBy"] = pickers
+
     # Wild Pokémon's held items, and items that evolve Pokémon.
     by_name = {it["name"]: it for it in items} | by_shown
     seen_evo = set()
@@ -256,7 +272,7 @@ def main() -> None:
         for k in ("found", "gifts", "shops", "prizes", "wild", "evolves"):
             if not it[k]:
                 del it[k]
-        it["obtainable"] = any(k in it for k in ("found", "gifts", "shops", "prizes", "wild", "note"))
+        it["obtainable"] = any(k in it for k in ("found", "gifts", "shops", "prizes", "wild", "pickup", "note"))
         if not it.get("note"):
             it.pop("note", None)
     export_icons(src, {it["const"]: it["id"] for it in items})

@@ -4,7 +4,7 @@ const Dex = {
   esc: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
   // Data files carry the data's version, so a browser fetches them again after an update
   // (scripts/stamp_assets.py sets DATA_VERSION).
-  DATA_VERSION: "be29d6e1f3",
+  DATA_VERSION: "70bb55201b",
   json: (url) => fetch(Dex.DATA_VERSION ? `${url}?v=${Dex.DATA_VERSION}` : url).then((r) => r.json()),
 
   // Kanto/National choice, shared by every page.
@@ -187,9 +187,35 @@ const Dex = {
     if (it.gifts) out.push(["Gift", places(it.gifts)]);
     if (it.prizes) out.push(["Prize", it.prizes.map((p) => `${p.place} Game Corner, ${p.coins.toLocaleString("en-US")} coins`).join("; ")]);
     if (it.wild) out.push(["Wild", `held by ${it.wild.length} Pokémon`]);
+    if (it.pickup) out.push(["Pickup", `${it.pickup}% of Pickup finds`]);
     if (it.note) out.push(["How", it.note]);
     return out;
   },
+  // Where to get an item, as [title, html] sections ("Buy", "Find", "Gift"…) with tables linking to areas.
+  // `mons` (id -> Pokémon) is only needed for items held by wild Pokémon.
+  itemWhere(it, mons = {}) {
+    const esc = Dex.esc;
+    const place = (x) => `<a href="area.html?id=${x.area}">${esc(x.place)}</a>${x.floor ? ` <span class="muted">${esc(x.floor)}</span>` : ""}`;
+    const table = (head, rows) => `<div class="scroll"><table class="moves-table item-where">
+      <thead><tr>${head.map((h) => `<th${h.startsWith("#") ? ' class="num"' : ""}>${h.replace("#", "")}</th>`).join("")}</tr></thead>
+      <tbody>${rows.join("")}</tbody></table></div>`;
+    const out = [];
+    if (it.shops) out.push(["Buy", table(["Where", "#Price"], it.shops.map((s) =>
+      `<tr><td>${place(s)}${s.vending ? ' <span class="muted small">(vending machine)</span>' : ""}</td><td class="num">${Dex.money(s.vending || it.price)}</td></tr>`))]);
+    if (it.found) out.push(["Find", table(["Where", "How"], it.found.map((x) =>
+      `<tr><td>${place(x)}</td><td>${x.hidden ? "Hidden" : "Item ball"}${x.qty > 1 ? ` ×${x.qty}` : ""}${x.renew ? ` <span class="muted small">(comes back, ${x.renew}%)</span>` : ""}</td></tr>`))]);
+    if (it.gifts) out.push(["Gift", table(["Where", "From"], it.gifts.map((g) =>
+      `<tr><td>${place(g)}</td><td>${g.who ? esc(g.who) : '<span class="muted">Story event</span>'}${g.for ? ` <span class="muted small">for ${esc(g.for)}</span>` : ""}</td></tr>`))]);
+    if (it.prizes) out.push(["Game Corner prize", table(["Where", "#Coins"], it.prizes.map((p) =>
+      `<tr><td>${place(p)}</td><td class="num">${p.coins.toLocaleString("en-US")}</td></tr>`))]);
+    if (it.wild) out.push(["Held by wild Pokémon", `<ul class="threats">${it.wild.filter((w) => mons[w.id]).map((w) => Dex.monCard(mons[w.id], `${w.chance}% held`)).join("")}</ul>`]);
+    if (it.pickup) out.push(["Pickup", `<p class="note">After each battle, a party Pokémon with the Pickup ability that holds nothing
+      has a 10% chance to find an item; ${it.pickup}% of those finds are ${esc(it.name)}.</p>
+      <ul class="threats">${(it.pickupBy || []).filter((id) => mons[id]).map((id) => Dex.monCard(mons[id], "Pickup")).join("")}</ul>`]);
+    return out;
+  },
+  // The TMs/HMs that teach a move (usually none or one).
+  movesTMs: (id) => Dex.items().then((list) => list.filter((it) => it.move === id && (it.category === "TM" || it.category === "HM"))),
   // Which statuses a move can cause: [{status, chance, note}].
   async movesStatuses(id) {
     const list = await Dex.statuses();
@@ -615,7 +641,7 @@ const Dex = {
     moves ??= await Dex.json("data/moves.json");
     const m = moves[id];
     if (!m) { location.href = `move.html?id=${id}`; return; }
-    const inflicts = await Dex.movesStatuses(id);
+    const [inflicts, tms] = await Promise.all([Dex.movesStatuses(id), Dex.movesTMs(id)]);
     const stat = (label, v) => `<div><dt>${label}</dt><dd>${v}</dd></div>`;
     const prio = m.priority ? stat("Priority", m.priority > 0 ? `+${m.priority}` : m.priority) : "";
     show(el, m.name, `
@@ -630,6 +656,8 @@ const Dex = {
       </dl>
       <p class="mp-desc">${Dex.esc(m.description)}</p>
       ${inflicts.length ? `<div class="mp-status">${inflicts.map((x) => Dex.statusChip(x.status, Dex.chanceText(x.chance))).join("")}</div>` : ""}
+      ${tms.map((it) => { const ways = Dex.itemWays(it); return `<p class="mp-desc small item-ways"><b>${Dex.itemLink(it)}</b>${ways.length
+        ? ` · ${ways.map(([k, v]) => `${k}: ${Dex.esc(v)}`).join(" · ")}` : ' <span class="muted">· not in FR/LG</span>'}</p>`; }).join("")}
       <a class="mp-link" href="move.html?id=${m.id}">Move details →</a>`);
   }
 

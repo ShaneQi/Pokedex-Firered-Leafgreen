@@ -3,9 +3,9 @@
   const root = document.getElementById("detail");
   const id = new URLSearchParams(location.search).get("id");
 
-  const [moves, learners, list, inflicts] = await Promise.all([
+  const [moves, learners, list, inflicts, tms] = await Promise.all([
     Dex.json("data/moves.json"), Dex.json("data/move-learners.json"), Dex.json("data/pokemon.json"),
-    Dex.movesStatuses(id),
+    Dex.movesStatuses(id), Dex.movesTMs(id),
   ]);
   const m = moves[id];
   if (!m) {
@@ -28,7 +28,7 @@
       <div class="pills">${Dex.typePill(m.type)} ${Dex.category(m.category)}</div>
       <p class="move-desc">${esc(m.description)}</p>
     </section>
-    <div class="panels move-details">
+    <div class="panels move-details${tms.length ? " has-tm" : ""}">
       <section class="panel">
         <h2>Details</h2>
         <table class="facts">
@@ -51,6 +51,22 @@
         <p class="muted note">${m.category === "Status" ? "Status moves deal no direct damage."
           : `In FireRed and LeafGreen every ${m.type}-type move is ${m.category.toLowerCase()}: it uses ${m.category === "Physical" ? "Attack and Defense" : "Sp. Atk and Sp. Def"}.`}</p>
       </section>
+    ${tms.map((it) => {
+      const where = Dex.itemWhere(it, mons);
+      const inBag = Dex.save && (Dex.saveHasItem(it.name) || (it.key && Dex.saveHasItem(it.key)));
+      return `<section class="panel move-tm">
+        <h2>Where to get ${esc(it.name)}</h2>
+        <div class="tm-head">
+          <img class="item-icon" src="${Dex.itemIcon(it.id)}" alt="" width="32" height="32">
+          ${Dex.itemLink(it, it.key || it.name)}
+          ${inBag ? '<span class="save-tag">In bag</span>' : ""}
+          <span class="muted small">${it.category === "HM" ? "Reusable" : "Breaks after one use"}</span>
+        </div>
+        ${it.note ? `<p>${esc(it.note)}</p>` : ""}
+        ${where.map(([title, html]) => `<h3>${title}</h3>${html}`).join("")}
+        ${!where.length && !it.note ? `<p class="muted">Nothing in FireRed or LeafGreen gives it out.</p>` : ""}
+      </section>`;
+    }).join("")}
     </div>
     <section class="panel learners">
       <div class="threats-head">

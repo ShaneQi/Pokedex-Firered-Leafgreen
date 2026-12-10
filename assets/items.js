@@ -10,7 +10,7 @@
   const KINDS = ["Medicine", "Poké Balls", "Hold items", "Battle items", "Evolution", "Berries", "TM", "HM",
     "Key Items", "Field items", "Mail", "Other"];
   const LABEL = { TM: "TMs", HM: "HMs" };
-  const WAYS = [["shops", "Buy"], ["found", "Find"], ["gifts", "Gift"], ["prizes", "Prize"], ["wild", "Wild"]];
+  const WAYS = [["shops", "Buy"], ["found", "Find"], ["gifts", "Gift"], ["prizes", "Prize"], ["wild", "Wild"], ["pickup", "Pickup"]];
 
   // Filters, kept for the visit: picked kinds (none = all), and whether to list items with no way to get them.
   let f = { kinds: [], all: false };

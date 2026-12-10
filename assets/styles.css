@@ -874,3 +874,9 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .todo-fold > summary h2 { margin: 0; }
 .todo-fold[open] > summary h2 { margin-bottom: 10px; }
 .area-table tr.picked:not(.on) td { background: #e3f5e8; }
+.move-details.has-tm { max-width: 1140px; align-items: start; }
+.move-tm h3 { margin: 16px 0 6px; font-size: 0.95rem; }
+.move-tm .item-where td { white-space: normal; }
+.move-tm .item-where a { color: var(--name); text-decoration: none; font-weight: 600; }
+.move-tm .tm-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 4px; }
+.move-tm .tm-head .item-link { font-weight: 700; color: var(--name); text-decoration: none; }
