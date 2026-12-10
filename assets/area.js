@@ -195,7 +195,7 @@
       })()}
       <div class="floor-body">
         <figure class="fmap">
-          <div class="fmap-scroll"><div class="fmap-inner" style="width:min(100%, ${f.w * 32}px, calc(80vh * ${f.w} / ${f.h}));aspect-ratio:${f.w}/${f.h}">
+          <div class="fmap-scroll" style="width:min(100%, ${f.w * 32}px);aspect-ratio:${f.w}/${f.h}"><div class="fmap-inner">
             <img src="images/areas/${f.map}.png" alt="Map of ${esc(f.name || a.name)}" width="${f.w * 16}" height="${f.h * 16}" loading="lazy">
             ${markers(f)}${linkMarkers(f)}${exitMarkers(f, fi)}
           </div></div>
