@@ -304,7 +304,8 @@ const Dex = {
   trainerKey: (id) => id.replace(/_(SQUIRTLE|BULBASAUR|CHARMANDER)$/, ""),
   // What's been done in an area by the imported save: {items: [done, total], trainers: [done, total]}.
   areaProgress(a, trainers) {
-    const items = a.areas.flatMap((f) => f.items).filter((i) => i.flag != null);
+    // Renewable hidden items come and go, so they never count as found or left.
+    const items = a.areas.flatMap((f) => f.items).filter((i) => i.flag != null && !i.renew);
     const groups = new Map();
     for (const t of a.areas.flatMap((f) => f.trainers)) {
       const k = Dex.trainerKey(t.id);
@@ -314,6 +315,19 @@ const Dex = {
       items: [items.filter((i) => Dex.saveFlag(i.flag)).length, items.length],
       trainers: [[...groups.values()].filter(Boolean).length, groups.size],
     };
+  },
+  // A renewable hidden item's state in the save (null without one). The game keeps one step counter
+  // (VAR_RENEWABLE_ITEM_STEP_COUNTER, up to 1,500); when it's full, entering ANY area with renewable
+  // items hides every one of them, then each area rolls which of its items show up (pret
+  // TryRegenerateRenewableHiddenItems). A new game starts with them all hidden.
+  //   "here": on the ground now; "gone": hidden, no reshuffle until the steps are walked;
+  //   "ready": hidden, and the next entry into a renewable area rolls it again.
+  RENEW_STEPS: 1500,
+  renewState(it) {
+    const s = Dex.save;
+    if (!s || !it.renew || it.flag == null) return null;
+    if (!Dex.saveFlag(it.flag)) return "here";
+    return s.renewSteps >= Dex.RENEW_STEPS ? "ready" : "gone";
   },
   // Whether the save's bag or PC holds an item (by its shown name).
   saveHasItem(name) {

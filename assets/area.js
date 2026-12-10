@@ -73,13 +73,33 @@
   // chance to come back.
   const renewNote = (it) => `Comes back: after you walk 1,500 steps, entering an area with renewable items gives it a ${it.renew}% chance to reappear (each time)`;
   const renewTag = (it) => `<span class="kind kind-renew" title="${renewNote(it)}">Renews · ${it.renew}%</span>`;
+  // With a save, a renewable item is on the ground now, gone until the step counter fills, or up
+  // for a new roll the next time you enter any area with renewable items (Dex.renewState).
+  const steps = Dex.save?.renewSteps;
+  const stepsLeft = steps == null ? null : Math.max(0, Dex.RENEW_STEPS - steps);
+  const rowState = (it) => {
+    const st = Dex.renewState(it);
+    return st === "gone" ? "done picked" : st === "ready" ? "renew-ready" : st ? "" : got(it) ? "done picked" : "";
+  };
+  const itemTag = (it) => {
+    const st = Dex.renewState(it);
+    if (st === "here") return ' <span class="save-tag here" title="It\'s on the ground now. The next reshuffle can hide it again if you leave it.">On the ground</span>';
+    if (st === "gone") return ' <span class="save-tag" title="Picked up, or it didn\'t show up last reshuffle">Gone for now</span>';
+    if (st === "ready") return ` <span class="save-tag renew" title="Entering any area with renewable items rerolls them all">${it.renew}% chance it's back</span>`;
+    return got(it) ? ' <span class="save-tag">Picked up</span>' : "";
+  };
+  // One line on the shared step counter, over a list that has renewable items.
+  const renewLine = (f) => !Dex.save || !f.items.some((it) => it.renew) ? "" : `
+    <p class="muted small renew-line">${steps == null ? "Re-upload your save to see when renewable items reshuffle." : stepsLeft
+      ? `Renewable items reshuffle after <b>${stepsLeft.toLocaleString("en-US")}</b> more steps (${steps.toLocaleString("en-US")} of 1,500 walked), the next time you enter any area that has them.`
+      : `<b class="renew-ready-text">Reshuffle ready.</b> The next time you enter any area with renewable items (walking in, or through a door), every one is hidden and each area rolls again. Items still on the ground can vanish too.`}</p>`;
   const pickups = (f) => !f.items.length ? "" : `
-    <div class="list list-wide"><h3>Items on the ground</h3>
+    <div class="list list-wide"><h3>Items on the ground</h3>${renewLine(f)}
     <div class="scroll"><table class="where-table area-table floor-table">
       <thead><tr><th>Item</th><th>How to get it</th></tr></thead>
       <tbody>${f.items.map((it) => `
-        <tr${where(it)} class="${[it.hidden && "is-hidden", got(it) && "done picked"].filter(Boolean).join(" ")}">
-          <td>${itemName(it.item)}${it.qty > 1 ? ` <span class="muted">×${it.qty}</span>` : ""}${got(it) ? ' <span class="save-tag">Picked up</span>' : ""}</td>
+        <tr${where(it)} class="${[it.hidden && "is-hidden", rowState(it)].filter(Boolean).join(" ")}">
+          <td>${itemName(it.item)}${it.qty > 1 ? ` <span class="muted">×${it.qty}</span>` : ""}${itemTag(it)}</td>
           <td>${it.hidden ? `<span class="kind kind-hidden">Hidden</span>${it.renew ? ` ${renewTag(it)}` : ""} <span class="muted small">${it.underfoot ? "Press A while standing on it" : "Press A facing the spot"}</span>`
             : `<span class="muted">Item ball</span>`}</td>
         </tr>`).join("")}</tbody>
@@ -137,7 +157,7 @@
       if (todo !== null) { s.tracked = true; s.todo ||= todo; }
       spots.set(k, s);
     };
-    f.items.forEach((it) => add(it, it.hidden, `${it.hidden ? "Hidden " : ""}${it.item}${it.qty > 1 ? ` ×${it.qty}` : ""}${it.renew ? ` (renews, ${it.renew}%)` : ""}`, Dex.save ? !got(it) : null));
+    f.items.forEach((it) => add(it, it.hidden, `${it.hidden ? "Hidden " : ""}${it.item}${it.qty > 1 ? ` ×${it.qty}` : ""}${it.renew ? ` (renews, ${it.renew}%)` : ""}`, Dex.save ? (it.renew ? Dex.renewState(it) !== "gone" : !got(it)) : null));
     f.trainers.forEach((t) => { const i = data.trainers[t.id]; add(t, false, `${i.class} ${i.name}`.trim(), Dex.save ? !beaten(t) : null); });
     f.shops.forEach((sh) => add(sh, false, "Shop"));
     f.gifts.forEach((g) => add(g, false, `${g.who}: ${g.item}`));
