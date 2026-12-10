@@ -73,14 +73,16 @@
   // chance to come back.
   const renewNote = (it) => `Comes back: after you walk 1,500 steps, entering an area with renewable items gives it a ${it.renew}% chance to reappear (each time)`;
   const renewTag = (it) => `<span class="kind kind-renew" title="${renewNote(it)}">Renews · ${it.renew}%</span>`;
-  // With a save, a renewable item is on the ground now, or hidden with a chance to be back when you walk in.
-  const rowState = (it) => {
-    const st = Dex.renewState(it);
-    return st === "chance" ? "renew-ready" : st ? "" : got(it) ? "done picked" : "";
+  // With a save, a renewable item is on the ground now, gone (on the map you saved on: you've walked
+  // in already), or hidden elsewhere with a chance to be back when you walk in.
+  const rowState = (it, f) => {
+    const st = Dex.renewState(it, f.map);
+    return st === "gone" ? "done picked" : st === "chance" ? "renew-ready" : st ? "" : got(it) ? "done picked" : "";
   };
-  const itemTag = (it) => {
-    const st = Dex.renewState(it);
+  const itemTag = (it, f) => {
+    const st = Dex.renewState(it, f.map);
     if (st === "here") return ' <span class="save-tag here" title="It\'s on the ground now">On the ground</span>';
+    if (st === "gone") return ' <span class="save-tag" title="You saved here, so this area already rolled: it\'s picked up or didn\'t spawn. Leave and come back for a new chance">Gone · you\'re here</span>';
     if (st === "chance") return ` <span class="save-tag renew" title="Picked up or not spawned. Walking in can bring it back">${it.renew}% chance it's there</span>`;
     return got(it) ? ' <span class="save-tag">Picked up</span>' : "";
   };
@@ -89,8 +91,8 @@
     <div class="scroll"><table class="where-table area-table floor-table">
       <thead><tr><th>Item</th><th>How to get it</th></tr></thead>
       <tbody>${f.items.map((it) => `
-        <tr${where(it)} class="${[it.hidden && "is-hidden", rowState(it)].filter(Boolean).join(" ")}">
-          <td>${itemName(it.item)}${it.qty > 1 ? ` <span class="muted">×${it.qty}</span>` : ""}${itemTag(it)}</td>
+        <tr${where(it)} class="${[it.hidden && "is-hidden", rowState(it, f)].filter(Boolean).join(" ")}">
+          <td>${itemName(it.item)}${it.qty > 1 ? ` <span class="muted">×${it.qty}</span>` : ""}${itemTag(it, f)}</td>
           <td>${it.hidden ? `<span class="kind kind-hidden">Hidden</span>${it.renew ? ` ${renewTag(it)}` : ""} <span class="muted small">${it.underfoot ? "Press A while standing on it" : "Press A facing the spot"}</span>`
             : `<span class="muted">Item ball</span>`}</td>
         </tr>`).join("")}</tbody>
@@ -148,7 +150,7 @@
       if (todo !== null) { s.tracked = true; s.todo ||= todo; }
       spots.set(k, s);
     };
-    f.items.forEach((it) => add(it, it.hidden, `${it.hidden ? "Hidden " : ""}${it.item}${it.qty > 1 ? ` ×${it.qty}` : ""}${it.renew ? ` (renews, ${it.renew}%)` : ""}`, Dex.save ? (it.renew ? true : !got(it)) : null));
+    f.items.forEach((it) => add(it, it.hidden, `${it.hidden ? "Hidden " : ""}${it.item}${it.qty > 1 ? ` ×${it.qty}` : ""}${it.renew ? ` (renews, ${it.renew}%)` : ""}`, Dex.save ? (it.renew ? Dex.renewState(it, f.map) !== "gone" : !got(it)) : null));
     f.trainers.forEach((t) => { const i = data.trainers[t.id]; add(t, false, `${i.class} ${i.name}`.trim(), Dex.save ? !beaten(t) : null); });
     f.shops.forEach((sh) => add(sh, false, "Shop"));
     f.gifts.forEach((g) => add(g, false, `${g.who}: ${g.item}`));

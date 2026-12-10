@@ -186,6 +186,9 @@ const DexSaveFile = (() => {
         berries: items(sb1, 0x54C, 43, key & 0xFFFF, meta),
       },
       pcItems: items(sb1, 0x298, 30, 0, meta),
+      // Where the player stood when saving (SaveBlock1 location: s8 mapGroup, s8 mapNum), as a map folder
+      // name like "MtMoon_B1F", matching areas.json floors' "map".
+      map: meta.maps?.[sb1.getInt8(4)]?.[sb1.getInt8(5)] ?? null,
       // The event flags, as hex, so pages can check what's been picked up and who's been beaten.
       flags: Array.from(flagBytes, (b) => b.toString(16).padStart(2, "0")).join(""),
     };

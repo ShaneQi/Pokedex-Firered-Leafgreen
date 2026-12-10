@@ -1,5 +1,6 @@
 """What the site needs to read a FireRed/LeafGreen save file in the browser: the game's
 internal numbers for species, items, moves and flags, and the experience tables."""
+import json
 import re
 from pathlib import Path
 
@@ -58,6 +59,11 @@ def exp_tables() -> list[list[int]]:
     return [[0, 1] + [f(n) for n in range(2, 101)] for f in rates]
 
 
+def map_table(src: Path) -> list[list[str]]:
+    groups = json.loads((src / "data/maps/map_groups.json").read_text())
+    return [groups[g] for g in groups["group_order"]]
+
+
 def save_meta(src: Path, dex_num: dict, item_names: dict, move_slug: dict, growth: dict) -> dict:
     """dex_num: SPECIES name -> national number; item_names: ITEM name -> shown name;
     move_slug: MOVE name -> slug; growth: SPECIES name -> GROWTH_* name."""
@@ -90,4 +96,6 @@ def save_meta(src: Path, dex_num: dict, item_names: dict, move_slug: dict, growt
             "trainersStart": sys_flags["TRAINER_FLAGS_START"],
         },
         "eggSpecies": species["SPECIES_EGG"],
+        # [mapGroup][mapNum] -> map folder name (as areas.json floors' "map"), for the save's location.
+        "maps": map_table(src),
     }, flags

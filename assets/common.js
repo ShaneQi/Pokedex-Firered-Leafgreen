@@ -4,7 +4,7 @@ const Dex = {
   esc: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
   // Data files carry the data's version, so a browser fetches them again after an update
   // (scripts/stamp_assets.py sets DATA_VERSION).
-  DATA_VERSION: "01544c227a",
+  DATA_VERSION: "1e3c560542",
   json: (url) => fetch(Dex.DATA_VERSION ? `${url}?v=${Dex.DATA_VERSION}` : url).then((r) => r.json()),
 
   // Kanto/National choice, shared by every page.
@@ -316,12 +316,14 @@ const Dex = {
       trainers: [[...groups.values()].filter(Boolean).length, groups.size],
     };
   },
-  // A renewable hidden item's state in the save (null without one): "here" (on the ground now) or
-  // "chance" (hidden; walking in may bring it back). Shane: ignore the game's 1,500-step counter
-  // (VAR_RENEWABLE_ITEM_STEP_COUNTER) and assume you walk in, so a hidden one is never "done".
-  renewState(it) {
+  // A renewable hidden item's state in the save (null without one): "here" (on the ground now),
+  // "gone" (hidden, on the map the save stands on: you've already walked in, so it's really not there)
+  // or "chance" (hidden elsewhere; walking in may bring it back). Shane: ignore the game's 1,500-step
+  // counter (VAR_RENEWABLE_ITEM_STEP_COUNTER) and assume a reroll whenever you walk in.
+  renewState(it, map) {
     if (!Dex.save || !it.renew || it.flag == null) return null;
-    return Dex.saveFlag(it.flag) ? "chance" : "here";
+    if (!Dex.saveFlag(it.flag)) return "here";
+    return map && Dex.save.map === map ? "gone" : "chance";
   },
   // Whether the save's bag or PC holds an item (by its shown name).
   saveHasItem(name) {
