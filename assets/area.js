@@ -95,7 +95,7 @@
       <tbody>${f.trainers.map((t) => {
         const info = data.trainers[t.id];
         return `
-        <tr${where(t)}${beaten(t) ? ' class="done"' : ""}>
+        <tr${where(t)}${beaten(t) ? ' class="done picked"' : ""}>
           <td><div class="trainer">${npc(t.gfx)}<span>${beaten(t) ? '<span class="save-tag">Beaten</span> ' : ""}${esc(info.class)}${info.name ? ` <b>${esc(info.name)}</b>` : ""}
             ${info.double ? '<span class="kind">Double</span>' : ""}${t.note ? `<span class="muted small t-note">${esc(t.note)}</span>` : ""}</span></div></td>
           <td><span class="party">${info.party.map(([id, lv]) => partyMon(id, lv)).join("")}</span></td>
