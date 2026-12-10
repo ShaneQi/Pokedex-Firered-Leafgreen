@@ -610,16 +610,16 @@ def special_area(place: str, names: set[str]):
 # Areas in the order the story reaches them, by chapter. Optional places sit where they
 # first become reachable.
 STORY = [
-    ("Pallet Town to the Boulder Badge", ["Pallet Town", "Route 1", "Viridian City", "Route 22", "Route 2",
+    ("Pallet Town to the Boulder Badge (Pewter City)", ["Pallet Town", "Route 1", "Viridian City", "Route 22", "Route 2",
                                           "Viridian Forest", "Pewter City"]),
-    ("To the Cascade Badge", ["Route 3", "Mt. Moon", "Route 4", "Cerulean City", "Route 24", "Route 25"]),
-    ("To the Thunder Badge", ["Route 5", "Underground Path", "Route 6", "Vermilion City", "S.S. Anne", "Route 11",
+    ("To the Cascade Badge (Cerulean City)", ["Route 3", "Mt. Moon", "Route 4", "Cerulean City", "Route 24", "Route 25"]),
+    ("To the Thunder Badge (Vermilion City)", ["Route 5", "Underground Path", "Route 6", "Vermilion City", "S.S. Anne", "Route 11",
                               "Diglett's Cave"]),
-    ("To the Rainbow Badge", ["Route 9", "Route 10", "Rock Tunnel", "Lavender Town", "Route 8", "Route 7", "Celadon City"]),
-    ("To the Soul Badge", ["Rocket Hideout", "Pokémon Tower", "Route 12", "Route 13", "Route 14", "Route 15", "Route 16", "Route 17",
+    ("To the Rainbow Badge (Celadon City)", ["Route 9", "Route 10", "Rock Tunnel", "Lavender Town", "Route 8", "Route 7", "Celadon City"]),
+    ("To the Soul Badge (Fuchsia City)", ["Rocket Hideout", "Pokémon Tower", "Route 12", "Route 13", "Route 14", "Route 15", "Route 16", "Route 17",
                            "Route 18", "Fuchsia City", "Safari Zone"]),
-    ("To the Marsh Badge", ["Saffron City", "Silph Co."]),
-    ("To the Volcano Badge", ["Power Plant", "Route 19", "Route 20", "Seafoam Islands", "Route 21",
+    ("To the Marsh Badge (Saffron City)", ["Saffron City", "Silph Co."]),
+    ("To the Volcano Badge (Cinnabar Island)", ["Power Plant", "Route 19", "Route 20", "Seafoam Islands", "Route 21",
                               "Cinnabar Island", "Pokémon Mansion"]),
     ("Sevii Islands 1–3", ["One Island", "Kindle Road", "Ember Spa", "Treasure Beach", "Mt. Ember", "Two Island",
                            "Cape Brink", "Three Island", "Bond Bridge", "Three Isle Port", "Three Isle Path",
