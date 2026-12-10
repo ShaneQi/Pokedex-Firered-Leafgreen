@@ -177,11 +177,23 @@
       </li>`;
     };
 
-    const pocket = (label, arr) => !arr.length ? "" : `
-      <div class="list"><h3>${label}</h3>
-        <div class="scroll"><table class="where-table area-table floor-table">
+    // Slots per pocket, from pret/pokefirered include/constants/global.h. A slot holds up to 999 of one item.
+    const fill = (arr, cap) => { const free = cap - arr.length; return { free, level: free <= 0 ? " full" : free <= Math.max(2, Math.round(cap / 10)) ? " tight" : "" }; };
+    const POCKETS = [["Items", s.bag.items, 42], ["Poké Balls", s.bag.balls, 13], ["Key items", s.bag.keyItems, 30],
+      ["TMs & HMs", s.bag.tms, 58], ["Berries", s.bag.berries, 43], ["PC", s.pcItems, 30]];
+    const pocketSummary = `<div class="pocket-summary">${POCKETS.map(([label, arr, cap]) => {
+      const { free, level } = fill(arr, cap);
+      return `<div class="pocket-tile${level}"><span>${label}</span><b>${free > 0 ? `${free}<small> free</small>` : "Full"}</b><span class="muted small">${arr.length}/${cap} used</span></div>`;
+    }).join("")}</div>`;
+    const pocket = (label, arr, cap) => {
+      const { free, level } = fill(arr, cap);
+      return `
+      <div class="list"><h3>${label} <span class="pocket-count${level}">${arr.length}/${cap} · ${free ? `${free} free` : "Full"}</span></h3>
+        <div class="pocket-bar${level}" role="img" aria-label="${arr.length} of ${cap} slots used"><span style="width:${(arr.length / cap) * 100}%"></span></div>
+        ${arr.length ? `<div class="scroll"><table class="where-table area-table floor-table">
           <tbody>${arr.map(([n, q]) => `<tr><td>${esc(n)}</td><td class="num">${label === "Key items" ? "" : `×${q}`}</td></tr>`).join("")}</tbody>
-        </table></div></div>`;
+        </table></div>` : `<p class="muted small">Empty</p>`}</div>`;
+    };
 
     root.innerHTML = `
       <section class="save-hero">
@@ -246,9 +258,11 @@
 
       <section class="panel area-part">
         <h2>Bag</h2>
+        <p class="muted small">Each pocket has a fixed number of slots. A slot holds one kind of item, up to 999 of it,
+          so only a new kind of item needs a free slot. Items that don't fit can go in the PC.</p>
+        ${pocketSummary}
         <div class="floor-lists">
-          ${pocket("Items", s.bag.items)}${pocket("Poké Balls", s.bag.balls)}${pocket("TMs & HMs", s.bag.tms)}
-          ${pocket("Berries", s.bag.berries)}${pocket("Key items", s.bag.keyItems)}${pocket("PC", s.pcItems)}
+          ${POCKETS.map(([label, arr, cap]) => pocket(label, arr, cap)).join("")}
         </div>
       </section>
 

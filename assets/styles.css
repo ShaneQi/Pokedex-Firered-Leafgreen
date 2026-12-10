@@ -857,3 +857,19 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .method-fold[open] > summary h3::before { transform: rotate(90deg); }
 .method-fold > summary h3 .small { font-weight: 400; }
 .area-table tr.caught td { background: #e3f5e8; }
+
+/* Bag pockets: slots used / free */
+.pocket-count { font-size: .8rem; font-weight: 500; color: var(--muted, #888); margin-left: 6px; white-space: nowrap; }
+.pocket-count.tight { color: #c77700; }
+.pocket-count.full { color: #d03a2f; font-weight: 700; }
+.pocket-bar { height: 6px; border-radius: 3px; background: rgba(127,127,127,.2); overflow: hidden; margin: -4px 0 10px; }
+.pocket-bar > span { display: block; height: 100%; background: #3a9b5a; border-radius: 3px; }
+.pocket-bar.tight > span { background: #e08a00; }
+.pocket-bar.full > span { background: #d03a2f; }
+.pocket-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; margin: 10px 0 14px; }
+.pocket-tile { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border: 1px solid rgba(127,127,127,.25); border-radius: 10px; font-size: .85rem; }
+.pocket-tile b { font-size: 1.35rem; line-height: 1.2; color: #3a9b5a; }
+.pocket-tile.tight b { color: #c77700; }
+.pocket-tile.full { border-color: #d03a2f; }
+.pocket-tile.full b { color: #d03a2f; }
+.pocket-tile b small { font-size: .8rem; font-weight: 500; }
