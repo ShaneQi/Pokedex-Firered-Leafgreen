@@ -877,8 +877,6 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .area-table tr.renew-ready:not(.on) td { background: #fff3dc; }
 .save-tag.renew { background: #ffe2ad; color: #8a4b00; }
 .save-tag.here { background: #eef1f6; color: #3a4a66; }
-.renew-line { margin: 0 0 8px; }
-.renew-ready-text { color: #8a4b00; }
 .move-details.has-tm { max-width: 1140px; align-items: start; }
 .move-tm h3 { margin: 16px 0 6px; font-size: 0.95rem; }
 .move-tm .item-where td { white-space: normal; }

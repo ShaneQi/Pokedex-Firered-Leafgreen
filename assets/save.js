@@ -186,9 +186,6 @@ const DexSaveFile = (() => {
         berries: items(sb1, 0x54C, 43, key & 0xFFFF, meta),
       },
       pcItems: items(sb1, 0x298, 30, 0, meta),
-      // VAR_RENEWABLE_ITEM_STEP_COUNTER (vars start at 0xEE0 + 0x120 = 0x1000; var 0x4023 is entry 0x23).
-      // Counts steps up to 1,500; entering a map with renewable hidden items then reshuffles them all.
-      renewSteps: sb1.getUint16(0x1000 + 0x23 * 2, true),
       // The event flags, as hex, so pages can check what's been picked up and who's been beaten.
       flags: Array.from(flagBytes, (b) => b.toString(16).padStart(2, "0")).join(""),
     };
