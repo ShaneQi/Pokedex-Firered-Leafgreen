@@ -868,3 +868,4 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .pocket-tile b small { font-size: .8rem; font-weight: 500; }
 .todo-fold > summary h2 { margin: 0; }
 .todo-fold[open] > summary h2 { margin-bottom: 10px; }
+.area-table tr.picked:not(.on) td { background: #e3f5e8; }
