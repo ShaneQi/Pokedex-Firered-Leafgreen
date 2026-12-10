@@ -28,12 +28,20 @@
     </a>`;
   };
 
-  const methodTable = (m) => `
+  // Surfing and fishing are collapsed by default; the heading toggles them open.
+  const COLLAPSED = new Set(["Surfing", "Old Rod", "Good Rod", "Super Rod"]);
+  const methodTable = (m) => COLLAPSED.has(m.method) ? `
+    <details class="method-fold">
+      <summary><h3>${esc(m.method)} <span class="muted small">${m.mons.length} Pokémon</span></h3></summary>
+      ${methodRows(m)}
+    </details>` : `
     <h3>${esc(m.method)}</h3>
+    ${methodRows(m)}`;
+  const methodRows = (m) => `
     <div class="scroll"><table class="where-table area-table">
       <thead><tr><th>Pokémon</th><th class="num">Lv.</th><th class="num">Chance</th></tr></thead>
       <tbody>${m.mons.map((r) => `
-        <tr>
+        <tr${Dex.saveDex(r.id) === "owned" ? ' class="caught"' : ""}>
           <td>${mon(r.id, r.versions)}</td>
           <td class="num">${levels(...r.levels)}</td>
           <td class="num">${r.chance}%</td>
@@ -212,7 +220,7 @@
       <div class="scroll"><table class="where-table area-table">
         <thead><tr><th>Pokémon</th><th>How</th><th class="num">Lv.</th></tr></thead>
         <tbody>${a.special.map((r) => `
-          <tr>
+          <tr${Dex.saveDex(r.id) === "owned" ? ' class="caught"' : ""}>
             <td>${mon(r.id, r.versions)}</td>
             <td><span class="kind kind-${r.kind.toLowerCase()}">${esc(r.kind)}</span>
               <div class="muted small">${esc(r.place)}${r.note ? ` · ${esc(r.note)}` : ""}</div></td>
