@@ -650,13 +650,6 @@ body.has-save-switch .outline-panel { bottom: calc(128px + env(safe-area-inset-b
 /* Pokémon in areas: unseen ones as silhouettes, seen-but-not-caught ones faded (as on the Pokédex grid) */
 .a-mon.save-unseen img, .a-strip img.save-unseen { filter: brightness(0); opacity: 0.25; }
 .a-strip img.save-seen { opacity: 0.5; }
-/* Caught (✓) / seen (dot) marks on trainers' Pokémon */
-.pk-st { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%;
-  font-size: 0.6rem; line-height: 1; vertical-align: middle; box-sizing: border-box; }
-.pk-st.owned { background: #2e8b4e; color: #fff; }
-.pk-st.seen { background: #fff; border: 3px solid #8a96ab; }
-.party .pk-st { position: absolute; top: 0; left: 0; }
-.party-key { margin: 0 0 4px; }
 
 /* Type pills that link to their type's page */
 a.pill, .where-table a.pill, a.pill:hover, .where-table a.pill:hover { color: #fff; text-decoration: none; }

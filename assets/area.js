@@ -87,16 +87,11 @@
         </tr>`).join("")}</tbody>
     </table></div></div>`;
 
-  // A trainer's Pokémon: sprite and level, with a corner mark for caught (✓) or seen in the save.
-  const partyMon = (id, lv) => {
-    const st = Dex.saveDex(id), what = { owned: ", caught", seen: ", seen", unseen: ", not seen yet" }[st] ?? "";
-    const mark = st === "owned" ? '<b class="pk-st owned" aria-hidden="true">✓</b>' : st === "seen" ? '<b class="pk-st seen" aria-hidden="true"></b>' : "";
-    return `<a href="pokemon.html?id=${id}" title="${esc(mons[id].name)} Lv. ${lv}${what}">
-      <img src="sprites/front/${pad(id)}.png" alt="${esc(mons[id].name)}${what}" width="40" height="40" loading="lazy"><span>${lv}</span>${mark}</a>`;
-  };
+  // A trainer's Pokémon: sprite and level (no caught/seen mark: you can't catch these).
+  const partyMon = (id, lv) => `<a href="pokemon.html?id=${id}" title="${esc(mons[id].name)} Lv. ${lv}">
+      <img src="sprites/front/${pad(id)}.png" alt="${esc(mons[id].name)}" width="40" height="40" loading="lazy"><span>${lv}</span></a>`;
   const trainerTable = (f) => !f.trainers.length ? "" : `
     <div class="list list-wide"><h3>Trainers</h3>
-    ${Dex.save ? `<p class="muted small party-key"><b class="pk-st owned">✓</b> caught · <b class="pk-st seen"></b> seen in your save</p>` : ""}
     <div class="scroll"><table class="where-table area-table floor-table trainer-table">
       <thead><tr><th>Trainer</th><th>Pokémon</th><th class="num">Prize</th></tr></thead>
       <tbody>${f.trainers.map((t) => {
