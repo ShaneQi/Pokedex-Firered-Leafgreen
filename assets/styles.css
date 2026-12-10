@@ -847,8 +847,8 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .method-fold > summary::-webkit-details-marker { display: none; }
 .method-h { display: flex; align-items: baseline; gap: 6px; }
 .method-h .method-count { font-weight: 400; }
-.method-fold > summary h3::before { content: "▸"; color: var(--muted); font-size: 0.8em; transition: transform .15s; }
-.method-fold[open] > summary h3::before { transform: rotate(90deg); }
+.method-fold > summary h3::before, .method-fold > summary h2::before { content: "▸"; color: var(--muted); font-size: 0.8em; transition: transform .15s; }
+.method-fold[open] > summary h3::before, .method-fold[open] > summary h2::before { transform: rotate(90deg); }
 .area-table tr.caught td { background: #e3f5e8; }
 
 /* Bag pockets: slots used / free */
@@ -866,3 +866,5 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .pocket-tile.full { border-color: #d03a2f; }
 .pocket-tile.full b { color: #d03a2f; }
 .pocket-tile b small { font-size: .8rem; font-weight: 500; }
+.todo-fold > summary h2 { margin: 0; }
+.todo-fold[open] > summary h2 { margin-bottom: 10px; }

@@ -245,7 +245,8 @@
       </section>
 
       <section class="panel area-part">
-        <h2>Still to do</h2>
+        <details class="method-fold todo-fold">
+          <summary><h2 class="method-h">Still to do <span class="method-count muted small">${left.length ? `${left.length} area${left.length === 1 ? "" : "s"}` : "All done"}</span></h2></summary>
         ${left.length ? `<p class="muted small">Areas with items not yet found or trainers not yet beaten, in story order.</p>
         <div class="scroll"><table class="where-table area-table floor-table todo-table">
           <thead><tr><th>Area</th><th class="num">Items left</th><th class="num">Trainers left</th></tr></thead>
@@ -254,6 +255,7 @@
             <td class="num">${p.items[1] - p.items[0] || ""}</td>
             <td class="num">${p.trainers[1] - p.trainers[0] || ""}</td></tr>`).join("")}</tbody>
         </table></div>` : `<p>Every item found and every trainer beaten.</p>`}
+        </details>
       </section>
 
       <section class="panel area-part">
