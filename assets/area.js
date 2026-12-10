@@ -76,7 +76,7 @@
   const renewNote = (it) => `Comes back: after you walk 1,500 steps, entering an area with renewable items gives it a ${it.renew}% chance to reappear (each time)`;
   const renewTag = (it) => `<span class="kind kind-renew" title="${renewNote(it)}">Renews · ${it.renew}%</span>`;
   const pickups = (f) => !f.items.length ? "" : `
-    <div class="list"><h3>Items on the ground</h3>
+    <div class="list list-wide"><h3>Items on the ground</h3>
     <div class="scroll"><table class="where-table area-table floor-table">
       <thead><tr><th>Item</th><th>How to get it</th></tr></thead>
       <tbody>${f.items.map((it) => `
@@ -206,7 +206,7 @@
             ${f.items.some((it) => it.renew) ? `<span class="mk-key mk-renew" title="Comes back: after you walk 1,500 steps, entering an area with renewable items can make it reappear"></span> Renewable hidden item` : ""}</figcaption>` : ""}
         </figure>
         <div class="floor-lists">
-          ${(f.methods || []).map((m) => `<div class="list">${methodTable(m)}</div>`).join("")}
+          ${(f.methods || []).map((m) => `<div class="list list-wide">${methodTable(m)}</div>`).join("")}
           ${pickups(f)}${trainerTable(f)}${giftTable(f)}${shopTable(f)}${tutorTable(f)}
           ${!f.methods?.length && !f.items.length && !f.trainers.length && !f.gifts.length && !f.shops.length && !f.tutors.length
             ? `<p class="muted">Nothing to pick up or battle here.</p>` : ""}
