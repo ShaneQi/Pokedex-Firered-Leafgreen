@@ -852,10 +852,10 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 /* Surfing and fishing tables on area pages: collapsed until tapped. */
 .method-fold > summary { list-style: none; cursor: pointer; }
 .method-fold > summary::-webkit-details-marker { display: none; }
-.method-fold > summary h3 { display: flex; align-items: baseline; gap: 6px; }
+.method-h { display: flex; align-items: baseline; gap: 6px; }
+.method-h .method-count { font-weight: 400; }
 .method-fold > summary h3::before { content: "▸"; color: var(--muted); font-size: 0.8em; transition: transform .15s; }
 .method-fold[open] > summary h3::before { transform: rotate(90deg); }
-.method-fold > summary h3 .small { font-weight: 400; }
 .area-table tr.caught td { background: #e3f5e8; }
 
 /* Bag pockets: slots used / free */

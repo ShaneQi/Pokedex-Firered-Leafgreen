@@ -30,12 +30,17 @@
 
   // Surfing and fishing are collapsed by default; the heading toggles them open.
   const COLLAPSED = new Set(["Surfing", "Old Rod", "Good Rod", "Super Rod"]);
+  // Heading count: "2/4 caught" with a save, else "4 Pokémon" (distinct species).
+  const methodCount = (m) => {
+    const [got, all] = Dex.saveCaught(m.mons.map((r) => r.id));
+    return `<span class="method-count muted small">${Dex.save ? `${got}/${all} caught` : `${all} Pokémon`}</span>`;
+  };
   const methodTable = (m) => COLLAPSED.has(m.method) ? `
     <details class="method-fold">
-      <summary><h3>${esc(m.method)} <span class="muted small">${m.mons.length} Pokémon</span></h3></summary>
+      <summary><h3 class="method-h">${esc(m.method)} ${methodCount(m)}</h3></summary>
       ${methodRows(m)}
     </details>` : `
-    <h3>${esc(m.method)}</h3>
+    <h3 class="method-h">${esc(m.method)} ${methodCount(m)}</h3>
     ${methodRows(m)}`;
   const methodRows = (m) => `
     <div class="scroll"><table class="where-table area-table">
