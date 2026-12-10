@@ -42,6 +42,8 @@
   function wire() {
     const input = document.getElementById("file"), drop = document.getElementById("drop");
     input.addEventListener("change", () => input.files[0] && load(input.files[0]));
+    const top = document.getElementById("file-top");
+    top?.addEventListener("change", () => top.files[0] && load(top.files[0]));
     drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
     drop.addEventListener("dragleave", () => drop.classList.remove("over"));
     drop.addEventListener("drop", (e) => {
@@ -198,7 +200,11 @@
     root.innerHTML = `
       <section class="save-hero">
         <div>
-          <h1>${esc(s.name)}</h1>
+          <div class="save-title">
+            <h1>${esc(s.name)}</h1>
+            <label class="button reupload" title="Import a newer copy of your save file">
+              <input type="file" id="file-top" accept=".sav,.srm,.dmsync,.dsv,application/octet-stream">Re-upload save</label>
+          </div>
           <div class="muted">ID ${String(s.tid).padStart(5, "0")} · Played ${time} · ₽${s.money.toLocaleString("en-US")}${s.coins ? ` · ${s.coins} coins` : ""}${s.rival ? ` · Rival ${esc(s.rival)}` : ""}</div>
           <div class="muted small">From ${esc(s.file || "save file")}, imported ${new Date(s.imported).toLocaleString()}</div>
         </div>

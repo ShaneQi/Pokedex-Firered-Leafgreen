@@ -528,6 +528,11 @@ a.rm-cell:hover, .rm-cell.hover, .rmap.filtering .rm-cell.lit.hover { background
 .card.save-unseen img { filter: brightness(0); opacity: 0.25; }
 .save-page > .panel { margin-top: 16px; }
 .save-page .save-hero { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start; }
+.save-page .save-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.save-page .reupload { position: relative; white-space: nowrap; }
+.save-page .reupload:hover { background: #f4f8ff; }
+.save-page .reupload:focus-within { outline: 2px solid var(--name); outline-offset: 2px; }
+.save-page .reupload input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .save-page .badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .save-page .badge { font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: #f0f1f4; color: var(--muted); }
 .save-page .badge.got { background: #fff4c2; color: #6b5300; font-weight: 600; }
