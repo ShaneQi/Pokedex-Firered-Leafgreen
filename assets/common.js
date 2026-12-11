@@ -450,9 +450,40 @@ const Dex = {
   b.setAttribute("aria-label", "Save progress");
   b.innerHTML = `<span class="sw" aria-hidden="true"></span><span class="sw-label">Save progress</span>`;
   b.addEventListener("click", () => Dex.setSaveHidden(on));
-  document.body.append(b);
+  // Right under the switch: pick a newer copy of the save file, from any page.
+  const up = document.createElement("label");
+  up.className = "save-upload";
+  up.title = "Import a newer copy of your save file";
+  up.innerHTML = `<input type="file" accept=".sav,.srm,.dmsync,.dsv,application/octet-stream">
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M5 20h14"
+      fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Re-upload save</span>`;
+  const input = up.querySelector("input");
+  input.addEventListener("change", async () => {
+    const file = input.files[0];
+    if (!file) return;
+    try { await Dex.importSave(file); }
+    catch (e) {
+      input.value = "";
+      Dex.popover?.(up, "Save file", `<div class="mp-head"><b class="mp-name">Couldn't read that save</b>
+        <button type="button" class="mp-close" aria-label="Close">×</button></div>
+        <p class="mp-desc save-error">${Dex.esc(e.message || String(e))}</p>`);
+    }
+  });
+  document.body.append(b, up);
   document.body.classList.add("has-save-switch"); // leaves room at the page's end so it covers nothing
 })();
+
+// Reads a FireRed/LeafGreen save file, stores what's in it and reloads the page. Throws with a readable message.
+Dex.importSave = async (file) => {
+  if (file.size < 0x1C000) throw new Error("This file is too small to be a FireRed or LeafGreen save (they are 128 KB).");
+  const [buf, meta] = await Promise.all([file.arrayBuffer(), Dex.json("data/save-meta.json")]);
+  const parsed = DexSaveFile.parse(buf, meta);
+  parsed.file = file.name;
+  parsed.imported = new Date().toISOString();
+  localStorage.setItem("dexSave", JSON.stringify(parsed));
+  location.reload();
+};
 
 (function siteSearch() {
   const header = document.querySelector("header.site");

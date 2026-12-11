@@ -25,13 +25,7 @@
 
   async function load(file) {
     try {
-      if (file.size < 0x1C000) throw new Error("This file is too small to be a FireRed or LeafGreen save (they are 128 KB).");
-      const [buf, meta] = await Promise.all([file.arrayBuffer(), Dex.json("data/save-meta.json")]);
-      const parsed = DexSaveFile.parse(buf, meta);
-      parsed.file = file.name;
-      parsed.imported = new Date().toISOString();
-      localStorage.setItem("dexSave", JSON.stringify(parsed));
-      location.reload();
+      await Dex.importSave(file);
     } catch (e) {
       const msg = e.message || String(e);
       if (Dex.save) render(msg);
@@ -42,8 +36,6 @@
   function wire() {
     const input = document.getElementById("file"), drop = document.getElementById("drop");
     input.addEventListener("change", () => input.files[0] && load(input.files[0]));
-    const top = document.getElementById("file-top");
-    top?.addEventListener("change", () => top.files[0] && load(top.files[0]));
     drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
     drop.addEventListener("dragleave", () => drop.classList.remove("over"));
     drop.addEventListener("drop", (e) => {
@@ -200,11 +192,7 @@
     root.innerHTML = `
       <section class="save-hero">
         <div>
-          <div class="save-title">
-            <h1>${esc(s.name)}</h1>
-            <label class="button reupload" title="Import a newer copy of your save file">
-              <input type="file" id="file-top" accept=".sav,.srm,.dmsync,.dsv,application/octet-stream">Re-upload save</label>
-          </div>
+          <h1>${esc(s.name)}</h1>
           <div class="muted">ID ${String(s.tid).padStart(5, "0")} · Played ${time} · ₽${s.money.toLocaleString("en-US")}${s.coins ? ` · ${s.coins} coins` : ""}${s.rival ? ` · Rival ${esc(s.rival)}` : ""}</div>
           <div class="muted small">From ${esc(s.file || "save file")}, imported ${new Date(s.imported).toLocaleString()}</div>
         </div>
