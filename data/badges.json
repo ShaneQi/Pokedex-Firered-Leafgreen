@@ -1,0 +1,524 @@
+[
+ {
+  "n": 1,
+  "name": "Boulder Badge",
+  "id": "boulder",
+  "type": "Rock",
+  "area": "pewter-city",
+  "city": "Pewter City",
+  "gym": "PewterCity_Gym",
+  "gfx": "brock",
+  "leader": "TRAINER_LEADER_BROCK",
+  "leaderName": "Brock",
+  "money": 1400,
+  "flag": 1694,
+  "tm": "tm39",
+  "hm": "flash",
+  "boost": [
+   "Attack"
+  ],
+  "obey": null,
+  "items": [],
+  "party": [
+   {
+    "species": 74,
+    "level": 12,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "tackle",
+     "defense-curl"
+    ]
+   },
+   {
+    "species": 95,
+    "level": 14,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "tackle",
+     "bind",
+     "rock-tomb"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "name": "Cascade Badge",
+  "id": "cascade",
+  "type": "Water",
+  "area": "cerulean-city",
+  "city": "Cerulean City",
+  "gym": "CeruleanCity_Gym",
+  "gfx": "misty",
+  "leader": "TRAINER_LEADER_MISTY",
+  "leaderName": "Misty",
+  "money": 2100,
+  "flag": 1695,
+  "tm": "tm03",
+  "hm": "cut",
+  "boost": [],
+  "obey": 30,
+  "items": [
+   "super-potion"
+  ],
+  "party": [
+   {
+    "species": 120,
+    "level": 18,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "tackle",
+     "harden",
+     "recover",
+     "water-pulse"
+    ]
+   },
+   {
+    "species": 121,
+    "level": 21,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "swift",
+     "recover",
+     "rapid-spin",
+     "water-pulse"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "name": "Thunder Badge",
+  "id": "thunder",
+  "type": "Electric",
+  "area": "vermilion-city",
+  "city": "Vermilion City",
+  "gym": "VermilionCity_Gym",
+  "gfx": "lt_surge",
+  "leader": "TRAINER_LEADER_LT_SURGE",
+  "leaderName": "Lt. Surge",
+  "money": 2400,
+  "flag": 1696,
+  "tm": "tm34",
+  "hm": "fly",
+  "boost": [
+   "Speed"
+  ],
+  "obey": null,
+  "items": [
+   "super-potion",
+   "full-heal"
+  ],
+  "party": [
+   {
+    "species": 100,
+    "level": 21,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "sonic-boom",
+     "tackle",
+     "screech",
+     "shock-wave"
+    ]
+   },
+   {
+    "species": 25,
+    "level": 18,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "quick-attack",
+     "thunder-wave",
+     "double-team",
+     "shock-wave"
+    ]
+   },
+   {
+    "species": 26,
+    "level": 24,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "quick-attack",
+     "thunder-wave",
+     "double-team",
+     "shock-wave"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "name": "Rainbow Badge",
+  "id": "rainbow",
+  "type": "Grass",
+  "area": "celadon-city",
+  "city": "Celadon City",
+  "gym": "CeladonCity_Gym",
+  "gfx": "erika",
+  "leader": "TRAINER_LEADER_ERIKA",
+  "leaderName": "Erika",
+  "money": 2900,
+  "flag": 1697,
+  "tm": "tm19",
+  "hm": "strength",
+  "boost": [],
+  "obey": 50,
+  "items": [
+   "hyper-potion",
+   "full-heal"
+  ],
+  "party": [
+   {
+    "species": 71,
+    "level": 29,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "stun-spore",
+     "acid",
+     "poison-powder",
+     "giga-drain"
+    ]
+   },
+   {
+    "species": 114,
+    "level": 24,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "poison-powder",
+     "constrict",
+     "ingrain",
+     "giga-drain"
+    ]
+   },
+   {
+    "species": 45,
+    "level": 29,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "sleep-powder",
+     "acid",
+     "stun-spore",
+     "giga-drain"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "name": "Soul Badge",
+  "id": "soul",
+  "type": "Poison",
+  "area": "fuchsia-city",
+  "city": "Fuchsia City",
+  "gym": "FuchsiaCity_Gym",
+  "gfx": "koga",
+  "leader": "TRAINER_LEADER_KOGA",
+  "leaderName": "Koga",
+  "money": 4300,
+  "flag": 1698,
+  "tm": "tm06",
+  "hm": "surf",
+  "boost": [
+   "Defense"
+  ],
+  "obey": null,
+  "items": [
+   "hyper-potion",
+   "hyper-potion",
+   "full-heal"
+  ],
+  "party": [
+   {
+    "species": 109,
+    "level": 37,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "self-destruct",
+     "sludge",
+     "smokescreen",
+     "toxic"
+    ]
+   },
+   {
+    "species": 89,
+    "level": 39,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "minimize",
+     "sludge",
+     "acid-armor",
+     "toxic"
+    ]
+   },
+   {
+    "species": 109,
+    "level": 37,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "self-destruct",
+     "sludge",
+     "smokescreen",
+     "toxic"
+    ]
+   },
+   {
+    "species": 110,
+    "level": 43,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "tackle",
+     "sludge",
+     "smokescreen",
+     "toxic"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "name": "Marsh Badge",
+  "id": "marsh",
+  "type": "Psychic",
+  "area": "saffron-city",
+  "city": "Saffron City",
+  "gym": "SaffronCity_Gym",
+  "gfx": "sabrina",
+  "leader": "TRAINER_LEADER_SABRINA",
+  "leaderName": "Sabrina",
+  "money": 4300,
+  "flag": 1700,
+  "tm": "tm04",
+  "hm": "rock-smash",
+  "boost": [],
+  "obey": 70,
+  "items": [
+   "hyper-potion",
+   "hyper-potion",
+   "full-heal"
+  ],
+  "party": [
+   {
+    "species": 64,
+    "level": 38,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "psybeam",
+     "reflect",
+     "future-sight",
+     "calm-mind"
+    ]
+   },
+   {
+    "species": 122,
+    "level": 37,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "barrier",
+     "psybeam",
+     "baton-pass",
+     "calm-mind"
+    ]
+   },
+   {
+    "species": 49,
+    "level": 38,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "psybeam",
+     "gust",
+     "leech-life",
+     "supersonic"
+    ]
+   },
+   {
+    "species": 65,
+    "level": 43,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "psychic",
+     "recover",
+     "future-sight",
+     "calm-mind"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "name": "Volcano Badge",
+  "id": "volcano",
+  "type": "Fire",
+  "area": "cinnabar-island",
+  "city": "Cinnabar Island",
+  "gym": "CinnabarIsland_Gym",
+  "gfx": "blaine",
+  "leader": "TRAINER_LEADER_BLAINE",
+  "leaderName": "Blaine",
+  "money": 4700,
+  "flag": 1699,
+  "tm": "tm38",
+  "hm": "waterfall",
+  "boost": [
+   "Sp. Atk",
+   "Sp. Def"
+  ],
+  "obey": null,
+  "items": [
+   "hyper-potion",
+   "hyper-potion",
+   "full-heal"
+  ],
+  "party": [
+   {
+    "species": 58,
+    "level": 42,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "bite",
+     "roar",
+     "take-down",
+     "fire-blast"
+    ]
+   },
+   {
+    "species": 77,
+    "level": 40,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "stomp",
+     "bounce",
+     "fire-spin",
+     "fire-blast"
+    ]
+   },
+   {
+    "species": 78,
+    "level": 42,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "stomp",
+     "bounce",
+     "fire-spin",
+     "fire-blast"
+    ]
+   },
+   {
+    "species": 59,
+    "level": 47,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "bite",
+     "roar",
+     "take-down",
+     "fire-blast"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "name": "Earth Badge",
+  "id": "earth",
+  "type": "Ground",
+  "area": "viridian-city",
+  "city": "Viridian City",
+  "gym": "ViridianCity_Gym",
+  "gfx": "giovanni",
+  "leader": "TRAINER_LEADER_GIOVANNI",
+  "leaderName": "Giovanni",
+  "money": 5000,
+  "flag": 1630,
+  "tm": "tm26",
+  "hm": null,
+  "boost": [],
+  "obey": 100,
+  "items": [
+   "hyper-potion",
+   "hyper-potion",
+   "full-heal"
+  ],
+  "party": [
+   {
+    "species": 111,
+    "level": 45,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "take-down",
+     "rock-blast",
+     "scary-face",
+     "earthquake"
+    ]
+   },
+   {
+    "species": 51,
+    "level": 42,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "slash",
+     "sand-tomb",
+     "mud-slap",
+     "earthquake"
+    ]
+   },
+   {
+    "species": 31,
+    "level": 44,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "body-slam",
+     "double-kick",
+     "poison-sting",
+     "earthquake"
+    ]
+   },
+   {
+    "species": 34,
+    "level": 45,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "thrash",
+     "double-kick",
+     "poison-sting",
+     "earthquake"
+    ]
+   },
+   {
+    "species": 111,
+    "level": 50,
+    "iv": 0,
+    "item": null,
+    "moves": [
+     "take-down",
+     "rock-blast",
+     "scary-face",
+     "earthquake"
+    ]
+   }
+  ]
+ }
+]

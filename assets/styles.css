@@ -665,7 +665,7 @@ body.has-save-switch .outline-panel { bottom: calc(168px + env(safe-area-inset-b
 .subtabs a:hover { color: var(--name); }
 .subtabs a[aria-current] { color: var(--name); border-bottom-color: var(--name); }
 .subpane[hidden] { display: none; }
-@media (max-width: 600px) { .subtabs { gap: 0; overflow-x: auto; } .subtabs a { padding: 8px 10px; } }
+@media (max-width: 600px) { .subtabs { gap: 0; overflow-x: auto; justify-content: space-between; } .subtabs a { padding: 8px 6px; font-size: 0.92rem; } }
 .nature-list th[scope="row"] { white-space: nowrap; }
 .nature-list td { white-space: nowrap; vertical-align: middle; }
 .nature-list tr.nat-neutral th, .nature-list tr.nat-neutral td { background: #fafafa; }
@@ -675,6 +675,32 @@ body.has-save-switch .outline-panel { bottom: calc(168px + env(safe-area-inset-b
 .nat-mine a { display: inline-block; border-radius: 6px; }
 .nat-mine a.in-party { background: #eef3fb; }
 .nat-mine img { display: block; }
+/* Info > Badges */
+.badge-num { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: #fff4c2;
+  color: #6b5300; font-size: 0.8em; font-weight: 700; margin-right: 8px; vertical-align: 1px; }
+.badge-table th[scope="row"] a { text-decoration: none; color: var(--name); white-space: nowrap; }
+.badge-table td { vertical-align: middle; }
+.badge-table tr.picked th, .badge-table tr.picked td { background: #e3f5e8; }
+.you-have { margin: 4px 0 0; }
+.badge-gym.got { border-color: #b9e2c4; }
+.gym-head { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.gym-head .npc { width: 48px; height: 48px; image-rendering: pixelated; object-fit: contain; }
+.gym-head > div { line-height: 1.6; }
+.gym-party { list-style: none; padding: 0 !important; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.gym-party > li { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+.gym-party .name { font-weight: 600; text-decoration: none; color: var(--name); }
+.gym-party .mon-moves { list-style: none; padding: 0 !important; margin: 4px 0 0; line-height: 1.5; }
+.gym-party .mon-moves a { color: inherit; }
+@media (max-width: 600px) {
+  .gym-party { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .gym-party > li { flex-direction: column; gap: 2px; padding: 6px 8px; }
+  .gym-party img { width: 48px; height: 48px; }
+  .badge-table thead { display: none; }
+  .badge-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .badge-table tr > * { border: 0 !important; padding: 2px 6px !important; }
+  .badge-table th[scope="row"] { grid-column: 1 / -1; }
+  .badge-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+}
 /* Pokémon in areas: unseen ones as silhouettes, seen-but-not-caught ones faded (as on the Pokédex grid) */
 .a-mon.save-unseen img, .a-strip img.save-unseen { filter: brightness(0); opacity: 0.25; }
 .a-strip img.save-seen { opacity: 0.5; }

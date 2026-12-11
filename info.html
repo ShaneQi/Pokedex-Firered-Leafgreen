@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How battles work · FireRed &amp; LeafGreen Pokédex</title>
-  <link rel="stylesheet" href="assets/styles.css?v=e33610c8c5">
+  <link rel="stylesheet" href="assets/styles.css?v=a908576309">
 </head>
 <body>
   <header class="site">
@@ -21,7 +21,7 @@
   <main class="detail info-page">
     <h1>How battles work</h1>
     <nav class="subtabs" aria-label="Info sections">
-      <a href="info.html#battle" data-pane="battle">Battle rules</a><a href="types.html">Types</a><a href="status.html">Status</a><a href="info.html#natures" data-pane="natures">Natures</a>
+      <a href="info.html#battle" data-pane="battle">Battle rules</a><a href="types.html">Types</a><a href="status.html">Status</a><a href="info.html#natures" data-pane="natures">Natures</a><a href="info.html#badges" data-pane="badges">Badges</a>
     </nav>
 
     <div class="subpane" id="battle">
@@ -32,7 +32,7 @@
       <a href="#turns">Turn order</a><a href="#damage">Damage</a>
       <a href="#crits">Critical hits</a><a href="#stages">Stat stages</a>
       <a href="#accuracy">Accuracy</a><a href="#weather">Weather</a>
-      <a href="#stats">Stats, IVs, EVs and natures</a><a href="#exp">Experience</a><a href="#badges">Badges</a>
+      <a href="#stats">Stats, IVs, EVs and natures</a><a href="#exp">Experience</a>
       <a href="#doubles">Double battles</a><a href="#catching">Catching</a><a href="#running">Running away</a>
       <a href="#money">Prize money</a>
     </nav>
@@ -186,17 +186,6 @@ Other = ((2 × Base + IV + EV ÷ 4) × Level ÷ 100 + 5) × Nature</pre>
         reaches level 100 at between 600,000 and 1,640,000 EXP.</p>
     </section>
 
-    <section class="panel" id="badges">
-      <h2>Badges in battle</h2>
-      <ul>
-        <li>The Boulder Badge raises your Pokémon's Attack, the Soul Badge their Defense, the Thunder Badge their Speed,
-          and the Volcano Badge their Sp. Atk and Sp. Def, each by 10%, in battles in the game (not link battles).</li>
-        <li>Pokémon you got in a trade may ignore your orders if they're above a level set by your badges: level 10
-          with no badges, 30 from the Cascade Badge, 50 from the Rainbow Badge, 70 from the Marsh Badge, and all levels
-          from the Earth Badge.</li>
-      </ul>
-    </section>
-
     <section class="panel" id="doubles">
       <h2>Double battles</h2>
       <p>Some trainers (twins, couples) fight two-on-two. Moves that hit both opponents (Surf, Earthquake, Rock Slide,
@@ -284,12 +273,45 @@ Other = ((2 × Base + IV + EV ÷ 4) × Level ÷ 100 + 5) × Nature</pre>
       </ul>
     </section>
     </div>
+
+    <div class="subpane" id="badges" hidden>
+    <p class="lead">The eight Kanto Gym badges, in the order the story leads you to them. Each one lets you use an HM
+      outside battle, and some boost your Pokémon's stats in battle or make traded Pokémon obey.</p>
+    <p class="you-have" id="badge-progress" hidden></p>
+
+    <section class="panel" id="badge-summary">
+      <h2>What each badge does</h2>
+      <div class="scroll"><table class="where-table info-table badge-table" id="badge-table"></table></div>
+    </section>
+
+    <div id="badge-gyms"></div>
+
+    <section class="panel" id="badge-rules">
+      <h2>How badges work</h2>
+      <ul>
+        <li><b>Stat boosts:</b> the Boulder Badge raises your Pokémon's Attack, the Soul Badge their Defense, and the
+          Volcano Badge their Sp. Atk and Sp. Def, each ×1.1 in the damage formula. The Thunder Badge raises Speed ×1.1,
+          but only to decide who moves first. They only help your side, and not in link battles.</li>
+        <li><b>Obedience:</b> only Pokémon you got in a trade (another Trainer's ID or name) can disobey. They obey up
+          to level 10 with no badges, 30 with the Cascade Badge, 50 with the Rainbow Badge, 70 with the Marsh Badge, and
+          at any level with the Earth Badge. Pokémon you caught yourself always obey.</li>
+        <li><b>HMs:</b> each of the first seven badges lets you use one HM move outside battle. In battle an HM move
+          works without its badge.</li>
+        <li><b>Gates:</b> the Route 22 gate checks for the Boulder Badge, and a guard for each of the other seven
+          badges stands along Route 23 before Victory Road. The Viridian Gym stays locked until you have the other
+          seven badges.</li>
+        <li><b>Blacking out:</b> the money you lose grows with your badge count (see
+          <a href="#money">Prize money</a>).</li>
+        <li>Gym Leaders' Pokémon all have IVs of 0, and the leaders can't be battled again.</li>
+      </ul>
+    </section>
+    </div>
   </main>
   <footer class="foot">
     Data extracted from <a href="https://github.com/pret/pokefirered">pret/pokefirered</a>.
   </footer>
-  <script src="assets/common.js?v=a14b493383"></script>
+  <script src="assets/common.js?v=1b573599e1"></script>
   <script src="assets/save.js?v=51052b01ef"></script>
-  <script src="assets/info.js?v=278c33544f"></script>
+  <script src="assets/info.js?v=baf4e517ae"></script>
 </body>
 </html>
