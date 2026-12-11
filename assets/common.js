@@ -371,11 +371,11 @@ const Dex = {
   document.body.classList.add("has-to-top");
 })();
 
-// On long reading pages (Info, Status), a floating "On this page" button (bottom right, under Back to top) opens an
+// On long reading pages (Info, Status, a Pokémon), a floating "On this page" button (bottom right, under Back to top) opens an
 // outline of the page's sections to jump to. Built from the page's headings when opened, so it covers sections that
 // scripts render later and works with any version of the page's HTML.
 (function outline() {
-  const main = document.querySelector("main.info-page, main.status-page");
+  const main = document.querySelector("main.info-page, main.status-page, main.mon-page");
   if (!document.querySelector("header.site") || !main) return;
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const b = document.createElement("button");

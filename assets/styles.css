@@ -631,6 +631,7 @@ body.has-save-switch .outline-panel { bottom: calc(168px + env(safe-area-inset-b
 /* Info page (how battles work) */
 .info-page > .lead { color: var(--muted); max-width: 70ch; }
 .info-page .panel { margin-top: 16px; scroll-margin-top: 12px; }
+.mon-page section[id] { scroll-margin-top: 12px; }
 .info-page .panel p, .info-page .panel li { line-height: 1.55; }
 .info-page .panel ul, .info-page .panel ol { padding-left: 20px; }
 .toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }

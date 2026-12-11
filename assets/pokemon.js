@@ -97,13 +97,13 @@
       <blockquote class="entry lg"><span class="game">LeafGreen</span><p>${esc(p.flavor.leafgreen)}</p></blockquote>
     </section>
 
-    <section class="panel evo">
+    <section class="panel evo" id="evolution">
       <h2>Evolution</h2>
       ${evolution(p)}
     </section>
 
     <div class="panels">
-      <section class="panel">
+      <section class="panel" id="profile">
         <h2>Profile</h2>
         <table class="facts">
           ${row("Height", `${p.height.imperial} <span class="muted">(${p.height.m} m)</span>`)}
@@ -115,7 +115,7 @@
         ${abilities}
       </section>
 
-      <section class="panel">
+      <section class="panel" id="stats">
         <h2>Base stats</h2>
         <table class="stats">
           ${stats}
@@ -125,7 +125,7 @@
 
     </div>
 
-    <section class="panel matchups">
+    <section class="panel matchups" id="weaknesses">
       <h2>Weaknesses</h2>
       <div id="type-matchups"></div>
       <div class="threats-head">
@@ -145,7 +145,7 @@
     </section>
 
     <div class="panels">
-      <section class="panel">
+      <section class="panel" id="training">
         <h2>Training</h2>
         <table class="facts">
           ${row("EV yield", ev)}
@@ -157,7 +157,7 @@
         </table>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="breeding">
         <h2>Breeding</h2>
         <table class="facts">
           ${row(p.eggGroups.length > 1 ? "Egg groups" : "Egg group", p.eggGroups.join(", "))}
@@ -166,12 +166,12 @@
       </section>
     </div>
 
-    <section class="panel where">
+    <section class="panel where" id="where">
       <h2>Where to find</h2>
       ${whereToFind(p.where)}
     </section>
 
-    <section class="panel moves-panel">
+    <section class="panel moves-panel" id="moves">
       <h2>Moves</h2>
       ${moveTables(p.moves)}
     </section>`;
