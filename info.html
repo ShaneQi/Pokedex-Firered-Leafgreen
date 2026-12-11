@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How battles work · FireRed &amp; LeafGreen Pokédex</title>
-  <link rel="stylesheet" href="assets/styles.css?v=46f3a2d6fe">
+  <link rel="stylesheet" href="assets/styles.css?v=968e62a5cd">
 </head>
 <body>
   <header class="site">
@@ -22,6 +22,11 @@
   </header>
   <main class="detail info-page">
     <h1>How battles work</h1>
+    <nav class="subtabs" aria-label="Info sections">
+      <a href="#battle" data-pane="battle">Battle rules</a><a href="#natures" data-pane="natures">Natures</a>
+    </nav>
+
+    <div class="subpane" id="battle">
     <p class="lead">The rules FireRed and LeafGreen use in battle, as the game itself works them out. These are the
       Generation III rules: some changed in later games, and those are pointed out.</p>
 
@@ -173,8 +178,7 @@ Other = ((2 × Base + IV + EV ÷ 4) × Level ÷ 100 + 5) × Nature</pre>
         <li><b>Nature</b> raises one stat by 10% and lowers another by 10%; five natures change nothing. A Pokémon's
           nature is shown on its summary page.</li>
       </ul>
-      <h3>Natures</h3>
-      <div class="scroll"><table class="where-table info-table nature-table" id="natures"></table></div>
+      <p>See the <a href="#natures">Natures</a> tab for all 25 and what each one does.</p>
     </section>
 
     <section class="panel" id="exp">
@@ -249,12 +253,53 @@ Other = ((2 × Base + IV + EV ÷ 4) × Level ÷ 100 + 5) × Nature</pre>
       <p>If all your Pokémon faint, you lose money: the level of your highest-level Pokémon × an amount set by your
         badges (8 with none, then 16, 24, 36, 48, 64, 80, 100, and 120 with all eight).</p>
     </section>
+    </div>
+
+    <div class="subpane" id="natures" hidden>
+    <p class="lead">Every Pokémon has one of 25 natures. It's fixed when you get the Pokémon and can't be changed.
+      Most natures raise one stat by 10% and lower another by 10%.</p>
+
+    <section class="panel" id="nature-list">
+      <h2>All natures</h2>
+      <p id="nature-save-note" class="muted small" hidden></p>
+      <div class="scroll"><table class="where-table info-table nature-list" id="nature-list-table"></table></div>
+    </section>
+
+    <section class="panel" id="nature-grid-sec">
+      <h2>Nature grid</h2>
+      <p>Find the stat you want raised in the rows and the one you don't mind lowered in the columns. The five on the
+        diagonal change nothing.</p>
+      <div class="scroll"><table class="where-table info-table nature-table" id="nature-grid"></table></div>
+    </section>
+
+    <section class="panel" id="nature-berries">
+      <h2>Natures and berries</h2>
+      <p>Each stat goes with a flavor, and a nature dislikes the flavor of the stat it lowers. Five berries restore ⅛ of
+        max HP when the holder's HP falls to half or less, but also confuse a Pokémon that dislikes their flavor:</p>
+      <div class="scroll"><table class="where-table info-table" id="nature-berry-table"></table></div>
+      <p>Neutral natures dislike nothing, so any of these berries is safe on them. Liked flavors do nothing in FireRed
+        and LeafGreen.</p>
+    </section>
+
+    <section class="panel" id="nature-how">
+      <h2>How a nature is picked</h2>
+      <ul>
+        <li>A Pokémon's nature is its personality value mod 25, so it's set the moment the Pokémon is created: when a
+          wild one appears, a gift is given, or an Egg is made.</li>
+        <li>In FireRed and LeafGreen nothing can steer it. Synchronize only passes on status conditions here (leading
+          with it doesn't change wild natures, unlike Emerald), and an Everstone in the Day Care doesn't pass a nature
+          on.</li>
+        <li>So to get a nature you want, catch or hatch more of that Pokémon. Each nature has a 1 in 25 chance.</li>
+        <li>The nature is shown in the Trainer memo on the first page of the Pokémon's summary.</li>
+      </ul>
+    </section>
+    </div>
   </main>
   <footer class="foot">
     Data extracted from <a href="https://github.com/pret/pokefirered">pret/pokefirered</a>.
   </footer>
-  <script src="assets/common.js?v=a2a8b8f6aa"></script>
+  <script src="assets/common.js?v=a14b493383"></script>
   <script src="assets/save.js?v=51052b01ef"></script>
-  <script src="assets/info.js?v=dda4bf6741"></script>
+  <script src="assets/info.js?v=ad3870fe4d"></script>
 </body>
 </html>

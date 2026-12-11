@@ -659,6 +659,21 @@ body.has-save-switch .outline-panel { bottom: calc(168px + env(safe-area-inset-b
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 24px; }
 .pills.wrap { flex-wrap: wrap; }
 .nature-table td, .nature-table th { text-align: center; }
+/* Info sub tabs (Battle rules / Natures): the pane holding the URL hash's target shows. */
+.subtabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 4px 0 12px; scroll-margin-top: 8px; }
+.subtabs a { padding: 8px 14px; text-decoration: none; color: var(--muted); font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.subtabs a:hover { color: var(--name); }
+.subtabs a[aria-current] { color: var(--name); border-bottom-color: var(--name); }
+.subpane[hidden] { display: none; }
+.nature-list th[scope="row"] { white-space: nowrap; }
+.nature-list td { white-space: nowrap; vertical-align: middle; }
+.nature-list tr.nat-neutral th, .nature-list tr.nat-neutral td { background: #fafafa; }
+.nat-up { color: #1d6b35; font-weight: 600; }
+.nat-down { color: #a0262b; font-weight: 600; }
+.nature-list td.nat-mine { white-space: normal; min-width: 120px; }
+.nat-mine a { display: inline-block; border-radius: 6px; }
+.nat-mine a.in-party { background: #eef3fb; }
+.nat-mine img { display: block; }
 /* Pokémon in areas: unseen ones as silhouettes, seen-but-not-caught ones faded (as on the Pokédex grid) */
 .a-mon.save-unseen img, .a-strip img.save-unseen { filter: brightness(0); opacity: 0.25; }
 .a-strip img.save-seen { opacity: 0.5; }

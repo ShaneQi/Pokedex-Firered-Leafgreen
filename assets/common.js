@@ -393,7 +393,7 @@ const Dex = {
   panel.hidden = true;
 
   // Sections are <section id> elements holding an h2; an h2 outside one (like Status's group titles) is a label.
-  const entries = () => [...main.querySelectorAll("h2")].map((h) => {
+  const entries = () => [...main.querySelectorAll("h2")].filter((h) => !h.closest("[hidden]")).map((h) => {
     const sec = h.closest("section[id]");
     const c = h.cloneNode(true);
     c.querySelectorAll(".st").forEach((x) => x.remove()); // Status's abbreviation badges (BRN, PSN…)
