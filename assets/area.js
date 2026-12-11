@@ -28,15 +28,28 @@
     </a>`;
   };
 
+  // A wild or other Pokémon row: green when caught; data-v marks a one-version row so the
+  // FireRed/LeafGreen filter can hide it, data-id lets the counts be redone after filtering.
+  const rowAttrs = (r) => `${Dex.saveDex(r.id) === "owned" ? ' class="caught"' : ""} data-id="${r.id}"${
+    r.versions.length === 1 ? ` data-v="${r.versions[0]}"` : ""}`;
+  // Which version's Pokémon to show: "FR", "LG" or "" (both), remembered across areas.
+  let version = localStorage.getItem("areaVersion") || "";
+  const allRows = [...a.areas.flatMap((f) => (f.methods || []).flatMap((m) => m.mons)), ...a.special];
+  const hasExclusive = allRows.some((r) => r.versions.length === 1);
+  const shows = (r) => !version || r.versions.includes(version);
+
   // Every encounter method folds; Surfing and fishing start collapsed, the rest open.
   const COLLAPSED = new Set(["Surfing", "Old Rod", "Good Rod", "Super Rod"]);
   // Heading count: "2/4 caught" with a save, else "4 Pokémon" (distinct species).
   const methodCount = (m) => {
-    const [got, all] = Dex.saveCaught(m.mons.map((r) => r.id));
-    return `<span class="method-count muted small">${Dex.save ? `${got}/${all} caught` : `${all} Pokémon`}</span>`;
+    return `<span class="method-count muted small">${countText(m.mons)}</span>`;
+  };
+  const countText = (rows) => {
+    const [got, all] = Dex.saveCaught(rows.filter(shows).map((r) => r.id));
+    return Dex.save ? `${got}/${all} caught` : `${all} Pokémon`;
   };
   const methodTable = (m) => `
-    <details class="method-fold"${COLLAPSED.has(m.method) ? "" : " open"}>
+    <details class="method-fold" data-method="${esc(m.method)}"${COLLAPSED.has(m.method) ? "" : " open"}>
       <summary><h3 class="method-h">${esc(m.method)} ${methodCount(m)}</h3></summary>
       ${methodRows(m)}
     </details>`;
@@ -44,7 +57,7 @@
     <div class="scroll"><table class="where-table area-table">
       <thead><tr><th>Pokémon</th><th class="num">Lv.</th><th class="num">Chance</th></tr></thead>
       <tbody>${m.mons.map((r) => `
-        <tr${Dex.saveDex(r.id) === "owned" ? ' class="caught"' : ""}>
+        <tr${rowAttrs(r)}>
           <td>${mon(r.id, r.versions)}</td>
           <td class="num">${levels(...r.levels)}</td>
           <td class="num">${r.chance}%</td>
@@ -231,7 +244,7 @@
       <div class="scroll"><table class="where-table area-table">
         <thead><tr><th>Pokémon</th><th>How</th><th class="num">Lv.</th></tr></thead>
         <tbody>${a.special.map((r) => `
-          <tr${Dex.saveDex(r.id) === "owned" ? ' class="caught"' : ""}>
+          <tr${rowAttrs(r)}>
             <td>${mon(r.id, r.versions)}</td>
             <td><span class="kind kind-${r.kind.toLowerCase()}">${esc(r.kind)}</span>
               <div class="muted small">${esc(r.place)}${r.note ? ` · ${esc(r.note)}` : ""}</div></td>
@@ -248,21 +261,29 @@
   const mapName = data.maps.find((m) => m.key === a.map.key).name;
 
   const prog = Dex.save ? Dex.areaProgress(a, data.trainers) : null;
-  const caught = Dex.save && a.mons.length ? Dex.saveCaught(a.mons) : null;
+  // Species in this area for the picked version (wild encounters and "Other Pokémon here").
+  const monIds = () => a.mons.filter((id) => allRows.some((r) => r.id === id && shows(r)));
+  const caughtNow = () => (Dex.save && a.mons.length ? Dex.saveCaught(monIds()) : null);
   const count = (k) => a.areas.reduce((n, f) => n + f[k].length, 0);
-  const summary = [[a.mons.length, "Pokémon"], [count("items"), "items"], [count("trainers"), "trainers"], [count("gifts"), "gifts"]]
+  const summaryText = () => [[monIds().length, "Pokémon"], [count("items"), "items"], [count("trainers"), "trainers"], [count("gifts"), "gifts"]]
     .filter(([n]) => n).map(([n, w]) => `${n} ${n === 1 ? w.replace(/s$/, "") : w}`).join(" · ") || "Nothing to catch";
+  const saveLine = () => {
+    if (!prog) return "";
+    const line = Dex.saveCounts([[...(caughtNow() || [0, 0]), "Pokémon caught"], [...prog.items, "items picked up"], [...prog.trainers, "trainers beaten"]]);
+    return line ? `In your save: ${line}` : "";
+  };
+  const verBtn = (v, label) => `<button type="button" data-ver="${v}" aria-pressed="${version === v}">${label}</button>`;
   root.innerHTML = `
     <section class="area-hero">
       <div>
         <h1>${esc(a.name)}</h1>
         <div class="muted">${esc(a.island && a.island !== a.name ? `${a.island}, Sevii Islands` : a.island ? "Sevii Islands" : a.region === "Kanto" ? "Kanto" : a.region)}
-          · ${summary}</div>
+          · <span id="area-summary">${summaryText()}</span></div>
         <div class="muted small">${esc(a.chapter)}</div>
-        ${prog ? (() => {
-          const line = Dex.saveCounts([[...(caught || [0, 0]), "Pokémon caught"], [...prog.items, "items picked up"], [...prog.trainers, "trainers beaten"]]);
-          return line ? `<div class="save-state save-seen">In your save: ${line}</div>` : "";
-        })() : ""}
+        ${saveLine() ? `<div class="save-state save-seen" id="area-save">${saveLine()}</div>` : ""}
+        ${hasExclusive ? `<div class="ver-filter"><span class="muted small">Version</span>
+          <div class="dex-toggle small" role="group" aria-label="Game version">
+            ${verBtn("", "Both")}${verBtn("FR", "FireRed")}${verBtn("LG", "LeafGreen")}</div></div>` : ""}
       </div>
       <figure class="area-map">
         ${Dex.regionMap({ key: a.map.key, places, current: a.name })}
@@ -272,6 +293,32 @@
     ${floors}
     ${special}
     ${a.areas.some((f) => f.methods?.length) ? `<p class="muted note">Chance is the share of encounters with that method in that area. Prize money is what you win at full price.</p>` : ""}`;
+
+  // The version filter hides the other version's rows and redoes every count.
+  const applyVersion = () => {
+    root.dataset.ver = version;
+    root.querySelectorAll(".ver-filter button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ver === version));
+    root.querySelectorAll("details.method-fold[data-method]").forEach((d) => {
+      const fl = d.closest(".floor");
+      const f = a.areas[[...root.querySelectorAll(".floor")].indexOf(fl)];
+      const m = f?.methods?.find((x) => x.method === d.dataset.method);
+      if (!m) return;
+      d.querySelector(".method-count").textContent = countText(m.mons);
+      d.closest(".list").hidden = !m.mons.some(shows);
+    });
+    const sum = root.querySelector("#area-summary");
+    if (sum) sum.textContent = summaryText();
+    const sv = root.querySelector("#area-save");
+    if (sv) sv.textContent = saveLine();
+  };
+  root.querySelector(".ver-filter")?.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-ver]");
+    if (!b) return;
+    version = b.dataset.ver;
+    version ? localStorage.setItem("areaVersion", version) : localStorage.removeItem("areaVersion");
+    applyVersion();
+  });
+  applyVersion();
 
   // Hovering a row rings its spot on the map; clicking scrolls the map to it.
   root.querySelectorAll(".floor").forEach((fl) => {

@@ -883,3 +883,8 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .move-tm .item-where a { color: var(--name); text-decoration: none; font-weight: 600; }
 .move-tm .tm-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 4px; }
 .move-tm .tm-head .item-link { font-weight: 700; color: var(--name); text-decoration: none; }
+
+/* FireRed/LeafGreen filter on area pages (area.js): hides the other version's Pokémon rows */
+.ver-filter { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+#detail[data-ver="FR"] tr[data-v="LG"], #detail[data-ver="LG"] tr[data-v="FR"] { display: none; }
+.list[hidden] { display: none; }
