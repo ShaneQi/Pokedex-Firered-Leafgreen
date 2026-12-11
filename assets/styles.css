@@ -690,6 +690,8 @@ body.has-save-switch .outline-panel { bottom: calc(168px + env(safe-area-inset-b
 .gym-party { list-style: none; padding: 0 !important; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
 .gym-party > li { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
 .gym-party .name { font-weight: 600; text-decoration: none; color: var(--name); }
+.gym-party .mon-types { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0 1px; }
+.gym-party .mon-types .pill { font-size: 0.75rem; padding: 2px 9px; text-decoration: none; }
 .gym-party .mon-moves { list-style: none; padding: 0 !important; margin: 4px 0 0; line-height: 1.5; }
 .gym-party .mon-moves a { color: inherit; }
 @media (max-width: 600px) {

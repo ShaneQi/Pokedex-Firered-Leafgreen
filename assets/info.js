@@ -88,6 +88,7 @@
   const [badges, moves, mons, items] = await Promise.all([Dex.json("data/badges.json"), Dex.json("data/moves.json"),
     Dex.json("data/pokemon.json"), Dex.items()]);
   const name = Object.fromEntries(mons.map((p) => [p.id, p.name]));
+  const types = Object.fromEntries(mons.map((p) => [p.id, p.types]));
   const item = Object.fromEntries(items.map((it) => [it.id, it]));
   const s = Dex.save;
   const got = (b) => !!s?.badges?.[b.n - 1];
@@ -131,6 +132,7 @@
       <ul class="gym-party">${b.party.map((m) => `<li>
         <a href="pokemon.html?id=${m.species}"><img src="sprites/front/${Dex.pad(m.species)}.png" alt="" width="64" height="64" loading="lazy"></a>
         <div><a class="name" href="pokemon.html?id=${m.species}">${esc(name[m.species])}</a> <span class="muted">Lv. ${m.level}</span>
+          <div class="mon-types">${(types[m.species] || []).map(Dex.typePill).join("")}</div>
           ${m.item ? `<div class="muted small">Holds ${itemLink(m.item)}</div>` : ""}
           <ul class="small mon-moves">${m.moves.map((id) => `<li>${moveLink(id)}</li>`).join("")}</ul></div></li>`).join("")}</ul>
     </section>`;
