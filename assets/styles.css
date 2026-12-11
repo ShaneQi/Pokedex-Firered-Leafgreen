@@ -661,10 +661,11 @@ body.has-save-switch .outline-panel { bottom: calc(168px + env(safe-area-inset-b
 .nature-table td, .nature-table th { text-align: center; }
 /* Info sub tabs (Battle rules / Natures): the pane holding the URL hash's target shows. */
 .subtabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 4px 0 12px; scroll-margin-top: 8px; }
-.subtabs a { padding: 8px 14px; text-decoration: none; color: var(--muted); font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.subtabs a { white-space: nowrap; padding: 8px 14px; text-decoration: none; color: var(--muted); font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -1px; }
 .subtabs a:hover { color: var(--name); }
 .subtabs a[aria-current] { color: var(--name); border-bottom-color: var(--name); }
 .subpane[hidden] { display: none; }
+@media (max-width: 600px) { .subtabs { gap: 0; overflow-x: auto; } .subtabs a { padding: 8px 10px; } }
 .nature-list th[scope="row"] { white-space: nowrap; }
 .nature-list td { white-space: nowrap; vertical-align: middle; }
 .nature-list tr.nat-neutral th, .nature-list tr.nat-neutral td { background: #fafafa; }
@@ -685,7 +686,7 @@ a.pill:hover { filter: brightness(1.08); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1
 
 /* Types tab and type pages */
 .types-page > .lead { color: var(--muted); }
-.types-page #chart { margin-top: 16px; }
+.types-page .panel { margin-top: 16px; }
 .type-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
 .type-nav .pn a { margin-left: 12px; }
 .type-hero { margin: 8px 0 16px; }

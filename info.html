@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How battles work · FireRed &amp; LeafGreen Pokédex</title>
-  <link rel="stylesheet" href="assets/styles.css?v=968e62a5cd">
+  <link rel="stylesheet" href="assets/styles.css?v=e33610c8c5">
 </head>
 <body>
   <header class="site">
@@ -13,8 +13,6 @@
       <a href="./" data-nav="pokemon">Pokémon</a>
       <a href="moves.html" data-nav="moves">Moves</a>
       <a href="items.html" data-nav="items">Items</a>
-      <a href="types.html" data-nav="types">Types</a>
-      <a href="status.html" data-nav="status">Status</a>
       <a href="areas.html" data-nav="areas">Areas</a>
       <a href="info.html" data-nav="info" aria-current="page">Info</a>
       <a href="save.html" data-nav="save">My save</a>
@@ -23,7 +21,7 @@
   <main class="detail info-page">
     <h1>How battles work</h1>
     <nav class="subtabs" aria-label="Info sections">
-      <a href="#battle" data-pane="battle">Battle rules</a><a href="#natures" data-pane="natures">Natures</a>
+      <a href="info.html#battle" data-pane="battle">Battle rules</a><a href="types.html">Types</a><a href="status.html">Status</a><a href="info.html#natures" data-pane="natures">Natures</a>
     </nav>
 
     <div class="subpane" id="battle">
@@ -31,9 +29,9 @@
       Generation III rules: some changed in later games, and those are pointed out.</p>
 
     <nav class="toc" aria-label="On this page">
-      <a href="#turns">Turn order</a><a href="#damage">Damage</a><a href="types.html">Type chart ↗</a>
-      <a href="#split">Physical or special</a><a href="#crits">Critical hits</a><a href="#stages">Stat stages</a>
-      <a href="#accuracy">Accuracy</a><a href="status.html">Status ↗</a><a href="#weather">Weather</a>
+      <a href="#turns">Turn order</a><a href="#damage">Damage</a>
+      <a href="#crits">Critical hits</a><a href="#stages">Stat stages</a>
+      <a href="#accuracy">Accuracy</a><a href="#weather">Weather</a>
       <a href="#stats">Stats, IVs, EVs and natures</a><a href="#exp">Experience</a><a href="#badges">Badges</a>
       <a href="#doubles">Double battles</a><a href="#catching">Catching</a><a href="#running">Running away</a>
       <a href="#money">Prize money</a>
@@ -89,14 +87,6 @@ Damage = (Base + 2) × critical × STAB × type × random</pre>
         <li>Charge doubles the power of the next Electric move; Helping Hand makes the partner's move ×1.5.</li>
       </ul>
       <p>With no PP left in any move, a Pokémon uses Struggle, and takes ¼ of the damage it deals back as recoil.</p>
-    </section>
-
-    <section class="panel" id="split">
-      <h2>Physical or special</h2>
-      <p>In FireRed and LeafGreen, whether a move is physical or special depends only on its <b>type</b>, not on the
-        move. Physical moves use Attack and Defense; special moves use Sp. Atk and Sp. Def. So Fire Punch is special and
-        Shadow Ball is physical. (Each move started choosing for itself in Generation IV.)</p>
-      <div class="split" id="split-types"></div>
     </section>
 
     <section class="panel" id="crits">
@@ -300,6 +290,6 @@ Other = ((2 × Base + IV + EV ÷ 4) × Level ÷ 100 + 5) × Nature</pre>
   </footer>
   <script src="assets/common.js?v=a14b493383"></script>
   <script src="assets/save.js?v=51052b01ef"></script>
-  <script src="assets/info.js?v=ad3870fe4d"></script>
+  <script src="assets/info.js?v=278c33544f"></script>
 </body>
 </html>

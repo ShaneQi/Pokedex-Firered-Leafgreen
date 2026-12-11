@@ -1,4 +1,4 @@
-// The Types tab: the full type chart.
+// The Types tab: the full type chart, and which types are physical or special.
 (async function () {
   const { typeChart } = await Dex.json("data/matchups.json");
   // The chart, with a button that swaps attacking and defending types between rows and columns (remembered).
@@ -16,4 +16,12 @@
     drawChart();
   });
   drawChart();
+
+  // Physical and special types, from the moves themselves.
+  const moves = Object.values(await Dex.json("data/moves.json"));
+  const cat = {};
+  for (const m of moves) if (m.id !== "struggle" && m.category !== "Status") (cat[m.type] ??= new Set()).add(m.category);
+  const side = (c) => Dex.TYPES.filter((t) => cat[t]?.has(c));
+  document.getElementById("split-types").innerHTML = ["Physical", "Special"].map((c) => `
+    <div><h3>${Dex.category(c)}</h3><div class="pills wrap">${side(c).map(Dex.typePill).join("")}</div></div>`).join("");
 })();

@@ -16,15 +16,6 @@
       ? `<tr><td class="num">0</td><td class="muted">Every other move</td></tr>`
       : `<tr><td class="num"><b>${p > 0 ? `+${p}` : `−${-p}`}</b></td><td>${moveLinks(p)}</td></tr>`).join("")}</tbody>`;
 
-  const types = Dex.TYPES;
-
-  // Physical and special types, from the moves themselves.
-  const cat = {};
-  for (const m of all) if (m.category !== "Status") (cat[m.type] ??= new Set()).add(m.category);
-  const side = (c) => types.filter((t) => cat[t]?.has(c));
-  document.getElementById("split-types").innerHTML = ["Physical", "Special"].map((c) => `
-    <div><h3>${Dex.category(c)}</h3><div class="pills wrap">${side(c).map(Dex.typePill).join("")}</div></div>`).join("");
-
   // Stat stage multipliers.
   const stages = [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6];
   const frac = (n, d) => { const g = (a, b) => b ? g(b, a % b) : a; const k = g(n, d); return d / k === 1 ? `×${n / k}` : `×${n / k}/${d / k}`; };
