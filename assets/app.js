@@ -3,6 +3,7 @@
   const empty = document.getElementById("empty");
   const search = document.getElementById("search");
   const dexButtons = document.querySelectorAll(".dex-toggle button");
+  const progress = document.getElementById("dex-progress");
 
   // Remember the dex/search choice so returning from a detail page keeps it.
   const saved = (() => {
@@ -45,6 +46,15 @@
       if (visible) shown++;
     }
     empty.hidden = shown > 0;
+    // "(12/151 seen, 5/151 caught)" for the dex being shown, from the save's Pokédex flags.
+    if (Dex.save) {
+      const inDex = pokemon.filter((p) => dex === "national" || p.kanto);
+      const states = inDex.map((p) => Dex.saveDex(p.id));
+      const seen = states.filter((st) => st !== "unseen").length; // caught ones count as seen too
+      const caught = states.filter((st) => st === "owned").length;
+      progress.textContent = `(${seen}/${inDex.length} seen, ${caught}/${inDex.length} caught)`;
+      progress.hidden = false;
+    }
     dexButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
     try { sessionStorage.setItem("grid", JSON.stringify({ dex, q: search.value })); } catch {}
   }
