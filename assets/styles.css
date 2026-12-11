@@ -889,3 +889,11 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .ver-filter { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 #detail[data-ver="FR"] tr[data-v="LG"], #detail[data-ver="LG"] tr[data-v="FR"] { display: none; }
 .list[hidden] { display: none; }
+/* Where the save stands (Areas list and area pages). */
+.you-here { font-weight: 600; color: #b3261e; margin: 4px 0 12px; }
+.you-here a { font-weight: 700; color: var(--name); }
+.area-hero .you-here { margin: 6px 0 0; }
+.here-pin { color: #e83020; vertical-align: -3px; margin-right: 2px; }
+.here-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+  background: #fde7e4; color: #b3261e; margin-left: 6px; vertical-align: middle; white-space: nowrap; }
+.area-list li.here a { border: 2px solid #e83020; background: #fff8f7; padding: 9px 11px; }

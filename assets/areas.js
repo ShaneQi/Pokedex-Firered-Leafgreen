@@ -7,9 +7,11 @@
   const mons = Object.fromEntries(list.map((p) => [p.id, p]));
   const byName = Object.fromEntries(areas.map((a) => [a.name, a]));
   const STRIP = 8;
+  // Where the save stands: named at the top, its card ringed, its place blinking on the map.
+  const here = Dex.saveWhere(areas);
 
   // Map: one tab per in-game region map; places with a page are links.
-  let mapKey = sessionStorage.getItem("areasMap") || "kanto";
+  let mapKey = sessionStorage.getItem("areasMap") || here?.area.map.key || "kanto";
   const mapPlaces = (key) => data.places.filter((pl) => pl.key === key).map((pl) => ({
     name: pl.name, cells: pl.cells, href: byName[pl.name] ? `area.html?id=${byName[pl.name].id}` : null,
   }));
@@ -25,8 +27,9 @@
       const st = Dex.saveDex(id), what = { owned: " (caught)", seen: " (seen)", unseen: " (not seen)" }[st] ?? "";
       return `<img src="sprites/front/${pad(id)}.png" alt="" title="${esc(mons[id].name)}${what}"${st ? ` class="save-${st}"` : ""} width="40" height="40" loading="lazy">`;
     }).join("");
-    return `<li data-id="${a.id}"><a href="area.html?id=${a.id}">
-      <span class="a-name">${esc(a.name)}</span>
+    const isHere = here?.area === a;
+    return `<li data-id="${a.id}"${isHere ? ' class="here"' : ""}><a href="area.html?id=${a.id}">
+      <span class="a-name">${esc(a.name)}${isHere ? ` <span class="here-tag">You're here</span>` : ""}</span>
       <span class="muted a-count">${a.island ? `${esc(a.island)} · ` : ""}${summary(a)}${prog ? ((s) => s ? ` · ${s}` : "")(Dex.saveCounts([[...(caught || [0, 0]), "caught"], [...prog.items, "items found"]])) : ""}</span>
       <span class="a-strip">${sprites}${n > STRIP ? `<span class="muted a-more">+${n - STRIP}</span>` : ""}</span>
     </a></li>`;
@@ -39,6 +42,7 @@
     chapters.at(-1).areas.push(a);
   }
   root.innerHTML = `
+    ${here ? `<p class="you-here">${Dex.hereIcon} You saved in <a href="${here.href}">${esc(here.area.name)}${here.place ? ` · ${esc(here.place)}` : ""}</a></p>` : ""}
     <section class="map-panel">
       <div>
         <div class="map-tabs" role="group" aria-label="Region map">${data.maps.map((m) =>
@@ -61,7 +65,7 @@
   const mapEl = document.getElementById("map"), label = document.getElementById("map-label");
   Dex.wireRegionMap(mapEl, label);
   function drawMap() {
-    mapEl.innerHTML = Dex.regionMap({ key: mapKey, places: mapPlaces(mapKey) });
+    mapEl.innerHTML = Dex.regionMap({ key: mapKey, places: mapPlaces(mapKey), current: here?.area.name });
     root.querySelectorAll(".map-tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.map === mapKey)));
     markMatches();
   }

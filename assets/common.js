@@ -325,6 +325,29 @@ const Dex = {
     if (!Dex.saveFlag(it.flag)) return "here";
     return map && Dex.save.map === map ? "gone" : "chance";
   },
+  // A map pin for "you're here" lines.
+  hereIcon: `<svg class="here-pin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>`,
+  // Where the save stands, from its map folder name (null without a save or for link-cable rooms):
+  // {area, floor, place, href}. A map with no page of its own (a house, a Pokémon Center) falls back
+  // to the area it belongs to by name prefix ("ViridianCity_PokemonCenter_1F" -> Viridian City);
+  // `place` names the spot inside the area, `floor` is set only when that map has its own section.
+  saveWhere(areas) {
+    const map = Dex.save?.map;
+    if (!map) return null;
+    const floors = areas.flatMap((a) => a.areas.map((f) => ({ a, f })));
+    let hit = floors.find((x) => x.f.map === map);
+    let floor = hit?.f || null;
+    if (!hit) {
+      hit = floors.filter((x) => map.startsWith(x.f.map + "_")).sort((p, q) => q.f.map.length - p.f.map.length)[0]
+        || floors.find((x) => x.f.map.split("_")[0] === map.split("_")[0]);
+    }
+    if (!hit) return null;
+    const a = hit.a;
+    const words = (s) => s.replace(/_/g, " ").replace(/([a-z])([A-Z0-9])/g, "$1 $2").replace(/\bPokemon\b/g, "Pokémon").trim();
+    const rest = floor ? floor.name : words(map.startsWith(hit.f.map + "_") ? map.slice(hit.f.map.length + 1) : map.split("_").slice(1).join("_"));
+    return { area: a, floor, place: rest && rest !== a.name ? rest : "",
+      href: `area.html?id=${a.id}${floor && a.areas.length > 1 ? `#map-${floor.map}` : ""}` };
+  },
   // Whether the save's bag or PC holds an item (by its shown name).
   saveHasItem(name) {
     const s = Dex.save;

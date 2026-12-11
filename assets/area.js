@@ -208,13 +208,20 @@
       ${how ? `<p class="mp-desc small muted">${how}</p>` : ""}${go}`;
   };
 
+  // Where the save stands: a line in the hero (a link to that area, or to the floor when it's here)
+  // and a tag on this area's floor you're on.
+  const here = Dex.saveWhere(areas);
+  const hereLine = !here ? "" : here.area === a
+    ? `<div class="you-here small">${Dex.hereIcon} You saved here${here.place ? `: ${here.floor && a.areas.length > 1 ? `<a href="${here.href}">${esc(here.place)}</a>` : esc(here.place)}` : ""}</div>`
+    : `<div class="you-here small">${Dex.hereIcon} You saved in <a href="${here.href}">${esc(here.area.name)}${here.place ? ` · ${esc(here.place)}` : ""}</a></div>`;
+  const hereTag = (f) => here?.floor === f ? ` <span class="here-tag">You're here</span>` : "";
   const floorTitle = (f) => f.name || (a.areas.length > 1 ? a.name : "");
   const floors = a.areas.map((f, fi) => `
     <section class="panel area-part floor" id="map-${esc(f.map)}">
       ${(() => {
         const toggle = /class="mk/.test(markers(f) + linkMarkers(f) + exitMarkers(f, fi))
           ? `<button type="button" class="fmap-toggle" aria-pressed="true" title="Show or hide the markers on this map">Markers: on</button>` : "";
-        const title = floorTitle(f) ? `<h2>${esc(floorTitle(f))}</h2>` : "";
+        const title = floorTitle(f) ? `<h2>${esc(floorTitle(f))}${hereTag(f)}</h2>` : "";
         return toggle ? `<div class="floor-head">${title || "<span></span>"}${toggle}</div>` : title;
       })()}
       <div class="floor-body">
@@ -281,6 +288,7 @@
           · <span id="area-summary">${summaryText()}</span></div>
         <div class="muted small">${esc(a.chapter)}</div>
         ${saveLine() ? `<div class="save-state save-seen" id="area-save">${saveLine()}</div>` : ""}
+        ${hereLine}
         ${hasExclusive ? `<div class="ver-filter"><span class="muted small">Version</span>
           <div class="dex-toggle small" role="group" aria-label="Game version">
             ${verBtn("", "Both")}${verBtn("FR", "FireRed")}${verBtn("LG", "LeafGreen")}</div></div>` : ""}
