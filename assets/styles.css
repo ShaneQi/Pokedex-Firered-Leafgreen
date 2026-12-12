@@ -980,8 +980,8 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .area-list li.here a { border: 2px solid #e83020; background: #fff8f7; padding: 9px 11px; }
 
 /* Friendship on save page party cards */
-.save-mon .friend { display: flex; align-items: center; gap: 8px; margin-top: 2px; white-space: nowrap; }
-.save-mon .friend-bar { width: 56px; flex: none; }
+.save-mon .friend { margin-top: 2px; }
+.save-mon .friend-bar { display: block; width: 120px; max-width: 100%; margin-top: 3px; }
 .friend-heart { color: #e05a8a; }
 .friend-bar { display: inline-block; width: 70px; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
 .friend-bar > span { display: block; height: 100%; background: #e05a8a; opacity: 0.6; }
