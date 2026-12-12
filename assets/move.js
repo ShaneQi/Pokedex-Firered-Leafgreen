@@ -82,7 +82,7 @@
   const groups = [
     ["By level up", who.levelUp.map(([id, lv]) => [id, `Lv. ${lv}`]).sort((a, b) => a[0] - b[0])],
     ["By TM/HM", who.tmhm.map(([id, label]) => [id, label])],
-    ["By move tutor", who.tutor.map((id) => [id, ""])],
+    [`By move tutor <a class="small" href="tutors.html#tutor-${m.id}">Where's the tutor?</a>`, who.tutor.map((id) => [id, ""])],
     ["As an egg move", who.egg.map((id) => [id, ""])],
   ];
   const box = document.getElementById("groups");

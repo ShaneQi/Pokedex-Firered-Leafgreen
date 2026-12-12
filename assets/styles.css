@@ -1055,3 +1055,25 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .gift-section .trade-side { justify-content: flex-start; }
 .gift-section .trade-side .evo-mon { flex: 1; }
 .gift-section .trade-arrow, .gift-section .gift-or { align-self: center; }
+/* Tutors tab */
+.tutor-table th[scope="row"] a { text-decoration: none; color: var(--name); white-space: nowrap; }
+.tutor-table td { vertical-align: middle; }
+.tutor-table tr.picked th, .tutor-table tr.picked td { background: #e3f5e8; }
+.tutor-card { scroll-margin-top: 12px; }
+.tutor-card.got { border-color: #b9e2c4; }
+.tutor-card .gym-head { margin-bottom: 4px; }
+.tutor-card .gym-head .pill { font-size: 0.75rem; padding: 2px 9px; }
+.tutor-desc { margin: 4px 0 8px; }
+.tutor-yours { margin: 8px 0; }
+.tutor-yours .nat-mine { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 4px; }
+.tutor-learners summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; padding: 4px 0; }
+@media (max-width: 600px) {
+  .tutor-table thead { display: none; }
+  .tutor-table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 8px 0; border-bottom: 1px solid var(--border); align-items: center; }
+  .tutor-table tr > * { border: 0 !important; padding: 1px 6px !important; }
+  .tutor-table td[data-label="Where"], .tutor-table td[data-label="Needs"] { grid-column: 1 / -1; font-size: 0.85rem; }
+  .tutor-table td[data-label="Needs"]::before { content: "Needs: "; color: var(--muted); }
+  .tutor-table td.none, .tutor-table td.num { display: none; }
+}
+.tutor-card .gym-head a:not(.pill), .tutor-yours a { color: var(--name); text-decoration: none; }
+.tutor-card .gym-head a:hover { text-decoration: underline; }
