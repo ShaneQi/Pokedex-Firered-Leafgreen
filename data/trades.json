@@ -1,0 +1,152 @@
+[
+ {
+  "give": 63,
+  "get": 122,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "area": "route-2",
+  "place": "Route 2, house",
+  "nickname": "Mimien",
+  "ot": "Reyley",
+  "held": null
+ },
+ {
+  "give": 61,
+  "get": 124,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "area": "cerulean-city",
+  "place": "Cerulean City, house",
+  "nickname": "Zynx",
+  "ot": "Dontae",
+  "held": "Fab Mail"
+ },
+ {
+  "give": 32,
+  "get": 29,
+  "versions": [
+   "FR"
+  ],
+  "area": "underground-path",
+  "place": "Underground Path, Route 5 entrance",
+  "nickname": "Ms. Nido",
+  "ot": "Saige",
+  "held": "TinyMushroom"
+ },
+ {
+  "give": 21,
+  "get": 83,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "area": "vermilion-city",
+  "place": "Vermilion City, house",
+  "nickname": "Ch'ding",
+  "ot": "Elyssa",
+  "held": "Stick"
+ },
+ {
+  "give": 33,
+  "get": 30,
+  "versions": [
+   "FR"
+  ],
+  "area": "route-11",
+  "place": "Route 11 gate, 2F",
+  "nickname": "Nina",
+  "ot": "Turner",
+  "held": null
+ },
+ {
+  "give": 55,
+  "get": 108,
+  "versions": [
+   "FR"
+  ],
+  "area": "route-18",
+  "place": "Route 18 gate, 2F",
+  "nickname": "Marc",
+  "ot": "Haden",
+  "held": null
+ },
+ {
+  "give": 26,
+  "get": 101,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "area": "cinnabar-island",
+  "place": "Cinnabar Island, Pokémon Lab",
+  "nickname": "Esphere",
+  "ot": "Clifton",
+  "held": null
+ },
+ {
+  "give": 48,
+  "get": 114,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "area": "cinnabar-island",
+  "place": "Cinnabar Island, Pokémon Lab",
+  "nickname": "Tangeny",
+  "ot": "Norma",
+  "held": "Stardust"
+ },
+ {
+  "give": 77,
+  "get": 86,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "area": "cinnabar-island",
+  "place": "Cinnabar Island, Pokémon Lab",
+  "nickname": "Seelor",
+  "ot": "Garett",
+  "held": null
+ },
+ {
+  "give": 29,
+  "get": 32,
+  "versions": [
+   "LG"
+  ],
+  "area": "underground-path",
+  "place": "Underground Path, Route 5 entrance",
+  "nickname": "Mr. Nido",
+  "ot": "Saige",
+  "held": "TinyMushroom"
+ },
+ {
+  "give": 30,
+  "get": 33,
+  "versions": [
+   "LG"
+  ],
+  "area": "route-11",
+  "place": "Route 11 gate, 2F",
+  "nickname": "Nino",
+  "ot": "Turner",
+  "held": null
+ },
+ {
+  "give": 80,
+  "get": 108,
+  "versions": [
+   "LG"
+  ],
+  "area": "route-18",
+  "place": "Route 18 gate, 2F",
+  "nickname": "Marc",
+  "ot": "Haden",
+  "held": null
+ }
+]

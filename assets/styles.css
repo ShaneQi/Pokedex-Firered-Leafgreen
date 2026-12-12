@@ -356,6 +356,27 @@ main > .scroll { margin-top: 8px; }
   .evo-tree { display: flex; justify-content: center; }
 }
 
+/* In-game trades */
+.trade { margin-bottom: 16px; }
+.trade-list { display: flex; flex-direction: column; gap: 12px; }
+.trade-row { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+.trade-swap { display: flex; align-items: center; gap: 8px; flex: none; }
+.trade-side { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.trade-label { font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.trade-arrow { font-size: 1.5rem; color: #999; padding-top: 14px; }
+.trade-info { flex: 1 1 200px; min-width: 0; }
+.trade-where { font-weight: 600; margin-bottom: 2px; }
+.trade-info .small { font-size: 0.85rem; line-height: 1.5; }
+.trade-info a { color: var(--name); text-decoration: none; }
+.trade-info a:hover { text-decoration: underline; }
+.trade .note { margin-top: 12px; }
+.trade-row + .trade-row { border-top: 1px solid var(--border); padding-top: 12px; }
+@media (max-width: 600px) {
+  .trade-row { flex-direction: column; align-items: stretch; }
+  .trade-swap { justify-content: center; }
+  .trade-info { flex: none; text-align: center; }
+}
+
 /* Where to find */
 .where { margin: 0 0 16px; }
 .where-table a { color: var(--name); text-decoration: none; }

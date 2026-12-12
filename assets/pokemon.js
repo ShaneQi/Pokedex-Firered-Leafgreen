@@ -11,11 +11,12 @@
     return;
   }
 
-  const [p, list, matchups, moves] = await Promise.all([
+  const [p, list, matchups, moves, allTrades] = await Promise.all([
     Dex.json(`data/pokemon/${pad(id)}.json`),
     Dex.json("data/pokemon.json"),
     Dex.json("data/matchups.json"),
     Dex.json("data/moves.json"),
+    Dex.json("data/trades.json"),
   ]);
 
   document.title = `#${pad(p.id)} ${p.name} · FireRed & LeafGreen Pokédex`;
@@ -75,6 +76,10 @@
 
   const row = (label, value) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`;
 
+  // In-game trades where you give or get this Pokémon (data/trades.json).
+  const trades = allTrades.filter((t) => t.give === p.id || t.get === p.id);
+  const tradeItems = trades.some((t) => t.held) ? await Dex.itemsByName() : new Map();
+
   const st = Dex.saveDex(p.id);
   const saveLine = st ? `<div class="save-state save-${st}">${{ owned: "Caught in your save", seen: "Seen in your save", unseen: "Not seen in your save" }[st]}</div>` : "";
   root.innerHTML = `
@@ -101,6 +106,11 @@
       <h2>Evolution</h2>
       ${evolution(p)}
     </section>
+${trades.length ? `
+    <section class="panel trade" id="trade">
+      <h2>Trade</h2>
+      ${tradeSection(trades, tradeItems)}
+    </section>` : ""}
 
     <div class="panels">
       <section class="panel" id="profile">
@@ -280,6 +290,28 @@
     const html = `<div class="evo-tree">${node(tree)}</div>`;
     const footnotes = [...notes].map(([note, names]) => `<p class="note evo-note">* ${esc(names.join(", "))}: ${esc(note)}.</p>`).join("");
     return html + footnotes;
+  }
+
+  function tradeSection(trades, itemsByName) {
+    const mons = Object.fromEntries(list.map((s) => [s.id, s]));
+    const rows = trades.map((t) => {
+      const extra = [`Nicknamed <b>${esc(t.nickname)}</b>`, `OT ${esc(t.ot)}`];
+      if (t.held) extra.push(`holds ${itemsByName.has(t.held) ? Dex.itemLink(itemsByName.get(t.held)) : esc(t.held)}`);
+      return `
+      <div class="trade-row">
+        <div class="trade-swap">
+          <div class="trade-side"><span class="trade-label">You give</span>${evoCard(mons[t.give])}</div>
+          <span class="trade-arrow" aria-hidden="true">⇄</span>
+          <div class="trade-side"><span class="trade-label">You get</span>${evoCard(mons[t.get])}</div>
+        </div>
+        <div class="trade-info">
+          <div class="trade-where"><a href="area.html?id=${t.area}">${esc(t.place)}</a>${Dex.ver(t.versions)}</div>
+          <div class="muted small">${extra.join(" · ")}</div>
+        </div>
+      </div>`;
+    }).join("");
+    return `<div class="trade-list">${rows}</div>
+      <p class="muted note">Trades with people in the game. The Pokémon you get keeps its nickname and its original trainer (OT), so it gets 1.5× Exp. but may not obey you at high levels without enough badges.</p>`;
   }
 
   function whereToFind(w) {
