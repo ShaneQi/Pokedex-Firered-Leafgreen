@@ -1058,6 +1058,7 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 /* Tutors tab */
 .tutor-table th[scope="row"] a { text-decoration: none; color: var(--name); white-space: nowrap; }
 .tutor-table td { vertical-align: middle; }
+.tutor-table td.t-stats { display: none; }
 .tutor-table tr.picked th, .tutor-table tr.picked td { background: #e3f5e8; }
 .tutor-card { scroll-margin-top: 12px; }
 .tutor-card.got { border-color: #b9e2c4; }
@@ -1073,7 +1074,8 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
   .tutor-table tr > * { border: 0 !important; padding: 1px 6px !important; }
   .tutor-table td[data-label="Where"], .tutor-table td[data-label="Needs"] { grid-column: 1 / -1; font-size: 0.85rem; }
   .tutor-table td[data-label="Needs"]::before { content: "Needs: "; color: var(--muted); }
-  .tutor-table td.none, .tutor-table td.num { display: none; }
+  .tutor-table td.none, .tutor-table td.num, .tutor-table td.t-stat { display: none; }
+  .tutor-table td.t-stats { display: block; grid-column: 1 / -1; }
 }
 .tutor-card .gym-head a:not(.pill), .tutor-yours a { color: var(--name); text-decoration: none; }
 .tutor-card .gym-head a:hover { text-decoration: underline; }

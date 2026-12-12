@@ -56,12 +56,15 @@
   function draw() {
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
     table.innerHTML = `
-      <thead><tr><th>Move</th><th>Type</th><th>Where</th><th>Needs</th><th class="num">Can learn</th></tr></thead>
+      <thead><tr><th>Move</th><th>Type</th><th>Cat.</th><th class="num">Power</th><th class="num">Acc.</th><th class="num">PP</th><th>Where</th><th>Needs</th><th class="num">Can learn</th></tr></thead>
       <tbody>${tutors.map((t) => {
         const m = moves[t.move];
         return `<tr${s && taught(t) ? ' class="picked"' : ""}>
           <th scope="row"><a href="#tutor-${t.move}">${esc(m.name)}</a>${tag(t)}</th>
           <td data-label="Type">${Dex.typePill(m.type)}</td>
+          <td class="t-stat">${Dex.category(m.category)}</td>
+          <td class="num t-stat">${Dex.power(m)}</td><td class="num t-stat">${Dex.accuracy(m)}</td><td class="num t-stat">${m.pp}</td>
+          <td class="t-stats small">${Dex.category(m.category)} <span class="muted">Power</span> ${Dex.power(m)} <span class="muted">· Acc.</span> ${Dex.accuracy(m)} <span class="muted">· PP</span> ${m.pp}</td>
           <td data-label="Where"><a href="${placeUrl(t)}">${esc(t.place)}</a></td>
           <td data-label="Needs"${needs(t) ? "" : ' class="none"'}>${needs(t) || '<span class="muted">—</span>'}</td>
           <td data-label="Can learn" class="num">${shown(who(t)).length}</td></tr>`;
