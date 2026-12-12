@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FireRed &amp; LeafGreen Pokédex</title>
-  <link rel="stylesheet" href="assets/styles.css?v=820921dd9a">
+  <link rel="stylesheet" href="assets/styles.css?v=fe282640c6">
 </head>
 <body>
   <header class="site">
@@ -25,11 +25,34 @@
         <button type="button" data-dex="kanto" aria-pressed="true">Kanto</button>
         <button type="button" data-dex="national" aria-pressed="false">National</button>
       </div>
+      <div class="dex-toggle view-toggle" role="group" aria-label="View">
+        <button type="button" data-view="grid" aria-pressed="true">Grid</button>
+        <button type="button" data-view="list" aria-pressed="false">Stats list</button>
+      </div>
       <input id="search" type="search" placeholder="Filter by name or number" aria-label="Filter Pokémon by name or number" autocomplete="off">
     </div>
   </header>
   <main>
     <ul id="grid" class="grid" aria-live="polite"></ul>
+    <div id="list-wrap" class="scroll stats-list-wrap" hidden>
+      <table id="list" class="stats-list sortable">
+        <thead>
+          <tr>
+            <th data-sort="id" class="num">#</th>
+            <th data-sort="name" class="mon-col">Pokémon</th>
+            <th class="types-col">Types</th>
+            <th data-sort="s0" class="num">HP</th>
+            <th data-sort="s1" class="num">Atk</th>
+            <th data-sort="s2" class="num">Def</th>
+            <th data-sort="s3" class="num">SpA</th>
+            <th data-sort="s4" class="num">SpD</th>
+            <th data-sort="s5" class="num">Spe</th>
+            <th data-sort="total" class="num">Total</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
     <p id="empty" class="empty" hidden>No Pokémon match your search.</p>
   </main>
   <footer class="foot">
@@ -37,6 +60,6 @@
   </footer>
   <script src="assets/common.js?v=6c2ca4d612"></script>
   <script src="assets/save.js?v=bb522194d1"></script>
-  <script src="assets/app.js?v=489d840a5e"></script>
+  <script src="assets/app.js?v=32530c768b"></script>
 </body>
 </html>

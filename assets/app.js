@@ -2,7 +2,7 @@
   const grid = document.getElementById("grid");
   const empty = document.getElementById("empty");
   const search = document.getElementById("search");
-  const dexButtons = document.querySelectorAll(".dex-toggle button");
+  const dexButtons = document.querySelectorAll(".dex-toggle button[data-dex]");
   const progress = document.getElementById("dex-progress");
 
   // Remember the dex/search choice so returning from a detail page keeps it.
@@ -12,7 +12,18 @@
   let dex = saved.dex === "national" ? "national" : "kanto";
   search.value = saved.q || "";
 
-  const pokemon = await Dex.json("data/pokemon.json");
+  const listWrap = document.getElementById("list-wrap");
+  const tbody = document.querySelector("#list tbody");
+  const viewButtons = document.querySelectorAll(".view-toggle button");
+  const sortHeaders = document.querySelectorAll("#list th[data-sort]");
+  // Grid or stats list, and the list's sort, are a lasting preference.
+  const pref = (() => {
+    try { return JSON.parse(localStorage.getItem("dexView") || "{}"); } catch { return {}; }
+  })();
+  let view = pref.view === "list" ? "list" : "grid";
+  let sortKey = pref.sortKey || "id", sortDir = pref.sortDir === -1 ? -1 : 1;
+
+  const [pokemon, baseStats] = await Promise.all([Dex.json("data/pokemon.json"), Dex.json("data/base-stats.json")]);
   const pad = (n) => String(n).padStart(3, "0");
 
   function card(p) {
@@ -34,18 +45,72 @@
     return li;
   }
 
-  const cards = pokemon.map((p) => ({ p, el: card(p), key: `${p.name.toLowerCase()} ${p.id} ${pad(p.id)}` }));
+  // Same colour bands as the bars on a Pokémon's own page.
+  const statColor = (v) => (v < 50 ? "#f08030" : v < 80 ? "#f8d030" : v < 100 ? "#a0d040" : v < 120 ? "#48b858" : "#20a0b0");
+
+  function row(p, stats) {
+    const tr = document.createElement("tr");
+    const st = Dex.saveDex(p.id);
+    if (st) tr.classList.add(`save-${st}`);
+    const types = p.types.map((t) => `<span class="type-${t.toLowerCase()}">${t}</span>`).join('<span class="sep">·</span>');
+    const total = stats.reduce((a, b) => a + b, 0);
+    tr.innerHTML = `
+      <td class="num lead">${pad(p.id)}</td>
+      <td class="mon-col"><a href="pokemon.html?id=${p.id}">
+        <img src="sprites/front/${pad(p.id)}.png" alt="" width="40" height="40" loading="lazy">
+        <span class="mon-text"><span class="name">${p.name}</span>${Dex.saveTag(p.id)}<span class="types mobile-types"><span class="muted">#${pad(p.id)}</span> ${types}</span></span>
+      </a></td>
+      <td class="types types-col">${types}</td>
+      ${stats.map((v) => `<td class="num stat"><span class="sv">${v}</span><span class="sb" style="width:${Math.min(100, (v / 180) * 100)}%;background:${statColor(v)}"></span></td>`).join("")}
+      <td class="num total">${total}</td>`;
+    return tr;
+  }
+
+  const cards = pokemon.map((p) => {
+    const stats = baseStats[p.id]?.stats || [0, 0, 0, 0, 0, 0];
+    const sort = { id: p.id, name: p.name, total: stats.reduce((a, b) => a + b, 0) };
+    stats.forEach((v, i) => (sort[`s${i}`] = v));
+    return { p, el: card(p), tr: row(p, stats), sort, key: `${p.name.toLowerCase()} ${p.id} ${pad(p.id)}` };
+  });
   grid.append(...cards.map((c) => c.el));
+
+  function sortList() {
+    const sorted = [...cards].sort((a, b) => {
+      const x = a.sort[sortKey], y = b.sort[sortKey];
+      const c = typeof x === "string" ? x.localeCompare(y) : x - y;
+      return c * sortDir || a.p.id - b.p.id;
+    });
+    tbody.append(...sorted.map((c) => c.tr));
+    sortHeaders.forEach((h) => h.setAttribute("aria-sort", h.dataset.sort === sortKey ? (sortDir > 0 ? "ascending" : "descending") : "none"));
+  }
+  sortHeaders.forEach((h) =>
+    h.addEventListener("click", () => {
+      const k = h.dataset.sort;
+      // Stats sort highest first on the first tap; number and name sort A to Z.
+      sortDir = k === sortKey ? -sortDir : (k === "id" || k === "name" ? 1 : -1);
+      sortKey = k;
+      sortList();
+      savePref();
+    })
+  );
+  function savePref() {
+    try { localStorage.setItem("dexView", JSON.stringify({ view, sortKey, sortDir })); } catch {}
+  }
+  sortList();
 
   function render() {
     const q = search.value.trim().toLowerCase().replace(/^#/, "");
     let shown = 0;
-    for (const { p, el, key } of cards) {
+    for (const { p, el, tr, key } of cards) {
       const visible = (dex === "national" || p.kanto) && (!q || key.includes(q));
       el.hidden = !visible;
+      tr.hidden = !visible;
       if (visible) shown++;
     }
     empty.hidden = shown > 0;
+    grid.hidden = view !== "grid";
+    listWrap.hidden = view !== "list" || shown === 0;
+    viewButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
     // "(12/151 seen, 5/151 caught)" for the dex being shown, from the save's Pokédex flags.
     if (Dex.save) {
       const inDex = pokemon.filter((p) => dex === "national" || p.kanto);
@@ -63,6 +128,13 @@
     btn.addEventListener("click", () => {
       dex = btn.dataset.dex;
       render();
+    })
+  );
+  viewButtons.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      view = btn.dataset.view;
+      render();
+      savePref();
     })
   );
   search.addEventListener("input", render);
