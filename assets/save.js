@@ -119,6 +119,8 @@ const DexSaveFile = (() => {
       ot: text(new Uint8Array(v.buffer, v.byteOffset + off + 20, 7)),
       ivs: ivList, evs: evList, abilitySlot: (ivs >>> 31) & 1,
       stats, hp: party ? v.getUint16(off + 86, true) : null,
+      // Friendship (0-255) sits in the growth substructure after PP bonuses; in an egg it counts hatch cycles.
+      friendship: egg ? null : secure.getUint8(g + 9),
       metLevel: origins & 0x7F,
       ball: BALLS[(origins >> 11) & 0xF] || null,
     };
@@ -164,7 +166,7 @@ const DexSaveFile = (() => {
 
     const n = meta.species.reduce((a, b) => Math.max(a, b), 0);
     return {
-      version: 2, // 2: Pokémon have ivs, evs, abilitySlot (and stats/hp in the party)
+      version: 3, // 2: Pokémon have ivs, evs, abilitySlot (and stats/hp in the party); 3: friendship
       name: text(new Uint8Array(sb2.buffer, 0, 8)),
       gender: sb2.getUint8(8) ? "female" : "male",
       tid: otId & 0xFFFF,

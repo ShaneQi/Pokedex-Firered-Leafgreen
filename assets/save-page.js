@@ -77,6 +77,23 @@
       ability: mon.abilitySlot != null ? (base[mon.species]?.abilities[mon.abilitySlot] ?? base[mon.species]?.abilities[0]) : null,
       hp: mon.ivs ? hiddenPower(mon.ivs) : null };
   });
+  // Friendship (pret pokemon.c / battle_script_commands.c): friendship evolutions need 220+ on a level up;
+  // Return's power is 10 × friendship ÷ 25, Frustration's 10 × (255 − friendship) ÷ 25, at least 1.
+  const FRIEND_EVOS = { 42: 169, 113: 242, 172: 25, 173: 35, 174: 39, 175: 176, 298: 183 };
+  const returnPower = (f) => Math.max(1, Math.floor((10 * f) / 25));
+  const friendTier = (f) => f >= 255 ? "Max" : f >= 220 ? "Very high" : f >= 150 ? "High" : f >= 70 ? "Average" : f >= 1 ? "Low" : "None";
+  const friendBlock = (m) => {
+    if (m.egg) return "";
+    if (m.friendship == null) return `<div class="muted small">Friendship: import the save again to see it</div>`;
+    const f = m.friendship, evo = FRIEND_EVOS[m.species], into = evo && mons[evo]?.name;
+    const evoLine = !into ? "" : f >= 220
+      ? `<div class="small friend-ready">Evolves into ${esc(into)} on its next level up</div>`
+      : `<div class="muted small">Evolves into ${esc(into)} at 220 (${220 - f} to go)</div>`;
+    return `<div class="friend" title="Friendship ${f} of 255 (${friendTier(f)}) · Return ${returnPower(f)} power, Frustration ${returnPower(255 - f)}">
+        <span class="small"><span class="friend-heart" aria-hidden="true">♥</span> Friendship <b>${f}</b></span>
+        <span class="friend-bar${f >= 220 ? " high" : ""}" role="img" aria-label="${f} of 255"><span style="width:${(f / 255) * 100}%"></span></span>
+      </div>${evoLine}`;
+  };
   let statView = "stats", statSort = null; // statSort: {key, dir}
   function statsTable() {
     const rows = statRows();
@@ -86,7 +103,8 @@
     const vals = (r) => statView === "ivs" ? r.mon.ivs : statView === "evs" ? r.mon.evs
       : statView === "base" ? base[r.mon.species].stats : r.stats;
     const total = (r) => vals(r).reduce((a, b) => a + b, 0);
-    const key = (r, k) => k === "name" ? r.p.name : k === "level" ? r.mon.level : k === "total" ? total(r) : vals(r)[k];
+    const key = (r, k) => k === "name" ? r.p.name : k === "level" ? r.mon.level : k === "total" ? total(r)
+      : k === "friend" ? (r.mon.friendship ?? -1) : vals(r)[k];
     if (statSort) {
       const { key: k, dir } = statSort;
       rows.sort((a, b) => (k === "name" ? key(a, k).localeCompare(key(b, k)) : key(a, k) - key(b, k)) * dir || a.n - b.n);
@@ -109,7 +127,7 @@
     return `<div class="scroll"><table class="where-table stat-table">
       <thead><tr>${head("name", "Pokémon", "")}${head("level", "Lv.")}<th>Nature</th>
         ${STAT_NAMES.map((nm, i) => head(i, nm)).join("")}${head("total", "Total")}
-        ${statView === "ivs" ? "<th>Hidden Power</th>" : statView === "stats" ? "<th>Ability</th>" : ""}</tr></thead>
+        ${statView === "ivs" ? "<th>Hidden Power</th>" : statView === "stats" ? `<th>Ability</th>${head("friend", "Friendship")}` : ""}</tr></thead>
       <tbody>${rows.map((r) => `<tr>
         <td><a class="stat-mon" href="pokemon.html?id=${r.p.id}"><img src="sprites/${r.mon.shiny ? "shiny" : "front"}/${pad(r.p.id)}.png" alt="" width="32" height="32" loading="lazy">
           <span><b>${esc(r.mon.nickname || r.p.name)}</b>${r.mon.nickname && r.mon.nickname.toLowerCase() !== r.p.name.toLowerCase() ? ` <span class="muted small">${esc(r.p.name)}</span>` : ""}
@@ -119,7 +137,7 @@
         ${STAT_NAMES.map((_, i) => cell(r, i)).join("")}
         <td class="num"><b>${total(r)}</b>${statView === "ivs" ? '<span class="muted small">/186</span>' : statView === "evs" ? '<span class="muted small">/510</span>' : ""}</td>
         ${statView === "ivs" ? `<td>${Dex.typeLink(r.hp.type)} <span class="muted small">${r.hp.power}</span></td>`
-          : statView === "stats" ? `<td class="small">${esc(r.ability ?? "")}</td>` : ""}
+          : statView === "stats" ? `<td class="small">${esc(r.ability ?? "")}</td><td class="num${r.mon.friendship >= 220 ? " iv-best" : ""}">${r.mon.friendship ?? '<span class="muted">?</span>'}</td>` : ""}
       </tr>`).join("")}</tbody></table></div>`;
   }
   function drawStats() {
@@ -128,7 +146,7 @@
     box.innerHTML = statsTable();
     document.querySelectorAll("#stat-view button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === statView)));
     document.getElementById("stat-note").innerHTML = {
-      stats: "Party Pokémon show the stats stored in the save; boxed ones are worked out the game's way from base stats, IVs, EVs, level and nature.",
+      stats: "Party Pokémon show the stats stored in the save; boxed ones are worked out the game's way from base stats, IVs, EVs, level and nature. Friendship is 0–255; <span class=\"iv-best\">220</span> or more evolves friendship evolvers.",
       base: "The species' base stats, the same for every Pokémon of that species. <span class=\"iv-best\">100</span> or more is high, <span class=\"iv-low\">under 50</span> low.",
       ivs: "IVs (0–31 per stat) are fixed when you get the Pokémon. <span class=\"iv-best\">31</span> is the best. Hidden Power's type and power come from them.",
       evs: "EVs come from battles and vitamins: up to 255 in a stat and 510 in all; every 4 is +1 to the stat at level 100.",
@@ -167,6 +185,7 @@
           <div class="muted small">${m.egg ? `${esc(p.name)} egg` : `${m.nickname && m.nickname.toLowerCase() !== p.name.toLowerCase() ? `${esc(p.name)} · ` : ""}Lv. ${m.level} · ${m.nature}`}</div>
           ${m.egg ? "" : `<div class="mon-types">${p.types.map(Dex.typePill).join("")}</div>`}
           ${m.item ? `<div class="muted small">Holds ${esc(m.item)}</div>` : ""}
+          ${friendBlock(m)}
           ${m.egg ? "" : `<ul class="small mon-moves">${m.moves.map((id) => `<li><a href="move.html?id=${id}">${esc(moves[id]?.name ?? id)}</a></li>`).join("")}</ul>`}
         </div>
       </li>`;

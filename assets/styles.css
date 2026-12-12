@@ -978,3 +978,12 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .here-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 1px 7px; border-radius: 999px;
   background: #fde7e4; color: #b3261e; margin-left: 6px; vertical-align: middle; white-space: nowrap; }
 .area-list li.here a { border: 2px solid #e83020; background: #fff8f7; padding: 9px 11px; }
+
+/* Friendship on save page party cards */
+.save-mon .friend { display: flex; align-items: center; gap: 8px; margin-top: 2px; white-space: nowrap; }
+.save-mon .friend-bar { width: 56px; flex: none; }
+.friend-heart { color: #e05a8a; }
+.friend-bar { display: inline-block; width: 70px; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.friend-bar > span { display: block; height: 100%; background: #e05a8a; opacity: 0.6; }
+.friend-bar.high > span { opacity: 1; }
+.friend-ready { color: #1f8a4c; font-weight: 600; }
