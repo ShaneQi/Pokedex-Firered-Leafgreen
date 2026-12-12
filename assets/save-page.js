@@ -103,7 +103,7 @@
     const vals = (r) => statView === "ivs" ? r.mon.ivs : statView === "evs" ? r.mon.evs
       : statView === "base" ? base[r.mon.species].stats : r.stats;
     const total = (r) => vals(r).reduce((a, b) => a + b, 0);
-    const key = (r, k) => k === "name" ? r.p.name : k === "level" ? r.mon.level : k === "total" ? total(r)
+    const key = (r, k) => k === "dex" ? r.p.id : k === "name" ? r.p.name : k === "level" ? r.mon.level : k === "total" ? total(r)
       : k === "friend" ? (r.mon.friendship ?? -1) : vals(r)[k];
     if (statSort) {
       const { key: k, dir } = statSort;
@@ -125,10 +125,11 @@
       return `<td class="num ${cls}">${v}${mark}</td>`;
     };
     return `<div class="scroll"><table class="where-table stat-table">
-      <thead><tr>${head("name", "Pokémon", "")}${head("level", "Lv.")}<th>Nature</th>
+      <thead><tr>${head("dex", "#", "num dex-col")}${head("name", "Pokémon", "")}${head("level", "Lv.")}<th>Nature</th>
         ${STAT_NAMES.map((nm, i) => head(i, nm)).join("")}${head("total", "Total")}
         ${statView === "ivs" ? "<th>Hidden Power</th>" : statView === "stats" ? `<th>Ability</th>${head("friend", "Friendship")}` : ""}</tr></thead>
       <tbody>${rows.map((r) => `<tr>
+        <td class="num dex-col muted">${pad(r.p.id)}</td>
         <td><a class="stat-mon" href="pokemon.html?id=${r.p.id}"><img src="sprites/${r.mon.shiny ? "shiny" : "front"}/${pad(r.p.id)}.png" alt="" width="32" height="32" loading="lazy">
           <span><b>${esc(r.mon.nickname || r.p.name)}</b>${r.mon.nickname && r.mon.nickname.toLowerCase() !== r.p.name.toLowerCase() ? ` <span class="muted small">${esc(r.p.name)}</span>` : ""}
           <span class="muted small">${esc(r.where)}</span></span></a></td>
@@ -158,7 +159,7 @@
     const sb = e.target.closest(".stat-table th button");
     if (sb) {
       const k = /^\d$/.test(sb.dataset.sort) ? +sb.dataset.sort : sb.dataset.sort;
-      statSort = statSort?.key === k ? (statSort.dir < 0 ? { key: k, dir: 1 } : null) : { key: k, dir: k === "name" ? 1 : -1 };
+      statSort = statSort?.key === k ? (statSort.dir < 0 ? { key: k, dir: 1 } : null) : { key: k, dir: k === "name" || k === "dex" ? 1 : -1 };
       drawStats();
     }
   });

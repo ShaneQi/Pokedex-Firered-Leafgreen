@@ -761,6 +761,7 @@ a.pill:hover { filter: brightness(1.08); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1
 .stat-table th[aria-sort="ascending"] button, .stat-table th[aria-sort="descending"] button { color: var(--name); }
 .stat-table td { white-space: nowrap; vertical-align: middle; }
 .stat-table td.num, .stat-table th.num { text-align: right; padding-left: 10px; }
+.stat-table .dex-col { width: 1%; padding-left: 0; padding-right: 8px; font-variant-numeric: tabular-nums; }
 .stat-mon { display: flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
 .stat-mon img { image-rendering: pixelated; }
 .stat-mon > span { display: flex; flex-direction: column; line-height: 1.2; }
