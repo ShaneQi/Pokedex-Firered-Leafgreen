@@ -129,15 +129,16 @@
       <h2>Weaknesses</h2>
       <div id="type-matchups"></div>
       <div class="threats-head">
-        <h3 id="threats-title">Pokémon that hit it hardest</h3>
+        <h3><span id="threats-title">Pokémon that hit it hardest</span> <button type="button" class="info-tip" data-tip="threats-note" aria-label="How this list works">i</button></h3>
         <div class="dex-toggle small" role="group" aria-label="Which Pokémon to list">
           <button type="button" data-dex="kanto">Kanto</button>
           <button type="button" data-dex="national">National</button>
         </div>
       </div>
-      <p class="muted note" id="threats-note">Every Pokémon, ranked by its strongest move against this one that it can learn by level-up, TM/HM or tutor (on a tie, the easiest to learn). Any move it isn't immune to counts, not only super-effective ones: a strong ×1 move can out-damage a weak ×2 one. The badge shows effectiveness, including the ×1.5 <b>STAB</b> (same-type attack bonus) when the move is the attacker's own type: ×6 is ×4 with STAB, ×3 is ×2 with STAB. Multi-hit moves count their average hits (25×3); moves whose power <b>varies</b> count at their average (~): Magnitude 71, Reversal 56, and Low Kick by this Pokémon's weight. Moves that cost a turn (Hyper Beam and the other recharge moves, Solar Beam and the other charge moves) and Focus Punch count at half power (150÷2).</p>
+      <p class="muted note" id="threats-note" hidden>Every Pokémon, ranked by its strongest move against this one that it can learn by level-up, TM/HM or tutor (on a tie, the easiest to learn). Any move it isn't immune to counts, not only super-effective ones: a strong ×1 move can out-damage a weak ×2 one. The badge shows effectiveness, including the ×1.5 <b>STAB</b> (same-type attack bonus) when the move is the attacker's own type: ×6 is ×4 with STAB, ×3 is ×2 with STAB. Multi-hit moves count their average hits (25×3); moves whose power <b>varies</b> count at their average (~): Magnitude 71, Reversal 56, and Low Kick by this Pokémon's weight. Moves that cost a turn (Hyper Beam and the other recharge moves, Solar Beam and the other charge moves) and Focus Punch count at half power (150÷2).</p>
       <div id="threat-filters" class="threat-filters"></div>
       <p class="threats-formula"><b>Score = move power × hits × base Attack or Sp. Atk ÷ the target's base Defense or Sp. Def × type effectiveness × STAB (1.5)</b></p>
+      <p id="formula-note" hidden></p>
       <div id="party-threats" hidden></div>
       <h4 id="pc-title" class="threats-sub" hidden>Your PC</h4>
       <ul id="threats" class="threats"></ul>
@@ -192,6 +193,16 @@
     shiny.setAttribute("aria-pressed", String(on));
     sprite.src = `sprites/${on ? "shiny" : "front"}/${pad(p.id)}.png`;
     if (badge) badge.querySelector("img").src = sprite.src;
+  });
+
+  // Info buttons (i) open their long explanation (a hidden element named by data-tip) in the shared popover.
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".info-tip[data-tip]");
+    if (!b) return;
+    const label = b.getAttribute("aria-label");
+    Dex.popover(b, label, `<div class="mp-head"><b class="mp-name">${Dex.esc(label)}</b>
+      <button type="button" class="mp-close" aria-label="Close">×</button></div>
+      <div class="mp-desc tip-body">${document.getElementById(b.dataset.tip).innerHTML}</div>`);
   });
 
   // A small floating badge (bottom left) with this Pokémon's icon, number and name, shown once the hero scrolls out of
@@ -662,7 +673,9 @@
         strongest first by the damage below (the first 12, then Show all) (the badge is effectiveness × STAB, the ×1.5 same-type attack bonus). Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~); charge and recharge moves and Focus Punch at half (÷2).
         Each card shows the <b>real damage</b> one use does, worked out with the game's own formula: your Pokémon's level and real Attack or Sp. Atk (with its IVs, EVs and nature), its held item, its ability and your badges.
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
-      document.querySelector(".threats-formula").innerHTML = `<b>Damage = ((Attack × power × (2 × level ÷ 5 + 2) ÷ Defense) ÷ 50 + 2) × STAB 1.5 × type effectiveness × 90%</b>, rounded down after each step as in the game.
+      document.querySelector(".threats-formula").innerHTML = `<b>Damage = ((Attack × power × (2 × level ÷ 5 + 2) ÷ Defense) ÷ 50 + 2) × STAB 1.5 × type effectiveness × 90%</b>
+        <button type="button" class="info-tip" data-tip="formula-note" aria-label="About this formula">i</button>`;
+      document.getElementById("formula-note").innerHTML = `Rounded down after each step as in the game.
         Attack or Sp. Atk includes Huge Power/Pure Power ×2, Hustle ×1.5, the Boulder Badge (Attack) and Volcano Badge (Sp. Atk) ×1.1, a type item like Charcoal ×1.1, Choice Band ×1.5, and Light Ball or Thick Club ×2.
         The target is treated as a wild ${esc(p.name)}: neutral nature, every IV 15, no EVs. The 90% is the random roll (85–100%) fixed; no critical hits, weather, screens or stat changes.
         Charge and recharge moves and Focus Punch show their full damage but rank at half.`;
