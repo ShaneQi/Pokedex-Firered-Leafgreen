@@ -10,7 +10,8 @@
   "place": "Route 2, house",
   "nickname": "Mimien",
   "ot": "Reyley",
-  "held": null
+  "held": null,
+  "flag": 584
  },
  {
   "give": 61,
@@ -23,7 +24,8 @@
   "place": "Cerulean City, house",
   "nickname": "Zynx",
   "ot": "Dontae",
-  "held": "Fab Mail"
+  "held": "Fab Mail",
+  "flag": 586
  },
  {
   "give": 32,
@@ -35,7 +37,8 @@
   "place": "Underground Path, Route 5 entrance",
   "nickname": "Ms. Nido",
   "ot": "Saige",
-  "held": "TinyMushroom"
+  "held": "TinyMushroom",
+  "flag": 587
  },
  {
   "give": 21,
@@ -48,7 +51,8 @@
   "place": "Vermilion City, house",
   "nickname": "Ch'ding",
   "ot": "Elyssa",
-  "held": "Stick"
+  "held": "Stick",
+  "flag": 589
  },
  {
   "give": 33,
@@ -60,7 +64,8 @@
   "place": "Route 11 gate, 2F",
   "nickname": "Nina",
   "ot": "Turner",
-  "held": null
+  "held": null,
+  "flag": 593
  },
  {
   "give": 55,
@@ -72,7 +77,8 @@
   "place": "Route 18 gate, 2F",
   "nickname": "Marc",
   "ot": "Haden",
-  "held": null
+  "held": null,
+  "flag": 599
  },
  {
   "give": 26,
@@ -85,7 +91,8 @@
   "place": "Cinnabar Island, Pokémon Lab",
   "nickname": "Esphere",
   "ot": "Clifton",
-  "held": null
+  "held": null,
+  "flag": 628
  },
  {
   "give": 48,
@@ -98,7 +105,8 @@
   "place": "Cinnabar Island, Pokémon Lab",
   "nickname": "Tangeny",
   "ot": "Norma",
-  "held": "Stardust"
+  "held": "Stardust",
+  "flag": 629
  },
  {
   "give": 77,
@@ -111,7 +119,8 @@
   "place": "Cinnabar Island, Pokémon Lab",
   "nickname": "Seelor",
   "ot": "Garett",
-  "held": null
+  "held": null,
+  "flag": 630
  },
  {
   "give": 29,
@@ -123,7 +132,8 @@
   "place": "Underground Path, Route 5 entrance",
   "nickname": "Mr. Nido",
   "ot": "Saige",
-  "held": "TinyMushroom"
+  "held": "TinyMushroom",
+  "flag": 587
  },
  {
   "give": 30,
@@ -135,7 +145,8 @@
   "place": "Route 11 gate, 2F",
   "nickname": "Nino",
   "ot": "Turner",
-  "held": null
+  "held": null,
+  "flag": 593
  },
  {
   "give": 80,
@@ -147,6 +158,7 @@
   "place": "Route 18 gate, 2F",
   "nickname": "Marc",
   "ot": "Haden",
-  "held": null
+  "held": null,
+  "flag": 599
  }
 ]

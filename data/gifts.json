@@ -1,0 +1,278 @@
+[
+ {
+  "get": 1,
+  "kind": "Gift",
+  "area": "pallet-town",
+  "place": "Pallet Town, Professor Oak's Lab",
+  "level": 5,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "note": "Pick one of Bulbasaur, Charmander and Squirtle",
+  "flag": 2088
+ },
+ {
+  "get": 4,
+  "kind": "Gift",
+  "area": "pallet-town",
+  "place": "Pallet Town, Professor Oak's Lab",
+  "level": 5,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "note": "Pick one of Bulbasaur, Charmander and Squirtle",
+  "flag": 2088
+ },
+ {
+  "get": 7,
+  "kind": "Gift",
+  "area": "pallet-town",
+  "place": "Pallet Town, Professor Oak's Lab",
+  "level": 5,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "note": "Pick one of Bulbasaur, Charmander and Squirtle",
+  "flag": 2088
+ },
+ {
+  "get": 129,
+  "kind": "Buy",
+  "area": "route-4",
+  "place": "Route 4, Pokémon Center",
+  "level": 5,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "note": "A man sells it for ₽500",
+  "flag": 585
+ },
+ {
+  "get": 133,
+  "kind": "Gift",
+  "area": "celadon-city",
+  "place": "Celadon City, Condominiums roof",
+  "level": 25,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "note": null,
+  "flag": 611
+ },
+ {
+  "get": 63,
+  "kind": "Prize",
+  "area": "celadon-city",
+  "place": "Celadon City, Game Corner",
+  "level": 9,
+  "versions": [
+   "FR"
+  ],
+  "note": "180 coins",
+  "flag": null
+ },
+ {
+  "get": 63,
+  "kind": "Prize",
+  "area": "celadon-city",
+  "place": "Celadon City, Game Corner",
+  "level": 7,
+  "versions": [
+   "LG"
+  ],
+  "note": "120 coins",
+  "flag": null
+ },
+ {
+  "get": 35,
+  "kind": "Prize",
+  "area": "celadon-city",
+  "place": "Celadon City, Game Corner",
+  "level": 8,
+  "versions": [
+   "FR"
+  ],
+  "note": "500 coins",
+  "flag": null
+ },
+ {
+  "get": 35,
+  "kind": "Prize",
+  "area": "celadon-city",
+  "place": "Celadon City, Game Corner",
+  "level": 12,
+  "versions": [
+   "LG"
+  ],
+  "note": "750 coins",
+  "flag": null
+ },
+ {
+  "get": 147,
+  "kind": "Prize",
+  "area": "celadon-city",
+  "place": "Celadon City, Game Corner",
+  "level": 18,
+  "versions": [
+   "FR"
+  ],
+  "note": "2,800 coins",
+  "flag": null
+ },
+ {
+  "get": 147,
+  "kind": "Prize",
+  "area": "celadon-city",
+  "place": "Celadon City, Game Corner",
+  "level": 24,
+  "versions": [
+   "LG"
+  ],
+  "note": "4,600 coins",
+  "flag": null
+ },
+ {
+  "get": 123,
+  "kind": "Prize",
+  "area": "celadon-city",
+  "place": "Celadon City, Game Corner",
+  "level": 25,
+  "versions": [
+   "FR"
+  ],
+  "note": "5,500 coins",
+  "flag": null
+ },
+ {
+  "get": 127,
+  "kind": "Prize",
+  "area": "celadon-city",
+  "place": "Celadon City, Game Corner",
+  "level": 18,
+  "versions": [
+   "LG"
+  ],
+  "note": "2,500 coins",
+  "flag": null
+ },
+ {
+  "get": 137,
+  "kind": "Prize",
+  "area": "celadon-city",
+  "place": "Celadon City, Game Corner",
+  "level": 26,
+  "versions": [
+   "FR"
+  ],
+  "note": "9,999 coins",
+  "flag": null
+ },
+ {
+  "get": 137,
+  "kind": "Prize",
+  "area": "celadon-city",
+  "place": "Celadon City, Game Corner",
+  "level": 18,
+  "versions": [
+   "LG"
+  ],
+  "note": "6,500 coins",
+  "flag": null
+ },
+ {
+  "get": 106,
+  "kind": "Gift",
+  "area": "saffron-city",
+  "place": "Saffron City, Fighting Dojo",
+  "level": 25,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "note": "Pick one of Hitmonlee and Hitmonchan",
+  "flag": 632
+ },
+ {
+  "get": 107,
+  "kind": "Gift",
+  "area": "saffron-city",
+  "place": "Saffron City, Fighting Dojo",
+  "level": 25,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "note": "Pick one of Hitmonlee and Hitmonchan",
+  "flag": 632
+ },
+ {
+  "get": 131,
+  "kind": "Gift",
+  "area": "silph-co",
+  "place": "Silph Co. 7F",
+  "level": 25,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "note": null,
+  "flag": 582
+ },
+ {
+  "get": 138,
+  "kind": "Gift",
+  "area": "cinnabar-island",
+  "place": "Cinnabar Island, Pokémon Lab",
+  "level": 5,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "note": "Revived from the Helix Fossil (Mt. Moon: pick it or the Dome Fossil)",
+  "flag": 749
+ },
+ {
+  "get": 140,
+  "kind": "Gift",
+  "area": "cinnabar-island",
+  "place": "Cinnabar Island, Pokémon Lab",
+  "level": 5,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "note": "Revived from the Dome Fossil (Mt. Moon: pick it or the Helix Fossil)",
+  "flag": 748
+ },
+ {
+  "get": 142,
+  "kind": "Gift",
+  "area": "cinnabar-island",
+  "place": "Cinnabar Island, Pokémon Lab",
+  "level": 5,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "note": "Revived from the Old Amber (Pewter City Museum)",
+  "flag": 750
+ },
+ {
+  "get": 175,
+  "kind": "Egg",
+  "area": "water-labyrinth",
+  "place": "Five Island, Water Labyrinth",
+  "level": 5,
+  "versions": [
+   "FR",
+   "LG"
+  ],
+  "note": "An egg from the Day Care man's friend; hatches at Lv. 5",
+  "flag": 730
+ }
+]

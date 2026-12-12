@@ -9,7 +9,8 @@ Run after build_data.py (it reads data/areas.json for the place and area of each
 Read from pokefirered:
 - src/data/ingame_trades.h: each trade's offered species, nickname, held item, OT and requested
   species. Some trades differ by version inside `#if defined(FIRERED)` / `#elif defined(LEAFGREEN)`.
-- data/maps/*/scripts.inc: which map runs each INGAME_TRADE_* (to check every trade has a place).
+- data/maps/*/scripts.inc: which map runs each INGAME_TRADE_* (to check every trade has a place), and the
+  FLAG_DID_*_TRADE its script sets once done (include/constants/flags.h gives its number, for save marks).
 """
 import json
 import re
@@ -19,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_data import item_names, national_dex_order, read, recase  # noqa: E402
+from save_meta import defines  # noqa: E402
 
 
 def version_text(text: str, ver: str) -> str:
@@ -76,8 +78,12 @@ def main() -> None:
             if s["kind"] == "Trade":
                 spots.setdefault(s["id"], (a["id"], s["place"]))
 
-    maps = {k: m.parent.name for m in (src / "data/maps").glob("*/scripts.inc")
-            for k in re.findall(r"INGAME_TRADE_(\w+)", m.read_text(encoding="utf-8"))}
+    maps, done = {}, {}
+    for m in (src / "data/maps").glob("*/scripts.inc"):
+        # Each trade's script names its INGAME_TRADE_* and then checks/sets its FLAG_DID_*_TRADE.
+        for k, flag in re.findall(r"INGAME_TRADE_(\w+).*?(FLAG_DID_\w+_TRADE)", m.read_text(encoding="utf-8"), re.S):
+            maps[k], done[k] = m.parent.name, flag
+    flag_nums = defines(src, "include/constants/flags.h", "FLAG_", ("include/constants/opponents.h",))
 
     out = []
     for t in merged.values():
@@ -85,7 +91,7 @@ def main() -> None:
             sys.exit(f"No map runs INGAME_TRADE_{t['key']}")
         area, place = spots[t["get"]]
         out.append({"give": t["give"], "get": t["get"], "versions": t["versions"], "area": area, "place": place,
-                    "nickname": t["nickname"], "ot": t["ot"], "held": t["held"]})
+                    "nickname": t["nickname"], "ot": t["ot"], "held": t["held"], "flag": flag_nums[done[t["key"]]]})
 
     (ROOT / "data/trades.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(out)} trades")
