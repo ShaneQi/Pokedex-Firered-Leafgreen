@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Natures · FireRed &amp; LeafGreen Pokédex</title>
+  <link rel="stylesheet" href="assets/styles.css?v=dc199782b4">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="./">FireRed &amp; LeafGreen Pokédex</a>
+    <nav class="site-nav">
+      <a href="./" data-nav="pokemon">Pokémon</a>
+      <a href="moves.html" data-nav="moves">Moves</a>
+      <a href="items.html" data-nav="items">Items</a>
+      <a href="areas.html" data-nav="areas">Areas</a>
+      <a href="gifts.html" data-nav="gifts">Trades &amp; gifts</a>
+      <a href="info.html" data-nav="info">Battle</a>
+      <a href="types.html" data-nav="types">Types</a>
+      <a href="status.html" data-nav="status">Status</a>
+      <a href="natures.html" data-nav="natures" aria-current="page">Natures</a>
+      <a href="badges.html" data-nav="badges">Badges</a>
+      <a href="save.html" data-nav="save">My save</a>
+    </nav>
+  </header>
+  <main class="detail info-page">
+    <h1>Natures</h1>
+    <p class="lead">Every Pokémon has one of 25 natures. It's fixed when you get the Pokémon and can't be changed.
+      Most natures raise one stat by 10% and lower another by 10%.</p>
+
+    <section class="panel" id="nature-list">
+      <h2>All natures</h2>
+      <p id="nature-save-note" class="muted small" hidden></p>
+      <div class="scroll"><table class="where-table info-table nature-list" id="nature-list-table"></table></div>
+    </section>
+
+    <section class="panel" id="nature-grid-sec">
+      <h2>Nature grid</h2>
+      <p>Find the stat you want raised in the rows and the one you don't mind lowered in the columns. The five on the
+        diagonal change nothing.</p>
+      <div class="scroll"><table class="where-table info-table nature-table" id="nature-grid"></table></div>
+    </section>
+
+    <section class="panel" id="nature-berries">
+      <h2>Natures and berries</h2>
+      <p>Each stat goes with a flavor, and a nature dislikes the flavor of the stat it lowers. Five berries restore ⅛ of
+        max HP when the holder's HP falls to half or less, but also confuse a Pokémon that dislikes their flavor:</p>
+      <div class="scroll"><table class="where-table info-table" id="nature-berry-table"></table></div>
+      <p>Neutral natures dislike nothing, so any of these berries is safe on them. Liked flavors do nothing in FireRed
+        and LeafGreen.</p>
+    </section>
+
+    <section class="panel" id="nature-how">
+      <h2>How a nature is picked</h2>
+      <ul>
+        <li>A Pokémon's nature is its personality value mod 25, so it's set the moment the Pokémon is created: when a
+          wild one appears, a gift is given, or an Egg is made.</li>
+        <li>In FireRed and LeafGreen nothing can steer it. Synchronize only passes on status conditions here (leading
+          with it doesn't change wild natures, unlike Emerald), and an Everstone in the Day Care doesn't pass a nature
+          on.</li>
+        <li>So to get a nature you want, catch or hatch more of that Pokémon. Each nature has a 1 in 25 chance.</li>
+        <li>The nature is shown in the Trainer memo on the first page of the Pokémon's summary.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="foot">
+    Data extracted from <a href="https://github.com/pret/pokefirered">pret/pokefirered</a>.
+  </footer>
+  <script src="assets/common.js?v=368ec52c46"></script>
+  <script src="assets/save.js?v=bb522194d1"></script>
+  <script src="assets/natures.js?v=512fd49a3c"></script>
+</body>
+</html>

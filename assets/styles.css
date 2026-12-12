@@ -295,6 +295,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 8px 16px 32px; }
 .site-nav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 6px; font-weight: 600; }
 .site-nav a:hover { color: var(--name); }
 .site-nav a[aria-current="page"] { background: #eef3fb; color: var(--name); }
+@media (max-width: 600px) { .site-nav { gap: 2px; margin-left: -8px; flex-basis: calc(100% + 8px); } .site-nav a { padding: 5px 8px; font-size: 0.95rem; } }
 .dex-nav { padding-top: 8px; }
 select { font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
 
@@ -691,12 +692,7 @@ body.has-save-switch .outline-panel { bottom: calc(168px + env(safe-area-inset-b
 .pills.wrap { flex-wrap: wrap; }
 .nature-table td, .nature-table th { text-align: center; }
 /* Info sub tabs (Battle rules / Natures): the pane holding the URL hash's target shows. */
-.subtabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 4px 0 12px; scroll-margin-top: 8px; }
-.subtabs a { white-space: nowrap; padding: 8px 14px; text-decoration: none; color: var(--muted); font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -1px; }
-.subtabs a:hover { color: var(--name); }
-.subtabs a[aria-current] { color: var(--name); border-bottom-color: var(--name); }
 .subpane[hidden] { display: none; }
-@media (max-width: 600px) { .subtabs { gap: 0; overflow-x: auto; justify-content: space-between; } .subtabs a { padding: 8px 6px; font-size: 0.92rem; } }
 .nature-list th[scope="row"] { white-space: nowrap; }
 .nature-list td { white-space: nowrap; vertical-align: middle; }
 .nature-list tr.nat-neutral th, .nature-list tr.nat-neutral td { background: #fafafa; }

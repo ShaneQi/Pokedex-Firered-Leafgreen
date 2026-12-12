@@ -4,7 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How battles work · FireRed &amp; LeafGreen Pokédex</title>
-  <link rel="stylesheet" href="assets/styles.css?v=82d888295d">
+  <link rel="stylesheet" href="assets/styles.css?v=dc199782b4">
+  <script>
+    // Natures and Badges used to be panes of this page: send old links on to their own pages.
+    (function () {
+      var h = decodeURIComponent(location.hash.slice(1)), m = /^(nature|badge)/.exec(h);
+      if (m) location.replace((m[1] === "nature" ? "natures" : "badges") + ".html" + (h === "natures" || h === "badges" ? "" : "#" + h));
+    })();
+  </script>
 </head>
 <body>
   <header class="site">
@@ -15,17 +22,16 @@
       <a href="items.html" data-nav="items">Items</a>
       <a href="areas.html" data-nav="areas">Areas</a>
       <a href="gifts.html" data-nav="gifts">Trades &amp; gifts</a>
-      <a href="info.html" data-nav="info" aria-current="page">Info</a>
+      <a href="info.html" data-nav="info" aria-current="page">Battle</a>
+      <a href="types.html" data-nav="types">Types</a>
+      <a href="status.html" data-nav="status">Status</a>
+      <a href="natures.html" data-nav="natures">Natures</a>
+      <a href="badges.html" data-nav="badges">Badges</a>
       <a href="save.html" data-nav="save">My save</a>
     </nav>
   </header>
   <main class="detail info-page">
     <h1>How battles work</h1>
-    <nav class="subtabs" aria-label="Info sections">
-      <a href="info.html#battle" data-pane="battle">Battle rules</a><a href="types.html">Types</a><a href="status.html">Status</a><a href="info.html#natures" data-pane="natures">Natures</a><a href="info.html#badges" data-pane="badges">Badges</a>
-    </nav>
-
-    <div class="subpane" id="battle">
     <p class="lead">The rules FireRed and LeafGreen use in battle, as the game itself works them out. These are the
       Generation III rules: some changed in later games, and those are pointed out.</p>
 
@@ -169,7 +175,7 @@ Other = ((2 × Base + IV + EV ÷ 4) × Level ÷ 100 + 5) × Nature</pre>
         <li><b>Nature</b> raises one stat by 10% and lowers another by 10%; five natures change nothing. A Pokémon's
           nature is shown on its summary page.</li>
       </ul>
-      <p>See the <a href="#natures">Natures</a> tab for all 25 and what each one does.</p>
+      <p>See the <a href="natures.html">Natures</a> tab for all 25 and what each one does.</p>
     </section>
 
     <section class="panel" id="exp">
@@ -233,86 +239,12 @@ Other = ((2 × Base + IV + EV ÷ 4) × Level ÷ 100 + 5) × Nature</pre>
       <p>If all your Pokémon faint, you lose money: the level of your highest-level Pokémon × an amount set by your
         badges (8 with none, then 16, 24, 36, 48, 64, 80, 100, and 120 with all eight).</p>
     </section>
-    </div>
-
-    <div class="subpane" id="natures" hidden>
-    <p class="lead">Every Pokémon has one of 25 natures. It's fixed when you get the Pokémon and can't be changed.
-      Most natures raise one stat by 10% and lower another by 10%.</p>
-
-    <section class="panel" id="nature-list">
-      <h2>All natures</h2>
-      <p id="nature-save-note" class="muted small" hidden></p>
-      <div class="scroll"><table class="where-table info-table nature-list" id="nature-list-table"></table></div>
-    </section>
-
-    <section class="panel" id="nature-grid-sec">
-      <h2>Nature grid</h2>
-      <p>Find the stat you want raised in the rows and the one you don't mind lowered in the columns. The five on the
-        diagonal change nothing.</p>
-      <div class="scroll"><table class="where-table info-table nature-table" id="nature-grid"></table></div>
-    </section>
-
-    <section class="panel" id="nature-berries">
-      <h2>Natures and berries</h2>
-      <p>Each stat goes with a flavor, and a nature dislikes the flavor of the stat it lowers. Five berries restore ⅛ of
-        max HP when the holder's HP falls to half or less, but also confuse a Pokémon that dislikes their flavor:</p>
-      <div class="scroll"><table class="where-table info-table" id="nature-berry-table"></table></div>
-      <p>Neutral natures dislike nothing, so any of these berries is safe on them. Liked flavors do nothing in FireRed
-        and LeafGreen.</p>
-    </section>
-
-    <section class="panel" id="nature-how">
-      <h2>How a nature is picked</h2>
-      <ul>
-        <li>A Pokémon's nature is its personality value mod 25, so it's set the moment the Pokémon is created: when a
-          wild one appears, a gift is given, or an Egg is made.</li>
-        <li>In FireRed and LeafGreen nothing can steer it. Synchronize only passes on status conditions here (leading
-          with it doesn't change wild natures, unlike Emerald), and an Everstone in the Day Care doesn't pass a nature
-          on.</li>
-        <li>So to get a nature you want, catch or hatch more of that Pokémon. Each nature has a 1 in 25 chance.</li>
-        <li>The nature is shown in the Trainer memo on the first page of the Pokémon's summary.</li>
-      </ul>
-    </section>
-    </div>
-
-    <div class="subpane" id="badges" hidden>
-    <p class="lead">The eight Kanto Gym badges, in the order the story leads you to them. Each one lets you use an HM
-      outside battle, and some boost your Pokémon's stats in battle or make traded Pokémon obey.</p>
-    <p class="you-have" id="badge-progress" hidden></p>
-
-    <section class="panel" id="badge-summary">
-      <h2>What each badge does</h2>
-      <div class="scroll"><table class="where-table info-table badge-table" id="badge-table"></table></div>
-    </section>
-
-    <div id="badge-gyms"></div>
-
-    <section class="panel" id="badge-rules">
-      <h2>How badges work</h2>
-      <ul>
-        <li><b>Stat boosts:</b> the Boulder Badge raises your Pokémon's Attack, the Soul Badge their Defense, and the
-          Volcano Badge their Sp. Atk and Sp. Def, each ×1.1 in the damage formula. The Thunder Badge raises Speed ×1.1,
-          but only to decide who moves first. They only help your side, and not in link battles.</li>
-        <li><b>Obedience:</b> only Pokémon you got in a trade (another Trainer's ID or name) can disobey. They obey up
-          to level 10 with no badges, 30 with the Cascade Badge, 50 with the Rainbow Badge, 70 with the Marsh Badge, and
-          at any level with the Earth Badge. Pokémon you caught yourself always obey.</li>
-        <li><b>HMs:</b> each of the first seven badges lets you use one HM move outside battle. In battle an HM move
-          works without its badge.</li>
-        <li><b>Gates:</b> the Route 22 gate checks for the Boulder Badge, and a guard for each of the other seven
-          badges stands along Route 23 before Victory Road. The Viridian Gym stays locked until you have the other
-          seven badges.</li>
-        <li><b>Blacking out:</b> the money you lose grows with your badge count (see
-          <a href="#money">Prize money</a>).</li>
-        <li>Gym Leaders' Pokémon all have IVs of 0, and the leaders can't be battled again.</li>
-      </ul>
-    </section>
-    </div>
   </main>
   <footer class="foot">
     Data extracted from <a href="https://github.com/pret/pokefirered">pret/pokefirered</a>.
   </footer>
   <script src="assets/common.js?v=368ec52c46"></script>
   <script src="assets/save.js?v=bb522194d1"></script>
-  <script src="assets/info.js?v=99ed08db6b"></script>
+  <script src="assets/info.js?v=6af078c33e"></script>
 </body>
 </html>
