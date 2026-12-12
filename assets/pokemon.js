@@ -72,7 +72,7 @@
     ? p.heldItems.map((h) => `${itemsByName.has(h.item) ? Dex.itemLink(itemsByName.get(h.item)) : esc(h.item)} <span class="muted">(${h.chance}%)</span>`).join("<br>")
     : "None";
 
-  const ev = Object.entries(p.evYield).map(([k, v]) => `+${v} ${k}`).join(", ") || "None";
+  const ev = Object.entries(p.evYield).map(([k, v]) => `${v} ${k}`).join(", ");
 
   const row = (label, value) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`;
 
@@ -120,7 +120,6 @@ ${trades.length ? `
           ${row("Weight", `${p.weight.imperial} <span class="muted">(${p.weight.kg} kg)</span>`)}
           ${row("Gender", gender)}
           ${row("Wild held items", held)}
-          ${row("EV yield", `${ev} <span class="muted">(when defeated)</span>`)}
         </table>
         <h3>${p.abilities.length > 1 ? "Abilities" : "Ability"}</h3>
         ${abilities}
@@ -160,6 +159,7 @@ ${trades.length ? `
       <section class="panel" id="training">
         <h2>Training</h2>
         <table class="facts">
+          ${row("EV yield", ev)}
           ${row("Catch rate", p.catchRate)}
           ${row("Base exp.", p.expYield)}
           ${row("Base friendship", p.friendship)}
