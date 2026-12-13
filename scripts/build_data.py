@@ -168,7 +168,7 @@ EXCLUDED_MOVE_EFFECTS = {
 }
 HITS = {"DOUBLE_HIT": 2, "TWINEEDLE": 2, "MULTI_HIT": 3, "TRIPLE_KICK": 6}  # TRIPLE_KICK: 10+20+30
 # Ranked at half power: a charge or recharge turn, or (Focus Punch) fails if the user is hit first.
-HALF_POWER_EFFECTS = {"RECHARGE", "SOLAR_BEAM", "SKY_ATTACK", "RAZOR_WIND", "SKULL_BASH", "FOCUS_PUNCH"}
+HALF_POWER_EFFECTS = {"RECHARGE", "SOLAR_BEAM", "SKY_ATTACK", "RAZOR_WIND", "SKULL_BASH", "FOCUS_PUNCH", "SEMI_INVULNERABLE"}
 
 
 def type_chart(src: Path) -> dict[str, dict[str, float]]:

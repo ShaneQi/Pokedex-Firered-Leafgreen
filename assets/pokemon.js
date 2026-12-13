@@ -145,7 +145,7 @@ ${trades.length ? `
           <button type="button" data-dex="national">National</button>
         </div>
       </div>
-      <p class="muted note" id="threats-note" hidden>Every Pokémon, ranked by its strongest move against this one that it can learn by level-up, TM/HM or tutor (on a tie, the easiest to learn). Any move it isn't immune to counts, not only super-effective ones: a strong ×1 move can out-damage a weak ×2 one. The badge shows effectiveness, including the ×1.5 <b>STAB</b> (same-type attack bonus) when the move is the attacker's own type: ×6 is ×4 with STAB, ×3 is ×2 with STAB. Multi-hit moves count their average hits (25×3); moves whose power <b>varies</b> count at their average (~): Magnitude 71, Reversal 56, and Low Kick by this Pokémon's weight. Moves that cost a turn (Hyper Beam and the other recharge moves, Solar Beam and the other charge moves) and Focus Punch count at half power (150÷2).</p>
+      <p class="muted note" id="threats-note" hidden>Every Pokémon, ranked by its strongest move against this one that it can learn by level-up, TM/HM or tutor (on a tie, the easiest to learn). Any move it isn't immune to counts, not only super-effective ones: a strong ×1 move can out-damage a weak ×2 one. The badge shows effectiveness, including the ×1.5 <b>STAB</b> (same-type attack bonus) when the move is the attacker's own type: ×6 is ×4 with STAB, ×3 is ×2 with STAB. Multi-hit moves count their average hits (25×3); moves whose power <b>varies</b> count at their average (~): Magnitude 71, Reversal 56, and Low Kick by this Pokémon's weight. Moves that cost a turn (Hyper Beam and the other recharge moves, Solar Beam and the other charge moves, Dig, Fly, Dive and Bounce) and Focus Punch count at half power (150÷2).</p>
       <div id="threat-filters" class="threat-filters"></div>
       <p class="threats-formula"><b>Score = move power × hits × base Attack or Sp. Atk ÷ the target's base Defense or Sp. Def × type effectiveness × STAB (1.5)</b></p>
       <p id="formula-note" hidden></p>
@@ -493,6 +493,8 @@ ${trades.length ? `
       "solar-beam": "it charges for a turn first (not in sunshine)", "razor-wind": "it charges for a turn first",
       "skull-bash": "it charges for a turn first", "sky-attack": "it charges for a turn first",
       "focus-punch": "it moves last and fails if the user is hit first",
+      "dig": "it digs underground for a turn first", "fly": "it flies up for a turn first",
+      "dive": "it dives underwater for a turn first", "bounce": "it springs up for a turn first",
     };
     const powerOf = (m) => VARIES[m.id] ? { power: VARIES[m.id][0], eff: VARIES[m.id][0], varies: VARIES[m.id][1] }
       : HALF[m.id] ? { power: m.power, eff: m.power / 2, half: `${m.power} power, counted at half (${m.power / 2}): ${HALF[m.id]}` }
@@ -702,7 +704,7 @@ ${trades.length ? `
       document.getElementById("party-threats").hidden = document.getElementById("pc-title").hidden = false;
       document.querySelector(".matchups .dex-toggle").style.display = "none"; // your own Pokémon: no Kanto/National
       document.getElementById("threats-note").innerHTML = `From your save: every damaging move each Pokémon in your party and PC can use against it, one card per move,
-        strongest first by the damage below (the first 12, then Show all) (the badge is effectiveness × STAB, the ×1.5 same-type attack bonus). Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~); charge and recharge moves and Focus Punch at half (÷2).
+        strongest first by the damage below (the first 12, then Show all) (the badge is effectiveness × STAB, the ×1.5 same-type attack bonus). Moves: ones it knows, could relearn (a level-up move up to its current level: the Move Maniac on Two Island teaches those again for a Big Mushroom or two Tiny Mushrooms), or could learn from a TM/HM you have. Moves whose power <b>varies</b> count at their average (~); charge and recharge moves (including Dig, Fly, Dive and Bounce) and Focus Punch at half (÷2).
         Each card shows the <b>real damage</b> one use does, worked out with the game's own formula: your Pokémon's level and real Attack or Sp. Atk (with its IVs, EVs and nature), its held item, its ability and your badges.
         Turn off <b>Save progress</b> to see every Pokémon that could.`;
       document.querySelector(".threats-formula").innerHTML = `<b>Damage = ((Attack × power × (2 × level ÷ 5 + 2) ÷ Defense) ÷ 50 + 2) × STAB 1.5 × type effectiveness × 90%</b>
@@ -710,7 +712,7 @@ ${trades.length ? `
       document.getElementById("formula-note").innerHTML = `Rounded down after each step as in the game.
         Attack or Sp. Atk includes Huge Power/Pure Power ×2, Hustle ×1.5, the Boulder Badge (Attack) and Volcano Badge (Sp. Atk) ×1.1, a type item like Charcoal ×1.1, Choice Band ×1.5, and Light Ball or Thick Club ×2.
         The target is treated as a wild ${esc(p.name)}: neutral nature, every IV 15, no EVs. The 90% is the random roll (85–100%) fixed; no critical hits, weather, screens or stat changes.
-        Charge and recharge moves and Focus Punch show their full damage but rank at half.`;
+        Charge and recharge moves (including Dig, Fly, Dive and Bounce) and Focus Punch show their full damage but rank at half.`;
     }
 
     // The filter bar.
