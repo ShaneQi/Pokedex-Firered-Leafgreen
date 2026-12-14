@@ -11,12 +11,13 @@
     return;
   }
 
-  const [p, list, matchups, moves, allTrades] = await Promise.all([
+  const [p, list, matchups, moves, allTrades, sayAll] = await Promise.all([
     Dex.json(`data/pokemon/${pad(id)}.json`),
     Dex.json("data/pokemon.json"),
     Dex.json("data/matchups.json"),
     Dex.json("data/moves.json"),
     Dex.json("data/trades.json"),
+    Dex.json("data/pronunciations.json").catch(() => ({})),
   ]);
 
   document.title = `#${pad(p.id)} ${p.name} · FireRed & LeafGreen Pokédex`;
@@ -91,6 +92,7 @@
       <div class="hero-text">
         <div class="num">#${pad(p.id)}</div>
         <h1>${esc(p.name)}</h1>
+        ${sayAll[p.id] ? `<div class="say" title="How to say it, from the official Pokémon Essential Handbooks"><span class="say-label">Say it</span> ${esc(sayAll[p.id])}</div>` : ""}
         <div class="category">${esc(p.category)} Pokémon</div>
         ${saveLine}
         <div class="pills">${types}</div>
