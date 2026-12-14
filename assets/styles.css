@@ -309,6 +309,7 @@ select { font: inherit; padding: 6px 8px; border: 1px solid var(--border); borde
 .moves-table .pill { font-size: 0.75rem; padding: 2px 9px; }
 .mv-name a { color: var(--name); font-weight: 600; text-decoration: none; }
 .mv-name a:hover { text-decoration: underline; }
+.also { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; color: var(--muted, #666); background: color-mix(in srgb, currentColor 12%, transparent); }
 .desc-col { white-space: normal !important; min-width: 260px; font-size: 0.85rem; }
 .cat { font-size: 0.78rem; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
 .cat-physical { background: #fde8e0; color: #b13a12; }
@@ -1172,4 +1173,8 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
   .cmp-moves th, .cmp-moves td { padding-right: 6px; }
   .cmp-moves td.mv-name { white-space: normal; }
   .cmp-moves .pill { font-size: 0.72rem; padding: 2px 7px; }
+}
+@media (max-width: 600px) {
+  /* Under the name on phones, so the move column doesn't widen. */
+  .also { display: block; width: fit-content; margin: 2px 0 0; }
 }

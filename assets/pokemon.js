@@ -397,11 +397,26 @@ ${trades.length ? `
       <div class="scroll"><table class="moves-table">${Dex.moveHead(lead)}<tbody>${rows.join("")}</tbody></table></div>`;
     const tutorNote = learn.tutor.some(([, n]) => n)
       ? `<p class="muted note">Cape Brink tutor: only for a fully evolved Kanto starter with maximum friendship.</p>` : "";
+    // Every way each move is learned, so a row can name the other tables it's also in.
+    const ways = {};
+    const add = (mv, src, label) => {
+      const w = ((ways[mv] ??= {})[src] ??= []);
+      if (label && !w.includes(label)) w.push(label);
+    };
+    learn.levelUp.forEach(([lv, mv]) => add(mv, "level", lv));
+    learn.tmhm.forEach(([label, mv]) => add(mv, "tm", label));
+    learn.tutor.forEach(([mv]) => add(mv, "tutor"));
+    learn.egg.forEach((mv) => add(mv, "egg"));
+    const NAMES = { level: (l) => `Lv. ${l.join(", ")}`, tm: (l) => l.join(", "), tutor: () => "tutor", egg: () => "egg" };
+    const also = (mv, self) => {
+      const others = Object.entries(ways[mv]).filter(([src]) => src !== self);
+      return others.length ? ` <span class="also" title="Also learned another way">also ${others.map(([src, l]) => NAMES[src](l)).join(" · ")}</span>` : "";
+    };
     const html =
-      table("By level up", "Lv.", learn.levelUp.map(([lv, mv]) => Dex.moveRow(moves[mv], lv))) +
-      table("By TM/HM", "TM", learn.tmhm.map(([label, mv]) => Dex.moveRow(moves[mv], label))) +
-      table("By move tutor", undefined, learn.tutor.map(([mv]) => Dex.moveRow(moves[mv])), tutorNote) +
-      table("Egg moves", undefined, learn.egg.map((mv) => Dex.moveRow(moves[mv])),
+      table("By level up", "Lv.", learn.levelUp.map(([lv, mv]) => Dex.moveRow(moves[mv], lv, also(mv, "level")))) +
+      table("By TM/HM", "TM", learn.tmhm.map(([label, mv]) => Dex.moveRow(moves[mv], label, also(mv, "tm")))) +
+      table("By move tutor", undefined, learn.tutor.map(([mv]) => Dex.moveRow(moves[mv], undefined, also(mv, "tutor"))), tutorNote) +
+      table("Egg moves", undefined, learn.egg.map((mv) => Dex.moveRow(moves[mv], undefined, also(mv, "egg"))),
         `<p class="muted note">Passed down by breeding at the Four Island Day Care.</p>`);
     return html || `<p class="muted">It can't learn any moves.</p>`;
   }

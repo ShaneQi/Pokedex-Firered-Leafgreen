@@ -56,10 +56,10 @@ const Dex = {
   accuracy: (m) => (m.accuracy ? `${m.accuracy}%` : "—"),
 
   // A table row for a move; `lead` is an optional first cell (level, TM number…).
-  moveRow(m, lead) {
+  moveRow(m, lead, extra = "") {
     return `<tr>
       ${lead === undefined ? "" : `<td class="lead">${lead}</td>`}
-      <td class="mv-name"><a href="move.html?id=${m.id}">${Dex.esc(m.name)}</a></td>
+      <td class="mv-name"><a href="move.html?id=${m.id}">${Dex.esc(m.name)}</a>${extra}</td>
       <td>${Dex.typePill(m.type)}</td>
       <td>${Dex.category(m.category)}</td>
       <td class="num">${Dex.power(m)}</td>
