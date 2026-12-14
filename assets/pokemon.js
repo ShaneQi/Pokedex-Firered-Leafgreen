@@ -94,6 +94,7 @@
         <div class="category">${esc(p.category)} Pokémon</div>
         ${saveLine}
         <div class="pills">${types}</div>
+        <a class="cmp-link" href="compare.html?a=${p.id}">⇄ Compare with…</a>
       </div>
     </section>
 

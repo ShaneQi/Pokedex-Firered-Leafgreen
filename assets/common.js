@@ -375,7 +375,7 @@ const Dex = {
 // outline of the page's sections to jump to. Built from the page's headings when opened, so it covers sections that
 // scripts render later and works with any version of the page's HTML.
 (function outline() {
-  const main = document.querySelector("main.info-page, main.status-page, main.mon-page");
+  const main = document.querySelector("main.info-page, main.status-page, main.mon-page, main.compare-page");
   if (!document.querySelector("header.site") || !main) return;
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const b = document.createElement("button");
