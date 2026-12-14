@@ -290,7 +290,7 @@ ${trades.length ? `
     const notes = new Map();
     const node = (n) => `
       <div class="evo-node">
-        ${evoCard(mons[n.id])}
+        ${n.id === p.id ? evoCard(mons[n.id]) : `<div class="evo-slot">${evoCard(mons[n.id])}<a class="evo-cmp" href="compare.html?a=${p.id}&b=${n.id}" title="Compare ${esc(p.name)} with ${esc(mons[n.id].name)}">⇄ Compare</a></div>`}
         ${n.next.length ? `<div class="evo-branches${n.next.length > 3 && n.next.every((c) => !c.next.length) ? " many" : ""}">${n.next.map((c) => {
           if (c.note) notes.set(c.note, [...(notes.get(c.note) || []), mons[c.id].name]);
           return `<div class="evo-branch">
