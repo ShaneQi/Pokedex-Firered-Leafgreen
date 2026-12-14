@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catching · FireRed &amp; LeafGreen Pokédex</title>
+  <link rel="stylesheet" href="assets/styles.css?v=cc9f129e16">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="./">FireRed &amp; LeafGreen Pokédex</a>
+    <nav class="site-nav">
+      <a href="./" data-nav="pokemon">Pokémon</a>
+      <a href="moves.html" data-nav="moves">Moves</a>
+      <a href="items.html" data-nav="items">Items</a>
+      <a href="areas.html" data-nav="areas">Areas</a>
+      <a href="gifts.html" data-nav="gifts">Trades &amp; gifts</a>
+      <a href="tutors.html" data-nav="tutors">Tutors</a>
+      <a href="info.html" data-nav="info">Battle</a>
+      <a href="catching.html" data-nav="catching" aria-current="page">Catching</a>
+      <a href="types.html" data-nav="types">Types</a>
+      <a href="status.html" data-nav="status">Status</a>
+      <a href="natures.html" data-nav="natures">Natures</a>
+      <a href="badges.html" data-nav="badges">Badges</a>
+      <a href="save.html" data-nav="save">My save</a>
+    </nav>
+  </header>
+    <main class="detail info-page catch-page">
+    <h1>Catching Pokémon</h1>
+    <p class="lead">How to catch a wild Pokémon, and exactly how FireRed and LeafGreen decide whether a ball works,
+      taken from the game's own code.</p>
+
+    <section class="panel" id="how">
+      <h2>How to catch a Pokémon</h2>
+      <ol class="catch-steps">
+        <li><b>Find it in the wild.</b> You can only throw balls at wild Pokémon. Each Pokémon's page lists where it
+          lives.</li>
+        <li><b>Weaken it, but don't knock it out.</b> The lower its HP, the better your odds: at 1 HP the chance is
+          about three times what it is at full HP. Use weak moves, or ones that can't knock it out:
+          <a href="move.html?id=false-swipe">False Swipe</a> always leaves at least 1 HP, and
+          <a href="move.html?id=super-fang">Super Fang</a> halves its HP. Fixed-damage moves like
+          <a href="move.html?id=seismic-toss">Seismic Toss</a>, <a href="move.html?id=night-shade">Night Shade</a>,
+          <a href="move.html?id=dragon-rage">Dragon Rage</a> and <a href="move.html?id=sonic-boom">Sonic Boom</a> make
+          the damage predictable.</li>
+        <li><b>Give it a status condition.</b> Sleep or freeze doubles the odds; paralysis, poison or burn multiplies
+          them by 1.5. Sleep is the best and also stops it attacking:
+          <a href="move.html?id=sleep-powder">Sleep Powder</a>, <a href="move.html?id=hypnosis">Hypnosis</a>,
+          <a href="move.html?id=sing">Sing</a>, <a href="move.html?id=spore">Spore</a> or
+          <a href="move.html?id=lovely-kiss">Lovely Kiss</a>. <a href="move.html?id=thunder-wave">Thunder Wave</a>,
+          <a href="move.html?id=stun-spore">Stun Spore</a> and <a href="move.html?id=glare">Glare</a> paralyze.
+          Poison and burn keep chipping its HP, so watch it doesn't faint.</li>
+        <li><b>Throw the best ball you have.</b> A Great Ball is 1.5×, an Ultra Ball 2×. Net and Nest Balls beat an
+          Ultra Ball on the right targets (see <a href="#balls">Poké Balls</a>).</li>
+        <li><b>Keep throwing.</b> Every throw is a fresh roll with the same odds, so a miss doesn't make the next ball
+          any less likely to work. Re-apply sleep when it wakes up.</li>
+      </ol>
+      <p class="muted small">Your own Pokémon's level, the wild Pokémon's level (except with a Nest Ball) and how many
+        balls you've already thrown don't change the odds.</p>
+    </section>
+
+    <section class="panel" id="calc">
+      <h2>Catch chance calculator</h2>
+      <div class="catch-form">
+        <div class="catch-mon" id="catch-mon"></div>
+        <div class="catch-fields">
+          <label class="cf"><span>Level</span><input type="number" id="cf-level" min="1" max="100" value="5"></label>
+          <label class="cf cf-hp"><span>HP <b id="cf-hp-text"></b></span>
+            <input type="range" id="cf-hp" min="1" max="20" value="20">
+            <span class="hp-bar"><span id="cf-hp-bar"></span></span>
+            <span class="hp-quick"><button type="button" data-hp="1">Full</button><button type="button" data-hp="0.5">Half</button><button type="button" data-hp="0.2">Red (⅕)</button><button type="button" data-hp="0">1 HP</button></span>
+          </label>
+          <label class="cf cf-status"><span>Status</span><select id="cf-status">
+            <option value="1">None</option><option value="2">Asleep or frozen (×2)</option>
+            <option value="1.5">Paralyzed, poisoned or burned (×1.5)</option></select></label>
+          <label class="cf"><span>Turns passed <small class="muted">(Timer Ball)</small></span><input type="number" id="cf-turns" min="0" max="99" value="0"></label>
+          <label class="cf cf-check"><input type="checkbox" id="cf-caught"> <span>Already caught this species <small class="muted">(Repeat Ball)</small></span></label>
+        </div>
+      </div>
+      <div class="scroll"><table class="where-table info-table catch-table" id="catch-results"></table></div>
+      <p class="muted small" id="catch-notes"></p>
+    </section>
+
+    <section class="panel" id="formula">
+      <h2>How the game works it out</h2>
+      <p>When you throw a ball, the game first works out a <b>catch value</b>, rounding down at each step:</p>
+      <pre class="formula">Catch = Catch rate × Ball ÷ 10
+Catch = Catch × (3 × Max HP − 2 × Current HP) ÷ (3 × Max HP)
+Catch = Catch × 2     if asleep or frozen
+Catch = Catch × 1.5   if paralyzed, poisoned or burned</pre>
+      <ul>
+        <li><b>Catch rate</b> belongs to the species, from 3 (Legendaries like Mewtwo) to 255 (Caterpie, Rattata,
+          Magikarp…). It's on every Pokémon's page under Training.</li>
+        <li><b>Ball</b> is the ball's bonus ×10: 10 for a Poké Ball, 15 for a Great Ball, 20 for an Ultra Ball (see
+          <a href="#balls">Poké Balls</a>).</li>
+        <li><b>The HP part</b> goes from ⅓ at full HP up to almost 1 at 1 HP. Half HP gives ⅔.</li>
+      </ul>
+      <p>If the catch value is <b>255 or more</b>, the Pokémon is caught straight away. Otherwise the game turns it into
+        a <b>shake value</b>:</p>
+      <pre class="formula">Shake = 1,048,560 ÷ √( √( 16,711,680 ÷ Catch ) )</pre>
+      <p>Then it rolls a random number from 0 to 65,535 up to <b>four times</b>. Each roll below the shake value is one
+        check passed; the first roll that isn't ends it and the Pokémon breaks free. Pass all four and it's caught. So
+        the chance to catch is <b>(Shake ÷ 65,536)<sup>4</sup></b>, which works out to roughly Catch ÷ 255. How many
+        checks it passed decides what you see:</p>
+      <div class="scroll"><table class="where-table info-table narrow">
+        <thead><tr><th>Checks passed</th><th>Ball shakes</th><th>Message</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>Oh, no! The POKéMON broke free!</td></tr>
+          <tr><td>1</td><td>1</td><td>Aww! It appeared to be caught!</td></tr>
+          <tr><td>2</td><td>2</td><td>Aargh! Almost had it!</td></tr>
+          <tr><td>3</td><td>3</td><td>Shoot! It was so close, too!</td></tr>
+          <tr><td>4</td><td>3, then clicks</td><td>Gotcha! … was caught!</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>The Master Ball skips all of this and always catches.</li>
+        <li>There are no "critical captures" in FireRed and LeafGreen; they came in later games.</li>
+        <li>Because the square roots round down, catch values close together can give the same shake value, so small
+          changes in HP sometimes make no difference at all.</li>
+      </ul>
+      <p class="muted small">Source: <code>Cmd_handleballthrow</code> in pret/pokefirered
+        <code>src/battle_script_commands.c</code>.</p>
+    </section>
+
+    <section class="panel" id="balls">
+      <h2>Poké Balls</h2>
+      <div class="scroll"><table class="where-table info-table" id="ball-table"></table></div>
+      <p class="muted small">Balls marked "Not in FireRed/LeafGreen" can only arrive by trading from Ruby, Sapphire or
+        Emerald. There are no underwater areas in FireRed and LeafGreen, so a Dive Ball is always ×1 here.</p>
+    </section>
+
+    <section class="panel" id="safari">
+      <h2>Safari Zone</h2>
+      <p>In the Safari Zone you can't battle: you get 30 Safari Balls and each turn you throw a ball, throw Bait, throw a
+        Rock or run. Your HP and status tricks don't apply, so the catch value uses full HP, no status and the
+        Safari Ball's ×1.5.</p>
+      <ul>
+        <li>The game stores the species' catch rate as a <b>catch factor</b> = catch rate × 100 ÷ 1275 (rounded down),
+          and turns it back with × 1275 ÷ 100 when you throw. Rounding twice lowers it slightly: catch rate 45 becomes
+          38, 30 becomes 25.</li>
+        <li><b>Rock</b>: doubles the catch factor (up to 20, a catch rate of 255), but while it's angry (2 to 6 turns)
+          the Pokémon is twice as likely to flee. When it calms down, the catch factor goes back to normal.</li>
+        <li><b>Bait</b>: halves the catch factor (never below 3), but while it's eating (2 to 6 turns) it's only a
+          quarter as likely to flee. The lower catch factor stays for the rest of the encounter.</li>
+        <li>Each turn the Pokémon flees with a chance of 5% × its <b>flee factor</b> (its flee rate × 100 ÷ 1275, at
+          least 2).</li>
+      </ul>
+      <div id="safari-calc"></div>
+    </section>
+
+    <section class="panel" id="cant">
+      <h2>When you can't catch</h2>
+      <ul>
+        <li><b>Trainers' Pokémon</b>: the Trainer blocks the ball ("Don't be a thief!").</li>
+        <li><b>The ghost in Pokémon Tower</b>: without the Silph Scope it dodges every ball ("This POKéMON can't be
+          caught!").</li>
+        <li><b>A full party and full PC boxes</b>: the game won't let you throw a ball at all. With a full party, a caught
+          Pokémon goes to the PC.</li>
+        <li><b>Tutorials</b>: when the Old Man in Viridian City shows you how to catch, and in the Pokédude's demos, the
+          catch always works.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="foot">
+    Data extracted from <a href="https://github.com/pret/pokefirered">pret/pokefirered</a>.
+  </footer>
+  <script src="assets/common.js?v=75e7251d33"></script>
+  <script src="assets/save.js?v=bb522194d1"></script>
+  <script src="assets/catching.js?v=312d23102f"></script>
+</body>
+</html>

@@ -161,7 +161,7 @@ ${trades.length ? `
         <h2>Training</h2>
         <table class="facts">
           ${row("EV yield", ev)}
-          ${row("Catch rate", p.catchRate)}
+          ${row("Catch rate", `${p.catchRate} <a class="small" href="catching.html?id=${p.id}">Catch chances</a>`)}
           ${row("Base exp.", p.expYield)}
           ${row("Base friendship", p.friendship)}
           ${row("Growth rate", `${p.growthRate.name} <span class="muted">(${fmt(p.growthRate.expAt100)} exp. to Lv. 100)</span>`)}
