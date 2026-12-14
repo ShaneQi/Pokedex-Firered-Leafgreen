@@ -312,51 +312,68 @@
     return `<div class="cmp-cols">${one(A)}${one(B)}</div>`;
   }
 
-  // How a Pokémon learns each move: slug -> "Lv. 1, 7 · TM35 · Tutor · Egg".
-  function howMap(p) {
+  // Moves by how they're learned. Each method is compared on its own: "Both" under Level up means both learn it by
+  // level up. Per method: slug -> what to show (levels for level up, the TM/HM number, nothing for tutor and egg).
+  const METHODS = [
+    ["level", "By level up", (p) => p.moves.levelUp.map(([lv, mv]) => [mv, lv])],
+    ["tm", "By TM/HM", (p) => p.moves.tmhm.map(([tm, mv]) => [mv, tm])],
+    ["tutor", "By move tutor", (p) => p.moves.tutor.map(([mv]) => [mv, ""])],
+    ["egg", "Egg moves", (p) => p.moves.egg.map((mv) => [mv, ""])],
+  ];
+  const byMethod = (p) => Object.fromEntries(METHODS.map(([k, , get]) => {
     const m = new Map();
-    const add = (mv, k, s) => { const e = m.get(mv) || {}; (e[k] ??= []).push(s); m.set(mv, e); };
-    for (const [lv, mv] of p.moves.levelUp) add(mv, "lv", lv);
-    for (const [tm, mv] of p.moves.tmhm) add(mv, "tm", tm);
-    for (const [mv] of p.moves.tutor) add(mv, "tutor", "Tutor");
-    for (const mv of p.moves.egg) add(mv, "egg", "Egg");
-    return m;
-  }
-  const howText = (e) => !e ? "" : [
-    e.lv && `Lv. ${[...new Set(e.lv)].join(", ")}`, e.tm && e.tm.join(", "), e.tutor && "Tutor", e.egg && "Egg",
-  ].filter(Boolean).join(" · ");
+    for (const [mv, v] of get(p)) m.set(mv, [...(m.get(mv) || []), v]);
+    return [k, m];
+  }));
+  const pickKeys = (ma, mb, tab) => tab === "both" ? [...ma.keys()].filter((k) => mb.has(k))
+    : tab === "a" ? [...ma.keys()].filter((k) => !mb.has(k)) : [...mb.keys()].filter((k) => !ma.has(k));
 
   let moveTab = sessionStorage.getItem("compareMoves") || "both";
   function movesSection(A, B) {
-    const ha = howMap(A), hb = howMap(B);
-    const both = [...ha.keys()].filter((k) => hb.has(k)).length;
-    const onlyA = [...ha.keys()].filter((k) => !hb.has(k)).length;
-    const onlyB = [...hb.keys()].filter((k) => !ha.has(k)).length;
-    const btn = (k, label, n) => `<button type="button" data-tab="${k}" aria-pressed="${moveTab === k}">${label} <span class="cnt">${n}</span></button>`;
+    const ma = byMethod(A), mb = byMethod(B);
+    const n = (tab) => METHODS.reduce((s, [k]) => s + pickKeys(ma[k], mb[k], tab).length, 0);
+    const btn = (k, label) => `<button type="button" data-tab="${k}" aria-pressed="${moveTab === k}">${label} <span class="cnt">${n(k)}</span></button>`;
     return `<div class="dex-toggle small cmp-move-tabs" role="group" aria-label="Which moves">
-        ${btn("both", "Both learn", both)}${btn("a", `Only ${esc(A.name)}`, onlyA)}${btn("b", `Only ${esc(B.name)}`, onlyB)}
+        ${btn("both", "Both learn")}${btn("a", `Only ${esc(A.name)}`)}${btn("b", `Only ${esc(B.name)}`)}
       </div>
       <div id="cmp-moves"></div>
-      <p class="muted note">Moves learned by level up, TM/HM, move tutor or as Egg moves. Sorted by type, then power.</p>`;
+      <p class="muted note">Each way of learning is compared on its own: a move both learn by TM but only one by level up is under Both in TM/HM and Only in Level up.</p>`;
   }
   function wireMoves(A, B) {
-    const ha = howMap(A), hb = howMap(B);
+    const ma = byMethod(A), mb = byMethod(B);
     const box = document.getElementById("cmp-moves");
+    const lvText = (v) => v ? [...new Set(v)].map((x) => x || "Start").join(", ") : "";
     const draw = () => {
-      const keys = moveTab === "both" ? [...ha.keys()].filter((k) => hb.has(k))
-        : moveTab === "a" ? [...ha.keys()].filter((k) => !hb.has(k)) : [...hb.keys()].filter((k) => !ha.has(k));
-      const rows = keys.map((k) => moves[k]).filter(Boolean)
-        .sort((x, y) => TYPES.indexOf(x.type) - TYPES.indexOf(y.type) || (y.power || 0) - (x.power || 0) || x.name.localeCompare(y.name));
-      const showA = moveTab !== "b", showB = moveTab !== "a";
-      box.innerHTML = rows.length ? `<div class="scroll"><table class="moves-table cmp-moves">
-        <thead><tr><th>Move</th><th>Type</th><th class="cm-cat">Cat.</th><th class="num">Power</th><th class="num cm-acc">Acc.</th>
-          ${showA ? `<th>${esc(A.name)}</th>` : ""}${showB ? `<th>${esc(B.name)}</th>` : ""}</tr></thead>
-        <tbody>${rows.map((m) => `<tr>
-          <td class="mv-name"><a href="move.html?id=${m.id}">${esc(m.name)}</a></td>
-          <td>${Dex.typePill(m.type)}</td><td class="cm-cat">${Dex.category(m.category)}</td>
-          <td class="num">${Dex.power(m)}</td><td class="num cm-acc">${Dex.accuracy(m)}</td>
-          ${showA ? `<td class="how">${howText(ha.get(m.id))}</td>` : ""}${showB ? `<td class="how">${howText(hb.get(m.id))}</td>` : ""}
-        </tr>`).join("")}</tbody></table></div>` : `<p class="muted">None.</p>`;
+      const html = METHODS.map(([k, title]) => {
+        const keys = pickKeys(ma[k], mb[k], moveTab).filter((mv) => moves[mv]);
+        if (!keys.length) return "";
+        const own = moveTab === "b" ? mb[k] : ma[k];
+        const first = (mv, m) => Math.min(...(m.get(mv) || [999]));
+        let lead = "", rows;
+        const byPower = (x, y) => TYPES.indexOf(moves[x].type) - TYPES.indexOf(moves[y].type) || (moves[y].power || 0) - (moves[x].power || 0);
+        if (k === "level") {
+          keys.sort((x, y) => first(x, own) - first(y, own) || moves[x].name.localeCompare(moves[y].name));
+          const cols = moveTab === "both" ? [[A.name, ma[k]], [B.name, mb[k]]] : [["Lv.", own]];
+          lead = cols.map(([name]) => `<th class="lv">${esc(name)}</th>`).join("");
+          rows = keys.map((mv) => [cols.map(([, m]) => `<td class="lv">${lvText(m.get(mv))}</td>`).join(""), mv]);
+        } else if (k === "tm") {
+          keys.sort((x, y) => (own.get(x)[0][0] === "H") - (own.get(y)[0][0] === "H") || own.get(x)[0].localeCompare(own.get(y)[0]));
+          lead = `<th class="lv">TM</th>`;
+          rows = keys.map((mv) => [`<td class="lv">${own.get(mv)[0]}</td>`, mv]);
+        } else {
+          keys.sort(byPower);
+          rows = keys.map((mv) => ["", mv]);
+        }
+        return `<h3>${title} <span class="muted small">${keys.length}</span></h3>
+          <div class="scroll"><table class="moves-table cmp-moves">
+          <thead><tr>${lead}<th>Move</th><th>Type</th><th class="cm-cat">Cat.</th><th class="num">Power</th><th class="num cm-acc">Acc.</th><th class="num cm-pp">PP</th></tr></thead>
+          <tbody>${rows.map(([cells, mv]) => { const m = moves[mv]; return `<tr>${cells}
+            <td class="mv-name"><a href="move.html?id=${m.id}">${esc(m.name)}</a></td>
+            <td>${Dex.typePill(m.type)}</td><td class="cm-cat">${Dex.category(m.category)}</td>
+            <td class="num">${Dex.power(m)}</td><td class="num cm-acc">${Dex.accuracy(m)}</td><td class="num cm-pp">${m.pp}</td></tr>`; }).join("")}</tbody>
+          </table></div>`;
+      }).join("");
+      box.innerHTML = html || `<p class="muted">None.</p>`;
     };
     document.querySelectorAll(".cmp-move-tabs button").forEach((bt) => bt.addEventListener("click", () => {
       moveTab = bt.dataset.tab;
