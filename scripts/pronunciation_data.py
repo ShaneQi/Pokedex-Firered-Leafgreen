@@ -8,15 +8,16 @@ Company), as collected on Serebii's pronunciation pages:
     https://serebii.net/pokemon/pronunciation/gen1pokemon.shtml  (and gen2, gen3)
 
 Usage:
-    python3 scripts/pronunciation_data.py PAGE.html [PAGE.html ...]
+    python3 scripts/pronunciation_data.py PAGE.html|PAGE.pdf [...]
 
-Pass the saved Gen 1-3 pages. Each entry on a page is "#0001", an icon, then the name,
+Pass the saved Gen 1-3 pages, as HTML or printed to PDF (read with pdftotext -layout). Each entry on a page is "#0001", an icon, then the name,
 type icons and the respelling as plain text. Entries found are merged into the existing
 file (keyed by National Dex number), so pages can be added one at a time.
 """
 import html
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -54,13 +55,34 @@ def parse(page, names):
     return found
 
 
+def parse_pdf(path, names):
+    """A printed page: each entry is one line, "#0001   Bulbasaur   BUL-ba-sore   <sidebar text>"."""
+    text = subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True).stdout
+    found = {}
+    for line in text.splitlines():
+        m = re.search(r"#0*(\d{1,3})\b\s{2,}(.*)$", line)
+        if not m or not 1 <= int(m.group(1)) <= 386:
+            continue
+        n, parts = int(m.group(1)), re.split(r"\s{2,}", m.group(2).strip())
+        # Nidoran♀/♂ print as "Nidoran" (the symbol is an image), and the second one's name can drop off.
+        if parts and parts[0].replace(" ", "") == re.sub(r"[♀♂]", "", names[n]).replace(" ", ""):
+            parts = parts[1:]
+        elif n != 32:
+            print(f"warning: #{n} {names[n]} not found on its line: {parts[:3]}", file=sys.stderr)
+            continue
+        if parts:
+            found[n] = parts[0]
+    return found
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     names = {p["id"]: p["name"] for p in json.loads((ROOT / "data" / "pokemon.json").read_text())}
     data = {int(k): v for k, v in json.loads(OUT.read_text()).items()} if OUT.exists() else {}
     for path in sys.argv[1:]:
-        got = parse(Path(path).read_text(encoding="utf-8", errors="replace"), names)
+        got = parse_pdf(path, names) if path.lower().endswith(".pdf") else \
+            parse(Path(path).read_text(encoding="utf-8", errors="replace"), names)
         print(f"{path}: {len(got)} Pokémon")
         data.update(got)
     OUT.write_text(json.dumps({str(k): data[k] for k in sorted(data)}, ensure_ascii=False, indent=0) + "\n")
