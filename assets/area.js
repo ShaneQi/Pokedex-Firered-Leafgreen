@@ -34,7 +34,8 @@
     r.versions.length === 1 ? ` data-v="${r.versions[0]}"` : ""}`;
   // Which version's Pokémon to show: "FR", "LG" or "" (both), remembered across areas.
   let version = localStorage.getItem("areaVersion") || "";
-  const allRows = [...a.areas.flatMap((f) => (f.methods || []).flatMap((m) => m.mons)), ...a.special];
+  const prizeMons = a.areas.flatMap((f) => (f.prizes || []).flatMap((c) => c.prizes.filter((r) => r.id)));
+  const allRows = [...a.areas.flatMap((f) => (f.methods || []).flatMap((m) => m.mons)), ...a.special, ...prizeMons];
   const hasExclusive = allRows.some((r) => r.versions.length === 1);
   const shows = (r) => !version || r.versions.includes(version);
 
@@ -137,6 +138,20 @@
       <tbody>${sh.items.map(([n, p]) => `<tr${where(sh)}><td>${itemName(n)}</td><td class="num">${money(p)}</td></tr>`).join("")}</tbody>
     </table></div></div>`).join("");
 
+  // Game Corner prize counters: one clerk each for Pokémon, TMs and items, priced in coins. A row only
+  // in one version gets data-v, so the FireRed/LeafGreen filter can hide it.
+  const PRIZE_TITLE = { "Pokémon": "Prizes: Pokémon", TMs: "Prizes: TMs", Items: "Prizes: items" };
+  const coinCase = itemsByName.get("Coin Case");
+  const prizeTable = (f) => (f.prizes || []).map((c, i) => `
+    <div class="list${c.kind === "Pokémon" ? " list-wide" : ""}"><h3>${esc(PRIZE_TITLE[c.kind] || "Prizes")}</h3>
+    <div class="scroll"><table class="where-table area-table floor-table">
+      <thead><tr${where(c)}><th>Prize</th>${c.kind === "Pokémon" ? '<th class="num">Lv.</th>' : ""}<th class="num">Coins</th></tr></thead>
+      <tbody>${c.prizes.map((r) => r.id ? `
+        <tr${where(c)}${rowAttrs(r)}><td>${mon(r.id, r.versions)}</td><td class="num">${r.level ?? ""}</td><td class="num">${r.coins.toLocaleString("en-US")}</td></tr>` : `
+        <tr${where(c)}${r.versions.length === 1 ? ` data-v="${r.versions[0]}"` : ""}><td>${itemName(r.item)}${ver(r.versions)}</td><td class="num">${r.coins.toLocaleString("en-US")}</td></tr>`).join("")}</tbody>
+    </table></div>
+    ${i === 0 ? `<p class="muted small">Swap coins for prizes here, as many times as you like. You need the ${coinCase ? Dex.itemLink(coinCase) : "Coin Case"} to hold coins.</p>` : ""}</div>`).join("");
+
   const giftTable = (f) => !f.gifts.length ? "" : `
     <div class="list"><h3>Items you're given</h3>
     <div class="scroll"><table class="where-table area-table floor-table">
@@ -166,6 +181,7 @@
     f.items.forEach((it) => add(it, it.hidden, `${it.hidden ? "Hidden " : ""}${it.item}${it.qty > 1 ? ` ×${it.qty}` : ""}${it.renew ? ` (renews, ${it.renew}%)` : ""}`, Dex.save ? (it.renew ? Dex.renewState(it, f.map) !== "gone" : !got(it)) : null));
     f.trainers.forEach((t) => { const i = data.trainers[t.id]; add(t, false, `${i.class} ${i.name}`.trim(), Dex.save ? !beaten(t) : null); });
     f.shops.forEach((sh) => add(sh, false, "Shop"));
+    (f.prizes || []).forEach((c) => add(c, false, `Prize clerk: ${c.kind}`));
     f.gifts.forEach((g) => add(g, false, `${g.who}: ${g.item}`));
     f.tutors.forEach((t) => add(t, false, `${t.who}: ${moves[t.move]?.name ?? t.move}`));
     return [...spots.values()].map((s) => `<span class="mk${s.hidden ? (s.renew ? " mk-hidden mk-renew" : " mk-hidden") : ""}${s.tracked && !s.todo ? " mk-done" : ""}" data-x="${s.x}" data-y="${s.y}"
@@ -238,8 +254,8 @@
         </figure>
         <div class="floor-lists">
           ${(f.methods || []).map((m) => `<div class="list list-wide">${methodTable(m)}</div>`).join("")}
-          ${pickups(f)}${trainerTable(f)}${giftTable(f)}${shopTable(f)}${tutorTable(f)}
-          ${!f.methods?.length && !f.items.length && !f.trainers.length && !f.gifts.length && !f.shops.length && !f.tutors.length
+          ${pickups(f)}${trainerTable(f)}${giftTable(f)}${shopTable(f)}${prizeTable(f)}${tutorTable(f)}
+          ${!f.methods?.length && !f.items.length && !f.trainers.length && !f.gifts.length && !f.shops.length && !f.prizes?.length && !f.tutors.length
             ? `<p class="muted">Nothing to pick up or battle here.</p>` : ""}
         </div>
       </div>

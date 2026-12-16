@@ -1,5 +1,5 @@
 """What's on each FireRed/LeafGreen map, from pokefirered's map.json files and event scripts:
-item balls, hidden items, trainers, shops, item gifts and move tutors."""
+item balls, hidden items, trainers, shops, Game Corner prize counters, item gifts and move tutors."""
 import json
 import re
 from pathlib import Path
@@ -50,6 +50,61 @@ def who(label: str) -> str:
     return re.sub(r"\b(Prof|Lt|Mr|Mrs|Dr)\b(?!\.)", r"\1.", name)
 
 
+def by_version(body: str) -> dict[str, str]:
+    """A script split into what FireRed and LeafGreen run: the `.ifdef FIRERED` part for FR, the
+    `.ifdef LEAFGREEN` part for LG, and whatever is outside both for each."""
+    m = re.search(r"\.ifdef FIRERED(.*?)\.else\s*\.ifdef LEAFGREEN(.*?)\.endif\s*\.endif", body, re.S)
+    if not m:
+        return {"FR": body, "LG": body}
+    before, after = body[:m.start()], body[m.end():]
+    return {"FR": before + m.group(1) + after, "LG": before + m.group(2) + after}
+
+
+PRIZE_MENU = re.compile(r"^\s*multichoice\s+\d+,\s*\d+,\s*MULTICHOICE_GAME_CORNER_(\w+)", re.M)
+
+
+def prize_counter(labels: dict, label: str, item) -> dict | None:
+    """A Game Corner prize clerk's menu: each choice's prize (a species or an item), its coin price
+    (VAR_TEMP_2) and, for a Pokémon, the level `givemon` gives it at, per version.
+    Returns {"kind": "Pokémon" | "TMs" | "Items", "prizes": [{mon|item, level?, coins, versions}]}."""
+    text = follow(labels, label, 2)
+    menu = PRIZE_MENU.search(text)
+    if not menu or "COIN_PURCHASE" in menu.group(1):
+        return None
+    prefix = label.split("_EventScript_")[0]
+    # The script holding the menu: its `case n, Label` lines lead to each choice.
+    menu_script = next(b for l, b in labels.items() if l.startswith(prefix) and menu.group(0).strip() in b)
+    rows = []
+    for case in re.findall(r"^\s*case\s+\d+,\s*(\w+)", menu_script, re.M):
+        body = labels.get(case, "")
+        for v, part in by_version(body).items():
+            prize = re.search(r"setvar\s+VAR_TEMP_1,\s*(SPECIES|ITEM)_(\w+)", part)
+            coins = re.search(r"setvar\s+VAR_TEMP_2,\s*(\d+)", part)
+            if not prize or not coins:
+                continue
+            row = {"coins": int(coins.group(1))}
+            if prize.group(1) == "SPECIES":
+                row["mon"] = prize.group(2)
+                squashed = prize.group(2).replace("_", "").lower()
+                give = next((b for l, b in labels.items() if l.startswith(prefix + "_EventScript_Give")
+                             and l.split("_EventScript_Give")[-1].lower() == squashed), "")
+                lv = re.search(r"givemon\s+\w+,\s*(\d+)", by_version(give)[v])
+                row["level"] = int(lv.group(1)) if lv else None
+            else:
+                if not item(prize.group(2)):
+                    continue
+                row["item"] = item(prize.group(2))
+            same = next((r for r in rows if {k: x for k, x in r.items() if k != "versions"} == row), None)
+            if same:
+                same["versions"].append(v)
+            else:
+                rows.append({**row, "versions": [v]})
+    if not rows:
+        return None
+    kind = "Pokémon" if any("mon" in r for r in rows) else "TMs" if all(r["item"].startswith("TM") for r in rows) else "Items"
+    return {"kind": kind, "prizes": rows}
+
+
 def trainers_info(src: Path, read, clean_text, title) -> dict[str, dict]:
     """TRAINER_* -> {class, name, double, party: [[SPECIES, level]], money}."""
     classes = {k: v for k, v in re.findall(r"\[(TRAINER_CLASS_\w+)\]\s*=\s*_\(\"([^\"]*)\"\)",
@@ -86,7 +141,7 @@ def trainers_info(src: Path, read, clean_text, title) -> dict[str, dict]:
 
 def map_contents(src: Path, mj: dict, labels: dict, trainers: dict, items: dict, tutor_moves: dict) -> dict:
     """Everything worth listing on one map; positions are tile coordinates."""
-    out = {"items": [], "trainers": [], "shops": [], "gifts": [], "tutors": []}
+    out = {"items": [], "trainers": [], "shops": [], "prizes": [], "gifts": [], "tutors": []}
     item = lambda const: items.get(const.removeprefix("ITEM_"))
     seen_trainers, seen_gifts = set(), set()
 
@@ -111,6 +166,9 @@ def map_contents(src: Path, mj: dict, labels: dict, trainers: dict, items: dict,
         if m and m.group(1) in labels:
             stock = [item(i) for i in re.findall(r"\.2byte\s+(ITEM_\w+)", labels[m.group(1)]) if i != "ITEM_NONE"]
             out["shops"].append({"who": "Clerk", "items": [s for s in stock if s], **pos})
+        counter = prize_counter(labels, label, item)
+        if counter:
+            out["prizes"].append({**counter, **pos})
         deep = follow(labels, label, 4)
         for m in GIVE_ITEM.finditer(deep):
             const = m.group(1)

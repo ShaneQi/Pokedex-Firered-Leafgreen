@@ -57,7 +57,7 @@ no framework. All game data is pre-extracted and committed.
 | `scripts/stamp_assets.py` | Version-stamps scripts, styles and data URLs; **run before every commit** |
 | `scripts/save_meta.py` | Builds `data/save-meta.json` from the `#define`s in pokefirered |
 | `scripts/exit_data.py` | Adds each map's exits (doors, cave mouths, map edges to other places) to `data/areas.json` (`python3 scripts/exit_data.py /tmp/pokefirered`, after `build_data.py`) |
-| `scripts/map_data.py` | Finds items, hidden items, trainers, shops, gifts and tutors on each map |
+| `scripts/map_data.py` | Finds items, hidden items, trainers, shops, Game Corner prize counters, gifts and tutors on each map |
 | `sprites/front/NNN.png`, `sprites/shiny/NNN.png` | Front sprites, normal and shiny palettes (generated) |
 | `scripts/build_data.py` | Extracts `data/` and `sprites/` from pokefirered |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
@@ -191,7 +191,12 @@ Area maps and what's on them (`map_render.py`, `map_data.py`):
 - Trainers: `trainerbattle_*` in the object's script, plus scripted ones in the map's
   `scripts.inc` (the rival, with "Has <starter>"). Parties from `trainer_parties.h`; prize
   money is 4 × last Pokémon's level × the class's `gTrainerMoneyTable` value (×2 for doubles).
-- Shops: `pokemart` lists with prices from `items.json`. Gifts: `giveitem`, `giveitem_msg`
+- Shops: `pokemart` lists with prices from `items.json`. Game Corner prize counters (the Celadon
+  Prize Room's three clerks): each clerk's `MULTICHOICE_GAME_CORNER_*` menu, every choice's prize
+  (`setvar VAR_TEMP_1`) and coin price (`setvar VAR_TEMP_2`), and a Pokémon's level from its
+  `givemon`, split by the `.ifdef FIRERED` / `.ifdef LEAFGREEN` blocks; a row the same in both
+  versions is merged. Stored as the floor's `prizes`, which `item_data.py` also reads for each item's
+  Game Corner prices. Gifts: `giveitem`, `giveitem_msg`
   and `additem` up to 4 scripts deep from the person; gifts with no person (story events)
   have no spot on the map. Tutors: `MOVETUTOR_*`.
 - Places with no region-map cell are drawn on their host's cells (S.S. Anne → Vermilion

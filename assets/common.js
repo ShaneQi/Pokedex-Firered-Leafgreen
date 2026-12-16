@@ -4,7 +4,7 @@ const Dex = {
   esc: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
   // Data files carry the data's version, so a browser fetches them again after an update
   // (scripts/stamp_assets.py sets DATA_VERSION).
-  DATA_VERSION: "0ea5903067",
+  DATA_VERSION: "38e28a3860",
   json: (url) => fetch(Dex.DATA_VERSION ? `${url}?v=${Dex.DATA_VERSION}` : url).then((r) => r.json()),
 
   // Kanto/National choice, shared by every page.
@@ -195,7 +195,7 @@ const Dex = {
   // `mons` (id -> Pokémon) is only needed for items held by wild Pokémon.
   itemWhere(it, mons = {}) {
     const esc = Dex.esc;
-    const place = (x) => `<a href="area.html?id=${x.area}">${esc(x.place)}</a>${x.floor ? ` <span class="muted">${esc(x.floor)}</span>` : ""}`;
+    const place = (x) => `<a href="area.html?id=${x.area}${x.map ? `#map-${x.map}` : ""}">${esc(x.place)}</a>${x.floor ? ` <span class="muted">${esc(x.floor)}</span>` : ""}`;
     const table = (head, rows) => `<div class="scroll"><table class="moves-table item-where">
       <thead><tr>${head.map((h) => `<th${h.startsWith("#") ? ' class="num"' : ""}>${h.replace("#", "")}</th>`).join("")}</tr></thead>
       <tbody>${rows.join("")}</tbody></table></div>`;
