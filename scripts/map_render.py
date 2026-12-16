@@ -66,6 +66,17 @@ class MapRenderer:
                                           headers, re.S) if tiles in incbin}
         return self._tile_dirs[sym]
 
+    def _metatile_dir(self, sym: str) -> Path:
+        """A tileset's metatiles can live apart from its tiles (SilphCo uses Condominiums' tiles)."""
+        if not hasattr(self, "_meta_dirs"):
+            headers = (self.src / "src/data/tilesets/headers.h").read_text()
+            metas = (self.src / "src/data/tilesets/metatiles.h").read_text()
+            incbin = dict(re.findall(r"(gMetatiles_\w+)\[\] = INCBIN_U16\(\"([^\"]+)/metatiles\.bin", metas))
+            self._meta_dirs = {ts: self.src / incbin[m] for ts, m in
+                               re.findall(r"struct Tileset (gTileset_\w+) =\s*\{.*?\.metatiles = (gMetatiles_\w+)",
+                                          headers, re.S) if m in incbin}
+        return self._meta_dirs.get(sym) or self._tileset_dir(sym)
+
     def _tileset(self, primary: str, secondary: str):
         key = (primary, secondary)
         if key not in self._tilesets:
@@ -86,8 +97,8 @@ class MapRenderer:
             blank = Image.new("P", (8, 8))
             t = tiles(p)
             t += [blank] * (NUM_PRIMARY - len(t)) + tiles(s)
-            m = metas(p)
-            m += [(0,) * 8] * (NUM_PRIMARY - len(m)) + metas(s)
+            m = metas(self._metatile_dir(primary))
+            m += [(0,) * 8] * (NUM_PRIMARY - len(m)) + metas(self._metatile_dir(secondary))
             self._tilesets[key] = (pals, t, m)
         return self._tilesets[key]
 

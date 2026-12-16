@@ -182,7 +182,9 @@ Area maps and what's on them (`map_render.py`, `map_data.py`):
   layer 4, top layer 4; tile = low 10 bits, h/v flip bits 10/11, palette = top 4 bits).
   Primary tilesets hold tiles/metatiles 0–639 and palettes 0–6, secondary ones the rest.
   A tileset's folder is found through its tiles' `INCBIN` (`src/data/tilesets/graphics.h`,
-  `src/graphics.c` for General). Images are saved as palette PNGs when they fit (lossless).
+  `src/graphics.c` for General); its metatiles come from its own `gMetatiles_*` `INCBIN`
+  (`src/data/tilesets/metatiles.h`), because a tileset can borrow another's tiles (Silph Co.
+  uses Condominiums' tiles and palettes with its own metatiles). Images are saved as palette PNGs when they fit (lossless).
 - People and item balls: `object_events` with the first frame facing the way their
   `MOVEMENT_TYPE_FACE_*` says (down otherwise), via `object_event_graphics_info*.h`,
   `object_event_pic_tables.h` and the palette tag table in `event_object_movement.c`.
