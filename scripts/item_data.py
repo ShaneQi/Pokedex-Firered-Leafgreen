@@ -10,12 +10,11 @@ What's read from pokefirered:
 
 - src/data/items.json: name, pocket, price, description, hold effect, how it's used, TM/HM move.
 - src/data/pokemon/tmhm_learnsets.h: TM/HM numbers -> moves (via build_data.shown_item_names).
-- data/maps/CeladonCity_GameCorner_PrizeRoom/scripts.inc: Game Corner prizes and their coin prices.
 - data/maps/CeladonCity_DepartmentStore_Roof/scripts.inc: the vending machine, and the TMs the
   thirsty girl trades for a drink.
 
-And from the site's own data: item balls, hidden items, gifts and marts on each map
-(data/areas.json), wild Pokémon's held items and evolutions (data/pokemon/).
+And from the site's own data: item balls, hidden items, gifts, marts and the Game Corner prize
+counters (with coin prices) on each map (data/areas.json), wild Pokémon's held items and evolutions (data/pokemon/).
 The hold effect lines (HOLD below) are written by hand from src/battle_util.c and friends.
 """
 import json
@@ -209,13 +208,13 @@ def main() -> None:
                     it = by_shown.get(n)
                     if it and place not in it["shops"]:
                         it["shops"].append(dict(place))
+            for counter in f["prizes"]:  # Game Corner prize counters, by coins
+                for r in counter["prizes"]:
+                    it = by_shown.get(r.get("item"))
+                    if it:
+                        it["prizes"].append({**place, "map": f["map"], "coins": r["coins"]})
 
     celadon = {"area": "celadon-city", "place": "Celadon City"}
-    prize = read(src, "data/maps/CeladonCity_GameCorner_PrizeRoom/scripts.inc")
-    for const, coins in re.findall(r"setvar VAR_TEMP_1, ITEM_(\w+)\s+setvar VAR_TEMP_2, (\d+)", prize):
-        it = by_shown.get(shown.get(const))
-        if it:
-            it["prizes"].append({**celadon, "floor": "Game Corner", "coins": int(coins)})
     roof = read(src, "data/maps/CeladonCity_DepartmentStore_Roof/scripts.inc")
     for const, money in re.findall(r"setvar VAR_TEMP_0, ITEM_(\w+)\s+checkmoney (\d+)", roof):
         it = by_shown.get(shown.get(const))

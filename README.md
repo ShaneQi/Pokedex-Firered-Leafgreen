@@ -30,7 +30,8 @@ you see here is exactly what's in the cartridge.
   it at once, with the people and item balls where they stand and hidden items circled.
   Below each map: the items on the ground (and hidden ones, with how to pick them up),
   every trainer with their Pokémon, levels and prize money, items people give you, shop
-  stock with prices, and move tutors. Hover a row to ring its spot on the map; click it
+  stock with prices, the Celadon Game Corner prize counters (Pokémon, TMs and items, with coin
+  prices for each version), and move tutors. Hover a row to ring its spot on the map; click it
   to jump there. The areas list can be filtered by item too
 - **My save**: import your FireRed or LeafGreen save file (`.sav`, or a Delta `.dmsync`) and
   the site shows your progress. Pokédex entries are marked Caught or Seen, the Pokémon page

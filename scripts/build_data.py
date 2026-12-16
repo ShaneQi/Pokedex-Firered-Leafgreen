@@ -889,7 +889,7 @@ def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
     """Render every map worth showing to images/areas/<Map>.png and list what's on it.
 
     Kept: every outdoor map and cave, and indoor maps with wild Pokémon, items, trainers,
-    shops, gifts or tutors. Returns {"floors": location -> [floor], "trainers": id -> info}."""
+    shops, Game Corner prize counters, gifts or tutors. Returns {"floors": location -> [floor], "trainers": id -> info}."""
     places, order, _ = place_names(src)
     group = json.loads(read(src, "src/data/wild_encounters.json"))["wild_encounter_groups"][0]
     wild_maps = {e["map"] for e in group["encounters"]}
@@ -947,6 +947,10 @@ def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
                 shop["items"] = [[n, price.get(n, 0)] for n in shop["items"]]
             for t in floor["trainers"]:
                 t["gfx"] = t["gfx"] and t["gfx"].removeprefix("OBJ_EVENT_GFX_").lower()
+            for counter in floor["prizes"]:  # a prize Pokémon by its National Dex number
+                for r in counter["prizes"]:
+                    if "mon" in r:
+                        r["id"] = dex_num[r.pop("mon")]
     return {"floors": floors, "trainers": trainers}
 
 

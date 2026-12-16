@@ -79,7 +79,8 @@
 
   const norm = Dex.norm;
   const itemsAt = Object.fromEntries(areas.map((a) => [a.id, a.areas.flatMap((f) =>
-    [...f.items.map((i) => i.item), ...f.gifts.map((g) => g.item)]).map(norm)]));
+    [...f.items.map((i) => i.item), ...f.gifts.map((g) => g.item),
+      ...(f.prizes || []).flatMap((c) => c.prizes.filter((r) => r.item).map((r) => r.item))]).map(norm)]));
   const matches = (a, q) => !q || norm(a.name).includes(q) || a.mons.some((id) => norm(mons[id].name).includes(q))
     || itemsAt[a.id].some((i) => i.includes(q));
   // On the map: places with a page are lit; when filtering, only the matching ones.
