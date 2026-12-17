@@ -41,6 +41,17 @@
 
   // Every encounter method folds; Surfing and fishing start collapsed, the rest open.
   const COLLAPSED = new Set(["Surfing", "Old Rod", "Good Rod", "Super Rod"]);
+  // With save progress shown, a method starts open once the save can use it, and collapsed until then:
+  // a rod in the bag or PC; Surf and Rock Smash need their HM and the badge that allows them outside battle.
+  const badge = (n) => !!Dex.save?.badges?.[n - 1];
+  const UNLOCKED = {
+    "Old Rod": () => Dex.saveHasItem("Old Rod"),
+    "Good Rod": () => Dex.saveHasItem("Good Rod"),
+    "Super Rod": () => Dex.saveHasItem("Super Rod"),
+    "Surfing": () => Dex.saveHasItem("HM03 Surf") && badge(5), // Soul Badge
+    "Rock Smash": () => Dex.saveHasItem("HM06 Rock Smash") && badge(6), // Marsh Badge
+  };
+  const startsOpen = (method) => Dex.save && UNLOCKED[method] ? UNLOCKED[method]() : !COLLAPSED.has(method);
   // Heading count: "2/4 caught" with a save, else "4 Pokémon" (distinct species).
   const methodCount = (m) => {
     return `<span class="method-count muted small">${countText(m.mons)}</span>`;
@@ -50,7 +61,7 @@
     return Dex.save ? `${got}/${all} caught` : `${all} Pokémon`;
   };
   const methodTable = (m) => `
-    <details class="method-fold" data-method="${esc(m.method)}"${COLLAPSED.has(m.method) ? "" : " open"}>
+    <details class="method-fold" data-method="${esc(m.method)}"${startsOpen(m.method) ? " open" : ""}>
       <summary><h3 class="method-h">${esc(m.method)} ${methodCount(m)}</h3></summary>
       ${methodRows(m)}
     </details>`;
