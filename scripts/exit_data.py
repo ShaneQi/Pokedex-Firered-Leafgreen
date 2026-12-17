@@ -43,6 +43,13 @@ def main() -> None:
     shown = {f["map"]: a for a in data["areas"] for f in a["areas"]}  # map name -> its area page
     by_name = {m["name"]: m for m in maps.values()}
 
+    def real(mid):
+        """The map a route's edge really leads to: Routes 5 to 8 join a stand-in copy of Saffron City
+        (SaffronCity_Connection) that isn't shown here, so their edges lead to SaffronCity."""
+        name = maps[mid]["name"]
+        base = by_name.get(name.removesuffix("_Connection")) if name.endswith("_Connection") else None
+        return base["id"] if base else mid
+
     def nice(sub):
         for a, b in (("Pokemon", "Pokémon"), ("Players", "Player's"), ("Rivals", "Rival's"), ("Oaks", "Oak's"),
                      ("Copycats", "Copycat's"), ("Loreleis", "Lorelei's"), ("Hall Of Fame", "Hall of Fame")):
@@ -134,7 +141,7 @@ def main() -> None:
                     x, y = 0 if c["direction"] == "left" else w - 1, (lo + hi - 1) // 2
                 if lo >= hi:
                     continue
-                d = dest(area, c["map"])
+                d = dest(area, real(c["map"]))
                 exits.append({"x": x, "y": y, **d, "edge": c["direction"]})
             fl["exits"] = [e for e in exits if e.get("area") or e.get("map")]  # only ways to a map shown here
             count += len(exits)
