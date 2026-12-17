@@ -911,6 +911,8 @@ def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
         loc, area = places[mj["id"]]
         if loc not in order or mj["name"].startswith("Prototype"):
             continue  # unused maps and link-cable rooms
+        if mj["name"].endswith("_Connection"):
+            continue  # a stand-in the routes show at their edges (SaffronCity_Connection); nobody walks on it
         c = map_contents(src, mj, labels, all_trainers, shown_items, tutor_moves)
         if mj.get("map_type") == "MAP_TYPE_INDOOR" and mj["id"] not in wild_maps and not any(c.values()):
             continue
