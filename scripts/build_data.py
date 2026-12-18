@@ -888,6 +888,11 @@ def link_floors(floors: dict, warps: dict) -> None:
             add(*src, {"n": numbered[t][0], "to": [name(t[0])], "oneway": True})
 
 
+# Maps whose walls look like floor; their floors get "walls": [[x, y], ...] (MapRenderer.lookalike_walls).
+# Only maps where that's the puzzle: elsewhere the same check finds dark filler and edges nobody walks to.
+INVISIBLE_WALLS = {"FuchsiaCity_Gym"}
+
+
 def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
     """Render every map worth showing to images/areas/<Map>.png and list what's on it.
 
@@ -927,8 +932,9 @@ def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
             used_trainers[t["id"]] = all_trainers[t["id"]]
             if t.get("gfx"):
                 used_gfx.add(t["gfx"])
+        walls = {"walls": renderer.lookalike_walls(mj)} if mj["name"] in INVISIBLE_WALLS else {}
         floors.setdefault(loc, []).append({"map": mj["name"], "name": area, "w": img.size[0] // 16,
-                                           "h": img.size[1] // 16, **c})
+                                           "h": img.size[1] // 16, **c, **walls})
         warps[mj["id"]] = (loc, floors[loc][-1], mj.get("warp_events") or [])
     link_floors(floors, warps)
     npc_dir = ROOT / "images/npcs"

@@ -206,6 +206,11 @@ Area maps and what's on them (`map_render.py`, `map_data.py`):
   Game Corner prices. Gifts: `giveitem`, `giveitem_msg`
   and `additem` up to 4 scripts deep from the person; gifts with no person (story events)
   have no spot on the map. Tutors: `MOVETUTOR_*`.
+- Invisible walls: for maps in `INVISIBLE_WALLS` in `build_data.py` (the Fuchsia Gym), the floor
+  gets `walls`, the tiles whose `map.bin` collision (bits 10–11) blocks you but whose metatile
+  draws within a few pixels of one the map uses for walkable floor (`MapRenderer.lookalike_walls`).
+  `area.js` hatches them in red over the map, under the markers. Only listed maps get this: on
+  others the same check finds dark filler and edges nobody walks to.
 - Places with no region-map cell are drawn on their host's cells (S.S. Anne → Vermilion
   City, Silph Co. → Saffron City, Rocket Hideout → Celadon City, and so on; see
   `main()` in the script).
