@@ -827,7 +827,7 @@
   "price":200,
   "description":"Revives all fainted Pokémon, restoring HP fully.",
   "found":[
-   {"area":"navel-rock","place":"Navel Rock","floor":"Summit","qty":1,"hidden":true}
+   {"area":"navel-rock","place":"Navel Rock","floor":"Summit","qty":1,"hidden":true,"underfoot":true}
   ],
   "obtainable":true
  },
@@ -1066,7 +1066,7 @@
   "price":9800,
   "description":"Raises the PP of a selected move to its maximum level for one Pokémon.",
   "found":[
-   {"area":"cape-brink","place":"Cape Brink","qty":1,"hidden":true}
+   {"area":"cape-brink","place":"Cape Brink","qty":1,"hidden":true,"underfoot":true}
   ],
   "key":"Pp Max",
   "obtainable":true
@@ -2291,7 +2291,14 @@
   "description":"An item to be held by a Pokémon. It promotes strong growth but lowers Speed while it is held.",
   "hold":"Doubles the EVs the holder gains, but halves its Speed.",
   "found":[
-   {"area":"viridian-city","place":"Viridian City","floor":"Gym","qty":1,"hidden":true}
+   {
+    "area":"viridian-city",
+    "place":"Viridian City",
+    "floor":"Gym",
+    "qty":1,
+    "hidden":true,
+    "underfoot":true
+   }
   ],
   "obtainable":true
  },
@@ -2330,7 +2337,7 @@
   "description":"An item to be held by a Pokémon. A bell with a comforting chime that makes the holder calm and friendly.",
   "hold":"The holder gains friendship 50% faster.",
   "found":[
-   {"area":"pokemon-tower","place":"Pokémon Tower","floor":"7F","qty":1,"hidden":true}
+   {"area":"pokemon-tower","place":"Pokémon Tower","floor":"7F","qty":1,"hidden":true,"underfoot":true}
   ],
   "obtainable":true
  },
@@ -2557,8 +2564,8 @@
   "description":"An item to be held by a Pokémon. The holding Pokémon gradually regains HP during battle.",
   "hold":"Restores 1/10 of max HP at the end of every turn.",
   "found":[
-   {"area":"route-12","place":"Route 12","qty":1,"hidden":true},
-   {"area":"route-16","place":"Route 16","qty":1,"hidden":true}
+   {"area":"route-12","place":"Route 12","qty":1,"hidden":true,"underfoot":true},
+   {"area":"route-16","place":"Route 16","qty":1,"hidden":true,"underfoot":true}
   ],
   "obtainable":true
  },
