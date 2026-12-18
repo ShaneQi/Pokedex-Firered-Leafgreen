@@ -164,6 +164,10 @@ Where to find:
   starts at (8, 16) (on screen the cursor grid starts at (32, 32), see `region_map.c`).
   Tanoby's seven chambers are drawn at Tanoby Chambers; S.S. Anne, Silph Co. and the
   Underground Path have no cell, so their page highlights where you enter them.
+- Caves and buildings often share their town's or route's cell (Safari Zone on Fuchsia City,
+  Mt. Moon on Route 4). `data/areas.json` lists places in the game's order (towns, routes,
+  then the rest), and `Dex.regionMap` makes each cell open the first place there with a page,
+  so the town dots open towns. The cell is still highlighted on the cave's own page.
 - Altering Cave's alternative tables are skipped: they need a Mystery Gift that was never
   released, so only Zubat appears.
 - Gifts, trades, prizes, static battles (`givemon`, `giveegg`, `setwildbattle`,

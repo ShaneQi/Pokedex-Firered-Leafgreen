@@ -87,10 +87,12 @@
   function markMatches() {
     const q = norm(search.value);
     mapEl.querySelector(".rmap")?.classList.toggle("filtering", !!q);
+    // A cell opens one place but can hold others (a cave on a route): lit if any of them match.
     mapEl.querySelectorAll(".rm-cell").forEach((c) => {
-      const a = byName[c.dataset.place];
-      c.classList.toggle("lit", !!a && matches(a, q));
-      c.classList.toggle("dim", !a || !matches(a, q));
+      const here = [c.dataset.place, ...(c.dataset.also ? c.dataset.also.split("|") : [])].map((n) => byName[n]).filter(Boolean);
+      const hit = here.some((a) => matches(a, q));
+      c.classList.toggle("lit", hit);
+      c.classList.toggle("dim", !hit);
     });
   }
   function filter() {
