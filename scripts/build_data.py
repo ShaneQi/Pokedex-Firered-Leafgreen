@@ -831,6 +831,8 @@ def resolve_flags(src: Path, floors: dict, trainers: dict, flags: dict, trainers
                     o["renew"] = renew[f]
                 if f in flags:
                     o["flag"] = flags[f]
+                elif f in ids:  # a gift shown by beating the trainer who gives it
+                    o["flag"] = trainers_start + ids[f]
 
 
 def link_floors(floors: dict, warps: dict) -> None:

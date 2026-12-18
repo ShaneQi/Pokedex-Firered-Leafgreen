@@ -163,11 +163,15 @@
     </table></div>
     ${i === 0 ? `<p class="muted small">Swap coins for prizes here, as many times as you like. You need the ${coinCase ? Dex.itemLink(coinCase) : "Coin Case"} to hold coins.</p>` : ""}</div>`).join("");
 
+  // With an imported save, a gift is received once its flag is set, or (have) while the item is in the bag or PC.
+  // tracked: the save can tell either way.
+  const received = (g) => !!Dex.save && (got(g) || (!!g.have && Dex.saveHasItem(g.item)));
+  const tracked = (g) => g.flag != null || !!g.have;
   const giftTable = (f) => !f.gifts.length ? "" : `
     <div class="list"><h3>Items you're given</h3>
     <div class="scroll"><table class="where-table area-table floor-table">
       <thead><tr><th>Item</th><th>From</th></tr></thead>
-      <tbody>${f.gifts.map((g) => `<tr${where(g)}><td>${itemName(g.item)}</td><td>${g.who ? esc(g.who) : '<span class="muted">Story event</span>'}</td></tr>`).join("")}</tbody>
+      <tbody>${f.gifts.map((g) => `<tr${where(g)}${received(g) ? ' class="done picked"' : ""}><td>${itemName(g.item)}${received(g) ? ' <span class="save-tag">Received</span>' : ""}</td><td>${g.who ? esc(g.who) : '<span class="muted">Story event</span>'}</td></tr>`).join("")}</tbody>
     </table></div></div>`;
 
   const tutorTable = (f) => !f.tutors.length ? "" : `
@@ -193,7 +197,7 @@
     f.trainers.forEach((t) => { const i = data.trainers[t.id]; add(t, false, `${i.class} ${i.name}`.trim(), Dex.save ? !beaten(t) : null); });
     f.shops.forEach((sh) => add(sh, false, "Shop"));
     (f.prizes || []).forEach((c) => add(c, false, `Prize clerk: ${c.kind}`));
-    f.gifts.forEach((g) => add(g, false, `${g.who}: ${g.item}`));
+    f.gifts.forEach((g) => add(g, false, `${g.who}: ${g.item}`, Dex.save && tracked(g) ? !received(g) : null));
     f.tutors.forEach((t) => add(t, false, `${t.who}: ${moves[t.move]?.name ?? t.move}`));
     return [...spots.values()].map((s) => `<span class="mk${s.hidden ? (s.renew ? " mk-hidden mk-renew" : " mk-hidden") : ""}${s.tracked && !s.todo ? " mk-done" : ""}" data-x="${s.x}" data-y="${s.y}"
       title="${esc(s.titles.join(", "))}" style="left:${(s.x / f.w) * 100}%;top:${(s.y / f.h) * 100}%;width:${100 / f.w}%;height:${100 / f.h}%"></span>`).join("");

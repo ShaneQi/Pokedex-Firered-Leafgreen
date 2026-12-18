@@ -44,6 +44,46 @@ def gift_flag(text: str, at: int) -> str | None:
     return None
 
 
+# Gifts whose flag can't be read off the script (none set right after the item, or a later script's flag
+# gets picked up), and what shows you got them instead, by map and item: a flag set before the item or in
+# the same scene, a trainer you beat in that scene (TRAINER_*), or None when only having the item (a key
+# item, which you never lose) shows it.
+GIFT_FLAGS = {
+    ("PalletTown_ProfessorOaksLab", "ITEM_POKE_BALL"): "FLAG_SYS_POKEDEX_GET",  # given with the Pokédex
+    ("PalletTown_RivalsHouse", "ITEM_TOWN_MAP"): "FLAG_HIDE_TOWN_MAP",  # set when the map leaves the table
+    ("ViridianCity", "ITEM_TEACHY_TV"): None,
+    ("ViridianCity_Mart", "ITEM_OAKS_PARCEL"): "FLAG_SYS_POKEDEX_GET",  # once delivered; before that, it's in the bag
+    ("PewterCity_Museum_1F", "ITEM_OLD_AMBER"): "FLAG_GOT_OLD_AMBER",
+    ("CeruleanCity", "ITEM_FAME_CHECKER"): "FLAG_GOT_FAME_CHECKER",
+    ("CeruleanCity_BikeShop", "ITEM_BICYCLE"): "FLAG_GOT_BICYCLE",
+    ("CeruleanCity_House5", "ITEM_POWDER_JAR"): "FLAG_GOT_POWDER_JAR",
+    ("Route24", "ITEM_NUGGET"): "TRAINER_TEAM_ROCKET_GRUNT_6",  # the Rocket who gives it, then battles you
+    ("VermilionCity_PokemonFanClub", "ITEM_BIKE_VOUCHER"): "FLAG_GOT_BIKE_VOUCHER",
+    ("LavenderTown_VolunteerPokemonHouse", "ITEM_POKE_FLUTE"): "FLAG_GOT_POKE_FLUTE",
+    ("RocketHideout_B4F", "ITEM_SILPH_SCOPE"): None,
+    ("RocketHideout_B4F", "ITEM_LIFT_KEY"): "FLAG_CAN_USE_ROCKET_HIDEOUT_LIFT",
+    ("Route12_FishingHouse", "ITEM_NET_BALL"): "FLAG_GOT_RECORD_SETTING_MAGIKARP",
+    ("OneIsland_PokemonCenter_1F", "ITEM_METEORITE"): "FLAG_SYS_SEVII_MAP_123",  # same scene as the Tri-Pass
+    ("OneIsland_PokemonCenter_1F", "ITEM_TOWN_MAP"): "FLAG_HIDE_TOWN_MAP",  # only if Daisy didn't give it
+    ("MtEmber_RubyPath_B3F", "ITEM_RUBY"): "FLAG_GOT_RUBY",
+    ("FiveIsland_RocketWarehouse", "ITEM_SAPPHIRE"): "FLAG_RECOVERED_SAPPHIRE",
+    ("SixIsland_WaterPath_House1", "ITEM_NEST_BALL"): "FLAG_GOT_NEST_BALL_FROM_WATER_PATH_HOUSE_1",
+    ("CeladonCity_Condominiums_1F", "ITEM_TEA"): "FLAG_GOT_TEA",  # not the after-Hall-of-Fame talk flag
+}
+# Gifts that also count as received while the item is in the bag or PC (key items stay for good; Oak's
+# Parcel is in the bag until you deliver it).
+GIFT_HAVE = {("ViridianCity", "ITEM_TEACHY_TV"), ("ViridianCity_Mart", "ITEM_OAKS_PARCEL"), ("RocketHideout_B4F", "ITEM_SILPH_SCOPE")}
+
+
+def gift(mj: dict, const: str, flag: str | None) -> dict:
+    """A gift's save marks: the flag that shows you got it, and "have" when holding it shows it too."""
+    key = (mj["name"], const)
+    out = {"flag": GIFT_FLAGS[key] if key in GIFT_FLAGS else flag}
+    if key in GIFT_HAVE:
+        out["have"] = True
+    return out
+
+
 def who(label: str) -> str:
     """'CeladonCity_Gym_EventScript_Erika' -> 'Erika'; 'PalletTown_..._EventScript_ProfOak' -> 'Prof. Oak'."""
     name = re.sub(r"(?<=[a-z])(?=[A-Z0-9])", " ", label.split("EventScript_")[-1])
@@ -179,7 +219,7 @@ def map_contents(src: Path, mj: dict, labels: dict, trainers: dict, items: dict,
             if who(label).lower() == item(const).lower():  # a fossil or gem lying on the ground
                 out["items"].append({"item": item(const), "qty": 1, "hidden": False, **pos, "flag": flag or o.get("flag")})
             else:
-                out["gifts"].append({"item": item(const), "who": who(label), **pos, "flag": flag})
+                out["gifts"].append({"item": item(const), "who": who(label), **pos, **gift(mj, const, flag)})
         for const in re.findall(r"MOVETUTOR_(\w+)", text):
             if const in tutor_moves and not any(t["move"] == tutor_moves[const] for t in out["tutors"]):
                 out["tutors"].append({"move": tutor_moves[const], "who": who(label), **pos})
@@ -202,7 +242,7 @@ def map_contents(src: Path, mj: dict, labels: dict, trainers: dict, items: dict,
             const = m.group(1)
             if item(const) and const not in seen_gifts:
                 seen_gifts.add(const)
-                out["gifts"].append({"item": item(const), "who": "", "flag": gift_flag(script_text, m.end())})
+                out["gifts"].append({"item": item(const), "who": "", **gift(mj, const, gift_flag(script_text, m.end()))})
         for kind, tid in TRAINER_BATTLE.findall(script_text):
             if tid in trainers and tid not in seen_trainers:
                 seen_trainers.add(tid)
