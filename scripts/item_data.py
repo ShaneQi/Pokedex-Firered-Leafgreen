@@ -24,6 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import json_out  # noqa: E402
 from build_data import all_moves, export_sprite, clean_text, item_names, read, shown_item_names, slug  # noqa: E402
 
 POCKETS = {
@@ -278,7 +279,7 @@ def main() -> None:
     for it in items:
         del it["const"]
     out = ROOT / "data/items.json"
-    out.write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    json_out.write(out, items)
     print(f"{len(items)} items, {sum(it['obtainable'] for it in items)} with a known source -> {out}")
 
 
