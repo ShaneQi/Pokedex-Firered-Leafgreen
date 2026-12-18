@@ -204,6 +204,27 @@
       title="${esc(s.titles.join(", "))}" style="left:${(s.x / f.w) * 100}%;top:${(s.y / f.h) * 100}%;width:${100 / f.w}%;height:${100 / f.h}%"></span>`).join("");
   };
 
+  // Walls you can't see in the game (the Fuchsia Gym): each tile hatched, with an outline round
+  // each run of them, drawn under the markers. The data lists them only for maps where that's the puzzle.
+  const wallLayer = (f, fi) => {
+    if (!f.walls?.length) return "";
+    const on = new Set(f.walls.map(([x, y]) => `${x},${y}`));
+    const wall = (x, y) => on.has(`${x},${y}`);
+    let edges = "";
+    for (const [x, y] of f.walls) {
+      if (!wall(x, y - 1)) edges += `M${x} ${y}h1`;
+      if (!wall(x, y + 1)) edges += `M${x} ${y + 1}h1`;
+      if (!wall(x - 1, y)) edges += `M${x} ${y}v1`;
+      if (!wall(x + 1, y)) edges += `M${x + 1} ${y}v1`;
+    }
+    return `<svg class="fmap-walls" viewBox="0 0 ${f.w} ${f.h}" preserveAspectRatio="none" aria-hidden="true">
+      <defs><pattern id="wall-hatch-${fi}" width="0.35" height="0.35" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="0.35" height="0.35" fill="rgba(255,45,85,0.25)"/><rect width="0.12" height="0.35" fill="rgba(255,45,85,0.85)"/></pattern></defs>
+      <path d="${f.walls.map(([x, y]) => `M${x} ${y}h1v1h-1z`).join("")}" fill="url(#wall-hatch-${fi})"/>
+      <path d="${edges}" fill="none" stroke="#ff2d55" stroke-width="0.12" stroke-linecap="square"/>
+    </svg>`;
+  };
+
   // Ways between this area's maps: the same number marks both ends of a staircase, ladder or hole.
   // Numbered in the order the maps are shown, top to bottom.
   const linkNo = new Map();
@@ -251,7 +272,7 @@
   const floors = a.areas.map((f, fi) => `
     <section class="panel area-part floor" id="map-${esc(f.map)}">
       ${(() => {
-        const toggle = /class="mk/.test(markers(f) + linkMarkers(f) + exitMarkers(f, fi))
+        const toggle = f.walls?.length || /class="mk/.test(markers(f) + linkMarkers(f) + exitMarkers(f, fi))
           ? `<button type="button" class="fmap-toggle" aria-pressed="true" title="Show or hide the markers on this map">Markers: on</button>` : "";
         const title = floorTitle(f) ? `<h2>${esc(floorTitle(f))}${hereTag(f)}</h2>` : "";
         return toggle ? `<div class="floor-head">${title || "<span></span>"}${toggle}</div>` : title;
@@ -260,8 +281,9 @@
         <figure class="fmap">
           <div class="fmap-scroll" style="width:min(100%, ${f.w * 32}px);aspect-ratio:${f.w}/${f.h}"><div class="fmap-inner">
             <img src="images/areas/${f.map}.png" alt="Map of ${esc(f.name || a.name)}" width="${f.w * 16}" height="${f.h * 16}" loading="lazy">
-            ${markers(f)}${linkMarkers(f)}${exitMarkers(f, fi)}
+            ${wallLayer(f, fi)}${markers(f)}${linkMarkers(f)}${exitMarkers(f, fi)}
           </div></div>
+          ${f.walls?.length ? `<figcaption class="muted small"><span class="wall-key"></span> Invisible wall: looks like floor in the game, but you can't walk through it.</figcaption>` : ""}
           ${a.areas.length > 1 && f.links?.length ? `<figcaption class="muted small"><span class="mk-link key">1</span> Stairs, ladders and holes: the same number on another map is where it leads${f.links.some((l) => l.oneway) ? " (↓ one way)" : ""}. Click one to jump there.</figcaption>` : ""}
           ${f.exits?.some((e) => e.area || e.map) ? `<figcaption class="muted small exit-key">${[f.exits.some((e) => !e.edge && (e.area || e.map)) && `<span class="mk-exit key">${door}</span> Door or entrance`,
             f.exits.some((e) => e.edge) && `<span class="mk-exit key edge">▲</span> Edge of the map`].filter(Boolean).join(" · ")}: tap one to see where it goes.</figcaption>` : ""}

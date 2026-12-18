@@ -452,6 +452,9 @@ main > .scroll { margin-top: 8px; }
 .fmap-inner { position: relative; width: 100%; height: 100%; }
 .fmap-inner img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
 .fmap figcaption { margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+.fmap-walls { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wall-key { flex: none; display: inline-block; width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #ff2d55;
+  background: repeating-linear-gradient(45deg, rgba(255, 45, 85, 0.85) 0 2px, rgba(255, 45, 85, 0.25) 2px 5px); }
 .mk { position: absolute; box-sizing: border-box; border-radius: 50%; pointer-events: auto; }
 .mk-hidden, .mk-key { border: 2px solid #ff2d55; box-shadow: 0 0 0 1px #fff, inset 0 0 0 1px #fff; }
 .mk-key { display: inline-block; width: 14px; height: 14px; border-radius: 50%; }

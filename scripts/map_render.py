@@ -155,6 +155,36 @@ class MapRenderer:
         m = re.fullmatch(r"MOVEMENT_TYPE_FACE_(UP|DOWN|LEFT|RIGHT)", movement or "")
         return m.group(1).lower() if m else "down"
 
+    def lookalike_walls(self, map_json: dict) -> list[list[int]]:
+        """Tiles you can't walk onto that are drawn like floor you can: [[x, y], ...].
+
+        A map.bin block is a metatile id (bits 0-9) and its collision (bits 10-11). A blocked
+        block counts when its metatile looks the same (a few pixels apart at most) as a metatile
+        the map uses for walkable floor, as in the Fuchsia Gym, whose walls are invisible."""
+        lay = self.layouts[map_json["layout"]]
+        key = (lay["primary_tileset"], lay["secondary_tileset"])
+        data = (self.src / lay["blockdata_filepath"]).read_bytes()
+        w, h = lay["width"], lay["height"]
+        blocks = [struct.unpack_from("<H", data, i * 2)[0] for i in range(w * h)]
+        floor = {b & 0x3FF for b in blocks if not b >> 10 & 3}
+        def pixels(mid):  # the metatile's 256 pixels, 4 bytes (RGBA) each
+            raw = self._metatile(key, mid).tobytes()
+            return [raw[i:i + 4] for i in range(0, len(raw), 4)]
+
+        def lookalike(mid):
+            mine = pixels(mid)
+            return any(sum(a != b for a, b in zip(mine, pixels(f))) <= 16 for f in floor)
+        same: dict[int, bool] = {}
+        walls = []
+        for i, b in enumerate(blocks):
+            mid = b & 0x3FF
+            if b >> 10 & 3 and mid not in floor:
+                if mid not in same:
+                    same[mid] = lookalike(mid)
+                if same[mid]:
+                    walls.append([i % w, i // w])
+        return walls
+
     def render(self, map_json: dict) -> Image.Image:
         """The whole map, with its object events drawn where they stand."""
         lay = self.layouts[map_json["layout"]]
