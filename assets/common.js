@@ -216,7 +216,7 @@ const Dex = {
     if (it.shops) out.push(["Buy", table(["Where", "#Price"], it.shops.map((s) =>
       `<tr><td>${place(s)}${s.vending ? ' <span class="muted small">(vending machine)</span>' : ""}</td><td class="num">${Dex.money(s.vending || it.price)}</td></tr>`))]);
     if (it.found) out.push(["Find", table(["Where", "How"], it.found.map((x) =>
-      `<tr><td>${place(x)}</td><td>${x.hidden ? "Hidden" : "Item ball"}${x.qty > 1 ? ` ×${x.qty}` : ""}${x.renew ? ` <span class="muted small">(comes back, ${x.renew}%)</span>` : ""}</td></tr>`))]);
+      `<tr><td>${place(x)}</td><td>${x.hidden ? "Hidden" : "Item ball"}${x.underfoot ? ` <span class="muted small">(stand on it and use the ${Dex.itemLink({ id: "itemfinder", name: "Itemfinder" })})</span>` : ""}${x.qty > 1 ? ` ×${x.qty}` : ""}${x.renew ? ` <span class="muted small">(comes back, ${x.renew}%)</span>` : ""}</td></tr>`))]);
     if (it.gifts) out.push(["Gift", table(["Where", "From"], it.gifts.map((g) =>
       `<tr><td>${place(g)}</td><td>${g.who ? esc(g.who) : '<span class="muted">Story event</span>'}${g.for ? ` <span class="muted small">for ${esc(g.for)}</span>` : ""}</td></tr>`))]);
     if (it.prizes) out.push(["Game Corner prize", table(["Where", "#Coins"], it.prizes.map((p) =>

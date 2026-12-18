@@ -197,7 +197,8 @@ def main() -> None:
             for o in f["items"]:
                 it = by_shown.get(o["item"])
                 if it:
-                    e = {**place, "qty": o["qty"], "hidden": o["hidden"], **({"renew": o["renew"]} if o.get("renew") else {})}
+                    e = {**place, "qty": o["qty"], "hidden": o["hidden"], **({"underfoot": True} if o.get("underfoot") else {}),
+                         **({"renew": o["renew"]} if o.get("renew") else {})}
                     if e not in it["found"]:
                         it["found"].append(e)
             for g in f["gifts"]:
