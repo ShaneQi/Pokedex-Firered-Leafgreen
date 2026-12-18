@@ -28,6 +28,7 @@ from pathlib import Path
 
 from PIL import Image
 
+import json_out
 from map_data import map_contents, script_labels, trainers_info
 from map_render import MapRenderer
 from save_meta import defines, save_meta
@@ -1113,17 +1114,17 @@ def main() -> None:
     public = {m["id"]: {**{k: v for k, v in m.items() if not k.startswith("_")}, "rank": ranking_power(m),
                         **({"hits": HITS[m["_effect"]]} if m["_effect"] in HITS else {})}
               for m in move_data.values()}
-    out.write_text(json.dumps(public, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    json_out.write(out, public)
     out = ROOT / "data/move-learners.json"
-    out.write_text(json.dumps(learners, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    json_out.write(out, learners)
     out = ROOT / "data/areas.json"
-    out.write_text(json.dumps(areas, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    json_out.write(out, areas)
     out = ROOT / "data/save-meta.json"
-    out.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    json_out.write(out, meta)
     out = ROOT / "data/base-stats.json"
-    out.write_text(json.dumps(base_stats, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    json_out.write(out, base_stats)
     out = ROOT / "data/matchups.json"
-    out.write_text(json.dumps(matchups, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    json_out.write(out, matchups)
     print(f"Wrote {len(grid)} species")
 
 

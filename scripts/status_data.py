@@ -22,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import json_out  # noqa: E402
 from build_data import item_names, read, slug  # noqa: E402
 
 MAJOR = ["sleep", "poison", "bad-poison", "burn", "freeze", "paralysis"]
@@ -325,7 +326,7 @@ def main() -> None:
         s["moves"].sort(key=lambda x: moves[x["id"]]["name"])
         s["related"].sort(key=lambda x: moves[x["id"]]["name"])
     out = ROOT / "data/statuses.json"
-    out.write_text(json.dumps(STATUSES, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    json_out.write(out, STATUSES)
     print(f"wrote {out} ({len(STATUSES)} statuses)")
 
 
