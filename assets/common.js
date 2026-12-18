@@ -89,16 +89,29 @@ const Dex = {
 
   // The in-game region map (images/maps/<key>.png, 192×144) with clickable places.
   // Grid cells are 8px and start at (8, 16) on the image. `places` are
-  // {name, cells, href?}; `current` is highlighted.
+  // {name, cells, href?}, in the game's order: towns, then routes, then caves and buildings.
+  // Several places can share a cell (Safari Zone sits on Fuchsia City's dot, Mt. Moon on
+  // Route 4). Each cell opens one page: the first place there that has a page or is `current`,
+  // so a dot always opens its town and a route cell its route. A cell is highlighted when
+  // `current` is any of the places on it.
   regionMap({ key, places, current }) {
     const cell = ([x, y]) =>
       `left:${((8 + 8 * x) / 192) * 100}%;top:${((16 + 8 * y) / 144) * 100}%;width:${(8 / 192) * 100}%;height:${(8 / 144) * 100}%`;
-    const cells = places.map((pl) => pl.cells.map((c) => {
-      const cls = `rm-cell${pl.name === current ? " current" : ""}`;
-      return pl.href
-        ? `<a class="${cls}" href="${pl.href}" style="${cell(c)}" data-place="${Dex.esc(pl.name)}" title="${Dex.esc(pl.name)}" aria-label="${Dex.esc(pl.name)}"></a>`
-        : `<span class="${cls}" style="${cell(c)}" data-place="${Dex.esc(pl.name)}" title="${Dex.esc(pl.name)}"></span>`;
-    }).join("")).join("");
+    const at = new Map();
+    for (const pl of places) for (const c of pl.cells) {
+      const k = c.join(",");
+      if (!at.has(k)) at.set(k, { c, here: [] });
+      if (!at.get(k).here.includes(pl)) at.get(k).here.push(pl);
+    }
+    const cells = [...at.values()].map(({ c, here }) => {
+      const pl = here.find((p) => p.href || p.name === current) || here[0];
+      const cls = `rm-cell${here.some((p) => p.name === current) ? " current" : ""}`;
+      const also = here.filter((p) => p !== pl).map((p) => p.name).join("|");
+      const attrs = `class="${cls}" style="${cell(c)}" data-place="${Dex.esc(pl.name)}"${also ? ` data-also="${Dex.esc(also)}"` : ""} title="${Dex.esc(pl.name)}"`;
+      return pl.href && pl.name !== current
+        ? `<a ${attrs} href="${pl.href}" aria-label="${Dex.esc(pl.name)}"></a>`
+        : `<span ${attrs}></span>`;
+    }).join("");
     return `<div class="rmap"><img src="images/maps/${key}.png" alt="" width="192" height="144">${cells}</div>`;
   },
 

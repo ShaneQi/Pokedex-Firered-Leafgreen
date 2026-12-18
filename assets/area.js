@@ -293,9 +293,11 @@
 
   // The region map this area is on, with it highlighted; other places with pages are links.
   const byName = Object.fromEntries(areas.map((x) => [x.name, x]));
-  const places = data.places.filter((pl) => pl.key === a.map.key && pl.name !== a.name)
-    .map((pl) => ({ ...pl, href: byName[pl.name] ? `area.html?id=${byName[pl.name].id}` : null }))
-    .concat([{ name: a.name, cells: a.map.cells }]);
+  // Kept in the game's order, so a shared cell opens its town or route (see Dex.regionMap).
+  const places = data.places.filter((pl) => pl.key === a.map.key)
+    .map((pl) => pl.name === a.name ? { name: a.name, cells: a.map.cells }
+      : { ...pl, href: byName[pl.name] ? `area.html?id=${byName[pl.name].id}` : null });
+  if (!places.some((pl) => pl.name === a.name)) places.push({ name: a.name, cells: a.map.cells });
   const mapName = data.maps.find((m) => m.key === a.map.key).name;
 
   const prog = Dex.save ? Dex.areaProgress(a, data.trainers) : null;
