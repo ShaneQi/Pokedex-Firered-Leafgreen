@@ -174,7 +174,7 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Poké Ball","who":"Prof. Oak","x":6,"y":3}
+      {"item":"Poké Ball","who":"Prof. Oak","x":6,"y":3,"flag":2089}
      ],
      "tutors":[],
      "links":[
@@ -210,7 +210,7 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Town Map","who":"Daisy","x":10,"y":6}
+      {"item":"Town Map","who":"Daisy","x":10,"y":6,"flag":57}
      ],
      "tutors":[],
      "links":[
@@ -346,7 +346,7 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Teachy TV","who":"Tutorial Old Man","x":21,"y":6}
+      {"item":"Teachy TV","who":"Tutorial Old Man","x":21,"y":6,"have":true}
      ],
      "tutors":[
       {"move":"dream-eater","who":"Dream Eater Tutor","x":8,"y":26}
@@ -529,7 +529,7 @@
      ],
      "prizes":[],
      "gifts":[
-      {"item":"Oak's Parcel","who":""}
+      {"item":"Oak's Parcel","who":"","have":true,"flag":2089}
      ],
      "tutors":[],
      "links":[
@@ -1149,7 +1149,7 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Old Amber","who":"Old Amber Scientist","x":21,"y":3}
+      {"item":"Old Amber","who":"Old Amber Scientist","x":21,"y":3,"flag":606}
      ],
      "tutors":[
       {"move":"seismic-toss","who":"Seismic Toss Tutor","x":26,"y":7}
@@ -1778,7 +1778,7 @@
      "prizes":[],
      "gifts":[
       {"item":"TM28 Dig","who":"Grunt","x":33,"y":6,"flag":575},
-      {"item":"Fame Checker","who":""}
+      {"item":"Fame Checker","who":"","flag":667}
      ],
      "tutors":[],
      "links":[
@@ -1925,7 +1925,7 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Bicycle","who":"Clerk","x":9,"y":3}
+      {"item":"Bicycle","who":"Clerk","x":9,"y":3,"flag":625}
      ],
      "tutors":[],
      "links":[
@@ -2001,7 +2001,7 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Powder Jar","who":"Berry Powder Man","x":7,"y":4}
+      {"item":"Powder Jar","who":"Berry Powder Man","x":7,"y":4,"flag":699}
      ],
      "tutors":[],
      "links":[
@@ -2113,7 +2113,7 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Nugget","who":"Rocket","x":12,"y":15}
+      {"item":"Nugget","who":"Rocket","x":12,"y":15,"flag":1636}
      ],
      "tutors":[],
      "links":[],
@@ -3173,7 +3173,7 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Bike Voucher","who":"Chairman","x":5,"y":4}
+      {"item":"Bike Voucher","who":"Chairman","x":5,"y":4,"flag":577}
      ],
      "tutors":[],
      "links":[
@@ -4694,7 +4694,7 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Poké Flute","who":"Mr. Fuji","x":3,"y":3}
+      {"item":"Poké Flute","who":"Mr. Fuji","x":3,"y":3,"flag":573}
      ],
      "tutors":[],
      "links":[
@@ -5076,7 +5076,7 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Tea","who":"Tea Woman","x":2,"y":9,"flag":760}
+      {"item":"Tea","who":"Tea Woman","x":2,"y":9,"flag":678}
      ],
      "tutors":[],
      "links":[
@@ -5830,8 +5830,8 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Silph Scope","who":""},
-      {"item":"Lift Key","who":""}
+      {"item":"Silph Scope","who":"","have":true},
+      {"item":"Lift Key","who":"","flag":677}
      ],
      "tutors":[],
      "links":[
@@ -6383,7 +6383,7 @@
      "prizes":[],
      "gifts":[
       {"item":"Super Rod","who":"Fishing Guru Brother","x":4,"y":4,"flag":597},
-      {"item":"Net Ball","who":"Fishing Guru Brother","x":4,"y":4}
+      {"item":"Net Ball","who":"Fishing Guru Brother","x":4,"y":4,"flag":668}
      ],
      "tutors":[],
      "links":[
@@ -12000,9 +12000,9 @@
      "prizes":[],
      "gifts":[
       {"item":"Rainbow Pass","who":"Celio","x":15,"y":6,"flag":2118},
-      {"item":"Meteorite","who":""},
+      {"item":"Meteorite","who":"","flag":2117},
       {"item":"Tri-Pass","who":"","flag":2117},
-      {"item":"Town Map","who":""}
+      {"item":"Town Map","who":"","flag":57}
      ],
      "tutors":[],
      "links":[
@@ -12963,7 +12963,7 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Ruby","who":""}
+      {"item":"Ruby","who":"","flag":733}
      ],
      "tutors":[],
      "links":[
@@ -17904,7 +17904,7 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Sapphire","who":""}
+      {"item":"Sapphire","who":"","flag":732}
      ],
      "tutors":[],
      "links":[],
@@ -18401,7 +18401,7 @@
      "shops":[],
      "prizes":[],
      "gifts":[
-      {"item":"Nest Ball","who":"Beauty","x":3,"y":4}
+      {"item":"Nest Ball","who":"Beauty","x":3,"y":4,"flag":729}
      ],
      "tutors":[],
      "links":[
