@@ -54,6 +54,7 @@ no framework. All game data is pre-extracted and committed.
 | `badges.html`, `assets/badges.js` | Badges page: the eight Gym badges and leaders from `data/badges.json` |
 | `data/save-meta.json` | Game numbers (species, items, moves), flags and EXP tables for reading saves (generated) |
 | `data/base-stats.json` | Base stats (HP, Atk, Def, SpA, SpD, Spe) and abilities, for a saved Pokémon's stats (generated) |
+| `scripts/json_out.py` | Writes the big `data/*.json` files one entry per line (short plain lists and objects stay on one line), so data changes show as small diffs |
 | `scripts/stamp_assets.py` | Version-stamps scripts, styles and data URLs; **run before every commit** |
 | `scripts/save_meta.py` | Builds `data/save-meta.json` from the `#define`s in pokefirered |
 | `scripts/exit_data.py` | Adds each map's exits (doors, cave mouths, map edges to other places) to `data/areas.json` (`python3 scripts/exit_data.py /tmp/pokefirered`, after `build_data.py`) |

@@ -22,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import json_out  # noqa: E402
 from build_data import area_slug, place_names  # noqa: E402
 
 
@@ -145,7 +146,7 @@ def main() -> None:
                 exits.append({"x": x, "y": y, **d, "edge": c["direction"]})
             fl["exits"] = [e for e in exits if e.get("area") or e.get("map")]  # only ways to a map shown here
             count += len(exits)
-    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    json_out.write(path, data)
     print(f"{count} exits")
 
 
