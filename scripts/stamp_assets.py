@@ -1,12 +1,15 @@
 """Version-stamp the site's files so browsers fetch the new ones after an update.
 
 GitHub Pages lets browsers keep files for 10 minutes (and Safari often longer), so a page
-could run a new HTML file with an old script. Run this before committing a change:
+could run a new HTML file with an old script. The deploy workflow
+(.github/workflows/pages.yml) runs this on the copy it publishes:
 
     python3 scripts/stamp_assets.py
 
 It sets Dex.DATA_VERSION in assets/common.js to a hash of data/ (data files are fetched
 with ?v=<it>), then gives every script and stylesheet in the HTML pages ?v=<hash of that file>.
+The repo itself keeps plain links: don't commit what this writes. If you run it locally,
+undo it with `git checkout -- '*.html' assets/common.js`.
 """
 import hashlib
 import re

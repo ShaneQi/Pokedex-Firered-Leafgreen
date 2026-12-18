@@ -1,0 +1,35 @@
+# Deploys the site to GitHub Pages on every push to main.
+# The repo keeps plain asset links (assets/common.js); this job version-stamps them in
+# the published copy only, so a change to one script doesn't touch every HTML file.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Version-stamp scripts, styles and data URLs
+        run: python3 scripts/stamp_assets.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
