@@ -3,8 +3,8 @@ const Dex = {
   pad: (n) => String(n).padStart(3, "0"),
   esc: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
   // Data files carry the data's version, so a browser fetches them again after an update
-  // (scripts/stamp_assets.py sets DATA_VERSION).
-  DATA_VERSION: "771aa1c103",
+  // (the deploy workflow sets DATA_VERSION with scripts/stamp_assets.py; empty in the repo).
+  DATA_VERSION: "",
   json: (url) => fetch(Dex.DATA_VERSION ? `${url}?v=${Dex.DATA_VERSION}` : url).then((r) => r.json()),
 
   // Kanto/National choice, shared by every page.

@@ -55,7 +55,7 @@ no framework. All game data is pre-extracted and committed.
 | `data/save-meta.json` | Game numbers (species, items, moves), flags and EXP tables for reading saves (generated) |
 | `data/base-stats.json` | Base stats (HP, Atk, Def, SpA, SpD, Spe) and abilities, for a saved Pokémon's stats (generated) |
 | `scripts/json_out.py` | Writes the big `data/*.json` files one entry per line (short plain lists and objects stay on one line), so data changes show as small diffs |
-| `scripts/stamp_assets.py` | Version-stamps scripts, styles and data URLs; **run before every commit** |
+| `scripts/stamp_assets.py` | Version-stamps scripts, styles and data URLs; run by the deploy workflow, not before commits |
 | `scripts/save_meta.py` | Builds `data/save-meta.json` from the `#define`s in pokefirered |
 | `scripts/exit_data.py` | Adds each map's exits (doors, cave mouths, map edges to other places) to `data/areas.json` (`python3 scripts/exit_data.py /tmp/pokefirered`, after `build_data.py`) |
 | `scripts/map_data.py` | Finds items, hidden items, trainers, shops, Game Corner prize counters, gifts and tutors on each map |
@@ -266,14 +266,15 @@ Status conditions (`scripts/status_data.py`):
 
 ## Deployment
 
-Hosted on GitHub Pages straight from the repo root, with no workflow. In
-**Settings → Pages**: **Deploy from a branch**, branch `main`, folder `/ (root)`.
-Every push to `main` redeploys automatically.
+Hosted on GitHub Pages, deployed by `.github/workflows/pages.yml`. In **Settings → Pages**,
+**Source** is **GitHub Actions**. Every push to `main` runs the workflow, which version-stamps
+the files (below) and publishes the repo root.
 
 Caching:
 
 - GitHub Pages lets browsers keep files for 10 minutes (Safari often longer), so a new page
-  could run an old script. `python3 scripts/stamp_assets.py` adds `?v=<hash>` to every script
-  and stylesheet in the HTML pages and sets `Dex.DATA_VERSION` (data files are fetched through
-  `Dex.json`, which adds it). Run it after any change to `assets/` or `data/`, before committing;
-  running it again changes nothing. Load data with `Dex.json`, not `fetch`, so it gets the version.
+  could run an old script. The deploy workflow runs `python3 scripts/stamp_assets.py`, which adds
+  `?v=<hash>` to every script and stylesheet in the HTML pages and sets `Dex.DATA_VERSION` (data
+  files are fetched through `Dex.json`, which adds it). It runs only on the published copy: the
+  repo keeps plain links like `assets/common.js` and an empty `DATA_VERSION`, so don't run it
+  before committing. Load data with `Dex.json`, not `fetch`, so it gets the version.
