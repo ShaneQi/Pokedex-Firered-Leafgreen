@@ -3315,7 +3315,9 @@
       }
      ],
      "methods":[],
-     "exits":[]
+     "exits":[
+      {"x":3,"y":12,"to":"Deck","map":"SSAnne_Deck","via":"3F Corridor"}
+     ]
     },
     {
      "map":"SSAnne_2F_Room2",
@@ -3585,7 +3587,9 @@
      "tutors":[],
      "links":[],
      "methods":[],
-     "exits":[]
+     "exits":[
+      {"x":16,"y":9,"to":"2F Corridor","map":"SSAnne_2F_Corridor","via":"3F Corridor"}
+     ]
     },
     {
      "map":"SSAnne_Exterior",
@@ -3907,6 +3911,8 @@
        "area":"digletts-cave",
        "map":"DiglettsCave_SouthEntrance"
       },
+      {"x":58,"y":10,"to":"East Entrance 2F","map":"Route11_EastEntrance_2F","via":"East Entrance 1F"},
+      {"x":65,"y":10,"to":"East Entrance 2F","map":"Route11_EastEntrance_2F","via":"East Entrance 1F"},
       {"x":0,"y":9,"to":"Vermilion City","area":"vermilion-city","map":"VermilionCity","edge":"left"},
       {"x":71,"y":9,"to":"Route 12","area":"route-12","map":"Route12","edge":"right"}
      ]
@@ -3926,7 +3932,9 @@
      "tutors":[],
      "links":[],
      "methods":[],
-     "exits":[]
+     "exits":[
+      {"x":10,"y":9,"to":"Route 11","map":"Route11","via":"East Entrance 1F"}
+     ]
     }
    ],
    "special":[
@@ -5062,6 +5070,20 @@
       }
      ],
      "exits":[
+      {
+       "x":11,
+       "y":14,
+       "to":"Department Store 2F",
+       "map":"CeladonCity_DepartmentStore_2F",
+       "via":"Department Store 1F"
+      },
+      {
+       "x":15,
+       "y":14,
+       "to":"Department Store 2F",
+       "map":"CeladonCity_DepartmentStore_2F",
+       "via":"Department Store 1F"
+      },
       {"x":0,"y":19,"to":"Route 16","area":"route-16","map":"Route16","edge":"left"},
       {"x":59,"y":19,"to":"Route 7","area":"route-7","map":"Route7","edge":"right"}
      ]
@@ -5158,7 +5180,9 @@
       }
      ],
      "methods":[],
-     "exits":[]
+     "exits":[
+      {"x":3,"y":2,"to":"Celadon City","map":"CeladonCity","via":"Department Store 1F"}
+     ]
     },
     {
      "map":"CeladonCity_DepartmentStore_3F",
@@ -6367,6 +6391,8 @@
       }
      ],
      "exits":[
+      {"x":15,"y":15,"to":"North Entrance 2F","map":"Route12_NorthEntrance_2F","via":"North Entrance 1F"},
+      {"x":14,"y":21,"to":"North Entrance 2F","map":"Route12_NorthEntrance_2F","via":"North Entrance 1F"},
       {"x":11,"y":0,"to":"Lavender Town","area":"lavender-town","map":"LavenderTown","edge":"up"},
       {"x":11,"y":119,"to":"Route 13","area":"route-13","map":"Route13","edge":"down"},
       {"x":0,"y":69,"to":"Route 11","area":"route-11","map":"Route11","edge":"left"}
@@ -6424,7 +6450,9 @@
      "tutors":[],
      "links":[],
      "methods":[],
-     "exits":[]
+     "exits":[
+      {"x":10,"y":9,"to":"Route 12","map":"Route12","via":"North Entrance 1F"}
+     ]
     }
    ],
    "special":[
@@ -6838,6 +6866,8 @@
       }
      ],
      "exits":[
+      {"x":9,"y":11,"to":"West Entrance 2F","map":"Route15_WestEntrance_2F","via":"West Entrance 1F"},
+      {"x":16,"y":11,"to":"West Entrance 2F","map":"Route15_WestEntrance_2F","via":"West Entrance 1F"},
       {"x":0,"y":9,"to":"Fuchsia City","area":"fuchsia-city","map":"FuchsiaCity","edge":"left"},
       {"x":71,"y":9,"to":"Route 14","area":"route-14","map":"Route14","edge":"right"}
      ]
@@ -6857,7 +6887,9 @@
      "tutors":[],
      "links":[],
      "methods":[],
-     "exits":[]
+     "exits":[
+      {"x":10,"y":9,"to":"Route 15","map":"Route15","via":"West Entrance 1F"}
+     ]
     }
    ],
    "special":[],
@@ -6938,6 +6970,10 @@
       }
      ],
      "exits":[
+      {"x":20,"y":6,"to":"North Entrance 2F","map":"Route16_NorthEntrance_2F","via":"North Entrance 1F"},
+      {"x":27,"y":6,"to":"North Entrance 2F","map":"Route16_NorthEntrance_2F","via":"North Entrance 1F"},
+      {"x":20,"y":13,"to":"North Entrance 2F","map":"Route16_NorthEntrance_2F","via":"North Entrance 1F"},
+      {"x":27,"y":13,"to":"North Entrance 2F","map":"Route16_NorthEntrance_2F","via":"North Entrance 1F"},
       {"x":11,"y":19,"to":"Route 17","area":"route-17","map":"Route17","edge":"down"},
       {"x":47,"y":9,"to":"Celadon City","area":"celadon-city","map":"CeladonCity","edge":"right"}
      ]
@@ -6993,7 +7029,9 @@
      "tutors":[],
      "links":[],
      "methods":[],
-     "exits":[]
+     "exits":[
+      {"x":10,"y":9,"to":"Route 16","map":"Route16","via":"North Entrance 1F"}
+     ]
     }
    ],
    "special":[
@@ -8710,6 +8748,13 @@
      "methods":[],
      "exits":[
       {"x":33,"y":30,"to":"Silph Co. · 2F","area":"silph-co","map":"SilphCo_2F","via":"Silph Co. 1F"},
+      {
+       "x":22,
+       "y":14,
+       "to":"Copycat's House 2F",
+       "map":"SaffronCity_CopycatsHouse_2F",
+       "via":"Copycat's House 1F"
+      },
       {"x":8,"y":27,"to":"Route 7","area":"route-7","map":"Route7","via":"Route 7 East Entrance"},
       {"x":35,"y":5,"to":"Route 5","area":"route-5","map":"Route5","via":"Route 5 South Entrance"},
       {"x":58,"y":27,"to":"Route 8","area":"route-8","map":"Route8","via":"Route 8 West Entrance"},
@@ -8737,7 +8782,9 @@
      ],
      "links":[],
      "methods":[],
-     "exits":[]
+     "exits":[
+      {"x":10,"y":2,"to":"Saffron City","map":"SaffronCity","via":"Copycat's House 1F"}
+     ]
     },
     {
      "map":"SaffronCity_Dojo",
@@ -11223,6 +11270,13 @@
      ],
      "exits":[
       {"x":8,"y":3,"to":"Pokémon Mansion · 1F","area":"pokemon-mansion","map":"PokemonMansion_1F"},
+      {
+       "x":8,
+       "y":9,
+       "to":"Pokémon Lab Research Room",
+       "map":"CinnabarIsland_PokemonLab_ResearchRoom",
+       "via":"Pokémon Lab Entrance"
+      },
       {"x":11,"y":0,"to":"Route 21 · South","area":"route-21","map":"Route21_South","edge":"up"},
       {"x":23,"y":9,"to":"Route 20","area":"route-20","map":"Route20","edge":"right"}
      ]
@@ -11336,7 +11390,9 @@
      ],
      "links":[],
      "methods":[],
-     "exits":[]
+     "exits":[
+      {"x":7,"y":9,"to":"Cinnabar Island","map":"CinnabarIsland","via":"Pokémon Lab Entrance"}
+     ]
     }
    ],
    "special":[
