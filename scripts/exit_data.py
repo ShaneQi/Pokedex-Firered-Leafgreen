@@ -11,7 +11,8 @@ connections (direction, offset and the neighbouring map). Each floor gets
 - x, y: the tile (for an edge, the middle of the stretch of edge shared with the neighbour)
 - to: the destination's name; area: its area page id (left out when it's this page or has none);
   map: its floor (on that page, or on this one when area is left out), when it has its own map
-- via: a building with no map here that you walk through to get there (a gate)
+- via: a building with no map here that you walk through to get there (a gate, or the 1F under
+  an upstairs floor, so Copycat's House 2F's stairs lead to Saffron City via 1F)
 - edge: "up", "down", "left" or "right" for a map edge; left out for a warp.
 Ways into a building with no map on the site are left out.
 Warps already numbered as ways between this page's own maps ("links") are skipped.
@@ -57,10 +58,12 @@ def main() -> None:
             sub = sub.replace(a, b)
         return sub
 
-    def onward(mid, here_area):
+    def onward(mid, here_area, here_map):
         """A building with no map here that you walk through (a gate): the one other place's map
-        it leads to, found within two buildings, or None."""
-        seen, todo, found = {mid}, [(mid, 0)], set()
+        it leads to, found within two buildings, or None. When it leads to no other place, the one
+        other map on this page it leads to (the 1F under an upstairs floor: Copycat's House 2F's
+        stairs lead down through 1F, which has no map, to Saffron City)."""
+        seen, todo, found, here = {mid}, [(mid, 0)], set(), set()
         while todo:
             cur, depth = todo.pop()
             nxt = [w["dest_map"] for w in maps[cur].get("warp_events") or []]
@@ -73,13 +76,17 @@ def main() -> None:
                 if a:
                     if a["id"] != here_area["id"]:
                         found.add(n)
+                    elif maps[n]["name"] != here_map:
+                        here.add(n)
                 elif depth < 2 and places[n][0] != here_area["name"]:
                     todo.append((n, depth + 1))
                 elif depth < 1:
                     todo.append((n, depth + 1))
+        if not found:
+            return here.pop() if len(here) == 1 else None
         return found.pop() if len({shown[maps[n]["name"]]["id"] for n in found}) == 1 and len(found) == 1 else None
 
-    def dest(here_area, mid, via_ok=True):
+    def dest(here_area, here_map, mid, via_ok=True):
         """Where a way to map `mid` leads, as an exit entry (without x, y)."""
         loc, sub = places[mid]
         sub = nice(sub)
@@ -94,9 +101,9 @@ def main() -> None:
             if len(a["areas"]) > 1 and sub and not same:
                 e["to"] = f"{loc} · {sub}"
         else:
-            through = onward(mid, here_area) if via_ok else None
+            through = onward(mid, here_area, here_map) if via_ok else None
             if through:
-                e = {**dest(here_area, through, False), "via": loc if not sub else sub if same else f"{loc} {sub}"}
+                e = {**dest(here_area, here_map, through, False), "via": loc if not sub else sub if same else f"{loc} {sub}"}
             elif not same and loc in page:
                 e["area"] = page[loc]  # a building with no map of its own: its place's page
                 if sub:
@@ -122,7 +129,7 @@ def main() -> None:
                 else:
                     groups.append([w])
             for g in groups:
-                d = dest(area, g[0]["dest_map"])
+                d = dest(area, fl["map"], g[0]["dest_map"])
                 if d.get("map") == fl["map"]:
                     continue
                 x, y = sorted(o["x"] for o in g)[len(g) // 2], sorted(o["y"] for o in g)[len(g) // 2]
@@ -142,7 +149,7 @@ def main() -> None:
                     x, y = 0 if c["direction"] == "left" else w - 1, (lo + hi - 1) // 2
                 if lo >= hi:
                     continue
-                d = dest(area, real(c["map"]))
+                d = dest(area, fl["map"], real(c["map"]))
                 exits.append({"x": x, "y": y, **d, "edge": c["direction"]})
             fl["exits"] = [e for e in exits if e.get("area") or e.get("map")]  # only ways to a map shown here
             count += len(exits)
