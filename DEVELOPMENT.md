@@ -211,6 +211,10 @@ Area maps and what's on them (`map_render.py`, `map_data.py`):
   draws within a few pixels of one the map uses for walkable floor (`MapRenderer.lookalike_walls`).
   `area.js` hatches them in red over the map, under the markers. Only listed maps get this: on
   others the same check finds dark filler and edges nobody walks to.
+- Warp tiles: a `warp_events` entry whose `dest_map` is its own map (the Saffron Gym's
+  teleporters, the pads on Silph Co. 3F and 8F) goes in the floor's `pads` as
+  `{a: [x, y], b: [x, y], oneway?}`, each pair once (`link_floors`). `area.js` letters each
+  pair, top to bottom, and tapping one lights up both ends.
 - Places with no region-map cell are drawn on their host's cells (S.S. Anne → Vermilion
   City, Silph Co. → Saffron City, Rocket Hideout → Celadon City, and so on; see
   `main()` in the script).

@@ -471,6 +471,15 @@ main > .scroll { margin-top: 8px; }
 .mk-link.on { background: #ffd400; color: #000; border-color: #000; z-index: 3; }
 .mk-link.flash { animation: mk-flash 0.5s 3; }
 .mk-link.key { position: static; transform: none; display: inline-block; cursor: default; box-shadow: none; }
+/* Warp tiles to another spot on the same map (the Saffron Gym): a lettered pair */
+.mk-pad { position: absolute; transform: translate(-50%, -50%); z-index: 1; min-width: 18px; height: 18px; padding: 0 3px; box-sizing: border-box;
+  border-radius: 50%; border: 1.5px solid #fff; background: #2f9e44; color: #fff; font: 700 11px/15px system-ui, sans-serif;
+  text-align: center; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.mk-pad.at-left { transform: translate(0, -50%); }
+.mk-pad.at-right { transform: translate(-100%, -50%); }
+.mk-pad.on { background: #ffd400; color: #000; border-color: #000; z-index: 3; }
+.mk-pad.flash { animation: mk-flash 0.5s 3; }
+.mk-pad.key { position: static; transform: none; display: inline-block; cursor: default; box-shadow: none; }
 /* Ways out to other places (area.js): doors, and map edges with the neighbour's name */
 .mk-exit { position: absolute; transform: translate(-50%, -50%); z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
   min-width: 18px; height: 18px; padding: 0 3px; box-sizing: border-box; border-radius: 5px; border: 1.5px solid #fff;

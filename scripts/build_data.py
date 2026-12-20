@@ -840,7 +840,9 @@ def link_floors(floors: dict, warps: dict) -> None:
     """Number the ways between a location's maps: each floor gets "links": [{x, y, n, to, oneway?}].
     Warps that lead to each other share n (a wide doorway of several warp tiles counts once).
     A one-way warp (a hole you fall through) gets its landing spot's n, with oneway: true.
-    n is only an id: the site renumbers them in the order the maps are shown."""
+    n is only an id: the site renumbers them in the order the maps are shown.
+    Warps to another spot on the same map (the Saffron Gym's teleport tiles, Silph Co's pads) go in
+    the floor's "pads": [{"a": [x, y], "b": [x, y], "oneway"?: true}], each pair once."""
     parent: dict = {}
     def find(a):
         while parent.setdefault(a, a) != a:
@@ -875,6 +877,16 @@ def link_floors(floors: dict, warps: dict) -> None:
                 numbered[nd] = (count[loc], g)
     for mid, (loc, floor, ws) in warps.items():
         floor["links"] = []
+        pads, seen = [], set()
+        for i, w in enumerate(ws):
+            j = target(mid, i)
+            if not j or j[0] != mid or j[1] == i or i in seen:
+                continue
+            back = ws[j[1]]["dest_map"] == mid and str(ws[j[1]]["dest_warp_id"]) == str(i)
+            seen.update((i, j[1]) if back else (i,))
+            pads.append({"a": [w["x"], w["y"]], "b": [ws[j[1]]["x"], ws[j[1]]["y"]], **({} if back else {"oneway": True})})
+        if pads:
+            floor["pads"] = pads
     def add(mid, i, entry):
         floor, w = warps[mid][1], warps[mid][2][i]
         if not any(l["x"] == w["x"] and l["y"] == w["y"] for l in floor["links"]):
