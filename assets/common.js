@@ -384,11 +384,11 @@ const Dex = {
   document.body.classList.add("has-to-top");
 })();
 
-// On long reading pages (Info, Status, a Pokémon), a floating "On this page" button (bottom right, under Back to top) opens an
-// outline of the page's sections to jump to. Built from the page's headings when opened, so it covers sections that
+// On long reading pages (Info, Status, a Pokémon, an area), a floating "On this page" button (bottom right, under Back to top)
+// opens an outline of the page's sections to jump to. Built from the page's headings when opened, so it covers sections that
 // scripts render later and works with any version of the page's HTML.
 (function outline() {
-  const main = document.querySelector("main.info-page, main.status-page, main.mon-page, main.compare-page");
+  const main = document.querySelector("main.info-page, main.status-page, main.mon-page, main.compare-page, main.area-page");
   if (!document.querySelector("header.site") || !main) return;
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const b = document.createElement("button");
@@ -406,10 +406,16 @@ const Dex = {
   panel.hidden = true;
 
   // Sections are <section id> elements holding an h2; an h2 outside one (like Status's group titles) is a label.
-  const entries = () => [...main.querySelectorAll("h2")].filter((h) => !h.closest("[hidden]")).map((h) => {
+  // A page can also name its own entries: an element with an id and data-outline (a section with no h2) or
+  // data-outline-sub (a part inside the section above it, shown indented).
+  const entries = () => [...main.querySelectorAll("h2, [data-outline], [data-outline-sub]")].filter((h) => !h.closest("[hidden]")).map((h) => {
+    if (h.id && (h.dataset.outline || h.dataset.outlineSub)) {
+      return { id: h.id, el: h, text: h.dataset.outline || h.dataset.outlineSub, sub: !h.dataset.outline };
+    }
+    if (h.tagName !== "H2") return { text: "" };
     const sec = h.closest("section[id]");
     const c = h.cloneNode(true);
-    c.querySelectorAll(".st").forEach((x) => x.remove()); // Status's abbreviation badges (BRN, PSN…)
+    c.querySelectorAll(".st, .here-tag").forEach((x) => x.remove()); // Status's abbreviation badges (BRN, PSN…), "You're here"
     const text = c.textContent.replace(/\s+/g, " ").trim();
     return sec && main.contains(sec) && sec !== main ? { id: sec.id, el: sec, text } : { text };
   }).filter((e) => e.text);
@@ -428,7 +434,7 @@ const Dex = {
     const list = entries();
     const cur = current(list);
     panel.innerHTML = `<div class="outline-title">On this page</div>` + list.map((e) => e.el
-      ? `<a href="#${Dex.esc(e.id)}"${e === cur ? ` aria-current="true"` : ""}>${Dex.esc(e.text)}</a>`
+      ? `<a href="#${Dex.esc(e.id)}"${e.sub ? ' class="sub"' : ""}${e === cur ? ` aria-current="true"` : ""}>${Dex.esc(e.text)}</a>`
       : `<div class="outline-group">${Dex.esc(e.text)}</div>`).join("");
     panel.hidden = false;
     b.setAttribute("aria-expanded", "true");
@@ -442,6 +448,9 @@ const Dex = {
     if (!el) return;
     ev.preventDefault();
     close();
+    // A folded part (an area's Surfing or fishing list) opens when you jump to it.
+    const fold = el.matches("details") ? el : el.querySelector(":scope > details");
+    if (fold) fold.open = true;
     history.replaceState(null, "", a.hash);
     el.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" });
   });

@@ -270,7 +270,7 @@
   const hereTag = (f) => here?.floor === f ? ` <span class="here-tag">You're here</span>` : "";
   const floorTitle = (f) => f.name || (a.areas.length > 1 ? a.name : "");
   const floors = a.areas.map((f, fi) => `
-    <section class="panel area-part floor" id="map-${esc(f.map)}">
+    <section class="panel area-part floor" id="map-${esc(f.map)}"${floorTitle(f) ? "" : ' data-outline="Map"'}>
       ${(() => {
         const toggle = f.walls?.length || /class="mk/.test(markers(f) + linkMarkers(f) + exitMarkers(f, fi))
           ? `<button type="button" class="fmap-toggle" aria-pressed="true" title="Show or hide the markers on this map">Markers: on</button>` : "";
@@ -300,7 +300,7 @@
     </section>`).join("");
 
   const special = !a.special.length ? "" : `
-    <section class="panel area-part">
+    <section class="panel area-part" id="other-pokemon">
       <h2>Other Pokémon here</h2>
       <div class="scroll"><table class="where-table area-table">
         <thead><tr><th>Pokémon</th><th>How</th><th class="num">Lv.</th></tr></thead>
@@ -357,6 +357,24 @@
     ${floors}
     ${special}
     ${a.areas.some((f) => f.methods?.length) ? `<p class="muted note">Chance is the share of encounters with that method in that area. Prize money is what you win at full price.</p>` : ""}`;
+
+  // The "On this page" outline (common.js) lists each map and, under it, its lists (Walking, Items on
+  // the ground, Trainers…), so each gets an id and the name from its heading.
+  root.querySelectorAll(".floor").forEach((fl) => {
+    const used = new Set();
+    fl.querySelectorAll(".floor-lists > .list").forEach((l) => {
+      const h = l.querySelector("h3")?.cloneNode(true);
+      if (!h) return;
+      h.querySelectorAll(".method-count").forEach((x) => x.remove());
+      const text = h.textContent.replace(/\s+/g, " ").trim();
+      const base = `${fl.id}-${text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+      let slug = base;
+      for (let n = 2; used.has(slug); n++) slug = `${base}-${n}`; // a floor with two shops
+      used.add(slug);
+      l.id = slug;
+      l.dataset.outlineSub = text;
+    });
+  });
 
   // The version filter hides the other version's rows and redoes every count.
   const applyVersion = () => {
