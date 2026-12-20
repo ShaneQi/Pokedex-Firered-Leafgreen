@@ -300,7 +300,7 @@
     </section>`).join("");
 
   const special = !a.special.length ? "" : `
-    <section class="panel area-part">
+    <section class="panel area-part" id="other-pokemon">
       <h2>Other Pokémon here</h2>
       <div class="scroll"><table class="where-table area-table">
         <thead><tr><th>Pokémon</th><th>How</th><th class="num">Lv.</th></tr></thead>
@@ -357,6 +357,10 @@
     ${floors}
     ${special}
     ${a.areas.some((f) => f.methods?.length) ? `<p class="muted note">Chance is the share of encounters with that method in that area. Prize money is what you win at full price.</p>` : ""}`;
+
+  // The "On this page" outline (common.js) lists the maps (each floor's h2) and Other Pokémon here. With one map
+  // there's nothing to jump between, so it goes.
+  if (a.areas.length < 2) Dex.hideOutline?.();
 
   // The version filter hides the other version's rows and redoes every count.
   const applyVersion = () => {
