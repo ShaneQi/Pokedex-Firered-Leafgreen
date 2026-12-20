@@ -241,6 +241,18 @@
       style="left:${((l.x + 0.5) / f.w) * 100}%;top:${((l.y + 0.5) / f.h) * 100}%">${l.oneway ? "↓" : ""}${n}</button>`;
   }).join("");
 
+  // Warp tiles that send you to another spot on the same map (the Saffron Gym's teleporters, Silph Co's
+  // pads): both ends of a pair share a letter, lettered top to bottom. A one-way tile gets ↓ and its landing spot.
+  const padsOf = (f) => (f.pads || []).map((p) => {
+    const [a, b] = (p.a[1] - p.b[1] || p.a[0] - p.b[0]) <= 0 || p.oneway ? [p.a, p.b] : [p.b, p.a];
+    return { a, b, oneway: !!p.oneway };
+  }).sort((p, q) => p.a[1] - q.a[1] || p.a[0] - q.a[0]).map((p, i) => ({ ...p, id: String.fromCharCode(65 + i) }));
+  const padMarkers = (f, fi) => padsOf(f).flatMap((p) => [[p.a, p.oneway ? "↓" : "", p.oneway ? `${p.id}: warp tile, one way to ${p.id}` : `${p.id}: warp tile, takes you to the other ${p.id}`],
+    [p.b, "", p.oneway ? `${p.id}: where warp tile ${p.id} lands you` : `${p.id}: warp tile, takes you to the other ${p.id}`]]
+    // A tile on the map's left or right edge (half the Saffron Gym's) keeps its marker inside the map.
+    .map(([[x, y], pre, title]) => `<button type="button" class="mk-pad${x === 0 ? " at-left" : x === f.w - 1 ? " at-right" : ""}" data-pad="${fi}-${p.id}" title="${esc(title)}" aria-label="${esc(title)}"
+      style="left:${(x === 0 ? 0 : x === f.w - 1 ? 1 : (x + 0.5) / f.w) * 100}%;top:${((y + 0.5) / f.h) * 100}%">${pre}${p.id}</button>`)).join("");
+
   // Ways out to other places: doors and cave mouths (a door icon) and map edges (an arrow and
   // the neighbour's name). Tapping one opens a card with where it leads and a link to that page.
   const door = '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 11V1.5h7V11M1 11h10" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.6" cy="6.6" r="0.9" fill="currentColor"/></svg>';
@@ -272,7 +284,7 @@
   const floors = a.areas.map((f, fi) => `
     <section class="panel area-part floor" id="map-${esc(f.map)}">
       ${(() => {
-        const toggle = f.walls?.length || /class="mk/.test(markers(f) + linkMarkers(f) + exitMarkers(f, fi))
+        const toggle = f.walls?.length || /class="mk/.test(markers(f) + linkMarkers(f) + padMarkers(f, fi) + exitMarkers(f, fi))
           ? `<button type="button" class="fmap-toggle" aria-pressed="true" title="Show or hide the markers on this map">Markers: on</button>` : "";
         const title = floorTitle(f) ? `<h2>${esc(floorTitle(f))}${hereTag(f)}</h2>` : "";
         return toggle ? `<div class="floor-head">${title || "<span></span>"}${toggle}</div>` : title;
@@ -281,9 +293,10 @@
         <figure class="fmap">
           <div class="fmap-scroll" style="width:min(100%, ${f.w * 32}px);aspect-ratio:${f.w}/${f.h}"><div class="fmap-inner">
             <img src="images/areas/${f.map}.png" alt="Map of ${esc(f.name || a.name)}" width="${f.w * 16}" height="${f.h * 16}" loading="lazy">
-            ${wallLayer(f, fi)}${markers(f)}${linkMarkers(f)}${exitMarkers(f, fi)}
+            ${wallLayer(f, fi)}${markers(f)}${linkMarkers(f)}${padMarkers(f, fi)}${exitMarkers(f, fi)}
           </div></div>
           ${f.walls?.length ? `<figcaption class="muted small"><span class="wall-key"></span> Invisible wall: looks like floor in the game, but you can't walk through it.</figcaption>` : ""}
+          ${f.pads?.length ? `<figcaption class="muted small"><span class="mk-pad key">A</span> Warp tile: step on it and you come out on the other tile with the same letter${f.pads.some((p) => p.oneway) ? " (↓ one way)" : ""}. Tap one to light up both.</figcaption>` : ""}
           ${a.areas.length > 1 && f.links?.length ? `<figcaption class="muted small"><span class="mk-link key">1</span> Stairs, ladders and holes: the same number on another map is where it leads${f.links.some((l) => l.oneway) ? " (↓ one way)" : ""}. Click one to jump there.</figcaption>` : ""}
           ${f.exits?.some((e) => e.area || e.map) ? `<figcaption class="muted small exit-key">${[f.exits.some((e) => !e.edge && (e.area || e.map)) && `<span class="mk-exit key">${door}</span> Door or entrance`,
             f.exits.some((e) => e.edge) && `<span class="mk-exit key edge">▲</span> Edge of the map`].filter(Boolean).join(" · ")}: tap one to see where it goes.</figcaption>` : ""}
@@ -425,6 +438,22 @@
       other.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
       all.forEach((x) => { x.classList.remove("flash"); void x.offsetWidth; x.classList.add("flash", "on"); });
     }, 350);
+  });
+
+  // A warp tile lights up its other end on hover; tapping flashes both (and brings the other one into view).
+  const padEnds = (id) => root.querySelectorAll(`.mk-pad[data-pad="${id}"]`);
+  root.addEventListener("mouseover", (e) => {
+    const b = e.target.closest(".mk-pad[data-pad]");
+    root.querySelectorAll(".mk-pad.on").forEach((x) => x.classList.remove("on"));
+    if (b) padEnds(b.dataset.pad).forEach((x) => x.classList.add("on"));
+  });
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest(".mk-pad[data-pad]");
+    if (!b) return;
+    root.querySelectorAll(".mk-pad.on").forEach((x) => x.classList.remove("on"));
+    const all = [...padEnds(b.dataset.pad)];
+    all.find((x) => x !== b)?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    all.forEach((x) => { x.classList.remove("flash"); void x.offsetWidth; x.classList.add("flash", "on"); });
   });
 
   // Each map's toggle shows or hides everything drawn over it.
