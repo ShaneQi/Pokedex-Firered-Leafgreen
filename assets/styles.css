@@ -480,6 +480,25 @@ main > .scroll { margin-top: 8px; }
 .mk-pad.on { background: #ffd400; color: #000; border-color: #000; z-index: 3; }
 .mk-pad.flash { animation: mk-flash 0.5s 3; }
 .mk-pad.key { position: static; transform: none; display: inline-block; cursor: default; box-shadow: none; }
+/* Statue switches and the gates they open and close (the Pokémon Mansion). The page's switch-on class flips
+   which gates show as closed (red, solid) and which as open (green, dashed). */
+.mk-gate { position: absolute; box-sizing: border-box; border-radius: 3px; pointer-events: auto; cursor: pointer; }
+.mk-gate.start-closed, .switch-on .mk-gate.start-open, .gate-key.start-closed {
+  border: 2px solid #ff2d55; background: rgba(255, 45, 85, 0.35); box-shadow: 0 0 0 1px #fff; }
+.mk-gate.start-open, .switch-on .mk-gate.start-closed, .gate-key.start-open {
+  border: 2px dashed #2f9e44; background: rgba(47, 158, 68, 0.2); box-shadow: 0 0 0 1px #fff; }
+.mk-gate.on, .mk-gate.flash { outline: 2px solid #ffd400; outline-offset: 1px; z-index: 2; }
+.mk-gate.flash { animation: gate-flash 0.5s 3; }
+@keyframes gate-flash { 50% { outline-color: transparent; } }
+.gate-key { display: inline-block; vertical-align: -2px; width: 18px; height: 12px; box-sizing: border-box; border-radius: 3px; }
+.mk-switch { position: absolute; transform: translate(-50%, -50%); z-index: 1; display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; padding: 0; box-sizing: border-box; border-radius: 50%; border: 1.5px solid #fff; background: #f08c00; color: #fff;
+  cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.mk-switch[aria-pressed="true"] { background: #e03131; }
+.mk-switch.flash { animation: mk-flash 0.5s 3; }
+.mk-switch.key { position: static; transform: none; vertical-align: -4px; cursor: default; box-shadow: none; }
+.switch-key > span { display: block; }
+
 /* Ways out to other places (area.js): doors, and map edges with the neighbour's name */
 .mk-exit { position: absolute; transform: translate(-50%, -50%); z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
   min-width: 18px; height: 18px; padding: 0 3px; box-sizing: border-box; border-radius: 5px; border: 1.5px solid #fff;
