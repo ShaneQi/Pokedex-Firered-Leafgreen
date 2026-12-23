@@ -186,21 +186,22 @@
   const markers = (f) => {
     const spots = new Map();
     // done: the spot's items and trainers are all done in the save (only when there's a save).
-    const add = (o, hidden, title, todo = null) => {
+    // ball: an item ball stands there, drawn into the map image (grayed out once it's picked up).
+    const add = (o, hidden, title, todo = null, ball = false) => {
       if (o.x == null) return;
       const k = `${o.x},${o.y}`;
-      const s = spots.get(k) || { x: o.x, y: o.y, hidden: false, renew: false, titles: [], tracked: false, todo: false };
-      s.hidden ||= hidden; s.renew ||= !!o.renew; s.titles.push(title);
+      const s = spots.get(k) || { x: o.x, y: o.y, hidden: false, renew: false, ball: false, titles: [], tracked: false, todo: false };
+      s.hidden ||= hidden; s.renew ||= !!o.renew; s.ball ||= ball; s.titles.push(title);
       if (todo !== null) { s.tracked = true; s.todo ||= todo; }
       spots.set(k, s);
     };
-    f.items.forEach((it) => add(it, it.hidden, `${it.hidden ? "Hidden " : ""}${it.item}${it.qty > 1 ? ` ×${it.qty}` : ""}${it.renew ? ` (renews, ${it.renew}%)` : ""}`, Dex.save ? (it.renew ? Dex.renewState(it, f.map) !== "gone" : !got(it)) : null));
+    f.items.forEach((it) => add(it, it.hidden, `${it.hidden ? "Hidden " : ""}${it.item}${it.qty > 1 ? ` ×${it.qty}` : ""}${it.renew ? ` (renews, ${it.renew}%)` : ""}`, Dex.save ? (it.renew ? Dex.renewState(it, f.map) !== "gone" : !got(it)) : null, !it.hidden));
     f.trainers.forEach((t) => { const i = data.trainers[t.id]; add(t, false, `${i.class} ${i.name}`.trim(), Dex.save ? !beaten(t) : null); });
     f.shops.forEach((sh) => add(sh, false, "Shop"));
     (f.prizes || []).forEach((c) => add(c, false, `Prize clerk: ${c.kind}`));
     f.gifts.forEach((g) => add(g, false, `${g.who}: ${g.item}`, Dex.save && tracked(g) ? !received(g) : null));
     f.tutors.forEach((t) => add(t, false, `${t.who}: ${moves[t.move]?.name ?? t.move}`));
-    return [...spots.values()].map((s) => `<span class="mk${s.hidden ? (s.renew ? " mk-hidden mk-renew" : " mk-hidden") : ""}${s.tracked && !s.todo ? " mk-done" : ""}" data-x="${s.x}" data-y="${s.y}"
+    return [...spots.values()].map((s) => `<span class="mk${s.hidden ? (s.renew ? " mk-hidden mk-renew" : " mk-hidden") : ""}${s.ball ? " mk-ball" : ""}${s.tracked && !s.todo ? " mk-done" : ""}" data-x="${s.x}" data-y="${s.y}"
       title="${esc(s.titles.join(", "))}" style="left:${(s.x / f.w) * 100}%;top:${(s.y / f.h) * 100}%;width:${100 / f.w}%;height:${100 / f.h}%"></span>`).join("");
   };
 
