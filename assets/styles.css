@@ -595,6 +595,8 @@ a.rm-cell:hover, .rm-cell.hover, .rmap.filtering .rm-cell.lit.hover { background
 .save-tag.seen { background: #eef1f6; color: #3a4a66; }
 .floor-table tr.done td { color: var(--muted); }
 .mk-done { opacity: 0.4; filter: grayscale(1); }
+/* A picked-up item ball: the ball is part of the map image, so gray out the image under its marker */
+.mk-ball.mk-done { opacity: 1; filter: none; -webkit-backdrop-filter: grayscale(1) contrast(0.55) brightness(1.15); backdrop-filter: grayscale(1) contrast(0.55) brightness(1.15); }
 .save-state { font-size: 0.9rem; font-weight: 600; margin-top: 4px; }
 .save-state.save-owned { color: #1d6b35; }
 .save-state.save-seen { color: #3a4a66; }
