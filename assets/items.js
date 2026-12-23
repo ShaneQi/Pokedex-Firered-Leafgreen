@@ -4,9 +4,9 @@
   // With save progress on: only the items in your bag or PC or held by your Pokémon (obtainable or not, since you have them).
   if (Dex.save) {
     const mons = Object.fromEntries((await Dex.json("data/pokemon.json")).map((p) => [p.id, p]));
-    all.forEach((it) => { it.heldTag = Dex.saveHeldTag(it, mons); });
+    all.forEach((it) => { it.heldTag = Dex.saveHeldTag(it, mons); it.count = Dex.saveItemCount(it); });
   }
-  const mine = Dex.save ? all.filter((it) => it.heldTag || Dex.saveHasItem(it.name) || (it.key && Dex.saveHasItem(it.key))) : null;
+  const mine = Dex.save ? all.filter((it) => it.count.total) : null;
   const tbody = document.querySelector("#items tbody");
   const search = document.getElementById("search");
   const empty = document.getElementById("empty");
@@ -62,6 +62,10 @@
     ways: (a, b) => (a.ways || "~").localeCompare(b.ways || "~") || a.name.localeCompare(b.name),
   };
 
+  // How many you have in all, with where they are on hover.
+  const count = ({ bag, pc, held, total }) => ` <span class="item-count" title="${
+    [[bag, "in your bag"], [pc, "in your PC"], [held, "held"]].filter(([n]) => n).map(([n, w]) => `${n} ${w}`).join(", ")}">×${total}</span>`;
+
   function render() {
     const q = Dex.norm(search.value);
     const pool = mine || all.filter((it) => f.all || it.obtainable);
@@ -71,7 +75,7 @@
       .sort((a, b) => cmp[sortKey](a, b) * dir);
     tbody.innerHTML = rows.map((it) => `<tr${it.obtainable ? "" : ' class="unobtainable"'}>
       <td class="mv-name it-name"><img class="item-icon" src="${Dex.itemIcon(it.id)}" alt="" width="24" height="24" loading="lazy">
-        <span>${Dex.itemLink(it)}${it.moveName ? ` <span class="muted small">${esc(it.moveName)}</span>` : ""}${it.heldTag ? ` ${it.heldTag}` : ""}</span></td>
+        <span>${Dex.itemLink(it)}${it.moveName ? ` <span class="muted small">${esc(it.moveName)}</span>` : ""}${mine ? count(it.count) : ""}${it.heldTag ? ` ${it.heldTag}` : ""}</span></td>
       <td class="kind-col"><span class="item-kind">${esc(it.category)}</span></td>
       <td class="num">${it.price ? Dex.money(it.price) : "—"}</td>
       <td class="small">${it.ways ? esc(it.ways) : it.note ? "Story" : '<span class="muted">—</span>'}</td>

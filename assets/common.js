@@ -366,6 +366,15 @@ const Dex = {
     const s = Dex.save;
     return !!s && [...Object.values(s.bag).flat(), ...s.pcItems].some(([n]) => n === name);
   },
+  // How many of an item the save has: { bag, pc, held, total } (held: by party or boxed Pokémon).
+  saveItemCount(it) {
+    const s = Dex.save;
+    const is = (n) => !!n && (n === it.name || n === it.key);
+    const sum = (list) => list.reduce((n, [name, qty]) => n + (is(name) ? qty : 0), 0);
+    const bag = s ? sum(Object.values(s.bag).flat()) : 0, pc = s ? sum(s.pcItems) : 0;
+    const held = s ? [...s.party, ...s.boxes.flatMap((b) => b.mons)].filter((m) => is(m?.item)).length : 0;
+    return { bag, pc, held, total: bag + pc + held };
+  },
   // A tag for an item your party or boxed Pokémon hold: "Held by Pikachu", or "Held by 3 Pokémon" with
   // the names on hover ("" if none do). `mons` maps id -> Pokémon.
   saveHeldTag(it, mons) {

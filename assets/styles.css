@@ -944,6 +944,7 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .item-link:hover { text-decoration: underline; }
 .items-table .it-name { display: flex; align-items: center; gap: 6px; min-width: 190px; }
 .items-table .it-name > span { white-space: normal; }
+.items-table .item-count { font-weight: 700; white-space: nowrap; margin-left: 4px; }
 .items-table .save-tag.held { display: block; width: fit-content; margin: 2px 0 0; }
 .items-table tr.unobtainable .item-icon { opacity: 0.45; }
 .items-table td { vertical-align: middle; }
