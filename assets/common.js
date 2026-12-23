@@ -366,6 +366,16 @@ const Dex = {
     const s = Dex.save;
     return !!s && [...Object.values(s.bag).flat(), ...s.pcItems].some(([n]) => n === name);
   },
+  // A tag for an item your party or boxed Pokémon hold: "Held by Pikachu", or "Held by 3 Pokémon" with
+  // the names on hover ("" if none do). `mons` maps id -> Pokémon.
+  saveHeldTag(it, mons) {
+    const s = Dex.save;
+    const names = !s ? [] : [...s.party, ...s.boxes.flatMap((b) => b.mons)]
+      .filter((m) => m?.item && (m.item === it.name || m.item === it.key))
+      .map((m) => (m.egg ? "an Egg" : mons[m.species]?.name || m.nickname));
+    if (!names.length) return "";
+    return `<span class="save-tag held" title="Held by ${Dex.esc(names.join(", "))}">Held by ${names.length > 1 ? `${names.length} Pokémon` : Dex.esc(names[0])}</span>`;
+  },
 };
 
 // A floating "back to top" button (bottom right, above the Save progress switch), shown once the page is scrolled.

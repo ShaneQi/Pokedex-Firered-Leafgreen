@@ -944,6 +944,7 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .item-link:hover { text-decoration: underline; }
 .items-table .it-name { display: flex; align-items: center; gap: 6px; min-width: 190px; }
 .items-table .it-name > span { white-space: normal; }
+.items-table .save-tag.held { display: block; width: fit-content; margin: 2px 0 0; }
 .items-table tr.unobtainable .item-icon { opacity: 0.45; }
 .items-table td { vertical-align: middle; }
 .fcheck { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
@@ -999,6 +1000,7 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .area-table tr.picked:not(.on) td { background: #e3f5e8; }
 .area-table tr.renew-ready:not(.on) td { background: #fff3dc; }
 .save-tag.renew { background: #ffe2ad; color: #8a4b00; }
+.save-tag.held { background: #e9e6fb; color: #4a3a9c; }
 .save-tag.here { background: #eef1f6; color: #3a4a66; }
 .move-details.has-tm { max-width: 1140px; align-items: start; }
 .move-tm h3 { margin: 16px 0 6px; font-size: 0.95rem; }

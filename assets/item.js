@@ -28,7 +28,7 @@
       <img class="item-icon big" src="${Dex.itemIcon(it.id)}" alt="" width="48" height="48">
       <div>
         <h1>${esc(it.name)}</h1>
-        <div class="pills"><span class="item-kind">${esc(it.category)}</span>${inBag ? ' <span class="save-tag">In bag</span>' : ""}</div>
+        <div class="pills"><span class="item-kind">${esc(it.category)}</span>${inBag ? ' <span class="save-tag">In bag</span>' : ""} ${Dex.saveHeldTag(it, mons)}</div>
       </div>
       <p class="move-desc">${esc(it.description)}</p>
     </section>
