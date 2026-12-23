@@ -11553,6 +11553,15 @@
      "prizes":[],
      "gifts":[],
      "tutors":[],
+     "switches":[
+      [5,5]
+     ],
+     "gates":[
+      {"x":22,"y":10,"w":3,"h":2,"closed":true},
+      {"x":31,"y":18,"w":3,"h":2,"closed":false},
+      {"x":27,"y":25,"w":3,"h":2,"closed":true},
+      {"x":32,"y":25,"w":3,"h":2,"closed":true}
+     ],
      "links":[
       {
        "x":10,
@@ -11674,6 +11683,14 @@
      "prizes":[],
      "gifts":[],
      "tutors":[],
+     "switches":[
+      [2,16]
+     ],
+     "gates":[
+      {"x":12,"y":6,"w":1,"h":3,"closed":false},
+      {"x":24,"y":14,"w":3,"h":2,"closed":true},
+      {"x":10,"y":30,"w":1,"h":3,"closed":true}
+     ],
      "links":[
       {
        "x":6,
@@ -11793,6 +11810,13 @@
      "prizes":[],
      "gifts":[],
      "tutors":[],
+     "switches":[
+      [12,5]
+     ],
+     "gates":[
+      {"x":21,"y":6,"w":1,"h":3,"closed":false},
+      {"x":17,"y":11,"w":3,"h":2,"closed":true}
+     ],
      "links":[
       {
        "x":18,
@@ -11932,6 +11956,16 @@
      "prizes":[],
      "gifts":[],
      "tutors":[],
+     "switches":[
+      [27,5],
+      [24,29]
+     ],
+     "gates":[
+      {"x":12,"y":10,"w":1,"h":3,"closed":true},
+      {"x":33,"y":20,"w":3,"h":2,"closed":false},
+      {"x":20,"y":22,"w":3,"h":2,"closed":true},
+      {"x":16,"y":28,"w":1,"h":3,"closed":false}
+     ],
      "links":[
       {
        "x":34,

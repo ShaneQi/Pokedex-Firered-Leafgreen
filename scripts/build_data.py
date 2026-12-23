@@ -904,6 +904,44 @@ def link_floors(floors: dict, warps: dict) -> None:
 # Only maps where that's the puzzle: elsewhere the same check finds dark filler and edges nobody walks to.
 INVISIBLE_WALLS = {"FuchsiaCity_Gym"}
 
+# Maps with statue switches that open and close barrier gates (the Pokémon Mansion). Every statue flips one
+# shared flag; each floor's OnLoad redraws its gates from it with a PressSwitch script, and pressing again
+# runs the matching ResetSwitch script, which puts back the map as it is drawn (the flag clear).
+SWITCH_GATES = {"PokemonMansion_1F", "PokemonMansion_2F", "PokemonMansion_3F", "PokemonMansion_B1F"}
+
+
+def switch_gates(mj: dict, labels: dict) -> dict:
+    """A switch map's statues and gates: {"switches": [[x, y], ...], "gates": [{x, y, w, h, closed}]}.
+    switches are the tiles you press A on (the statue's bg_event). A gate is a run of tiles that one script
+    blocks with a barrier and the other leaves open; closed: true when it's shut as the map is drawn (and opens with the switch on),
+    false when it's open and the switch shuts it."""
+    on_load = next((labels.get(m) for m in re.findall(r"map_script MAP_SCRIPT_ON_LOAD,\s*(\w+)", labels.get(f"{mj['name']}_MapScripts", ""))), "")
+    press = re.search(r"call_if_set\s+\w+,\s*(\w+)", on_load or "")
+    if not press:
+        return {}
+    tiles = lambda lab: {(int(x), int(y)): (t, c == "1") for x, y, t, c in
+                         re.findall(r"setmetatile\s+(\d+),\s*(\d+),\s*(\w+),\s*(\w+)", labels.get(lab, ""))}
+    on, off = tiles(press[1]), tiles(press[1].replace("PressSwitch", "ResetSwitch"))
+    gates = []
+    for shut, other, closed in ((off, on, True), (on, off, False)):
+        # The tiles a gate blocks: a barrier you can't cross with the switch one way, open floor the other way
+        # (an upright gate's top half stands in the wall row, a wall either way, so it isn't counted).
+        todo = {p for p, (t, solid) in shut.items() if solid and "_Barrier_" in t and p in other and not other[p][1]}
+        while todo:
+            group, stack = set(), [todo.pop()]
+            while stack:
+                x, y = stack.pop()
+                group.add((x, y))
+                for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if n in todo:
+                        todo.discard(n)
+                        stack.append(n)
+            xs, ys = [x for x, _ in group], [y for _, y in group]
+            gates.append({"x": min(xs), "y": min(ys), "w": max(xs) - min(xs) + 1, "h": max(ys) - min(ys) + 1, "closed": closed})
+    switches = [[b["x"], b["y"]] for b in mj.get("bg_events") or [] if str(b.get("script", "")).endswith("_Statue")]
+    gates.sort(key=lambda g: (g["y"], g["x"]))
+    return {"switches": sorted(switches, key=lambda p: (p[1], p[0])), "gates": gates} if gates and switches else {}
+
 
 def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
     """Render every map worth showing to images/areas/<Map>.png and list what's on it.
@@ -945,8 +983,9 @@ def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
             if t.get("gfx"):
                 used_gfx.add(t["gfx"])
         walls = {"walls": renderer.lookalike_walls(mj)} if mj["name"] in INVISIBLE_WALLS else {}
+        gates = switch_gates(mj, labels) if mj["name"] in SWITCH_GATES else {}
         floors.setdefault(loc, []).append({"map": mj["name"], "name": area, "w": img.size[0] // 16,
-                                           "h": img.size[1] // 16, **c, **walls})
+                                           "h": img.size[1] // 16, **c, **walls, **gates})
         warps[mj["id"]] = (loc, floors[loc][-1], mj.get("warp_events") or [])
     link_floors(floors, warps)
     npc_dir = ROOT / "images/npcs"
