@@ -22,6 +22,12 @@
   let f = { kinds: [], all: false };
   try { const s = JSON.parse(sessionStorage.getItem("itemsFilters") || "{}"); f = { kinds: s.kinds || [], all: !!s.all }; search.value = s.q || ""; } catch {}
 
+  // With save progress on: list the bag, the PC and held items apart (an item in two places is in both lists), or all
+  // together with one count. Remembered in this browser; together until switched on.
+  const PLACES = [["bag", "In your bag", "Nothing in your bag."], ["pc", "In your PC", "Nothing in your PC."], ["held", "Held by your Pokémon", ""]];
+  let split = false;
+  try { split = localStorage.getItem("dexItemsSplit") === "1"; } catch {}
+
   const chip = (value, text) =>
     `<button type="button" class="fchip" data-value="${esc(value)}" aria-pressed="${f.kinds.includes(value)}">${esc(text)}</button>`;
   function drawFilters() {
@@ -29,7 +35,8 @@
       <div class="frow${f.kinds.length ? " picking" : ""}"><span class="flabel">Kind</span>
         ${KINDS.map((k) => chip(k, LABEL[k] || k)).join("")}
       </div>
-      ${mine ? `<div class="frow muted">Only the items in your bag and PC, or held by your Pokémon. Turn off Save progress to see every item.</div>`
+      ${mine ? `<div class="frow"><button type="button" class="only-switch" id="items-split" aria-pressed="${split}"><span class="sw" aria-hidden="true"></span>Split bag and PC</button></div>
+      <div class="frow muted">Only the items in your bag and PC, or held by your Pokémon. Turn off Save progress to see every item.</div>`
     : `<div class="frow"><label class="fcheck"><input type="checkbox" id="items-all"${f.all ? " checked" : ""}>
         Include items you can't get in FireRed or LeafGreen</label></div>`}
       <div class="frow fcount"><span id="items-count" class="muted"></span>
@@ -42,6 +49,11 @@
       f.kinds = f.kinds.includes(v) ? f.kinds.filter((x) => x !== v) : [...f.kinds, v];
     } else if (e.target.id === "items-reset") {
       f = { kinds: [], all: false };
+    } else if (e.target.closest("#items-split")) {
+      split = !split;
+      try { if (split) localStorage.setItem("dexItemsSplit", "1"); else localStorage.removeItem("dexItemsSplit"); } catch {}
+      e.target.closest("#items-split").setAttribute("aria-pressed", split); // not redrawn, so the switch keeps focus and slides
+      return render();
     } else return;
     drawFilters(); render();
   });
@@ -66,6 +78,25 @@
   const count = ({ bag, pc, held, total }) => ` <span class="item-count" title="${
     [[bag, "in your bag"], [pc, "in your PC"], [held, "held"]].filter(([n]) => n).map(([n, w]) => `${n} ${w}`).join(", ")}">×${total}</span>`;
 
+  // `place`: the one place the row is for, when split.
+  const row = (it, place) => `<tr${it.obtainable ? "" : ' class="unobtainable"'}>
+      <td class="mv-name it-name"><img class="item-icon" src="${Dex.itemIcon(it.id)}" alt="" width="24" height="24" loading="lazy">
+        <span>${Dex.itemLink(it)}${it.moveName ? ` <span class="muted small">${esc(it.moveName)}</span>` : ""}${
+  place ? ` <span class="item-count">×${it.count[place]}</span>` : mine ? count(it.count) : ""}${it.heldTag && (!place || place === "held") ? ` ${it.heldTag}` : ""}</span></td>
+      <td class="kind-col"><span class="item-kind">${esc(it.category)}</span></td>
+      <td class="num">${it.price ? Dex.money(it.price) : "—"}</td>
+      <td class="small">${it.ways ? esc(it.ways) : it.note ? "Story" : '<span class="muted">—</span>'}</td>
+      <td class="desc-col muted">${esc(it.description)}</td>
+    </tr>`;
+
+  // The rows under a heading per place. A place with none is left out, unless it's the bag or PC and nothing is filtered.
+  const byPlace = (rows, filtered) => PLACES.map(([place, title, none]) => {
+    const here = rows.filter((it) => it.count[place]);
+    if (!here.length && (filtered || !none)) return "";
+    return `<tr class="it-place"><th colspan="5" scope="rowgroup">${title} <span class="muted">${here.length} item${here.length === 1 ? "" : "s"}</span></th></tr>`
+      + (here.map((it) => row(it, place)).join("") || `<tr><td colspan="5" class="muted">${none}</td></tr>`);
+  }).join("");
+
   function render() {
     const q = Dex.norm(search.value);
     const pool = mine || all.filter((it) => f.all || it.obtainable);
@@ -73,14 +104,7 @@
       .filter((it) => (!f.kinds.length || f.kinds.includes(it.category))
         && (!q || Dex.norm(`${it.name} ${it.moveName || ""}`).includes(q)))
       .sort((a, b) => cmp[sortKey](a, b) * dir);
-    tbody.innerHTML = rows.map((it) => `<tr${it.obtainable ? "" : ' class="unobtainable"'}>
-      <td class="mv-name it-name"><img class="item-icon" src="${Dex.itemIcon(it.id)}" alt="" width="24" height="24" loading="lazy">
-        <span>${Dex.itemLink(it)}${it.moveName ? ` <span class="muted small">${esc(it.moveName)}</span>` : ""}${mine ? count(it.count) : ""}${it.heldTag ? ` ${it.heldTag}` : ""}</span></td>
-      <td class="kind-col"><span class="item-kind">${esc(it.category)}</span></td>
-      <td class="num">${it.price ? Dex.money(it.price) : "—"}</td>
-      <td class="small">${it.ways ? esc(it.ways) : it.note ? "Story" : '<span class="muted">—</span>'}</td>
-      <td class="desc-col muted">${esc(it.description)}</td>
-    </tr>`).join("");
+    tbody.innerHTML = mine && split && rows.length ? byPlace(rows, q || f.kinds.length) : rows.map((it) => row(it)).join("");
     empty.hidden = rows.length > 0;
     empty.textContent = mine && !mine.length ? "No items in your bag or PC, or held by your Pokémon." : "No items match.";
     document.getElementById("items-count").textContent = `${rows.length} of ${pool.length} items`;
