@@ -229,6 +229,9 @@ const Dex = {
   // name -> item, by its shown name and by the name the areas and saves use ("TM26 Earthquake", "Hp Up").
   itemsByName: () => (Dex._itemsByName ??= Dex.items().then((list) =>
     new Map(list.flatMap((it) => [[it.name, it], ...(it.key ? [[it.key, it]] : [])])))),
+  // Kinds of item, in roughly the order of the bag's pockets.
+  ITEM_KINDS: ["Medicine", "Poké Balls", "Hold items", "Battle items", "Evolution", "Berries", "TM", "HM",
+    "Key Items", "Field items", "Mail", "Other"],
   itemUrl: (id) => `item.html?id=${id}`,
   itemIcon: (id) => `images/items/${id}.png`,
   // An item's name linking to its page (tapping it opens the item popover); `label` to show other text.
@@ -301,8 +304,16 @@ const Dex = {
   // Forget the save entirely: every page goes back to showing no progress.
   clearSave() {
     localStorage.removeItem("dexSave");
+    localStorage.removeItem("dexSaveFile");
     localStorage.removeItem("dexSaveHidden");
     location.reload();
+  },
+  // The imported save file itself, for the Save editor: its bytes, or null (a save state, or imported before it was kept).
+  storedSaveFile() {
+    try {
+      const data = localStorage.getItem("dexSaveFile");
+      return data ? Uint8Array.from(atob(data), (c) => c.charCodeAt(0)) : null;
+    } catch { return null; }
   },
   // Whether an event flag is set in the imported save (item picked up, trainer beaten…).
   saveFlag(n) {
@@ -563,7 +574,13 @@ Dex.importSave = async (file) => {
   const parsed = DexSaveFile.parse(buf, meta);
   parsed.file = file.name;
   parsed.imported = new Date().toISOString();
+  // The file goes first and is dropped if it can't be kept, so the editor never opens an older file than the site shows.
+  localStorage.removeItem("dexSaveFile");
+  const plain = DexSaveFile.plainSave(buf, meta);
   localStorage.setItem("dexSave", JSON.stringify(parsed));
+  try {
+    if (plain) localStorage.setItem("dexSaveFile", btoa(Array.from(plain, (b) => String.fromCharCode(b)).join("")));
+  } catch (e) { console.warn("Save file not kept for editing", e); }
   // Note the achievements it has earned; if that fails, the pages that show them try again.
   try { await Dex.achievements.record(parsed, { upload: true }); } catch (e) { console.warn("Achievements not checked", e); }
   location.reload();

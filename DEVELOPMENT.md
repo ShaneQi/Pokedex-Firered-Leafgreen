@@ -36,6 +36,7 @@ no framework. All game data is pre-extracted and committed.
 | `scripts/map_render.py` | Draws maps from layouts, tilesets and object sprites |
 | `assets/save.js` | Reads a save file or a save state in the browser (`DexSaveFile.unpack`, then `parse`) |
 | `assets/save-page.js`, `save.html` | My save page: import, party, boxes, progress |
+| `editor.html`, `assets/editor.js` | Save editor tab: sorts the bag of the imported save file and downloads an edited copy |
 | `types.html`, `assets/types.js` | Types tab: a card per type and the type chart |
 | `type.html`, `assets/type.js` | A type's page (`?id=fire`): matchups, its Pokémon, its moves |
 | `status.html`, `assets/status.js` | Status tab: every status condition, with the moves, abilities and items that cause or heal it |
@@ -260,6 +261,12 @@ Save files (`assets/save.js`, `scripts/save_meta.py`):
 - Hall of Fame: sectors 28 and 29 (outside the two slots) join into up to 50 teams of 6 × 20 bytes. Their
   checksum sits at 0xFF4, where other sectors keep their id. `hof` is `[]` before the first win and null when
   it can't be read, which the Achievements tab shows as unknown rather than not earned.
+- Editing (`editor.html`): `Dex.importSave` also keeps the file itself, base64, in `localStorage.dexSaveFile`
+  (`Dex.storedSaveFile()`); not for save states, which can't be edited, and a `.dmsync` is kept as the plain 128 KB save
+  inside it. `DexSaveFile.readBag` and `writeBag` move whole 4-byte slots, so quantities stay encrypted as they were, then
+  redo the checksum of the one sector they're in (id 1) in the newest slot. `writeBag` refuses a bag whose slots aren't
+  the save's own, reordered. Only Items, Key Items and Poké Balls can be sorted: the game re-sorts the TM Case
+  (`SortPocketAndPlaceHMsFirst`) and Berry Pouch (`SortAndCountBerries`) by item number whenever they're opened.
 - `localStorage.achievementsEarned` keeps what each trainer (`<trainerId>:<name>`) has earned, and is only ever
   added to: it survives a new upload, "Reset preferences" and removing the save. A stored save older than
   `version` 4 lacks the counters and Hall of Fame, so those achievements ask for the save again.

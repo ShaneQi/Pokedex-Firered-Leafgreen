@@ -1385,3 +1385,20 @@ tr.ball-off .chance-bar span { background: #aaa; }
   .as-filters { grid-area: 1 / 1 / 3 / 2; margin: 0; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
   .as-results { grid-area: 2 / 2; }
 }
+
+/* Save editor */
+.editor-page .save-hero { align-items: center; }
+.editor-page .save-hero h1 { margin: 0; }
+.editor-page .editor-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.editor-page .button.primary { background: var(--name); border-color: var(--name); color: #fff; font-weight: 600; }
+.editor-page .button.primary:disabled { opacity: 0.45; cursor: default; }
+.editor-page .bag-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px 28px; align-items: start; margin-top: 14px; }
+.editor-page .bag-lists h3 { margin: 0 0 8px; }
+.editor-page .bag-sort { margin-bottom: 8px; }
+.editor-page .bag-list { list-style: none; margin: 0; padding: 0; }
+.editor-page .bag-list li { display: flex; align-items: center; gap: 8px; min-height: 38px; border-top: 1px solid var(--border); }
+.editor-page .bag-list .bag-name { flex: 1; min-width: 0; }
+.editor-page .bag-list .bag-qty { font-variant-numeric: tabular-nums; }
+.editor-page .to-first { font: inherit; font-size: 0.75rem; padding: 4px 9px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--muted); cursor: pointer; }
+.editor-page .to-first:hover { border-color: var(--name); color: var(--name); }
+.editor-page .to-first:disabled { visibility: hidden; }

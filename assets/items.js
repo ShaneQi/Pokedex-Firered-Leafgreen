@@ -12,9 +12,7 @@
   const empty = document.getElementById("empty");
   const filters = document.getElementById("item-filters");
 
-  // Kinds, in roughly the order of the bag's pockets.
-  const KINDS = ["Medicine", "Poké Balls", "Hold items", "Battle items", "Evolution", "Berries", "TM", "HM",
-    "Key Items", "Field items", "Mail", "Other"];
+  const KINDS = Dex.ITEM_KINDS;
   const LABEL = { TM: "TMs", HM: "HMs" };
   const WAYS = [["shops", "Buy"], ["found", "Find"], ["gifts", "Gift"], ["prizes", "Prize"], ["wild", "Wild"], ["pickup", "Pickup"]];
 

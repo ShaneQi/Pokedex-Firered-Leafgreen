@@ -13,6 +13,9 @@ const DexSaveFile = (() => {
   const SECTOR = 0x1000, DATA = 3968, PER_SLOT = 14, SIGNATURE = 0x08012025;
   const SB1_SIZE = 0x3D68, STORAGE_SIZE = 0x83D0;
   const HOF_SECTOR = 28, HOF_TEAMS = 50, HOF_MON = 20, FLAG_GAME_CLEAR = 0x82C;
+  // The bag's pockets that keep the order you give them, as [offset in SaveBlock1, slots]. The TM Case and Berry Pouch
+  // aren't here: the game sorts those itself each time they're opened (SortPocketAndPlaceHMsFirst, SortAndCountBerries).
+  const POCKETS = { items: [0x310, 42], keyItems: [0x3B8, 30], balls: [0x430, 13] };
   // Where the running game keeps things: the same in English FireRed and LeafGreen, 1.0 and 1.1 (pret's symbol files).
   // The save blocks sit up to 124 bytes past these addresses, moved now and then; three pointers in IWRAM say where.
   const EWRAM = 0x02000000, EWRAM_SIZE = 0x40000, IWRAM_SIZE = 0x8000, PALETTE_SIZE = 0x400;
@@ -324,5 +327,53 @@ const DexSaveFile = (() => {
     };
   }
 
-  return { parse, unpack };
+  // ----- Editing (the Save editor tab) -----
+
+  // The plain save file to keep for editing: the file as it is, or the 128 KB save out of an archive (.dmsync).
+  // Null for a save state, whose memory copy can't be edited here.
+  function plainSave(buffer, meta) {
+    const whole = new Uint8Array(buffer);
+    if (fromState(whole, meta)) return null;
+    const start = saveStart(whole);
+    if (start === 0) return whole;
+    const out = new Uint8Array(0x20000).fill(0xFF); // what erased flash holds
+    out.set(whole.subarray(start, start + out.length));
+    return out;
+  }
+
+  // The sector all the bag's pockets are in (the first of SaveBlock1), in the slot the game loads.
+  function bagSector(bytes) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    return { view, off: newestSlot(view)[1] };
+  }
+
+  // The bag's sortable pockets from a plain save: {items: [{id, qty, raw}], …} in bag order, without the empty slots.
+  // `raw` is the slot's four bytes, quantity still encrypted.
+  function readBag(bytes) {
+    const { view, off } = bagSector(bytes);
+    const key = view.getUint16(newestSlot(view)[0] + 0xF20, true);
+    return Object.fromEntries(Object.entries(POCKETS).map(([name, [at, count]]) => [name,
+      Array.from({ length: count }, (_, i) => {
+        const raw = view.getUint32(off + at + 4 * i, true);
+        return { id: raw & 0xFFFF, qty: (raw >>> 16) ^ key, raw };
+      }).filter((s) => s.id)]));
+  }
+
+  // A copy of a plain save with those pockets' slots put in a new order. Pockets not in `bag` stay as they are.
+  // Only the slots and their sector's checksum change; the older save slot is left alone.
+  function writeBag(bytes, bag) {
+    const out = bytes.slice(), { view, off } = bagSector(out);
+    for (const [name, slots] of Object.entries(bag)) {
+      const [at, count] = POCKETS[name];
+      const old = Array.from({ length: count }, (_, i) => view.getUint32(off + at + 4 * i, true));
+      // The empty slots go last, as the game puts them when you open the bag (BagPocketCompaction).
+      const next = [...slots.map((s) => s.raw), ...old.filter((raw) => !(raw & 0xFFFF))];
+      if ([...next].sort().join() !== [...old].sort().join()) throw new Error("The sorted bag doesn't match the bag in the save, so nothing was changed.");
+      next.forEach((raw, i) => view.setUint32(off + at + 4 * i, raw, true));
+    }
+    view.setUint16(off + 0xFF6, sectorChecksum(view, off, DATA), true);
+    return out;
+  }
+
+  return { parse, unpack, plainSave, readBag, writeBag };
 })();

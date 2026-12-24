@@ -20,8 +20,8 @@
         </label>
         <p class="muted small">A save file has your progress as of your last in-game save. A save state has it as of the
           moment you made the state, saved or not.</p>
-        <p class="muted small">The file is read in your browser and never uploaded. What's read from it is kept in
-          this browser only, until you remove it.</p>
+        <p class="muted small">The file is read in your browser and never uploaded. It's kept in this browser only,
+          until you remove it.</p>
         ${message ? `<p class="save-error" role="alert">${esc(message)}</p>` : ""}
       </section>`;
   }
