@@ -29,7 +29,8 @@
   <main class="detail info-page">
     <h1>Badges</h1>
     <p class="lead">The eight Kanto Gym badges, in the order the story leads you to them. Each one lets you use an HM
-      outside battle, and some boost your Pokémon's stats in battle or make traded Pokémon obey.</p>
+      outside battle, and some boost your Pokémon's stats in battle or make traded Pokémon obey. After them come the
+      <a href="#league">Elite Four and the Champion</a>.</p>
     <p class="you-have" id="badge-progress" hidden></p>
 
     <section class="panel" id="badge-summary">
@@ -38,6 +39,26 @@
     </section>
 
     <div id="badge-gyms"></div>
+
+    <section class="panel" id="league">
+      <h2>Elite Four and Champion</h2>
+      <ul>
+        <li>With all eight badges you can reach the <a href="area.html?id=pokemon-league">Pokémon League</a> at Indigo
+          Plateau. You face all five in this order, with no way back out: the door shuts behind you in each room.
+          You can use items between battles, but if you lose you start again from Lorelei.</li>
+        <li><b>Rematch:</b> after you get the National Pokédex the League closes, until you bring Celio on One Island
+          the Ruby and the Sapphire. From then on everyone has the stronger rematch team, every time.</li>
+        <li>They're tougher than Gym Leaders: their Pokémon have IVs of 30 (31 for the Champion and in rematches).</li>
+      </ul>
+      <div class="league-picks">
+        <div class="ver-filter"><span class="muted small">Battle</span>
+          <div class="dex-toggle small" role="group" aria-label="Battle"><button type="button" data-round="first">First challenge</button><button type="button" data-round="rematch">Rematch</button></div></div>
+        <div class="ver-filter"><span class="muted small">Starter</span>
+          <div class="dex-toggle small" role="group" aria-label="Your starter" id="league-starters"></div></div>
+      </div>
+    </section>
+
+    <div id="league-cards"></div>
 
     <section class="panel" id="badge-rules">
       <h2>How badges work</h2>

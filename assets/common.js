@@ -635,7 +635,7 @@ Dex.importSave = async (file) => {
   const foot = document.querySelector(".foot");
   if (!foot) return;
   const LOCAL = ["dexThreatFilters", "dexSaveHidden", "dexTmFirst", "dexLvOnly"];
-  const SESSION = ["grid", "gridScroll", "areasMap", "areasQ", "movesFilters", "itemsFilters", "achievementsFilter"];
+  const SESSION = ["grid", "gridScroll", "areasMap", "areasQ", "movesFilters", "itemsFilters", "achievementsFilter", "leaguePicks"];
   const b = document.createElement("button");
   b.type = "button";
   b.className = "link-btn foot-reset";

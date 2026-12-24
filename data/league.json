@@ -1,0 +1,1152 @@
+{
+ "area": "pokemon-league",
+ "flags": {
+  "clear": 2092,
+  "rematch": 2116
+ },
+ "starters": [
+  "Bulbasaur",
+  "Squirtle",
+  "Charmander"
+ ],
+ "members": [
+  {
+   "n": 1,
+   "id": "lorelei",
+   "name": "Lorelei",
+   "type": "Ice",
+   "gfx": "lorelei",
+   "map": "PokemonLeague_LoreleisRoom",
+   "first": [
+    {
+     "trainer": "TRAINER_ELITE_FOUR_LORELEI",
+     "flag": 1690,
+     "money": 5400,
+     "items": [
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 87,
+       "level": 52,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "ice-beam",
+        "surf",
+        "hail",
+        "safeguard"
+       ]
+      },
+      {
+       "species": 91,
+       "level": 51,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "spikes",
+        "protect",
+        "hail",
+        "dive"
+       ]
+      },
+      {
+       "species": 80,
+       "level": 52,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "ice-beam",
+        "surf",
+        "amnesia",
+        "yawn"
+       ]
+      },
+      {
+       "species": 124,
+       "level": 54,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "ice-punch",
+        "double-slap",
+        "lovely-kiss",
+        "attract"
+       ]
+      },
+      {
+       "species": 131,
+       "level": 54,
+       "iv": 30,
+       "item": "sitrus-berry",
+       "moves": [
+        "confuse-ray",
+        "ice-beam",
+        "surf",
+        "body-slam"
+       ]
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "trainer": "TRAINER_ELITE_FOUR_LORELEI_2",
+     "flag": 2015,
+     "money": 6600,
+     "items": [
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 87,
+       "level": 64,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "ice-beam",
+        "surf",
+        "signal-beam",
+        "double-team"
+       ]
+      },
+      {
+       "species": 91,
+       "level": 63,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "ice-beam",
+        "surf",
+        "supersonic",
+        "rain-dance"
+       ]
+      },
+      {
+       "species": 221,
+       "level": 63,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "blizzard",
+        "earthquake",
+        "double-edge",
+        "rock-slide"
+       ]
+      },
+      {
+       "species": 124,
+       "level": 66,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "ice-beam",
+        "psychic",
+        "lovely-kiss",
+        "attract"
+       ]
+      },
+      {
+       "species": 131,
+       "level": 66,
+       "iv": 31,
+       "item": "cheri-berry",
+       "moves": [
+        "ice-beam",
+        "surf",
+        "psychic",
+        "thunder"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "id": "bruno",
+   "name": "Bruno",
+   "type": "Fighting",
+   "gfx": "bruno",
+   "map": "PokemonLeague_BrunosRoom",
+   "first": [
+    {
+     "trainer": "TRAINER_ELITE_FOUR_BRUNO",
+     "flag": 1691,
+     "money": 5600,
+     "items": [
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 95,
+       "level": 51,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "earthquake",
+        "rock-tomb",
+        "iron-tail",
+        "roar"
+       ]
+      },
+      {
+       "species": 107,
+       "level": 53,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "sky-uppercut",
+        "mach-punch",
+        "rock-tomb",
+        "counter"
+       ]
+      },
+      {
+       "species": 106,
+       "level": 53,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "mega-kick",
+        "foresight",
+        "brick-break",
+        "facade"
+       ]
+      },
+      {
+       "species": 95,
+       "level": 54,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "double-edge",
+        "earthquake",
+        "iron-tail",
+        "sand-tomb"
+       ]
+      },
+      {
+       "species": 68,
+       "level": 56,
+       "iv": 30,
+       "item": "sitrus-berry",
+       "moves": [
+        "cross-chop",
+        "bulk-up",
+        "scary-face",
+        "rock-tomb"
+       ]
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "trainer": "TRAINER_ELITE_FOUR_BRUNO_2",
+     "flag": 2016,
+     "money": 6800,
+     "items": [
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 208,
+       "level": 65,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "earthquake",
+        "iron-tail",
+        "crunch",
+        "rock-tomb"
+       ]
+      },
+      {
+       "species": 107,
+       "level": 65,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "sky-uppercut",
+        "mach-punch",
+        "rock-slide",
+        "counter"
+       ]
+      },
+      {
+       "species": 106,
+       "level": 65,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "mega-kick",
+        "foresight",
+        "earthquake",
+        "rock-slide"
+       ]
+      },
+      {
+       "species": 208,
+       "level": 66,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "earthquake",
+        "iron-tail",
+        "crunch",
+        "dragon-breath"
+       ]
+      },
+      {
+       "species": 68,
+       "level": 68,
+       "iv": 31,
+       "item": "persim-berry",
+       "moves": [
+        "cross-chop",
+        "earthquake",
+        "brick-break",
+        "rock-slide"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "id": "agatha",
+   "name": "Agatha",
+   "type": "Ghost",
+   "gfx": "agatha",
+   "map": "PokemonLeague_AgathasRoom",
+   "first": [
+    {
+     "trainer": "TRAINER_ELITE_FOUR_AGATHA",
+     "flag": 1692,
+     "money": 5800,
+     "items": [
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 94,
+       "level": 54,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "shadow-punch",
+        "confuse-ray",
+        "toxic",
+        "double-team"
+       ]
+      },
+      {
+       "species": 42,
+       "level": 54,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "confuse-ray",
+        "poison-fang",
+        "air-cutter",
+        "bite"
+       ]
+      },
+      {
+       "species": 93,
+       "level": 53,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "hypnosis",
+        "dream-eater",
+        "curse",
+        "mean-look"
+       ]
+      },
+      {
+       "species": 24,
+       "level": 56,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "sludge-bomb",
+        "screech",
+        "iron-tail",
+        "bite"
+       ]
+      },
+      {
+       "species": 94,
+       "level": 58,
+       "iv": 30,
+       "item": "sitrus-berry",
+       "moves": [
+        "shadow-ball",
+        "sludge-bomb",
+        "hypnosis",
+        "nightmare"
+       ]
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "trainer": "TRAINER_ELITE_FOUR_AGATHA_2",
+     "flag": 2017,
+     "money": 7000,
+     "items": [
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 94,
+       "level": 66,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "shadow-ball",
+        "psychic",
+        "confuse-ray",
+        "hypnosis"
+       ]
+      },
+      {
+       "species": 169,
+       "level": 66,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "sludge-bomb",
+        "air-cutter",
+        "shadow-ball",
+        "confuse-ray"
+       ]
+      },
+      {
+       "species": 200,
+       "level": 65,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "shadow-ball",
+        "psychic",
+        "thunderbolt",
+        "attract"
+       ]
+      },
+      {
+       "species": 24,
+       "level": 68,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "sludge-bomb",
+        "earthquake",
+        "giga-drain",
+        "double-team"
+       ]
+      },
+      {
+       "species": 94,
+       "level": 70,
+       "iv": 31,
+       "item": "chesto-berry",
+       "moves": [
+        "shadow-ball",
+        "psychic",
+        "thunderbolt",
+        "sludge-bomb"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "id": "lance",
+   "name": "Lance",
+   "type": "Dragon",
+   "gfx": "lance",
+   "map": "PokemonLeague_LancesRoom",
+   "first": [
+    {
+     "trainer": "TRAINER_ELITE_FOUR_LANCE",
+     "flag": 1693,
+     "money": 6000,
+     "items": [
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 130,
+       "level": 56,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "hyper-beam",
+        "dragon-rage",
+        "twister",
+        "bite"
+       ]
+      },
+      {
+       "species": 148,
+       "level": 54,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "hyper-beam",
+        "safeguard",
+        "dragon-rage",
+        "outrage"
+       ]
+      },
+      {
+       "species": 148,
+       "level": 54,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "hyper-beam",
+        "safeguard",
+        "thunder-wave",
+        "outrage"
+       ]
+      },
+      {
+       "species": 142,
+       "level": 58,
+       "iv": 30,
+       "item": null,
+       "moves": [
+        "hyper-beam",
+        "ancient-power",
+        "wing-attack",
+        "scary-face"
+       ]
+      },
+      {
+       "species": 149,
+       "level": 60,
+       "iv": 30,
+       "item": "sitrus-berry",
+       "moves": [
+        "hyper-beam",
+        "safeguard",
+        "outrage",
+        "wing-attack"
+       ]
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "trainer": "TRAINER_ELITE_FOUR_LANCE_2",
+     "flag": 2018,
+     "money": 7200,
+     "items": [
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 130,
+       "level": 68,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "hyper-beam",
+        "dragon-dance",
+        "earthquake",
+        "thunder-wave"
+       ]
+      },
+      {
+       "species": 149,
+       "level": 66,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "hyper-beam",
+        "earthquake",
+        "dragon-claw",
+        "flamethrower"
+       ]
+      },
+      {
+       "species": 230,
+       "level": 66,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "hyper-beam",
+        "dragon-dance",
+        "surf",
+        "ice-beam"
+       ]
+      },
+      {
+       "species": 142,
+       "level": 70,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "hyper-beam",
+        "ancient-power",
+        "aerial-ace",
+        "earthquake"
+       ]
+      },
+      {
+       "species": 149,
+       "level": 72,
+       "iv": 31,
+       "item": "persim-berry",
+       "moves": [
+        "hyper-beam",
+        "outrage",
+        "thunderbolt",
+        "ice-beam"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "id": "champion",
+   "name": "Champion",
+   "type": null,
+   "gfx": "blue",
+   "map": "PokemonLeague_ChampionsRoom",
+   "first": [
+    {
+     "trainer": "TRAINER_CHAMPION_FIRST_CHARMANDER",
+     "flag": 1720,
+     "money": 6300,
+     "items": [
+      "full-restore",
+      "full-restore",
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 18,
+       "level": 59,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "aerial-ace",
+        "feather-dance",
+        "sand-attack",
+        "whirlwind"
+       ]
+      },
+      {
+       "species": 65,
+       "level": 57,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "psychic",
+        "future-sight",
+        "recover",
+        "reflect"
+       ]
+      },
+      {
+       "species": 112,
+       "level": 59,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "take-down",
+        "earthquake",
+        "rock-tomb",
+        "scary-face"
+       ]
+      },
+      {
+       "species": 103,
+       "level": 59,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "giga-drain",
+        "egg-bomb",
+        "sleep-powder",
+        "light-screen"
+       ]
+      },
+      {
+       "species": 130,
+       "level": 61,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "hydro-pump",
+        "dragon-rage",
+        "bite",
+        "thrash"
+       ]
+      },
+      {
+       "species": 6,
+       "level": 63,
+       "iv": 31,
+       "item": "sitrus-berry",
+       "moves": [
+        "fire-blast",
+        "aerial-ace",
+        "slash",
+        "fire-spin"
+       ]
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_CHAMPION_FIRST_BULBASAUR",
+     "flag": 1719,
+     "money": 6300,
+     "items": [
+      "full-restore",
+      "full-restore",
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 18,
+       "level": 59,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "aerial-ace",
+        "feather-dance",
+        "sand-attack",
+        "whirlwind"
+       ]
+      },
+      {
+       "species": 65,
+       "level": 57,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "psychic",
+        "future-sight",
+        "recover",
+        "reflect"
+       ]
+      },
+      {
+       "species": 112,
+       "level": 59,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "take-down",
+        "earthquake",
+        "rock-tomb",
+        "scary-face"
+       ]
+      },
+      {
+       "species": 130,
+       "level": 59,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "hydro-pump",
+        "dragon-rage",
+        "bite",
+        "thrash"
+       ]
+      },
+      {
+       "species": 59,
+       "level": 61,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "extreme-speed",
+        "flamethrower",
+        "roar",
+        "bite"
+       ]
+      },
+      {
+       "species": 3,
+       "level": 63,
+       "iv": 31,
+       "item": "sitrus-berry",
+       "moves": [
+        "solar-beam",
+        "synthesis",
+        "sunny-day",
+        "growth"
+       ]
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_CHAMPION_FIRST_SQUIRTLE",
+     "flag": 1718,
+     "money": 6300,
+     "items": [
+      "full-restore",
+      "full-restore",
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 18,
+       "level": 59,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "aerial-ace",
+        "feather-dance",
+        "sand-attack",
+        "whirlwind"
+       ]
+      },
+      {
+       "species": 65,
+       "level": 57,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "psychic",
+        "future-sight",
+        "recover",
+        "reflect"
+       ]
+      },
+      {
+       "species": 112,
+       "level": 59,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "take-down",
+        "earthquake",
+        "rock-tomb",
+        "scary-face"
+       ]
+      },
+      {
+       "species": 59,
+       "level": 59,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "extreme-speed",
+        "flamethrower",
+        "roar",
+        "bite"
+       ]
+      },
+      {
+       "species": 103,
+       "level": 61,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "giga-drain",
+        "egg-bomb",
+        "sleep-powder",
+        "light-screen"
+       ]
+      },
+      {
+       "species": 9,
+       "level": 63,
+       "iv": 31,
+       "item": "sitrus-berry",
+       "moves": [
+        "hydro-pump",
+        "rain-dance",
+        "skull-bash",
+        "bite"
+       ]
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "trainer": "TRAINER_CHAMPION_REMATCH_CHARMANDER",
+     "flag": 2021,
+     "money": 7500,
+     "items": [
+      "full-restore",
+      "full-restore",
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 214,
+       "level": 72,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "megahorn",
+        "earthquake",
+        "counter",
+        "rock-tomb"
+       ]
+      },
+      {
+       "species": 65,
+       "level": 73,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "psychic",
+        "shadow-ball",
+        "calm-mind",
+        "reflect"
+       ]
+      },
+      {
+       "species": 248,
+       "level": 72,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "crunch",
+        "earthquake",
+        "thunderbolt",
+        "aerial-ace"
+       ]
+      },
+      {
+       "species": 103,
+       "level": 73,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "giga-drain",
+        "psychic",
+        "sleep-powder",
+        "light-screen"
+       ]
+      },
+      {
+       "species": 130,
+       "level": 73,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "hydro-pump",
+        "dragon-dance",
+        "earthquake",
+        "hyper-beam"
+       ]
+      },
+      {
+       "species": 6,
+       "level": 75,
+       "iv": 31,
+       "item": "sitrus-berry",
+       "moves": [
+        "fire-blast",
+        "dragon-claw",
+        "aerial-ace",
+        "earthquake"
+       ]
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_CHAMPION_REMATCH_BULBASAUR",
+     "flag": 2020,
+     "money": 7500,
+     "items": [
+      "full-restore",
+      "full-restore",
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 214,
+       "level": 72,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "megahorn",
+        "earthquake",
+        "counter",
+        "rock-tomb"
+       ]
+      },
+      {
+       "species": 65,
+       "level": 73,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "psychic",
+        "shadow-ball",
+        "calm-mind",
+        "reflect"
+       ]
+      },
+      {
+       "species": 248,
+       "level": 72,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "crunch",
+        "earthquake",
+        "thunderbolt",
+        "aerial-ace"
+       ]
+      },
+      {
+       "species": 130,
+       "level": 73,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "hydro-pump",
+        "dragon-dance",
+        "earthquake",
+        "hyper-beam"
+       ]
+      },
+      {
+       "species": 59,
+       "level": 73,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "extreme-speed",
+        "overheat",
+        "aerial-ace",
+        "iron-tail"
+       ]
+      },
+      {
+       "species": 3,
+       "level": 75,
+       "iv": 31,
+       "item": "sitrus-berry",
+       "moves": [
+        "solar-beam",
+        "sludge-bomb",
+        "earthquake",
+        "sunny-day"
+       ]
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_CHAMPION_REMATCH_SQUIRTLE",
+     "flag": 2019,
+     "money": 7500,
+     "items": [
+      "full-restore",
+      "full-restore",
+      "full-restore",
+      "full-restore"
+     ],
+     "party": [
+      {
+       "species": 214,
+       "level": 72,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "megahorn",
+        "earthquake",
+        "counter",
+        "rock-tomb"
+       ]
+      },
+      {
+       "species": 65,
+       "level": 73,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "psychic",
+        "shadow-ball",
+        "calm-mind",
+        "reflect"
+       ]
+      },
+      {
+       "species": 248,
+       "level": 72,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "crunch",
+        "earthquake",
+        "thunderbolt",
+        "aerial-ace"
+       ]
+      },
+      {
+       "species": 59,
+       "level": 73,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "extreme-speed",
+        "overheat",
+        "aerial-ace",
+        "iron-tail"
+       ]
+      },
+      {
+       "species": 103,
+       "level": 73,
+       "iv": 31,
+       "item": null,
+       "moves": [
+        "giga-drain",
+        "psychic",
+        "sleep-powder",
+        "light-screen"
+       ]
+      },
+      {
+       "species": 9,
+       "level": 75,
+       "iv": 31,
+       "item": "sitrus-berry",
+       "moves": [
+        "hydro-pump",
+        "ice-beam",
+        "earthquake",
+        "rain-dance"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
