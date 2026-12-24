@@ -24,6 +24,8 @@
   ];
   const OUTSIDE = ["rse", "event"]; // in neither version, so left out while one is picked
   let from = FROM.map(([k]) => k).filter((k) => (saved.from || []).includes(k));
+  // "Only": leave out Pokémon that also come from a way that isn't picked.
+  let only = !!saved.only;
   const filters = document.getElementById("from-filters");
   filters.innerHTML = `
     <div class="frow"><span class="flabel">Version</span>
@@ -33,12 +35,14 @@
     </div>
     <div class="frow" id="from-row" role="group" aria-label="Comes from"><span class="flabel">Comes from</span>
       ${FROM.map(([k, text]) => `<button type="button" class="fchip" data-from="${k}" aria-pressed="false">${text}</button>`).join("")}
+      <button type="button" class="only-switch" id="from-only" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Only</button>
     </div>
     <div class="frow fcount"><span id="mon-count" class="muted"></span>
       <button type="button" class="link-btn" id="from-reset" hidden>Clear filters</button></div>`;
   const verButtons = filters.querySelectorAll("[data-ver]");
   const fromRow = document.getElementById("from-row");
   const fromChips = filters.querySelectorAll(".fchip");
+  const onlyButton = document.getElementById("from-only");
   const fromReset = document.getElementById("from-reset");
   const count = document.getElementById("mon-count");
 
@@ -133,9 +137,10 @@
     if (version) from = from.filter((k) => !OUTSIDE.includes(k));
     let shown = 0;
     for (const { p, el, tr, key } of cards) {
+      const ways = Dex.monFrom(p, version);
       const visible = (dex === "national" || p.kanto) && (!q || key.includes(q))
-        && (!version || Dex.monFrom(p, version).length > 0)
-        && (!from.length || from.some((k) => Dex.monFrom(p, version).includes(k)));
+        && (!version || ways.length > 0)
+        && (!from.length || (from.some((k) => ways.includes(k)) && (!only || ways.every((k) => from.includes(k)))));
       el.hidden = !visible;
       tr.hidden = !visible;
       if (visible) shown++;
@@ -145,6 +150,9 @@
     fromRow.classList.toggle("picking", from.length > 0);
     fromChips.forEach((b) => b.setAttribute("aria-pressed", String(from.includes(b.dataset.from))));
     fromChips.forEach((b) => { b.hidden = !!version && OUTSIDE.includes(b.dataset.from); });
+    onlyButton.disabled = !from.length;
+    onlyButton.setAttribute("aria-pressed", String(only));
+    onlyButton.title = from.length ? "Leave out Pokémon that also come from a way you haven't picked" : "Pick a filter first";
     verButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ver === version)));
     fromReset.hidden = !from.length && !version;
     grid.hidden = view !== "grid";
@@ -160,7 +168,7 @@
       progress.hidden = false;
     }
     dexButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
-    try { sessionStorage.setItem("grid", JSON.stringify({ dex, q: search.value, from })); } catch {}
+    try { sessionStorage.setItem("grid", JSON.stringify({ dex, q: search.value, from, only })); } catch {}
   }
 
   dexButtons.forEach((btn) =>
@@ -193,8 +201,13 @@
       render();
     })
   );
+  onlyButton.addEventListener("click", () => {
+    only = !only;
+    render();
+  });
   fromReset.addEventListener("click", () => {
     from = [];
+    only = false;
     setVersion("");
     render();
   });

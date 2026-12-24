@@ -7,7 +7,7 @@ no framework. All game data is pre-extracted and committed.
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `assets/app.js` | Grid page: Kanto/National filter, search, Both/FireRed/LeafGreen toggle, "Comes from" filter chips |
+| `index.html`, `assets/app.js` | Grid page: Kanto/National filter, search, Both/FireRed/LeafGreen toggle, "Comes from" filter chips with an "Only" switch (no other source) |
 | `pokemon.html`, `assets/pokemon.js` | Pokémon page, `pokemon.html?id=N` |
 | `compare.html`, `assets/compare.js` | Compare two Pokémon, `compare.html?a=6&b=9`: pickers, mirrored base stats, best move against each other, weaknesses, profile/training, where to find, shared and exclusive moves. Opened from the Pokémon page's Compare button (the other side defaults to the last Pokémon viewed) |
 | `moves.html`, `assets/moves.js` | Moves index: search, Kanto/National, type and category filter chips, sorting |

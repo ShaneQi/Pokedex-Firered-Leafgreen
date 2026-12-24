@@ -13,7 +13,7 @@ you see here is exactly what's in the cartridge.
 - Show only what you can get in FireRed or in LeafGreen; Pokémon only one of them has are tagged
 - Filter by where a Pokémon comes from: caught in Kanto, caught on the Sevii Islands, a gift,
   in-game trade or prize, evolving, breeding, a legendary encounter,
-  a trade from Ruby, Sapphire or Emerald, or events only
+  a trade from Ruby, Sapphire or Emerald, or events only. Turn on **Only** to leave out those that also come another way
 - Tap any Pokémon for its page: FireRed and LeafGreen Pokédex entries, height and
   weight, abilities, base stats, gender ratio, wild held items, training and breeding
   info, and a shiny sprite toggle

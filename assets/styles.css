@@ -885,6 +885,13 @@ a.st:hover, .where-table a.st:hover { text-decoration: none; }
 .move-filters { margin: 0 0 12px; }
 #from-filters .dex-toggle button { font-size: 0.85rem; padding: 4px 12px; }
 #from-filters .fchip[hidden] { display: none; }
+.only-switch { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.8rem; font-weight: 600; margin-left: 4px;
+  padding: 3px 2px; border: 0; background: none; color: var(--text); cursor: pointer; }
+.only-switch .sw { position: relative; width: 28px; height: 16px; border-radius: 999px; background: #c9ced8; transition: background 0.15s; }
+.only-switch .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.only-switch[aria-pressed="true"] .sw { background: var(--name); }
+.only-switch[aria-pressed="true"] .sw::after { transform: translateX(12px); }
+.only-switch:disabled { opacity: 0.45; cursor: default; }
 .card .ver { margin: 4px 0 0; }
 .move-filters .fchip.ftype { text-decoration: none; }
 .move-filters .frow.picking .fchip[aria-pressed="false"] { opacity: 0.45; }
