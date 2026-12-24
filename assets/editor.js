@@ -1,5 +1,5 @@
 // Save editor: changes the imported save file and downloads the result. Nothing is uploaded, and the file you picked
-// isn't touched. So far it sorts the bag.
+// isn't touched. So far it edits the bag.
 (async function () {
   const { esc } = Dex;
   const root = document.getElementById("editor");
@@ -28,26 +28,37 @@
   }
 
   const [meta, byName] = await Promise.all([Dex.json("data/save-meta.json"), Dex.itemsByName()]);
+  // Game item number -> the site's item.
+  const itemOf = meta.items.map((name) => (name && byName.get(name)) || null);
+  const nameOf = (id) => itemOf[id]?.name || meta.items[id] || `Item ${id}`;
   const original = DexSaveFile.readBag(file);
-  Object.values(original).flat().forEach((slot) => {
-    slot.item = byName.get(meta.items[slot.id]);
-    slot.name = slot.item?.name || meta.items[slot.id] || `Item ${slot.id}`;
-  });
-  const bag = Object.fromEntries(Object.entries(original).map(([k, slots]) => [k, [...slots]]));
+  let bag;
+  const reset = () => { bag = Object.fromEntries(Object.entries(original).map(([k, slots]) => [k, slots.map((s) => ({ ...s }))])); };
+  reset();
 
-  const kind = (slot) => { const i = Dex.ITEM_KINDS.indexOf(slot.item?.category); return i < 0 ? 99 : i; };
+  const MAX = 999, TM_CASE = 364, BERRY_POUCH = 365, ENIGMA_BERRY = 175;
+  const isHM = (id) => itemOf[id]?.category === "HM";
+  const kind = (slot) => { const i = Dex.ITEM_KINDS.indexOf(itemOf[slot.id]?.category); return i < 0 ? 99 : i; };
   // Each way to sort: its label, and how two slots compare. Ties keep the game's own order (item number).
   const SORTS = {
     kind: ["Kind", (a, b) => kind(a) - kind(b)],
-    name: ["Name", (a, b) => a.name.localeCompare(b.name)],
+    name: ["Name", (a, b) => nameOf(a.id).localeCompare(nameOf(b.id))],
     amount: ["Amount", (a, b) => b.qty - a.qty],
     game: ["Game order", () => 0],
   };
-  const POCKETS = [["items", "Items", ["kind", "name", "amount", "game"]], ["keyItems", "Key Items", ["name", "game"]],
-    ["balls", "Poké Balls", ["name", "amount", "game"]]];
-  const sorted = {}; // pocket -> {by, dir} it was last sorted by, until something is moved by hand
+  // Pocket, label, slots, ways to sort. The game keeps TMs (HMs first) and berries sorted itself.
+  const POCKETS = [["items", "Items", 42, ["kind", "name", "amount", "game"]], ["balls", "Poké Balls", 13, ["name", "amount", "game"]],
+    ["tms", "TMs & HMs", 58, []], ["berries", "Berries", 43, []], ["keyItems", "Key Items", 30, ["name", "game"]]];
+  const LABEL = Object.fromEntries(POCKETS.map(([k, label]) => [k, label])), CAP = Object.fromEntries(POCKETS.map(([k, , cap]) => [k, cap]));
+  const CASES = { tms: TM_CASE, berries: BERRY_POUCH };
+  const gameOrder = (a, b) => isHM(b.id) - isHM(a.id) || a.id - b.id;
+  const sorted = {}; // pocket -> {by, dir} it was last sorted by, until something else changes its order
+  const notes = {}; // pocket -> a message under its heading
 
-  const changed = () => POCKETS.filter(([k]) => bag[k].some((slot, i) => slot !== original[k][i]));
+  const changed = () => POCKETS.filter(([k]) => bag[k].length !== original[k].length
+    || bag[k].some((slot, i) => slot.id !== original[k][i].id || slot.qty !== original[k][i].qty));
+  // Key Items and the HMs you had stay, so an edit can't leave the story stuck.
+  const removable = (k, id) => k !== "keyItems" && !(isHM(id) && original[k].some((s) => s.id === id));
 
   root.innerHTML = `
     <section class="save-hero">
@@ -63,63 +74,162 @@
       </div>
     </section>
     <section class="panel area-part">
-      <h2>Sort your bag</h2>
-      <p class="muted small">Tap a sort again to reverse it. <b>To top</b> puts one item first. The TM Case and Berry Pouch
-        aren't here because the game sorts them itself every time you open them.</p>
-      <div class="bag-lists">${POCKETS.map(([k, label, ways]) => `
+      <h2>Edit your bag</h2>
+      <p class="muted small">Change an amount by typing it (up to ${MAX}). Tap a sort again to reverse it; <b>Top</b> puts one
+        item first. TMs and berries have no sorts because the game sorts them itself every time you open them. Key Items
+        can only be sorted, so your story can't get stuck.</p>
+      <div class="bag-lists">${POCKETS.map(([k, label, , ways]) => `
         <div data-pocket="${k}">
-          <h3>${label} <span class="muted small">${bag[k].length}</span></h3>
-          ${bag[k].length ? `<div class="frow bag-sort" role="group" aria-label="Sort ${label}">${ways.map((w) =>
-            `<button type="button" class="fchip" data-sort="${w}"></button>`).join("")}</div>
-          <ol class="bag-list"></ol>` : `<p class="muted small">Empty</p>`}
+          <div class="bag-head"><h3>${label} <span class="muted small bag-count"></span></h3>
+            ${k === "keyItems" ? "" : `<button type="button" class="button bag-add" aria-expanded="false">+ Add item</button>`}</div>
+          <p class="small bag-note" role="status" hidden></p>
+          <div class="add-box" hidden>
+            <input type="search" placeholder="Find an item to add" aria-label="Find an item to add to ${esc(label)}" autocomplete="off">
+            <ul class="add-list"></ul>
+          </div>
+          ${ways.length ? `<div class="frow bag-sort" role="group" aria-label="Sort ${esc(label)}">${ways.map((w) =>
+            `<button type="button" class="fchip" data-sort="${w}"></button>`).join("")}</div>` : ""}
+          <ol class="bag-list"></ol>
         </div>`).join("")}</div>
     </section>
     <section class="panel area-part">
       <h2>Using the edited save</h2>
       <p>Keep your original file as a backup, then load the edited one in your emulator or flash cart in its place and choose
         Continue. Don't load an older save state afterwards: it brings the old bag back.</p>
-      <p class="muted small">The download is a copy with only the bag's order changed. If you've played since you imported
+      <p class="muted small">The download is a copy with only the bag changed. If you've played since you imported
         this save, re-upload the newer file first, or you'll lose that progress.</p>
     </section>`;
 
-  function draw() {
-    for (const [k] of POCKETS) {
-      const box = root.querySelector(`[data-pocket="${k}"]`), list = box.querySelector(".bag-list");
-      if (!list) continue;
-      box.querySelectorAll("[data-sort]").forEach((b) => {
-        const on = sorted[k]?.by === b.dataset.sort;
-        b.setAttribute("aria-pressed", String(on));
-        b.textContent = SORTS[b.dataset.sort][0] + (on ? (sorted[k].dir > 0 ? " ↓" : " ↑") : "");
-      });
-      list.innerHTML = bag[k].map((slot, i) => `<li>
-        ${slot.item ? `<img class="item-icon" src="${Dex.itemIcon(slot.item.id)}" alt="" width="24" height="24">` : ""}
-        <span class="bag-name">${slot.item ? Dex.itemLink(slot.item) : esc(slot.name)}</span>
-        ${k === "keyItems" ? "" : `<span class="bag-qty muted">×${slot.qty}</span>`}
-        <button type="button" class="to-first" data-i="${i}"${i ? "" : " disabled"} aria-label="Move ${esc(slot.name)} to the top">To top</button></li>`).join("");
-    }
-    const names = changed().map(([, label]) => label);
+  const pocketBox = (k) => root.querySelector(`[data-pocket="${k}"]`);
+  const label = (id) => { const it = itemOf[id]; return `${it ? Dex.itemLink(it) : esc(nameOf(id))}${it?.moveName ? ` <span class="muted small">${esc(it.moveName)}</span>` : ""}`; };
+  const icon = (id) => (itemOf[id] ? `<img class="item-icon" src="${Dex.itemIcon(itemOf[id].id)}" alt="" width="24" height="24" loading="lazy">` : "");
+
+  function drawStatus() {
+    const names = changed().map(([, name]) => name);
     document.getElementById("status").textContent = names.length ? `Changed: ${names.join(", ")}` : "No changes yet";
     document.getElementById("undo").hidden = !names.length;
     document.getElementById("download").disabled = !names.length;
   }
+  function drawSorts(k) {
+    pocketBox(k).querySelectorAll("[data-sort]").forEach((b) => {
+      const on = sorted[k]?.by === b.dataset.sort;
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = SORTS[b.dataset.sort][0] + (on ? (sorted[k].dir > 0 ? " ↓" : " ↑") : "");
+    });
+  }
+  function draw() {
+    for (const [k, , cap, ways] of POCKETS) {
+      const box = pocketBox(k), note = box.querySelector(".bag-note"), add = box.querySelector(".bag-add");
+      const full = bag[k].length >= cap;
+      box.querySelector(".bag-count").textContent = `${bag[k].length}/${cap} slots`;
+      note.textContent = notes[k] || "";
+      note.hidden = !notes[k];
+      if (add) {
+        add.disabled = full;
+        add.textContent = full ? "Pocket full" : "+ Add item";
+        if (full) openAdd(k, false);
+      }
+      drawSorts(k);
+      box.querySelector(".bag-list").innerHTML = bag[k].map(({ id, qty }, i) => `<li data-id="${id}">
+        ${icon(id)}<span class="bag-name">${label(id)}</span>
+        ${k === "keyItems" ? "" : isHM(id) ? `<span class="muted">×${qty}</span>`
+          : `<input class="bag-qty" type="text" inputmode="numeric" maxlength="3" value="${qty}" aria-label="How many ${esc(nameOf(id))}">`}
+        ${ways.length ? `<button type="button" class="to-first"${i ? "" : " disabled"} aria-label="Move ${esc(nameOf(id))} to the top">Top</button>` : ""}
+        ${removable(k, id) ? `<button type="button" class="bag-remove" aria-label="Remove ${esc(nameOf(id))}">×</button>` : k === "keyItems" ? "" : '<span class="bag-remove"></span>'}</li>`).join("")
+        || `<li class="muted small">Empty</li>`;
+    }
+    drawStatus();
+  }
+
+  // ----- Adding -----
+  // What can go in each pocket: items you can get in the game first, then the ones only other games have.
+  const LISTS = Object.fromEntries(["items", "balls", "tms", "berries"].map((k) => [k, itemOf
+    .map((it, id) => ({ it, id }))
+    .filter(({ it, id }) => it && it.pocket === LABEL[k] && id !== ENIGMA_BERRY) // the Enigma Berry needs e-Reader data
+    .sort((a, b) => b.it.obtainable - a.it.obtainable || a.id - b.id)]));
+  function drawAdd(k) {
+    const box = pocketBox(k).querySelector(".add-box"), q = Dex.norm(box.querySelector("input").value);
+    const have = new Map(bag[k].map((s) => [s.id, s.qty]));
+    box.querySelector(".add-list").innerHTML = LISTS[k].filter(({ it }) => !q || Dex.norm(`${it.name} ${it.moveName || ""}`).includes(q))
+      .map(({ it, id }) => `<li><button type="button" data-add="${id}">${icon(id)}<span class="bag-name">${esc(it.name)}${
+        it.moveName ? ` <span class="muted small">${esc(it.moveName)}</span>` : ""}</span><span class="muted small">${
+        have.has(id) ? `You have ×${have.get(id)}` : it.obtainable ? "" : "Not found in FR/LG"}</span></button></li>`).join("")
+      || `<li class="muted small">No items match.</li>`;
+  }
+  function openAdd(k, open) {
+    const box = pocketBox(k).querySelector(".add-box");
+    box.hidden = !open;
+    pocketBox(k).querySelector(".bag-add").setAttribute("aria-expanded", String(open));
+    if (!open) return;
+    box.querySelector("input").value = "";
+    drawAdd(k);
+    box.querySelector("input").focus();
+  }
+  function add(k, id) {
+    if (!bag[k].some((s) => s.id === id)) {
+      // The first TM or berry comes with the case it goes in, as in the game.
+      const holder = CASES[k];
+      if (holder && !bag.keyItems.some((s) => s.id === holder)) {
+        if (bag.keyItems.length >= CAP.keyItems) { notes[k] = `You need a free Key Items slot for the ${nameOf(holder)}.`; return draw(); }
+        bag.keyItems.push({ id: holder, qty: 1 });
+        notes[k] = `The ${nameOf(holder)} was added to your Key Items too, to hold ${k === "tms" ? "TMs" : "berries"}.`;
+      }
+      bag[k].push({ id, qty: 1 });
+      if (holder) bag[k].sort(gameOrder); else delete sorted[k];
+    }
+    openAdd(k, false);
+    draw();
+    // On to its amount.
+    const li = pocketBox(k).querySelector(`li[data-id="${id}"]`);
+    li.scrollIntoView({ block: "center" });
+    li.classList.add("just-added");
+    const qty = li.querySelector(".bag-qty");
+    qty?.focus({ preventScroll: true });
+    qty?.select();
+  }
 
   root.addEventListener("click", (e) => {
-    const k = e.target.closest("[data-pocket]")?.dataset.pocket;
-    const sort = e.target.closest("[data-sort]"), first = e.target.closest(".to-first");
+    const k = e.target.closest("[data-pocket]")?.dataset.pocket, id = Number(e.target.closest("li[data-id]")?.dataset.id);
+    const at = k ? bag[k].findIndex((s) => s.id === id) : -1;
+    const sort = e.target.closest("[data-sort]"), pick = e.target.closest("[data-add]");
+    if (e.target.id === "download") return download();
+    if (e.target.closest(".bag-add")) return openAdd(k, pocketBox(k).querySelector(".add-box").hidden);
+    if (pick) { delete notes[k]; return add(k, Number(pick.dataset.add)); }
     if (sort) {
       const by = sort.dataset.sort, dir = sorted[k]?.by === by ? -sorted[k].dir : 1;
       sorted[k] = { by, dir };
       bag[k].sort((a, b) => (SORTS[by][1](a, b) || (by === "game" ? a.id - b.id : 0)) * dir || a.id - b.id);
-    } else if (first) {
-      bag[k].unshift(...bag[k].splice(+first.dataset.i, 1));
+    } else if (e.target.closest(".to-first")) {
+      bag[k].unshift(...bag[k].splice(at, 1));
       delete sorted[k];
+    } else if (e.target.closest("button.bag-remove")) {
+      bag[k].splice(at, 1);
+      delete notes[k];
     } else if (e.target.id === "undo") {
-      POCKETS.forEach(([p]) => { bag[p] = [...original[p]]; delete sorted[p]; });
-    } else if (e.target.id === "download") {
-      return download();
+      reset();
+      [sorted, notes].forEach((o) => Object.keys(o).forEach((p) => delete o[p]));
     } else return;
     draw();
+    if (k && !pocketBox(k).querySelector(".add-box")?.hidden) drawAdd(k);
   });
+
+  root.addEventListener("input", (e) => {
+    const k = e.target.closest("[data-pocket]")?.dataset.pocket;
+    if (e.target.closest(".add-box")) return drawAdd(k);
+    if (!e.target.matches(".bag-qty")) return;
+    // Rows aren't redrawn while typing. Anything but 1 to 999 waits until you leave the box, then goes back.
+    const text = e.target.value.trim(), n = Number(text);
+    if (!/^\d+$/.test(text) || n < 1 || n > MAX) return;
+    bag[k].find((s) => s.id === Number(e.target.closest("li").dataset.id)).qty = n;
+    if (sorted[k]?.by === "amount") { delete sorted[k]; drawSorts(k); }
+    drawStatus();
+  });
+  root.addEventListener("change", (e) => {
+    if (!e.target.matches(".bag-qty")) return;
+    const k = e.target.closest("[data-pocket]").dataset.pocket;
+    e.target.value = bag[k].find((s) => s.id === Number(e.target.closest("li").dataset.id)).qty;
+  });
+  root.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches(".bag-qty")) e.target.blur(); });
 
   function download() {
     const out = DexSaveFile.writeBag(file, Object.fromEntries(changed().map(([k]) => [k, bag[k]])));

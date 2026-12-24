@@ -36,7 +36,7 @@ no framework. All game data is pre-extracted and committed.
 | `scripts/map_render.py` | Draws maps from layouts, tilesets and object sprites |
 | `assets/save.js` | Reads a save file or a save state in the browser (`DexSaveFile.unpack`, then `parse`) |
 | `assets/save-page.js`, `save.html` | My save page: import, party, boxes, progress |
-| `editor.html`, `assets/editor.js` | Save editor tab: sorts the bag of the imported save file and downloads an edited copy |
+| `editor.html`, `assets/editor.js` | Save editor tab: sorts the bag of the imported save file, changes amounts, adds and removes items, and downloads an edited copy |
 | `types.html`, `assets/types.js` | Types tab: a card per type and the type chart |
 | `type.html`, `assets/type.js` | A type's page (`?id=fire`): matchups, its Pokémon, its moves |
 | `status.html`, `assets/status.js` | Status tab: every status condition, with the moves, abilities and items that cause or heal it |
@@ -263,10 +263,12 @@ Save files (`assets/save.js`, `scripts/save_meta.py`):
   it can't be read, which the Achievements tab shows as unknown rather than not earned.
 - Editing (`editor.html`): `Dex.importSave` also keeps the file itself, base64, in `localStorage.dexSaveFile`
   (`Dex.storedSaveFile()`); not for save states, which can't be edited, and a `.dmsync` is kept as the plain 128 KB save
-  inside it. `DexSaveFile.readBag` and `writeBag` move whole 4-byte slots, so quantities stay encrypted as they were, then
-  redo the checksum of the one sector they're in (id 1) in the newest slot. `writeBag` refuses a bag whose slots aren't
-  the save's own, reordered. Only Items, Key Items and Poké Balls can be sorted: the game re-sorts the TM Case
-  (`SortPocketAndPlaceHMsFirst`) and Berry Pouch (`SortAndCountBerries`) by item number whenever they're opened.
+  inside it. `DexSaveFile.readBag` gives each pocket's `{id, qty}` slots; `writeBag` writes whole pockets back into the
+  newest slot, encrypts the quantities and redoes the checksum of the one sector they're in (id 1). A slot holds up to
+  999 (`AddBagItem`). TMs and berries can't be sorted: the game re-sorts the TM Case (`SortPocketAndPlaceHMsFirst`) and
+  Berry Pouch (`SortAndCountBerries`) by item number whenever they're opened. Adding the first one also adds its case, as
+  `AddBagItem` does, with `FLAG_SYS_GOT_BERRY_POUCH` for the pouch (sector id 2). Key Items can only be sorted, and HMs
+  already in the save can't be removed, so an edit can't break the story. The Enigma Berry isn't offered: it needs e-Reader data.
 - `localStorage.achievementsEarned` keeps what each trainer (`<trainerId>:<name>`) has earned, and is only ever
   added to: it survives a new upload, "Reset preferences" and removing the save. A stored save older than
   `version` 4 lacks the counters and Hall of Fame, so those achievements ask for the save again.

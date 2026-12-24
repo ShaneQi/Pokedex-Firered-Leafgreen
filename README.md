@@ -53,8 +53,9 @@ you see here is exactly what's in the cartridge.
   you remove it. A **Save progress** switch at the top of every page hides or shows your
   progress for a while without removing the save, and the My save page has a reset that
   clears it completely
-- **Save editor**: sort your bag's Items, Key Items and Poké Balls by kind, name, amount or the game's own order, move
-  favourites to the top, and download an edited copy of your save. Your own file isn't touched
+- **Save editor**: change how many of each item you have, add new ones or remove them, and sort your bag's Items, Key
+  Items and Poké Balls by kind, name, amount or the game's own order. Then download an edited copy of your save. Your own
+  file isn't touched
 - An **Achievements** tab with 50 goals checked against your save file, from the first Pokédex to winning the
   Pokémon League with a single Pokémon. It shows how close you are to each, ranks you by Trainer Card color, and
   remembers what you've earned

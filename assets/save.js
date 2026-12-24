@@ -13,9 +13,9 @@ const DexSaveFile = (() => {
   const SECTOR = 0x1000, DATA = 3968, PER_SLOT = 14, SIGNATURE = 0x08012025;
   const SB1_SIZE = 0x3D68, STORAGE_SIZE = 0x83D0;
   const HOF_SECTOR = 28, HOF_TEAMS = 50, HOF_MON = 20, FLAG_GAME_CLEAR = 0x82C;
-  // The bag's pockets that keep the order you give them, as [offset in SaveBlock1, slots]. The TM Case and Berry Pouch
-  // aren't here: the game sorts those itself each time they're opened (SortPocketAndPlaceHMsFirst, SortAndCountBerries).
-  const POCKETS = { items: [0x310, 42], keyItems: [0x3B8, 30], balls: [0x430, 13] };
+  // The bag's pockets, as [offset in SaveBlock1, slots] (global.h).
+  const POCKETS = { items: [0x310, 42], keyItems: [0x3B8, 30], balls: [0x430, 13], tms: [0x464, 58], berries: [0x54C, 43] };
+  const FLAGS_AT = 0xEE0, FLAG_BERRY_POUCH = 0x847, ITEM_BERRY_POUCH = 365;
   // Where the running game keeps things: the same in English FireRed and LeafGreen, 1.0 and 1.1 (pret's symbol files).
   // The save blocks sit up to 124 bytes past these addresses, moved now and then; three pointers in IWRAM say where.
   const EWRAM = 0x02000000, EWRAM_SIZE = 0x40000, IWRAM_SIZE = 0x8000, PALETTE_SIZE = 0x400;
@@ -341,37 +341,38 @@ const DexSaveFile = (() => {
     return out;
   }
 
-  // The sector all the bag's pockets are in (the first of SaveBlock1), in the slot the game loads.
-  function bagSector(bytes) {
-    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    return { view, off: newestSlot(view)[1] };
-  }
-
-  // The bag's sortable pockets from a plain save: {items: [{id, qty, raw}], …} in bag order, without the empty slots.
-  // `raw` is the slot's four bytes, quantity still encrypted.
+  // The bag from a plain save: {items: [{id, qty}], …} in bag order, without the empty slots.
   function readBag(bytes) {
-    const { view, off } = bagSector(bytes);
-    const key = view.getUint16(newestSlot(view)[0] + 0xF20, true);
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), sectors = newestSlot(view);
+    const key = view.getUint16(sectors[0] + 0xF20, true);
     return Object.fromEntries(Object.entries(POCKETS).map(([name, [at, count]]) => [name,
-      Array.from({ length: count }, (_, i) => {
-        const raw = view.getUint32(off + at + 4 * i, true);
-        return { id: raw & 0xFFFF, qty: (raw >>> 16) ^ key, raw };
-      }).filter((s) => s.id)]));
+      Array.from({ length: count }, (_, i) => ({ id: view.getUint16(sectors[1] + at + 4 * i, true),
+        qty: view.getUint16(sectors[1] + at + 4 * i + 2, true) ^ key })).filter((s) => s.id && s.qty)]));
   }
 
-  // A copy of a plain save with those pockets' slots put in a new order. Pockets not in `bag` stay as they are.
-  // Only the slots and their sector's checksum change; the older save slot is left alone.
+  // A copy of a plain save with those pockets replaced. Pockets not in `bag` stay as they are, and so does the older
+  // save slot. Every pocket is in the first sector of SaveBlock1.
   function writeBag(bytes, bag) {
-    const out = bytes.slice(), { view, off } = bagSector(out);
+    const out = bytes.slice(), view = new DataView(out.buffer), sectors = newestSlot(view);
+    const key = view.getUint16(sectors[0] + 0xF20, true);
+    const seal = (id) => view.setUint16(sectors[id] + 0xFF6, sectorChecksum(view, sectors[id], DATA), true);
     for (const [name, slots] of Object.entries(bag)) {
       const [at, count] = POCKETS[name];
-      const old = Array.from({ length: count }, (_, i) => view.getUint32(off + at + 4 * i, true));
-      // The empty slots go last, as the game puts them when you open the bag (BagPocketCompaction).
-      const next = [...slots.map((s) => s.raw), ...old.filter((raw) => !(raw & 0xFFFF))];
-      if ([...next].sort().join() !== [...old].sort().join()) throw new Error("The sorted bag doesn't match the bag in the save, so nothing was changed.");
-      next.forEach((raw, i) => view.setUint32(off + at + 4 * i, raw, true));
+      if (slots.length > count || slots.some((s) => !(s.id > 0 && Number.isInteger(s.qty) && s.qty > 0 && s.qty <= 0xFFFF))) {
+        throw new Error("That bag doesn't fit in the save, so nothing was changed.");
+      }
+      for (let i = 0; i < count; i++) {
+        view.setUint16(sectors[1] + at + 4 * i, slots[i]?.id || 0, true);
+        view.setUint16(sectors[1] + at + 4 * i + 2, (slots[i]?.qty || 0) ^ key, true); // an empty slot's 0 is encrypted too
+      }
     }
-    view.setUint16(off + 0xFF6, sectorChecksum(view, off, DATA), true);
+    seal(1);
+    // Getting the Berry Pouch also sets a flag (AddBagItem), which is in the next sector.
+    if (bag.keyItems?.some((s) => s.id === ITEM_BERRY_POUCH)) {
+      const at = sectors[2] + FLAGS_AT + (FLAG_BERRY_POUCH >> 3) - DATA;
+      out[at] |= 1 << (FLAG_BERRY_POUCH & 7);
+      seal(2);
+    }
     return out;
   }
 
