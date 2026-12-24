@@ -892,6 +892,22 @@ a.st:hover, .where-table a.st:hover { text-decoration: none; }
 .only-switch[aria-pressed="true"] .sw { background: var(--name); }
 .only-switch[aria-pressed="true"] .sw::after { transform: translateX(12px); }
 .only-switch:disabled { opacity: 0.45; cursor: default; }
+/* Visibility: a three-stop slider with its stops named underneath (Unknown, Seen, Caught). */
+.frow[hidden] { display: none; }
+.level-slider { width: 240px; max-width: 100%; }
+.level-slider input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 24px; margin: 0; background: none; cursor: pointer; touch-action: pan-y; }
+.level-slider input::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--name) var(--fill, 0%), #c9ced8 var(--fill, 0%)); }
+.level-slider input::-moz-range-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--name) var(--fill, 0%), #c9ced8 var(--fill, 0%)); }
+.level-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border: 2px solid var(--name); border-radius: 50%; background: #fff; }
+.level-slider input::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 20px; border: 2px solid var(--name); border-radius: 50%; background: #fff; }
+.level-slider input:focus-visible { outline: none; }
+.level-slider input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(42, 90, 176, 0.35); }
+.level-slider input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px rgba(42, 90, 176, 0.35); }
+.level-stops { display: flex; }
+.level-stops button { flex: 1; font: inherit; font-size: 0.8rem; font-weight: 600; padding: 2px 0 4px; border: 0; background: none; color: var(--muted); cursor: pointer; text-align: center; }
+.level-stops button:first-child { text-align: left; }
+.level-stops button:last-child { text-align: right; }
+.level-stops button.on { color: var(--name); }
 .card .ver { margin: 4px 0 0; }
 .move-filters .fchip.ftype { text-decoration: none; }
 .move-filters .frow.picking .fchip[aria-pressed="false"] { opacity: 0.45; }

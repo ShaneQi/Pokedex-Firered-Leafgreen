@@ -26,11 +26,21 @@
   let from = FROM.map(([k]) => k).filter((k) => (saved.from || []).includes(k));
   // "Only": leave out Pokémon that also come from a way that isn't picked.
   let only = !!saved.only;
+  // How far a Pokémon must be in the save's Pokédex to be listed: each stop is a minimum, so Seen
+  // includes caught ones and Unknown lists everything. Only offered, and only applied, with a save.
+  const LEVELS = [["unseen", "Unknown"], ["seen", "Seen"], ["owned", "Caught"]];
+  let level = Math.max(0, LEVELS.findIndex(([k]) => k === saved.level));
   const filters = document.getElementById("from-filters");
   filters.innerHTML = `
     <div class="frow"><span class="flabel">Version</span>
       <div class="dex-toggle" role="group" aria-label="Version">
         ${[["", "Both"], ["FR", "FireRed"], ["LG", "LeafGreen"]].map(([v, text]) => `<button type="button" data-ver="${v}">${text}</button>`).join("")}
+      </div>
+    </div>
+    <div class="frow"${Dex.save ? "" : " hidden"}><span class="flabel" id="level-label">Visibility</span>
+      <div class="level-slider">
+        <input type="range" id="level" min="0" max="${LEVELS.length - 1}" step="1" aria-labelledby="level-label">
+        <div class="level-stops">${LEVELS.map(([, text], i) => `<button type="button" data-level="${i}" tabindex="-1">${text}</button>`).join("")}</div>
       </div>
     </div>
     <div class="frow" id="from-row" role="group" aria-label="Comes from"><span class="flabel">Comes from</span>
@@ -40,6 +50,8 @@
     <div class="frow fcount"><span id="mon-count" class="muted"></span>
       <button type="button" class="link-btn" id="from-reset" hidden>Clear filters</button></div>`;
   const verButtons = filters.querySelectorAll("[data-ver]");
+  const levelInput = document.getElementById("level");
+  const levelStops = filters.querySelectorAll("[data-level]");
   const fromRow = document.getElementById("from-row");
   const fromChips = filters.querySelectorAll(".fchip");
   const onlyButton = document.getElementById("from-only");
@@ -139,6 +151,7 @@
     for (const { p, el, tr, key } of cards) {
       const ways = Dex.monFrom(p, version);
       const visible = (dex === "national" || p.kanto) && (!q || key.includes(q))
+        && (!Dex.save || LEVELS.findIndex(([k]) => k === Dex.saveDex(p.id)) >= level)
         && (!version || ways.length > 0)
         && (!from.length || (from.some((k) => ways.includes(k)) && (!only || ways.every((k) => from.includes(k)))));
       el.hidden = !visible;
@@ -154,7 +167,11 @@
     onlyButton.setAttribute("aria-pressed", String(only));
     onlyButton.title = from.length ? "Leave out Pokémon that also come from a way you haven't picked" : "Pick a filter first";
     verButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ver === version)));
-    fromReset.hidden = !from.length && !version;
+    levelInput.value = level;
+    levelInput.setAttribute("aria-valuetext", LEVELS[level][1]);
+    levelInput.style.setProperty("--fill", `${(level / (LEVELS.length - 1)) * 100}%`);
+    levelStops.forEach((b, i) => b.classList.toggle("on", i === level));
+    fromReset.hidden = !from.length && !version && !(Dex.save && level);
     grid.hidden = view !== "grid";
     listWrap.hidden = view !== "list" || shown === 0;
     viewButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
@@ -168,7 +185,7 @@
       progress.hidden = false;
     }
     dexButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
-    try { sessionStorage.setItem("grid", JSON.stringify({ dex, q: search.value, from, only })); } catch {}
+    try { sessionStorage.setItem("grid", JSON.stringify({ dex, q: search.value, from, only, level: LEVELS[level][0] })); } catch {}
   }
 
   dexButtons.forEach((btn) =>
@@ -201,6 +218,12 @@
       render();
     })
   );
+  const setLevel = (v) => {
+    level = Number(v);
+    render();
+  };
+  levelInput.addEventListener("input", () => setLevel(levelInput.value));
+  levelStops.forEach((b) => b.addEventListener("click", () => setLevel(b.dataset.level)));
   onlyButton.addEventListener("click", () => {
     only = !only;
     render();
@@ -208,6 +231,7 @@
   fromReset.addEventListener("click", () => {
     from = [];
     only = false;
+    level = 0;
     setVersion("");
     render();
   });
