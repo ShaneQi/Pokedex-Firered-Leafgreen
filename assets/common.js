@@ -284,7 +284,9 @@ const Dex = {
 
   norm: (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9#]+/g, " ").trim(),
 
-  // The imported save file (see save.html), kept in this browser only; null if none.
+  // What the save pickers offer: save files, then save states (Delta's .svs, VisualBoyAdvance-M's .sgm).
+  SAVE_TYPES: ".sav,.srm,.dmsync,.dsv,.svs,.sgm,application/octet-stream",
+  // The imported save (see save.html), kept in this browser only; null if none.
   storedSave: (() => {
     try { return JSON.parse(localStorage.getItem("dexSave") || "null"); } catch { return null; }
   })(),
@@ -533,8 +535,8 @@ const Dex = {
   // Right under the switch: pick a newer copy of the save file, from any page.
   const up = document.createElement("label");
   up.className = "save-upload";
-  up.title = "Import a newer copy of your save file";
-  up.innerHTML = `<input type="file" accept=".sav,.srm,.dmsync,.dsv,application/octet-stream">
+  up.title = "Import a newer save file or save state";
+  up.innerHTML = `<input type="file" accept="${Dex.SAVE_TYPES}">
     <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M5 20h14"
       fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span>Re-upload save</span>`;
@@ -554,10 +556,10 @@ const Dex = {
   document.body.classList.add("has-save-switch"); // leaves room at the page's end so it covers nothing
 })();
 
-// Reads a FireRed/LeafGreen save file, stores what's in it and reloads the page. Throws with a readable message.
+// Reads a FireRed/LeafGreen save file or save state, stores what's in it and reloads the page. Throws with a readable message.
 Dex.importSave = async (file) => {
-  if (file.size < 0x1C000) throw new Error("This file is too small to be a FireRed or LeafGreen save (they are 128 KB).");
-  const [buf, meta] = await Promise.all([file.arrayBuffer(), Dex.json("data/save-meta.json")]);
+  const [buf, meta] = await Promise.all([file.arrayBuffer().then(DexSaveFile.unpack), Dex.json("data/save-meta.json")]);
+  if (buf.byteLength < 0x1C000) throw new Error("This file is too small to be a FireRed or LeafGreen save (they are 128 KB).");
   const parsed = DexSaveFile.parse(buf, meta);
   parsed.file = file.name;
   parsed.imported = new Date().toISOString();

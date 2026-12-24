@@ -1,4 +1,4 @@
-// Reads a FireRed/LeafGreen save file (.sav) in the browser. Nothing is uploaded.
+// Reads a FireRed/LeafGreen save file (.sav) or an emulator save state in the browser. Nothing is uploaded.
 //
 // Layout (from pokefirered's include/save.h, global.h, pokemon.h): the 128 KB flash
 // holds two save slots of 14 sectors; each sector is 3968 bytes of data and a footer
@@ -6,10 +6,18 @@
 // so they are put back in id order; the slot with the higher counter is the newest.
 // Sector 0 is SaveBlock2 (trainer, Pokédex), 1-4 SaveBlock1 (party, bag, flags),
 // 5-13 the PC boxes. After the two slots, sectors 28-29 hold the Hall of Fame (one copy).
+//
+// A save state is a copy of the console's memory instead, so the same blocks are read from where the running
+// game keeps them (see fromState). It's as new as the moment it was made; the in-game save inside it can be older.
 const DexSaveFile = (() => {
   const SECTOR = 0x1000, DATA = 3968, PER_SLOT = 14, SIGNATURE = 0x08012025;
   const SB1_SIZE = 0x3D68, STORAGE_SIZE = 0x83D0;
   const HOF_SECTOR = 28, HOF_TEAMS = 50, HOF_MON = 20, FLAG_GAME_CLEAR = 0x82C;
+  // Where the running game keeps things: the same in English FireRed and LeafGreen, 1.0 and 1.1 (pret's symbol files).
+  // The save blocks sit up to 124 bytes past these addresses, moved now and then; three pointers in IWRAM say where.
+  const EWRAM = 0x02000000, EWRAM_SIZE = 0x40000, IWRAM_SIZE = 0x8000, PALETTE_SIZE = 0x400;
+  const RAM = { sb1: 0x0202552C, sb2: 0x02024588, pc: 0x02029314, party: 0x02024284, partyCount: 0x02024029, questLog: 0x0203ADFA };
+  const POINTERS = 0x5008; // in IWRAM: gSaveBlock1Ptr, gSaveBlock2Ptr, gPokemonStoragePtr
   // The game's counters the site uses (constants/game_stat.h): 1 play time at the first Hall of Fame, 5 steps,
   // 10 Hall of Fame entries, 13 eggs hatched, 14 evolutions, 26 Splash used, 28 slot jackpots, 43 ledges jumped.
   const STATS = [1, 5, 10, 13, 14, 26, 28, 43];
@@ -63,7 +71,7 @@ const DexSaveFile = (() => {
   }
 
   // Where the sectors start: the footer signature is at 0xFF8 of every sector, so any hit
-  // gives the alignment. A raw .sav starts at 0; a Delta .dmsync wraps one with a header.
+  // gives the alignment. A raw .sav starts at 0; an NX2Apple .dmsync (its cloud sync archive) holds one, uncompressed, after its headers.
   function saveStart(bytes) {
     const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     for (let i = 0; i + 4 <= bytes.byteLength; i++) {
@@ -147,14 +155,12 @@ const DexSaveFile = (() => {
   };
 
   // The winning teams the Hall of Fame keeps (the last 50, oldest first): [[{species, level, otId, egg}], …].
-  // [] before the first win; null if it can't be read (a trimmed file or a bad sector).
-  function hallOfFame(whole, start, cleared, meta) {
-    if (!cleared) return [];
-    if (whole.length < start + (HOF_SECTOR + 2) * SECTOR) return null;
+  // `off` is where its two sectors start; null if they can't be read (a trimmed file or a bad sector).
+  function hallOfFame(whole, off, meta) {
+    if (off < 0 || whole.length < off + 2 * SECTOR) return null;
     const view = new DataView(whole.buffer, whole.byteOffset, whole.byteLength);
     const out = new Uint8Array(2 * DATA);
-    for (let i = 0; i < 2; i++) {
-      const off = start + (HOF_SECTOR + i) * SECTOR;
+    for (let i = 0; i < 2; i++, off += SECTOR) {
       // These sectors keep their checksum where the others keep their id. An empty one's checksum is 0.
       if (view.getUint32(off + 0xFF8, true) !== SIGNATURE || view.getUint16(off + 0xFF4, true) !== sectorChecksum(view, off, DATA)) return null;
       out.set(whole.subarray(off, off + DATA), i * DATA);
@@ -173,13 +179,92 @@ const DexSaveFile = (() => {
     return teams;
   }
 
+  // Save states are often gzipped (Delta, VisualBoyAdvance-M). Gives back the file's bytes, unpacked if they were packed.
+  async function unpack(buffer) {
+    const b = new Uint8Array(buffer);
+    if (b[0] !== 0x1F || b[1] !== 0x8B) return buffer;
+    if (typeof DecompressionStream === "undefined") throw new Error("This browser is too old to open a save state. Update it, or use the game's save file instead.");
+    try {
+      return await new Response(new Blob([buffer]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    } catch {
+      throw new Error("This file couldn't be unpacked. It may be cut short: export it again.");
+    }
+  }
+
+  // The save blocks out of a save file: the newest slot's sectors, put back together.
+  function fromSave(whole, meta) {
+    const start = saveStart(whole);
+    if (start < 0) throw new Error("This doesn't look like a FireRed or LeafGreen save file or save state (no save data found in it).");
+    const bytes = whole.slice(start, start + 2 * PER_SLOT * SECTOR);
+    const sectors = newestSlot(new DataView(bytes.buffer));
+    if (!sectors) throw new Error("This doesn't look like a FireRed or LeafGreen save file or save state (no valid save found in it).");
+    return {
+      sb2: block(bytes, sectors, 0, 0), sb1: block(bytes, sectors, 1, 4), pc: block(bytes, sectors, 5, 13),
+      hof: () => hallOfFame(whole, start + HOF_SECTOR * SECTOR, meta),
+    };
+  }
+
+  // The game a VisualBoyAdvance-M state (Delta uses it too) says it's from, as its cartridge code, like "BPRE":
+  // the state starts with its format version, then the cartridge's 12-letter title and 4-letter code.
+  function stateGame(view) {
+    const version = view.getUint32(0, true);
+    if (version < 1 || version > 99) return null;
+    const ascii = Array.from({ length: 16 }, (_, i) => String.fromCharCode(view.getUint8(4 + i))).join("");
+    return /^[A-Z0-9 .!\-\0]{12}[A-Z0-9]{4}$/.test(ascii) ? ascii.slice(12) : null;
+  }
+
+  // The same blocks out of a VisualBoyAdvance-M save state, or null if the file isn't one. The state holds IWRAM
+  // (32 KB), the palettes (1 KB) and EWRAM (256 KB) in a row; how far in depends on the emulator's version, so
+  // IWRAM is found by its three pointers, which must agree on how far the blocks have moved.
+  function fromState(whole, meta) {
+    const view = new DataView(whole.buffer, whole.byteOffset, whole.byteLength);
+    const game = stateGame(view);
+    let iwram = -1, moved = 0;
+    const last = whole.length - IWRAM_SIZE - PALETTE_SIZE - EWRAM_SIZE;
+    for (let i = 0; i <= last; i++) {
+      const by = view.getUint32(i + POINTERS, true) - RAM.sb1;
+      if (by < 0 || by > 124 || by % 4) continue;
+      if (view.getUint32(i + POINTERS + 4, true) - RAM.sb2 !== by || view.getUint32(i + POINTERS + 8, true) - RAM.pc !== by) continue;
+      iwram = i; moved = by;
+      break;
+    }
+    if (iwram < 0) {
+      if (!game) return null;
+      if (!/^BP[RG]/.test(game)) throw new Error("This save state is from another game, not FireRed or LeafGreen.");
+      if (game[3] !== "E") throw new Error("This save state is from a FireRed or LeafGreen that isn't in English, which the site can't read. Use the game's save file instead.");
+      throw new Error("Your game isn't loaded in this save state. Make a new one while you're playing, past the title screen.");
+    }
+    const at = (address) => iwram + IWRAM_SIZE + PALETTE_SIZE + address - EWRAM;
+    const copy = (address, size) => new DataView(whole.slice(at(address), at(address) + size).buffer);
+    // The "Previously on your quest" recap swaps in an older bag, boxes and flags until it ends.
+    if (whole[at(RAM.questLog)] === 2) throw new Error('This save state was made during the "Previously on your quest" recap, when the game hides your real progress. Make a new one once you can walk around.');
+    const sb2 = copy(RAM.sb2 + moved, DATA), sb1 = copy(RAM.sb1 + moved, 4 * DATA), pc = copy(RAM.pc + moved, STORAGE_SIZE);
+    // The party you're playing with is kept apart; the save block's copy is only brought up to date by saving.
+    const count = whole[at(RAM.partyCount)];
+    sb1.setUint8(0x34, count);
+    new Uint8Array(sb1.buffer).set(whole.subarray(at(RAM.party), at(RAM.party) + 600), 0x38);
+    const party = Array.from({ length: Math.min(6, count) }, (_, i) => readMon(sb1, 0x38 + i * 100, meta, true));
+    if (count > 6 || (count && !party.some(Boolean)) || sb2.getUint8(0x10) > 59 || sb2.getUint8(0x11) > 59 || !text(new Uint8Array(sb2.buffer, 0, 8))) {
+      throw new Error("No game in progress was found in this save state. Make a new one while you're playing, past the title screen.");
+    }
+    return {
+      sb2, sb1, pc, state: true,
+      // The Hall of Fame isn't kept in memory, but the state has the cartridge's save chip too: look for its two sectors there.
+      hof: () => {
+        for (let i = at(EWRAM + EWRAM_SIZE); i + 2 * SECTOR <= whole.length; i++) {
+          if (view.getUint32(i + 0xFF8, true) !== SIGNATURE || view.getUint32(i + SECTOR + 0xFF8, true) !== SIGNATURE) continue;
+          const teams = hallOfFame(whole, i, meta);
+          if (teams) return teams;
+        }
+        return null;
+      },
+    };
+  }
+
+  // Reads a save file or an unpacked save state (see unpack).
   function parse(buffer, meta) {
-    const whole = new Uint8Array(buffer), start = saveStart(whole);
-    if (start < 0) throw new Error("This doesn't look like a FireRed or LeafGreen save file (no save data found in it).");
-    const bytes = whole.slice(start, start + 2 * PER_SLOT * SECTOR), view = new DataView(bytes.buffer);
-    const sectors = newestSlot(view);
-    if (!sectors) throw new Error("This doesn't look like a FireRed or LeafGreen save file (no valid save found in it).");
-    const sb2 = block(bytes, sectors, 0, 0), sb1 = block(bytes, sectors, 1, 4), pc = block(bytes, sectors, 5, 13);
+    const whole = new Uint8Array(buffer);
+    const { sb2, sb1, pc, hof, state = false } = fromState(whole, meta) || fromSave(whole, meta);
     const key = sb2.getUint32(0xF20, true);
     const otId = sb2.getUint32(0x0A, true);
     const flagBytes = new Uint8Array(sb1.buffer, 0xEE0, 0x120);
@@ -200,6 +285,7 @@ const DexSaveFile = (() => {
       // 2: Pokémon have ivs, evs, abilitySlot (and stats/hp in the party); 3: friendship;
       // 4: trainerId, starter, stats, tower, fame, hof, and Pokémon's otId and metLocation (for achievements)
       version: 4,
+      state, // read from an emulator's save state rather than a save file
       name: text(new Uint8Array(sb2.buffer, 0, 8)),
       gender: sb2.getUint8(8) ? "female" : "male",
       tid: otId & 0xFFFF, trainerId: otId,
@@ -220,7 +306,8 @@ const DexSaveFile = (() => {
       tower: [0, 1, 2, 3].map((i) => (sb1.getUint32(0x3D38 + 12 * i + 4, true) ^ key) >>> 0),
       // Fame Checker: six bits per person, one for each thing heard about them.
       fame: Array.from({ length: 16 }, (_, p) => (sb1.getUint16(0x3A54 + 4 * p, true) >> 2) & 0x3F),
-      hof: hallOfFame(whole, start, flag(FLAG_GAME_CLEAR), meta),
+      // [] before the first win, null if it can't be read.
+      hof: flag(FLAG_GAME_CLEAR) ? hof() : [],
       bag: {
         items: items(sb1, 0x310, 42, key & 0xFFFF, meta),
         keyItems: items(sb1, 0x3B8, 30, key & 0xFFFF, meta),
@@ -229,7 +316,7 @@ const DexSaveFile = (() => {
         berries: items(sb1, 0x54C, 43, key & 0xFFFF, meta),
       },
       pcItems: items(sb1, 0x298, 30, 0, meta),
-      // Where the player stood when saving (SaveBlock1 location: s8 mapGroup, s8 mapNum), as a map folder
+      // Where the player stood when saving, or when the state was made (SaveBlock1 location: s8 mapGroup, s8 mapNum), as a map folder
       // name like "MtMoon_B1F", matching areas.json floors' "map".
       map: meta.maps?.[sb1.getInt8(4)]?.[sb1.getInt8(5)] ?? null,
       // The event flags, as hex, so pages can check what's been picked up and who's been beaten.
@@ -237,5 +324,5 @@ const DexSaveFile = (() => {
     };
   }
 
-  return { parse };
+  return { parse, unpack };
 })();
