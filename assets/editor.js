@@ -87,7 +87,7 @@
             <input type="search" placeholder="Find an item to add" aria-label="Find an item to add to ${esc(label)}" autocomplete="off">
             <ul class="add-list"></ul>
           </div>
-          ${ways.length ? `<div class="frow bag-sort" role="group" aria-label="Sort ${esc(label)}">${ways.map((w) =>
+          ${ways.length ? `<div class="frow bag-sort" role="group" aria-label="Sort ${esc(label)} by"><span class="flabel">Sort by</span>${ways.map((w) =>
             `<button type="button" class="fchip" data-sort="${w}"></button>`).join("")}</div>` : ""}
           <ol class="bag-list"></ol>
         </div>`).join("")}</div>

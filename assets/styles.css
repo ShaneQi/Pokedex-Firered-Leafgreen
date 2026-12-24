@@ -1396,6 +1396,7 @@ tr.ball-off .chance-bar span { background: #aaa; }
 .editor-page .bag-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px 28px; align-items: start; margin-top: 14px; }
 .editor-page .bag-lists h3 { margin: 0; }
 .editor-page .bag-sort { margin-bottom: 8px; }
+.editor-page .bag-sort .flabel { width: auto; }
 .editor-page .bag-list { list-style: none; margin: 0; padding: 0; }
 .editor-page .bag-list li { display: flex; align-items: center; gap: 8px; min-height: 38px; border-top: 1px solid var(--border); }
 .editor-page .bag-list .bag-name { flex: 1; min-width: 0; }
