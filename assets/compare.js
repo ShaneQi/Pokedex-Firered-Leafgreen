@@ -28,23 +28,8 @@
   const TYPES = ["Normal", "Fire", "Water", "Grass", "Electric", "Ice", "Fighting", "Poison", "Ground",
     "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel"];
   const PHYSICAL = new Set(["Normal", "Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel"]);
-  // Gen III abilities that change what hurts a Pokémon (same as the Pokémon page's Weaknesses).
-  const ABILITY_EFFECTS = {
-    "Levitate": (t, m) => (t === "Ground" ? 0 : m),
-    "Flash Fire": (t, m) => (t === "Fire" ? 0 : m),
-    "Volt Absorb": (t, m) => (t === "Electric" ? 0 : m),
-    "Water Absorb": (t, m) => (t === "Water" ? 0 : m),
-    "Thick Fat": (t, m) => (t === "Fire" || t === "Ice" ? m / 2 : m),
-    "Wonder Guard": (t, m) => (m > 1 ? m : 0),
-  };
-  // Damage taken from each attacking type; an ability counts only when it's the species' only one.
-  const defense = (p) => {
-    const by = {};
-    for (const t of TYPES) by[t] = p.types.reduce((m, d) => m * (typeChart[t]?.[d] ?? 1), 1);
-    const fx = p.abilities.length === 1 && ABILITY_EFFECTS[p.abilities[0].name];
-    if (fx) for (const t of TYPES) by[t] = fx(t, by[t]);
-    return by;
-  };
+  // Damage taken from each attacking type.
+  const defense = (p) => Dex.typeDefense(typeChart, p.types, p.abilities.map((a) => a.name));
   const mult = (m) => ({ 4: "×4", 2: "×2", 1: "×1", 0.5: "×½", 0.25: "×¼", 0: "×0" })[m] ?? `×${m}`;
   const multCls = (m) => (m === 0 ? "m-0" : m >= 4 ? "m-4" : m > 1 ? "m-2" : m <= 0.25 ? "m-q" : m < 1 ? "m-h" : "m-1");
 
@@ -229,7 +214,7 @@
       .sort((x, y) => Math.max(y[1], y[2]) - Math.max(x[1], x[2]) || TYPES.indexOf(x[0]) - TYPES.indexOf(y[0]));
     const count = (by, test) => TYPES.filter((t) => test(by[t])).length;
     const sum = (by) => `${count(by, (m) => m > 1)} weak · ${count(by, (m) => m > 0 && m < 1)} resist · ${count(by, (m) => m === 0)} immune`;
-    const notes = [A, B].flatMap((p) => p.abilities.filter((ab) => ABILITY_EFFECTS[ab.name]).map((ab) => p.abilities.length === 1
+    const notes = [A, B].flatMap((p) => p.abilities.filter((ab) => Dex.ABILITY_DEFENSE[ab.name]).map((ab) => p.abilities.length === 1
       ? `${esc(p.name)}'s <b>${esc(ab.name)}</b> is included.` : `${esc(p.name)} may have <b>${esc(ab.name)}</b> (not included).`));
     return `<div class="scroll"><table class="cmp-table cmp-weak">
       <thead><tr><th>Attack type</th><th class="num">${esc(A.name)}</th><th class="num">${esc(B.name)}</th></tr></thead>
