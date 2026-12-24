@@ -12,14 +12,14 @@
   let dex = saved.dex === "national" ? "national" : "kanto";
   search.value = saved.q || "";
 
-  // Which version has it: "" shows every Pokémon, "FR"/"LG" those you can get in that version without
-  // trading with another game. Shared with area pages and Trades & gifts.
+  // Which version has it: "" shows every Pokémon, "FR"/"LG" those that version has, without another
+  // version's Pokémon. Shared with area pages and Trades & gifts.
   let version = localStorage.getItem("areaVersion") || "";
   // Where a Pokémon comes from, every way that works; each has at least one. None picked means all;
   // several picked shows Pokémon that come from any of them.
   const FROM = [
     ["kanto", "Catch in Kanto"], ["sevii", "Catch on the Sevii Islands"], ["gift", "Gift, in-game trade or prize"],
-    ["evolve", "Evolve"], ["breed", "Breed"], ["legendary", "Legendary encounter"],
+    ["evolve", "Evolve"], ["tradeevo", "Evolve by trading"], ["breed", "Breed"], ["legendary", "Legendary encounter"],
     ["rse", "Trade from Ruby, Sapphire or Emerald"], ["event", "Event only"],
   ];
   const OUTSIDE = ["rse", "event"]; // in neither version, so left out while one is picked

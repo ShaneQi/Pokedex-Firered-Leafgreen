@@ -632,8 +632,8 @@
   "types":["Psychic"],
   "kanto":true,
   "from":{
-   "FR":["evolve"],
-   "LG":["evolve"]
+   "FR":["tradeevo"],
+   "LG":["tradeevo"]
   }
  },
  {
@@ -662,8 +662,8 @@
   "types":["Fighting"],
   "kanto":true,
   "from":{
-   "FR":["evolve"],
-   "LG":["evolve"]
+   "FR":["tradeevo"],
+   "LG":["tradeevo"]
   }
  },
  {
@@ -739,8 +739,8 @@
   "types":["Rock","Ground"],
   "kanto":true,
   "from":{
-   "FR":["evolve"],
-   "LG":["evolve"]
+   "FR":["tradeevo"],
+   "LG":["tradeevo"]
   }
  },
  {
@@ -915,8 +915,8 @@
   "types":["Ghost","Poison"],
   "kanto":true,
   "from":{
-   "FR":["evolve"],
-   "LG":["evolve"]
+   "FR":["tradeevo"],
+   "LG":["tradeevo"]
   }
  },
  {
@@ -1808,8 +1808,8 @@
   "types":["Water"],
   "kanto":false,
   "from":{
-   "FR":["evolve"],
-   "LG":["evolve"]
+   "FR":["tradeevo"],
+   "LG":["tradeevo"]
   }
  },
  {
@@ -1930,7 +1930,7 @@
   "types":["Water","Psychic"],
   "kanto":false,
   "from":{
-   "LG":["evolve"]
+   "LG":["tradeevo"]
   }
  },
  {
@@ -2014,8 +2014,8 @@
   "types":["Steel","Ground"],
   "kanto":false,
   "from":{
-   "FR":["evolve"],
-   "LG":["evolve"]
+   "FR":["tradeevo"],
+   "LG":["tradeevo"]
   }
  },
  {
@@ -2051,7 +2051,7 @@
   "types":["Bug","Steel"],
   "kanto":false,
   "from":{
-   "FR":["evolve"]
+   "FR":["tradeevo"]
   }
  },
  {
@@ -2218,8 +2218,8 @@
   "types":["Water","Dragon"],
   "kanto":false,
   "from":{
-   "FR":["evolve"],
-   "LG":["evolve"]
+   "FR":["tradeevo"],
+   "LG":["tradeevo"]
   }
  },
  {
@@ -2248,8 +2248,8 @@
   "types":["Normal"],
   "kanto":false,
   "from":{
-   "FR":["evolve"],
-   "LG":["evolve"]
+   "FR":["tradeevo"],
+   "LG":["tradeevo"]
   }
  },
  {

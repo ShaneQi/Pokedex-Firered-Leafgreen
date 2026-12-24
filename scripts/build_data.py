@@ -791,11 +791,11 @@ def other_ways(order, wild, special, evos, pre, egg_groups) -> dict[str, dict]:
 def sources(details: dict[int, dict], regions: dict[str, str], version: str) -> dict[int, list[str]]:
     """Every way to get each species within one version ("FR" or "LG"), trading with no other game, for the
     Pokémon tab's "Comes from" filter: "kanto" / "sevii" (caught there, one-off battles included), "gift"
-    (gift, egg, sale, prize or in-game trade), "evolve", "breed" and "legendary" (battled, roaming or at an
-    event). Empty when that version doesn't have it."""
+    (gift, egg, sale, prize or in-game trade), "evolve", "tradeevo" (evolves when traded), "breed" and "legendary"
+    (battled, roaming or at an event). Empty when that version doesn't have it."""
     out = {n: set() for n in details}
     region_key = {"Kanto": "kanto", "Sevii Islands": "sevii"}
-    evolutions, eggs = [], []  # (from, to), (egg, its possible parents)
+    evolutions, eggs = [], []  # (from, to, way), (egg, its possible parents)
     for n, d in details.items():
         for r in d["where"]["wild"]:
             if version in r["versions"]:
@@ -815,7 +815,7 @@ def sources(details: dict[int, dict], regions: dict[str, str], version: str) -> 
             ids = [node["id"]]
             for nxt in node["next"]:
                 if not nxt.get("note", "").startswith("Not possible"):
-                    evolutions.append((node["id"], nxt["id"]))
+                    evolutions.append((node["id"], nxt["id"], "tradeevo" if nxt["how"].startswith("Trade") else "evolve"))
                 ids += walk(nxt)
             return ids
 
@@ -829,13 +829,13 @@ def sources(details: dict[int, dict], regions: dict[str, str], version: str) -> 
     # Evolving and breeding need a Pokémon this version has, so repeat until nothing new turns up.
     size = -1
     while size != (size := sum(map(len, out.values()))):
-        for a, b in evolutions:
+        for a, b, way in evolutions:
             if out[a]:
-                out[b].add("evolve")
+                out[b].add(way)
         for egg, parents in eggs:
             if any(out[i] for i in parents):
                 out[egg].add("breed")
-    order = ["kanto", "sevii", "gift", "evolve", "breed", "legendary"]
+    order = ["kanto", "sevii", "gift", "evolve", "tradeevo", "breed", "legendary"]
     return {n: [k for k in order if k in ks] for n, ks in out.items()}
 
 
