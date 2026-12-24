@@ -9,14 +9,17 @@
   function importer(message = "") {
     return `
       <section class="panel save-import">
-        <h2>${Dex.save ? "Import a different save" : "Import your save file"}</h2>
-        <p>Pick your FireRed or LeafGreen save file (<code>.sav</code> or a Delta <code>.dmsync</code>, or a cartridge
-          backup). The whole site then shows your progress: which Pokémon you've caught, the items you've
+        <h2>${Dex.save ? "Import a different save" : "Import your save"}</h2>
+        <p>Pick your FireRed or LeafGreen save file (<code>.sav</code>, a cartridge backup, or an NX2Apple
+          <code>.dmsync</code>), or a save state from Delta or VisualBoyAdvance-M (<code>.svs</code> or
+          <code>.sgm</code>). The whole site then shows your progress: which Pokémon you've caught, the items you've
           picked up and the trainers you've beaten.</p>
         <label class="drop" id="drop">
-          <input type="file" id="file" accept=".sav,.srm,.dmsync,.dsv,application/octet-stream">
-          <span><b>Choose a save file</b> or drop it here</span>
+          <input type="file" id="file" accept="${Dex.SAVE_TYPES}">
+          <span><b>Choose a save file or save state</b> or drop it here</span>
         </label>
+        <p class="muted small">A save file has your progress as of your last in-game save. A save state has it as of the
+          moment you made the state, saved or not.</p>
         <p class="muted small">The file is read in your browser and never uploaded. What's read from it is kept in
           this browser only, until you remove it.</p>
         ${message ? `<p class="save-error" role="alert">${esc(message)}</p>` : ""}
@@ -224,7 +227,7 @@
         <div>
           <h1>${esc(s.name)}</h1>
           <div class="muted">ID ${String(s.tid).padStart(5, "0")} · Played ${time} · ₽${s.money.toLocaleString("en-US")}${s.coins ? ` · ${s.coins} coins` : ""}${s.rival ? ` · Rival ${esc(s.rival)}` : ""}</div>
-          <div class="muted small">From ${esc(s.file || "save file")}, imported ${new Date(s.imported).toLocaleString()}</div>
+          <div class="muted small">From ${s.state ? "save state " : ""}${esc(s.file || "save file")}, imported ${new Date(s.imported).toLocaleString()}</div>
         </div>
         <div class="badges" aria-label="Badges">${BADGES.map((b, i) =>
           `<span class="badge${s.badges[i] ? " got" : ""}" title="${b} Badge${s.badges[i] ? "" : " (not yet)"}">${b}</span>`).join("")}</div>

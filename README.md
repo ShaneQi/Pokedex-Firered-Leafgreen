@@ -39,7 +39,8 @@ you see here is exactly what's in the cartridge.
   stock with prices, the Celadon Game Corner prize counters (Pokémon, TMs and items, with coin
   prices for each version), and move tutors. Hover a row to ring its spot on the map; click it
   to jump there. The areas list can be filtered by item too
-- **My save**: import your FireRed or LeafGreen save file (`.sav`, or a Delta `.dmsync`) and
+- **My save**: import your FireRed or LeafGreen save file (`.sav`, a cartridge backup, or an NX2Apple `.dmsync`) or a save state
+  from Delta or VisualBoyAdvance-M (English games), which is as new as the moment you made it, and
   the site shows your progress. Pokédex entries are marked Caught or Seen, the Pokémon page
   says whether you've caught it, the areas list shows how many of each area's Pokémon you've
   caught and items you've found, and each area marks its Pokémon (and the trainers' Pokémon) Caught or Seen and lists what

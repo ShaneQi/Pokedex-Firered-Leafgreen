@@ -34,7 +34,7 @@ no framework. All game data is pre-extracted and committed.
 | `images/areas/<Map>.png` | Each map drawn whole, with its people and item balls (generated) |
 | `images/npcs/<gfx>.png` | Trainers' overworld sprites (generated) |
 | `scripts/map_render.py` | Draws maps from layouts, tilesets and object sprites |
-| `assets/save.js` | Reads a save file in the browser (`DexSaveFile.parse`) |
+| `assets/save.js` | Reads a save file or a save state in the browser (`DexSaveFile.unpack`, then `parse`) |
 | `assets/save-page.js`, `save.html` | My save page: import, party, boxes, progress |
 | `types.html`, `assets/types.js` | Types tab: a card per type and the type chart |
 | `type.html`, `assets/type.js` | A type's page (`?id=fire`): matchups, its Pokémon, its moves |
@@ -231,8 +231,15 @@ Save files (`assets/save.js`, `scripts/save_meta.py`):
 - The save is read entirely in the browser. Layout from pokefirered's `include/save.h`
   and `src/save.c`: two slots of 14 sectors (0x1000 each, 3968 data bytes, footer with id,
   checksum, signature 0x08012025, counter). The newest complete slot wins. A `.dmsync` file
-  is a Delta wrapper around the same sectors; the sector alignment is found from the footer
-  signature, so both work.
+  is NX2Apple's cloud sync archive (Switch release) with the same sectors inside, uncompressed; the
+  sector alignment is found from the footer signature, so both work.
+- Save states (`fromState`): VisualBoyAdvance-M's format, which Delta uses too, gzipped (`unpack`). After a header
+  whose size changes between versions come IWRAM (0x8000), the palettes (0x400) and EWRAM (0x40000). IWRAM is found by
+  the three pointers at 0x03005008 (SaveBlock1, SaveBlock2, PC storage), which must share one offset (0 to 124) from
+  the addresses in `RAM`. Those are the same in English FireRed and LeafGreen 1.0 and 1.1 (pokefirered's `symbols`
+  branch); other languages and the Switch release aren't read. The live party is `gPlayerParty`, not SaveBlock1's copy.
+  The Hall of Fame comes from the save chip's copy later in the state. A state made in the "Previously on your quest"
+  recap (`gQuestLogState` 2) is refused: the game empties the bag and swaps in older flags until it ends.
 - SaveBlock2: trainer name/ID, Pokédex owned/seen bits. SaveBlock1: party (100-byte
   Pokémon), money and coins (XORed with the key in SaveBlock2), bag pockets (quantities XORed
   with the key), event flags (`seen`/`flags`, 0x120 bytes). PC storage: `currentBox`, then 14
