@@ -7,7 +7,7 @@ no framework. All game data is pre-extracted and committed.
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `assets/app.js` | Grid page: Kanto/National filter, search |
+| `index.html`, `assets/app.js` | Grid page: Kanto/National filter, search, "Comes from" filter chips |
 | `pokemon.html`, `assets/pokemon.js` | Pokémon page, `pokemon.html?id=N` |
 | `compare.html`, `assets/compare.js` | Compare two Pokémon, `compare.html?a=6&b=9`: pickers, mirrored base stats, best move against each other, weaknesses, profile/training, where to find, shared and exclusive moves. Opened from the Pokémon page's Compare button (the other side defaults to the last Pokémon viewed) |
 | `moves.html`, `assets/moves.js` | Moves index: search, Kanto/National, type and category filter chips, sorting |
@@ -21,7 +21,7 @@ no framework. All game data is pre-extracted and committed.
 | `area.html`, `assets/area.js` | Area page, `area.html?id=<slug>` (e.g. `mt-moon`) |
 | `assets/common.js` | Helpers shared by every page (move rows, Kanto/National choice, region map, header search, the move popover: tapping any `move.html?id=` link or `[data-move]` element shows its info) |
 | `assets/styles.css` | Styles for every page |
-| `data/pokemon.json` | Grid list in National Dex order (generated) |
+| `data/pokemon.json` | Grid list in National Dex order; `from` is every way to get each one in FireRed/LeafGreen (`kanto`, `sevii`, `gift`, `evolve`, `breed`, `legendary`), empty when there is none (generated) |
 | `data/pokemon/NNN.json` | Per-species details (generated) |
 | `data/matchups.json` | Type chart and each species' strongest move of each type (generated) |
 | `data/moves.json` | Every move's details, keyed by slug (generated) |

@@ -375,7 +375,7 @@ ${trades.length ? `
       } else if (w.breed) {
         const parents = w.breed.map(link);
         const who = parents.length > 1 ? parents.slice(0, -1).join(", ") + " or " + parents.at(-1) : parents[0];
-        html = `<p>Not found in the wild. Leave ${who} at the Day Care (Route 5 or Four Island); the Egg hatches into ${esc(p.name)}.</p>`;
+        html = `<p>Not found in the wild. Leave ${who} at the Four Island Day Care; the Egg hatches into ${esc(p.name)}.</p>`;
       } else {
         html = `<p>Can't be obtained in FireRed or LeafGreen. It has to be traded in from Ruby, Sapphire, Emerald, Colosseum or XD, which needs the National Pokédex.</p>`;
       }

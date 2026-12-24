@@ -786,6 +786,44 @@ def other_ways(order, wild, special, evos, pre, egg_groups) -> dict[str, dict]:
     return out
 
 
+def sources(details: dict[int, dict], regions: dict[str, str], obtainable: set[int]) -> dict[int, list[str]]:
+    """Every way to get each species in FireRed/LeafGreen, for the Pokémon tab's "Comes from" filter:
+    "kanto" / "sevii" (caught there, one-off battles included), "gift" (gift, egg, sale, prize or in-game
+    trade), "evolve", "breed" and "legendary" (battled, roaming or at an event)."""
+    out = {n: set() for n in details}
+    region_key = {"Kanto": "kanto", "Sevii Islands": "sevii"}
+    for n, d in details.items():
+        for r in d["where"]["wild"]:
+            out[n].add(region_key[regions[r["area"]]])
+        for e in d["where"]["special"]:
+            if e["kind"] in ("Gift", "Egg", "Buy", "Prize", "Trade"):
+                out[n].add("gift")
+            elif n in LEGENDARIES:
+                out[n].add("legendary")
+            else:
+                out[n].add(region_key[regions[e["area"]]])
+
+        def walk(node):
+            for nxt in node["next"]:
+                if node["id"] in obtainable and not nxt.get("note", "").startswith("Not possible"):
+                    out[nxt["id"]].add("evolve")
+                walk(nxt)
+
+        def family(node):
+            return [node["id"], *(i for nxt in node["next"] for i in family(nxt))]
+
+        tree = d["evolution"]
+        if tree["id"] != n:
+            continue  # each family once, from its first stage
+        walk(tree)
+        # An egg holds the family's first stage, or the second without the incense (see INCENSE_BABIES).
+        egg = tree["next"][0]["id"] if d["name"].upper() in INCENSE_BABIES else n
+        if any(i in obtainable and not {"Undiscovered", "Ditto"} & set(details[i]["eggGroups"]) for i in family(tree)):
+            out[egg].add("breed")
+    order = ["kanto", "sevii", "gift", "evolve", "breed", "legendary"]
+    return {n: [k for k in order if k in ks] for n, ks in out.items()}
+
+
 def where(name, wild, special, ways, dex_num) -> dict:
     out = {"wild": wild.get(name, []), "special": special.get(name, [])}
     w = ways.get(name)
@@ -1068,6 +1106,7 @@ def main() -> None:
     learners = {m["id"]: {"levelUp": [], "tmhm": [], "tutor": [], "egg": []} for m in move_data.values()}
 
     grid = []
+    details = {}
     base_stats = {}  # for working out a saved Pokémon's stats in the browser
     for num, name in enumerate(order, start=1):
         si, de = info[name], entries[name]
@@ -1150,6 +1189,7 @@ def main() -> None:
             "legendary": num in LEGENDARIES,
         })
         wheres[num] = detail["where"]
+        details[num] = detail
 
     # Obtainable in FireRed/LeafGreen: found, given, bought or traded for in the game, or evolved
     # or bred from a Pokémon that is.
@@ -1162,9 +1202,14 @@ def main() -> None:
         obtainable |= more
     for s in matchups["species"]:
         s["obtainable"] = s["id"] in obtainable
+    from_ = sources(details, {a["id"]: a["region"] for a in areas["areas"]}, obtainable)
+    for g in grid:
+        g["from"] = from_[g["id"]]
+        if bool(g["from"]) != (g["id"] in obtainable):
+            raise ValueError(f"{g['name']}: sources {g['from']} don't match obtainable")
 
     out = ROOT / "data/pokemon.json"
-    out.write_text(json.dumps(grid, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    json_out.write(out, grid)
     out = ROOT / "data/moves.json"
     # rank: the power the Weaknesses section ranks a move by (null: left out), as in best_moves_by_type.
     # hits: average number of hits for multi-hit moves (Triple Kick: 10+20+30 = 6 × its power).

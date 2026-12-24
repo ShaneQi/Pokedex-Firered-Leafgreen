@@ -12,6 +12,25 @@
   let dex = saved.dex === "national" ? "national" : "kanto";
   search.value = saved.q || "";
 
+  // Where a Pokémon comes from, every way that works in FireRed/LeafGreen. None picked means all;
+  // several picked shows Pokémon that come from any of them.
+  const FROM = [
+    ["kanto", "Catch in Kanto"], ["sevii", "Catch on the Sevii Islands"], ["gift", "Gift, in-game trade or prize"],
+    ["evolve", "Evolve"], ["breed", "Breed"], ["legendary", "Legendary encounter"],
+  ];
+  let from = FROM.map(([k]) => k).filter((k) => (saved.from || []).includes(k));
+  const filters = document.getElementById("from-filters");
+  filters.innerHTML = `
+    <div class="frow" role="group" aria-label="Comes from"><span class="flabel">Comes from</span>
+      ${FROM.map(([k, text]) => `<button type="button" class="fchip" data-from="${k}" aria-pressed="false">${text}</button>`).join("")}
+    </div>
+    <div class="frow fcount"><span id="mon-count" class="muted"></span>
+      <button type="button" class="link-btn" id="from-reset" hidden>Clear filters</button></div>`;
+  const fromRow = filters.querySelector(".frow");
+  const fromChips = filters.querySelectorAll(".fchip");
+  const fromReset = document.getElementById("from-reset");
+  const count = document.getElementById("mon-count");
+
   const listWrap = document.getElementById("list-wrap");
   const tbody = document.querySelector("#list tbody");
   const viewButtons = document.querySelectorAll(".view-toggle button");
@@ -102,12 +121,17 @@
     const q = search.value.trim().toLowerCase().replace(/^#/, "");
     let shown = 0;
     for (const { p, el, tr, key } of cards) {
-      const visible = (dex === "national" || p.kanto) && (!q || key.includes(q));
+      const visible = (dex === "national" || p.kanto) && (!q || key.includes(q))
+        && (!from.length || from.some((k) => p.from?.includes(k)));
       el.hidden = !visible;
       tr.hidden = !visible;
       if (visible) shown++;
     }
     empty.hidden = shown > 0;
+    count.textContent = `${shown} of ${pokemon.filter((p) => dex === "national" || p.kanto).length} Pokémon`;
+    fromRow.classList.toggle("picking", from.length > 0);
+    fromChips.forEach((b) => b.setAttribute("aria-pressed", String(from.includes(b.dataset.from))));
+    fromReset.hidden = !from.length;
     grid.hidden = view !== "grid";
     listWrap.hidden = view !== "list" || shown === 0;
     viewButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
@@ -121,7 +145,7 @@
       progress.hidden = false;
     }
     dexButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dex === dex)));
-    try { sessionStorage.setItem("grid", JSON.stringify({ dex, q: search.value })); } catch {}
+    try { sessionStorage.setItem("grid", JSON.stringify({ dex, q: search.value, from })); } catch {}
   }
 
   dexButtons.forEach((btn) =>
@@ -137,6 +161,17 @@
       savePref();
     })
   );
+  fromChips.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.from;
+      from = from.includes(k) ? from.filter((v) => v !== k) : [...from, k];
+      render();
+    })
+  );
+  fromReset.addEventListener("click", () => {
+    from = [];
+    render();
+  });
   search.addEventListener("input", render);
   render();
 
