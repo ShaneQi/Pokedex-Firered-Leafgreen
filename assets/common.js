@@ -671,7 +671,7 @@ Dex.importSave = async (file) => {
 (function resetPrefs() {
   const foot = document.querySelector(".foot");
   if (!foot) return;
-  const LOCAL = ["dexThreatFilters", "dexSaveHidden", "dexTmFirst", "dexLvOnly"];
+  const LOCAL = ["dexThreatFilters", "dexSaveHidden", "dexTmFirst", "dexLvOnly", "dexItemsSplit"];
   const SESSION = ["grid", "gridScroll", "searchFilters", "searchScroll", "areasMap", "areasQ", "movesFilters", "itemsFilters", "achievementsFilter", "leaguePicks"];
   const b = document.createElement("button");
   b.type = "button";

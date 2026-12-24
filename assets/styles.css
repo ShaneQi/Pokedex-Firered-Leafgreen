@@ -956,6 +956,10 @@ body.mon-badge-up .recent-panel { bottom: calc(128px + env(safe-area-inset-botto
 .items-table .it-name > span { white-space: normal; }
 .items-table .item-count { font-weight: 700; white-space: nowrap; margin-left: 4px; }
 .items-table .save-tag.held { display: block; width: fit-content; margin: 2px 0 0; }
+#items-split { margin-left: 0; padding-left: 0; }
+.items-table .it-place th { background: #eef0f4; color: var(--text); text-align: left; font-size: 0.9rem; padding: 8px 10px; cursor: default; }
+.items-table .it-place .muted { font-weight: 400; font-size: 0.8rem; margin-left: 4px; }
+.items-table .it-place:not(:first-child) th { border-top: 14px solid var(--bg); }
 .items-table tr.unobtainable .item-icon { opacity: 0.45; }
 .items-table td { vertical-align: middle; }
 .fcheck { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
