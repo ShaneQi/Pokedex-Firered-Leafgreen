@@ -11,7 +11,8 @@ you see here is exactly what's in the cartridge.
 - Switch between the **Kanto** Pokédex (#001–151) and the **National** Pokédex (#001–386)
 - Search by name or number
 - Filter by where a Pokémon comes from: caught in Kanto, caught on the Sevii Islands, a gift,
-  in-game trade or prize, evolving, breeding, or a legendary encounter
+  in-game trade or prize, evolving, breeding, a legendary encounter,
+  a trade from Ruby, Sapphire or Emerald, or events only
 - Tap any Pokémon for its page: FireRed and LeafGreen Pokédex entries, height and
   weight, abilities, base stats, gender ratio, wild held items, training and breeding
   info, and a shiny sprite toggle

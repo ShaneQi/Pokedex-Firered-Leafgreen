@@ -12,11 +12,12 @@
   let dex = saved.dex === "national" ? "national" : "kanto";
   search.value = saved.q || "";
 
-  // Where a Pokémon comes from, every way that works in FireRed/LeafGreen. None picked means all;
+  // Where a Pokémon comes from, every way that works; each has at least one. None picked means all;
   // several picked shows Pokémon that come from any of them.
   const FROM = [
     ["kanto", "Catch in Kanto"], ["sevii", "Catch on the Sevii Islands"], ["gift", "Gift, in-game trade or prize"],
     ["evolve", "Evolve"], ["breed", "Breed"], ["legendary", "Legendary encounter"],
+    ["rse", "Trade from Ruby, Sapphire or Emerald"], ["event", "Event only"],
   ];
   let from = FROM.map(([k]) => k).filter((k) => (saved.from || []).includes(k));
   const filters = document.getElementById("from-filters");

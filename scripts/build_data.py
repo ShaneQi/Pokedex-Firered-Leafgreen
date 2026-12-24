@@ -344,6 +344,8 @@ def learnsets(src: Path) -> dict[str, dict]:
     return learn
 
 
+# Mew, Celebi and Jirachi: only ever given out at events or on bonus discs (not in the game data).
+EVENT_ONLY = {151, 251, 385}
 LEGENDARIES = {144, 145, 146, 150, 151, 243, 244, 245, 249, 250, 251, *range(377, 387)}
 
 
@@ -787,9 +789,10 @@ def other_ways(order, wild, special, evos, pre, egg_groups) -> dict[str, dict]:
 
 
 def sources(details: dict[int, dict], regions: dict[str, str], obtainable: set[int]) -> dict[int, list[str]]:
-    """Every way to get each species in FireRed/LeafGreen, for the Pokémon tab's "Comes from" filter:
+    """Every way to get each species into FireRed/LeafGreen, for the Pokémon tab's "Comes from" filter:
     "kanto" / "sevii" (caught there, one-off battles included), "gift" (gift, egg, sale, prize or in-game
-    trade), "evolve", "breed" and "legendary" (battled, roaming or at an event)."""
+    trade), "evolve", "breed" and "legendary" (battled, roaming or at an event). A species with none of
+    these is "rse" (traded in from Ruby, Sapphire or Emerald) or "event" (EVENT_ONLY)."""
     out = {n: set() for n in details}
     region_key = {"Kanto": "kanto", "Sevii Islands": "sevii"}
     for n, d in details.items():
@@ -820,7 +823,12 @@ def sources(details: dict[int, dict], regions: dict[str, str], obtainable: set[i
         egg = tree["next"][0]["id"] if d["name"].upper() in INCENSE_BABIES else n
         if any(i in obtainable and not {"Undiscovered", "Ditto"} & set(details[i]["eggGroups"]) for i in family(tree)):
             out[egg].add("breed")
-    order = ["kanto", "sevii", "gift", "evolve", "breed", "legendary"]
+    for n, ks in out.items():
+        if bool(ks) != (n in obtainable):
+            raise ValueError(f"{details[n]['name']}: sources {ks} don't match obtainable")
+        if not ks:
+            ks.add("event" if n in EVENT_ONLY else "rse")
+    order = ["kanto", "sevii", "gift", "evolve", "breed", "legendary", "rse", "event"]
     return {n: [k for k in order if k in ks] for n, ks in out.items()}
 
 
@@ -1205,8 +1213,6 @@ def main() -> None:
     from_ = sources(details, {a["id"]: a["region"] for a in areas["areas"]}, obtainable)
     for g in grid:
         g["from"] = from_[g["id"]]
-        if bool(g["from"]) != (g["id"] in obtainable):
-            raise ValueError(f"{g['name']}: sources {g['from']} don't match obtainable")
 
     out = ROOT / "data/pokemon.json"
     json_out.write(out, grid)
