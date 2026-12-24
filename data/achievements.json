@@ -1,0 +1,783 @@
+{
+ "groups": [
+  {
+   "id": "journey",
+   "name": "Journey"
+  },
+  {
+   "id": "collector",
+   "name": "Collector"
+  },
+  {
+   "id": "raiser",
+   "name": "Raiser"
+  },
+  {
+   "id": "league-challenger",
+   "name": "League Challenger"
+  },
+  {
+   "id": "explorer",
+   "name": "Explorer"
+  }
+ ],
+ "ranks": [
+  {
+   "at": 0,
+   "name": "Blue card"
+  },
+  {
+   "at": 10,
+   "name": "Green card"
+  },
+  {
+   "at": 20,
+   "name": "Bronze card"
+  },
+  {
+   "at": 35,
+   "name": "Silver card"
+  },
+  {
+   "at": 50,
+   "name": "Gold card"
+  }
+ ],
+ "achievements": [
+  {
+   "id": "first-steps",
+   "group": "journey",
+   "name": "A Journey Begins",
+   "how": "Receive the Pokédex.",
+   "ball": "poke",
+   "check": {
+    "type": "flagsAll",
+    "flags": [
+     "0x829"
+    ]
+   },
+   "link": "area.html?id=pallet-town"
+  },
+  {
+   "id": "rock-solid",
+   "group": "journey",
+   "name": "Harder Than Rock",
+   "how": "Earn the Boulder Badge from Brock.",
+   "ball": "poke",
+   "check": {
+    "type": "flagsAll",
+    "flags": [
+     "0x820"
+    ]
+   },
+   "link": "badges.html"
+  },
+  {
+   "id": "seasick",
+   "group": "journey",
+   "name": "Bedside Manner",
+   "how": "Help the seasick captain of the S.S. Anne and get HM01.",
+   "ball": "poke",
+   "check": {
+    "type": "flagsAll",
+    "flags": [
+     "0x237"
+    ]
+   },
+   "link": "area.html?id=s-s-anne"
+  },
+  {
+   "id": "mr-fuji",
+   "group": "journey",
+   "name": "Rest in Peace",
+   "how": "Rescue Mr. Fuji from Pokémon Tower.",
+   "ball": "poke",
+   "check": {
+    "type": "flagsAll",
+    "flags": [
+     "0x23c"
+    ]
+   },
+   "link": "area.html?id=pokemon-tower"
+  },
+  {
+   "id": "silph",
+   "group": "journey",
+   "name": "Hostile Takeover",
+   "how": "Beat Giovanni at Silph Co.",
+   "ball": "great",
+   "check": {
+    "type": "flagsAll",
+    "flags": [
+     "0x65d"
+    ]
+   },
+   "link": "area.html?id=silph-co"
+  },
+  {
+   "id": "eight-badges",
+   "group": "journey",
+   "name": "Full Badge Case",
+   "how": "Earn all eight Gym badges.",
+   "ball": "great",
+   "check": {
+    "type": "flagsCount",
+    "flags": [
+     "0x820",
+     "0x821",
+     "0x822",
+     "0x823",
+     "0x824",
+     "0x825",
+     "0x826",
+     "0x827"
+    ],
+    "goal": 8
+   },
+   "link": "badges.html"
+  },
+  {
+   "id": "champion",
+   "group": "journey",
+   "name": "Champion",
+   "how": "Enter the Hall of Fame.",
+   "ball": "great",
+   "check": {
+    "type": "counter",
+    "index": 10,
+    "goal": 1
+   },
+   "link": "area.html?id=pokemon-league"
+  },
+  {
+   "id": "lostelle",
+   "group": "journey",
+   "name": "Lost and Found",
+   "how": "Rescue Lostelle in Berry Forest.",
+   "ball": "great",
+   "check": {
+    "type": "flagsAll",
+    "flags": [
+     "0x2a3"
+    ]
+   },
+   "link": "area.html?id=berry-forest"
+  },
+  {
+   "id": "celio",
+   "group": "journey",
+   "name": "Long-Distance Call",
+   "how": "Bring Celio both the Ruby and the Sapphire.",
+   "ball": "great",
+   "check": {
+    "type": "flagsAll",
+    "flags": [
+     "0x844"
+    ]
+   },
+   "link": "area.html?id=one-island"
+  },
+  {
+   "id": "elite-again",
+   "group": "journey",
+   "name": "They've Been Training Too",
+   "how": "Beat all four of the stronger Elite Four, who appear after you help Celio.",
+   "ball": "ultra",
+   "check": {
+    "type": "flagsCount",
+    "flags": [
+     "0x7df",
+     "0x7e0",
+     "0x7e1",
+     "0x7e2"
+    ],
+    "goal": 4
+   },
+   "link": "area.html?id=pokemon-league"
+  },
+  {
+   "id": "caught-10",
+   "group": "collector",
+   "name": "Pocketful",
+   "how": "Catch 10 different Pokémon.",
+   "ball": "poke",
+   "check": {
+    "type": "caughtCount",
+    "max": 386,
+    "goal": 10
+   },
+   "link": "index.html"
+  },
+  {
+   "id": "caught-50",
+   "group": "collector",
+   "name": "Oak Would Be Proud",
+   "how": "Catch 50 different Pokémon.",
+   "ball": "poke",
+   "check": {
+    "type": "caughtCount",
+    "max": 386,
+    "goal": 50
+   },
+   "link": "index.html"
+  },
+  {
+   "id": "caught-100",
+   "group": "collector",
+   "name": "Triple Digits",
+   "how": "Catch 100 different Pokémon.",
+   "ball": "great",
+   "check": {
+    "type": "caughtCount",
+    "max": 386,
+    "goal": 100
+   },
+   "link": "index.html"
+  },
+  {
+   "id": "fossils",
+   "group": "collector",
+   "name": "Back From Extinction",
+   "how": "Revive a Mt. Moon fossil and the Old Amber.",
+   "ball": "great",
+   "check": {
+    "type": "flagGroups",
+    "groups": [
+     [
+      "0x2ee"
+     ],
+     [
+      "0x2ec",
+      "0x2ed"
+     ]
+    ]
+   },
+   "link": "area.html?id=cinnabar-island"
+  },
+  {
+   "id": "birds",
+   "group": "collector",
+   "name": "Birds of Legend",
+   "how": "Catch or defeat Articuno, Zapdos and Moltres.",
+   "ball": "great",
+   "check": {
+    "type": "flagsCount",
+    "flags": [
+     "0x2be",
+     "0x2bf",
+     "0x2bd"
+    ],
+    "goal": 3
+   },
+   "link": null
+  },
+  {
+   "id": "mewtwo",
+   "group": "collector",
+   "name": "The Strongest There Is",
+   "how": "Catch or defeat Mewtwo.",
+   "ball": "great",
+   "check": {
+    "type": "flagsAll",
+    "flags": [
+     "0x2bc"
+    ]
+   },
+   "link": "pokemon.html?id=150"
+  },
+  {
+   "id": "roamer",
+   "group": "collector",
+   "name": "Blink and You Miss It",
+   "how": "Come face to face with the legendary beast roaming Kanto.",
+   "ball": "great",
+   "check": {
+    "type": "seenAny",
+    "dex": [
+     243,
+     244,
+     245
+    ]
+   },
+   "link": null
+  },
+  {
+   "id": "safari",
+   "group": "collector",
+   "name": "Big Game",
+   "how": "Catch Chansey, Kangaskhan, Tauros, and Scyther or Pinsir.",
+   "ball": "ultra",
+   "check": {
+    "type": "caughtGroups",
+    "groups": [
+     [
+      113
+     ],
+     [
+      115
+     ],
+     [
+      128
+     ],
+     [
+      123,
+      127
+     ]
+    ]
+   },
+   "link": "area.html?id=safari-zone"
+  },
+  {
+   "id": "eevee",
+   "group": "collector",
+   "name": "Family Portrait",
+   "how": "Catch or raise Vaporeon, Jolteon and Flareon.",
+   "ball": "ultra",
+   "check": {
+    "type": "caughtAll",
+    "dex": [
+     134,
+     135,
+     136
+    ]
+   },
+   "link": "pokemon.html?id=133"
+  },
+  {
+   "id": "kanto-120",
+   "group": "collector",
+   "name": "Nearly Everyone",
+   "how": "Catch 120 of the 151 Kanto Pokémon.",
+   "ball": "master",
+   "check": {
+    "type": "caughtCount",
+    "max": 151,
+    "goal": 120
+   },
+   "link": "index.html"
+  },
+  {
+   "id": "evolve-1",
+   "group": "raiser",
+   "name": "What? It's Evolving!",
+   "how": "Evolve a Pokémon.",
+   "ball": "poke",
+   "check": {
+    "type": "counter",
+    "index": 14,
+    "goal": 1
+   },
+   "link": null
+  },
+  {
+   "id": "egg-1",
+   "group": "raiser",
+   "name": "Oh?",
+   "how": "Hatch an egg.",
+   "ball": "poke",
+   "check": {
+    "type": "counter",
+    "index": 13,
+    "goal": 1
+   },
+   "link": "area.html?id=four-island"
+  },
+  {
+   "id": "evolve-25",
+   "group": "raiser",
+   "name": "Growth Spurt",
+   "how": "Evolve Pokémon 25 times.",
+   "ball": "great",
+   "check": {
+    "type": "counter",
+    "index": 14,
+    "goal": 25
+   },
+   "link": null
+  },
+  {
+   "id": "friend-255",
+   "group": "raiser",
+   "name": "Inseparable",
+   "how": "Have a Pokémon at maximum friendship.",
+   "ball": "great",
+   "check": {
+    "type": "mon",
+    "test": "friendship",
+    "min": 255
+   },
+   "link": "save.html"
+  },
+  {
+   "id": "magikarp",
+   "group": "raiser",
+   "name": "Worth Every Yen",
+   "how": "Raise the ¥500 Magikarp from the Route 4 salesman into a Gyarados.",
+   "ball": "great",
+   "check": {
+    "type": "mon",
+    "test": "salesmanGyarados",
+    "flag": "0x249",
+    "species": 130,
+    "metLevel": 5,
+    "metLocation": 104,
+    "ball": "Poké Ball",
+    "ownOt": true
+   },
+   "link": "pokemon.html?id=129"
+  },
+  {
+   "id": "egg-25",
+   "group": "raiser",
+   "name": "Daycare Regular",
+   "how": "Hatch 25 eggs.",
+   "ball": "ultra",
+   "check": {
+    "type": "counter",
+    "index": 13,
+    "goal": 25
+   },
+   "link": "area.html?id=four-island"
+  },
+  {
+   "id": "level-100",
+   "group": "raiser",
+   "name": "Peak Performance",
+   "how": "Have a level 100 Pokémon.",
+   "ball": "ultra",
+   "check": {
+    "type": "mon",
+    "test": "level",
+    "min": 100
+   },
+   "link": "save.html"
+  },
+  {
+   "id": "evs-510",
+   "group": "raiser",
+   "name": "No Effort Spared",
+   "how": "Have a Pokémon with all 510 effort points.",
+   "ball": "ultra",
+   "check": {
+    "type": "mon",
+    "test": "evTotal",
+    "min": 510
+   },
+   "link": "save.html"
+  },
+  {
+   "id": "ultimate-move",
+   "group": "raiser",
+   "name": "Secret of Cape Brink",
+   "how": "Teach your starter its ultimate move at Cape Brink.",
+   "ball": "ultra",
+   "check": {
+    "type": "flagsAny",
+    "flags": [
+     "0x2de",
+     "0x2df",
+     "0x2e0"
+    ]
+   },
+   "link": "tutors.html"
+  },
+  {
+   "id": "party-70",
+   "group": "raiser",
+   "name": "Heavy Hitters",
+   "how": "Have a party of six, all level 70 or higher.",
+   "ball": "ultra",
+   "check": {
+    "type": "partyLevels",
+    "count": 6,
+    "min": 70
+   },
+   "link": "save.html"
+  },
+  {
+   "id": "trainers-100",
+   "group": "league-challenger",
+   "name": "Eyes Met",
+   "how": "Beat 100 different trainers.",
+   "ball": "poke",
+   "check": {
+    "type": "trainers",
+    "goal": 100
+   },
+   "link": "areas.html"
+  },
+  {
+   "id": "starter-win",
+   "group": "league-challenger",
+   "name": "I Choose You",
+   "how": "Win at the Pokémon League with your starter's family on the team.",
+   "ball": "great",
+   "check": {
+    "type": "hofTeam",
+    "test": "starter"
+   },
+   "link": null
+  },
+  {
+   "id": "trainers-300",
+   "group": "league-challenger",
+   "name": "No Shorts Left",
+   "how": "Beat 300 different trainers.",
+   "ball": "ultra",
+   "check": {
+    "type": "trainers",
+    "goal": 300
+   },
+   "link": "areas.html"
+  },
+  {
+   "id": "hof-10",
+   "group": "league-challenger",
+   "name": "Regular at the League",
+   "how": "Enter the Hall of Fame 10 times.",
+   "ball": "ultra",
+   "check": {
+    "type": "counter",
+    "index": 10,
+    "goal": 10
+   },
+   "link": null
+  },
+  {
+   "id": "trio",
+   "group": "league-challenger",
+   "name": "Three's Company",
+   "how": "Win at the Pokémon League with three Pokémon or fewer.",
+   "ball": "ultra",
+   "check": {
+    "type": "hofTeam",
+    "test": "maxSize",
+    "max": 3
+   },
+   "link": null
+  },
+  {
+   "id": "one-type",
+   "group": "league-challenger",
+   "name": "True Colors",
+   "how": "Win at the Pokémon League with six Pokémon that share a type.",
+   "ball": "ultra",
+   "check": {
+    "type": "hofTeam",
+    "test": "sharedType",
+    "size": 6
+   },
+   "link": "types.html"
+  },
+  {
+   "id": "tower-four",
+   "group": "league-challenger",
+   "name": "Top Floor, Four Ways",
+   "how": "Set a time in all four Trainer Tower challenges.",
+   "ball": "master",
+   "check": {
+    "type": "trainerTower",
+    "goal": 4
+   },
+   "link": "area.html?id=trainer-tower"
+  },
+  {
+   "id": "level-50",
+   "group": "league-challenger",
+   "name": "Giant Slayers",
+   "how": "Win at the Pokémon League with nobody above level 50.",
+   "ball": "master",
+   "check": {
+    "type": "hofTeam",
+    "test": "maxLevel",
+    "max": 50
+   },
+   "link": null,
+   "hint": "Easiest before you help Celio."
+  },
+  {
+   "id": "unevolved",
+   "group": "league-challenger",
+   "name": "Still Growing",
+   "how": "Win at the Pokémon League with six Pokémon that can still evolve.",
+   "ball": "master",
+   "check": {
+    "type": "hofTeam",
+    "test": "canEvolve",
+    "size": 6
+   },
+   "link": null
+  },
+  {
+   "id": "solo",
+   "group": "league-challenger",
+   "name": "Army of One",
+   "how": "Win at the Pokémon League with a single Pokémon.",
+   "ball": "master",
+   "check": {
+    "type": "hofTeam",
+    "test": "maxSize",
+    "max": 1
+   },
+   "link": null
+  },
+  {
+   "id": "splash",
+   "group": "explorer",
+   "name": "But Nothing Happened!",
+   "how": "Use Splash in battle.",
+   "ball": "poke",
+   "check": {
+    "type": "counter",
+    "index": 26,
+    "goal": 1
+   },
+   "link": "move.html?id=splash"
+  },
+  {
+   "id": "ledges",
+   "group": "explorer",
+   "name": "Shortcut",
+   "how": "Jump down 100 ledges.",
+   "ball": "poke",
+   "check": {
+    "type": "counter",
+    "index": 43,
+    "goal": 100
+   },
+   "link": null
+  },
+  {
+   "id": "steps",
+   "group": "explorer",
+   "name": "Well-Worn Shoes",
+   "how": "Take 50,000 steps.",
+   "ball": "poke",
+   "check": {
+    "type": "counter",
+    "index": 5,
+    "goal": 50000
+   },
+   "link": null
+  },
+  {
+   "id": "jackpot",
+   "group": "explorer",
+   "name": "Lucky Sevens",
+   "how": "Hit a 7-7-7 jackpot on the slot machines.",
+   "ball": "great",
+   "check": {
+    "type": "counter",
+    "index": 28,
+    "goal": 1
+   },
+   "link": "area.html?id=celadon-city"
+  },
+  {
+   "id": "trades",
+   "group": "explorer",
+   "name": "Fair Swap",
+   "how": "Make 5 in-game trades.",
+   "ball": "great",
+   "check": {
+    "type": "flagsCount",
+    "flags": [
+     "0x248",
+     "0x24a",
+     "0x24b",
+     "0x24d",
+     "0x251",
+     "0x257",
+     "0x274",
+     "0x275",
+     "0x276"
+    ],
+    "goal": 5
+   },
+   "link": "gifts.html"
+  },
+  {
+   "id": "towns",
+   "group": "explorer",
+   "name": "Been Everywhere",
+   "how": "Visit all ten Kanto towns and all seven Sevii Islands.",
+   "ball": "great",
+   "check": {
+    "type": "flagsCount",
+    "flags": [
+     "0x890",
+     "0x891",
+     "0x892",
+     "0x893",
+     "0x894",
+     "0x895",
+     "0x896",
+     "0x897",
+     "0x898",
+     "0x89a",
+     "0x89b",
+     "0x89c",
+     "0x89d",
+     "0x89e",
+     "0x89f",
+     "0x8a0",
+     "0x8a1"
+    ],
+    "goal": 17
+   },
+   "link": "areas.html"
+  },
+  {
+   "id": "items-100",
+   "group": "explorer",
+   "name": "Finders Keepers",
+   "how": "Pick up 100 items lying in the open.",
+   "ball": "great",
+   "check": {
+    "type": "items",
+    "hidden": false,
+    "goal": 100
+   },
+   "link": "areas.html"
+  },
+  {
+   "id": "tanoby",
+   "group": "explorer",
+   "name": "Ancient Words",
+   "how": "Solve the boulder puzzle that wakes the Tanoby Ruins.",
+   "ball": "great",
+   "check": {
+    "type": "flagsAll",
+    "flags": [
+     "0x849"
+    ]
+   },
+   "link": "area.html?id=sevault-canyon"
+  },
+  {
+   "id": "hidden-75",
+   "group": "explorer",
+   "name": "Sixth Sense",
+   "how": "Find 75 hidden items.",
+   "ball": "ultra",
+   "check": {
+    "type": "items",
+    "hidden": true,
+    "goal": 75
+   },
+   "link": "areas.html"
+  },
+  {
+   "id": "fame-checker",
+   "group": "explorer",
+   "name": "Biggest Fan",
+   "how": "Complete all 16 people in the Fame Checker.",
+   "ball": "master",
+   "check": {
+    "type": "fameChecker",
+    "goal": 96
+   },
+   "link": null
+  }
+ ]
+}

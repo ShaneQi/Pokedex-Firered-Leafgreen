@@ -51,6 +51,9 @@ you see here is exactly what's in the cartridge.
   you remove it. A **Save progress** switch at the top of every page hides or shows your
   progress for a while without removing the save, and the My save page has a reset that
   clears it completely
+- An **Achievements** tab with 50 goals checked against your save file, from the first Pokédex to winning the
+  Pokémon League with a single Pokémon. It shows how close you are to each, ranks you by Trainer Card color, and
+  remembers what you've earned
 - A **Types** tab with all 17 types and the full type chart. Each type has its own page:
   what its moves are strong and weak against, what Pokémon of that type are weak to, resist
   and are immune to, every Pokémon of that type, and all its moves. Type badges anywhere on

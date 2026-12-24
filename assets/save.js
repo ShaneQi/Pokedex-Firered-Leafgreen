@@ -5,10 +5,14 @@
 // with its id, checksum, signature 0x08012025 and a save counter. Sectors rotate,
 // so they are put back in id order; the slot with the higher counter is the newest.
 // Sector 0 is SaveBlock2 (trainer, Pokédex), 1-4 SaveBlock1 (party, bag, flags),
-// 5-13 the PC boxes.
+// 5-13 the PC boxes. After the two slots, sectors 28-29 hold the Hall of Fame (one copy).
 const DexSaveFile = (() => {
   const SECTOR = 0x1000, DATA = 3968, PER_SLOT = 14, SIGNATURE = 0x08012025;
   const SB1_SIZE = 0x3D68, STORAGE_SIZE = 0x83D0;
+  const HOF_SECTOR = 28, HOF_TEAMS = 50, HOF_MON = 20, FLAG_GAME_CLEAR = 0x82C;
+  // The game's counters the site uses (constants/game_stat.h): 1 play time at the first Hall of Fame, 5 steps,
+  // 10 Hall of Fame entries, 13 eggs hatched, 14 evolutions, 26 Splash used, 28 slot jackpots, 43 ledges jumped.
+  const STATS = [1, 5, 10, 13, 14, 26, 28, 43];
   // personality % 24 -> where growth, attacks, EVs and misc sit (GetSubstruct).
   const ORDER = [[0,1,2,3],[0,1,3,2],[0,2,1,3],[0,3,1,2],[0,2,3,1],[0,3,2,1],[1,0,2,3],[1,0,3,2],
     [2,0,1,3],[3,0,1,2],[2,0,3,1],[3,0,2,1],[1,2,0,3],[1,3,0,2],[2,1,0,3],[3,1,0,2],[2,3,0,1],
@@ -121,7 +125,7 @@ const DexSaveFile = (() => {
       stats, hp: party ? v.getUint16(off + 86, true) : null,
       // Friendship (0-255) sits in the growth substructure after PP bonuses; in an egg it counts hatch cycles.
       friendship: egg ? null : secure.getUint8(g + 9),
-      metLevel: origins & 0x7F,
+      otId, metLevel: origins & 0x7F, metLocation: secure.getUint8(m + 1),
       ball: BALLS[(origins >> 11) & 0xF] || null,
     };
   }
@@ -141,6 +145,33 @@ const DexSaveFile = (() => {
     for (let i = 0; i < n; i++) if (v.getUint8(off + (i >> 3)) & (1 << (i & 7))) out.push(i + 1);
     return out;
   };
+
+  // The winning teams the Hall of Fame keeps (the last 50, oldest first): [[{species, level, otId, egg}], …].
+  // [] before the first win; null if it can't be read (a trimmed file or a bad sector).
+  function hallOfFame(whole, start, cleared, meta) {
+    if (!cleared) return [];
+    if (whole.length < start + (HOF_SECTOR + 2) * SECTOR) return null;
+    const view = new DataView(whole.buffer, whole.byteOffset, whole.byteLength);
+    const out = new Uint8Array(2 * DATA);
+    for (let i = 0; i < 2; i++) {
+      const off = start + (HOF_SECTOR + i) * SECTOR;
+      // These sectors keep their checksum where the others keep their id. An empty one's checksum is 0.
+      if (view.getUint32(off + 0xFF8, true) !== SIGNATURE || view.getUint16(off + 0xFF4, true) !== sectorChecksum(view, off, DATA)) return null;
+      out.set(whole.subarray(off, off + DATA), i * DATA);
+    }
+    const v = new DataView(out.buffer), teams = [];
+    for (let t = 0; t < HOF_TEAMS; t++) {
+      const team = [];
+      for (let i = 0; i < 6; i++) {
+        const off = (t * 6 + i) * HOF_MON, packed = v.getUint16(off + 8, true), internal = packed & 0x1FF;
+        if (!internal) { if (i) continue; return teams; }
+        const egg = internal === meta.eggSpecies;
+        team.push({ species: egg ? 0 : meta.species[internal] || 0, level: packed >> 9, otId: v.getUint32(off, true), egg });
+      }
+      teams.push(team);
+    }
+    return teams;
+  }
 
   function parse(buffer, meta) {
     const whole = new Uint8Array(buffer), start = saveStart(whole);
@@ -166,10 +197,12 @@ const DexSaveFile = (() => {
 
     const n = meta.species.reduce((a, b) => Math.max(a, b), 0);
     return {
-      version: 3, // 2: Pokémon have ivs, evs, abilitySlot (and stats/hp in the party); 3: friendship
+      // 2: Pokémon have ivs, evs, abilitySlot (and stats/hp in the party); 3: friendship;
+      // 4: trainerId, starter, stats, tower, fame, hof, and Pokémon's otId and metLocation (for achievements)
+      version: 4,
       name: text(new Uint8Array(sb2.buffer, 0, 8)),
       gender: sb2.getUint8(8) ? "female" : "male",
-      tid: otId & 0xFFFF,
+      tid: otId & 0xFFFF, trainerId: otId,
       playTime: { h: sb2.getUint16(0x0E, true), m: sb2.getUint8(0x10), s: sb2.getUint8(0x11) },
       money: (sb1.getUint32(0x290, true) ^ key) >>> 0,
       coins: (sb1.getUint16(0x294, true) ^ key) & 0xFFFF,
@@ -180,6 +213,14 @@ const DexSaveFile = (() => {
       owned: bits(sb2, 0x28, n),
       seen: bits(sb2, 0x5C, n),
       party, boxes,
+      // VAR_STARTER_MON: 0 Bulbasaur, 1 Squirtle, 2 Charmander.
+      starter: sb1.getUint16(0x1062, true),
+      stats: Object.fromEntries(STATS.map((i) => [i, (sb1.getUint32(0x1200 + 4 * i, true) ^ key) >>> 0])),
+      // Trainer Tower best times in frames, one per challenge (215999 or more: none yet).
+      tower: [0, 1, 2, 3].map((i) => (sb1.getUint32(0x3D38 + 12 * i + 4, true) ^ key) >>> 0),
+      // Fame Checker: six bits per person, one for each thing heard about them.
+      fame: Array.from({ length: 16 }, (_, p) => (sb1.getUint16(0x3A54 + 4 * p, true) >> 2) & 0x3F),
+      hof: hallOfFame(whole, start, flag(FLAG_GAME_CLEAR), meta),
       bag: {
         items: items(sb1, 0x310, 42, key & 0xFFFF, meta),
         keyItems: items(sb1, 0x3B8, 30, key & 0xFFFF, meta),

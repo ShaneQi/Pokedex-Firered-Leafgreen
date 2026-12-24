@@ -59,6 +59,15 @@
   const mons = Object.fromEntries(list.map((p) => [p.id, p]));
   const [moves, base] = await Promise.all([Dex.json("data/moves.json"), Dex.json("data/base-stats.json")]);
 
+  // A line on achievements, which have their own tab; left out if they can't be checked.
+  let achLine = "";
+  try {
+    const [ach, { earned }] = await Promise.all([Dex.achievements.load(), Dex.achievements.record(s)]);
+    const n = ach.achievements.filter((a) => a.id in earned).length;
+    achLine = `<p class="ach-line"><a href="achievements.html">Achievements</a> ${n}/${ach.achievements.length} · ${s.version >= 4
+      ? esc(Dex.achievements.rank(ach, n).now.name) : "upload this save again to check them all"}</p>`;
+  } catch (e) { console.warn("Achievements not checked", e); }
+
   // ----- Pokémon stats: worked out the game's way (Gen III), in common.js -----
   const STAT_NAMES = Dex.STAT_NAMES, natureEffect = Dex.natureEffect;
   const calcStats = (m) => Dex.calcStats(m, base[m.species]?.stats);
@@ -227,6 +236,7 @@
         <div class="stat"><b>${sum("items", 0)}<span class="muted">/${sum("items", 1)}</span></b><span>Items found</span><span class="muted small">On the ground and hidden</span></div>
         <div class="stat"><b>${sum("trainers", 0)}<span class="muted">/${sum("trainers", 1)}</span></b><span>Trainers beaten</span><span class="muted small">${s.badges.filter(Boolean).length} of 8 badges</span></div>
       </section>
+      ${achLine}
 
       <section class="panel area-part">
         <h2>Party</h2>
@@ -290,7 +300,8 @@
         <p class="muted small">Turn it off to browse without your progress for a while; the save stays here and you can
           turn it back on any time, here or with the <b>Save progress</b> switch at the top of every page.</p>
         <p><button type="button" class="button danger" id="forget">Reset: remove this save</button>
-          <span class="muted small">Clears all progress from every page. Your save file itself isn't touched.</span></p>
+          <span class="muted small">Clears all progress from every page. Your save file itself isn't touched, and
+            achievements you've earned come back when you upload it again.</span></p>
       </section>
 
       ${importer(message)}`;

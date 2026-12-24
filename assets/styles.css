@@ -1278,3 +1278,40 @@ tr.ball-off .chance-bar span { background: #aaa; }
   .catch-mon { min-width: 0; }
   .chance-bar { display: none; }
 }
+
+/* Achievements */
+.ach-page .small { font-size: 0.85rem; }
+.ach-note p { margin: 0; }
+.ach-note .link-btn { font-size: inherit; }
+.ach-rank { margin-top: 16px; max-width: 420px; padding: 14px 18px; border-radius: 12px; color: #fff; line-height: 1.5; }
+.ach-rank.blue { background: #2a5ab0; }
+.ach-rank.green { background: #2b7a3d; }
+.ach-rank.bronze { background: #96542a; }
+.ach-rank.silver { background: #c9ced8; color: #2b3040; }
+.ach-rank.gold { background: #f0c93a; color: #453500; }
+.ach-rank-head { display: flex; justify-content: space-between; gap: 12px; }
+.ach-total b { font-size: 2rem; line-height: 1.2; }
+.ach-bar { flex: 1; height: 8px; border-radius: 999px; overflow: hidden; background: #e2e6ee; }
+.ach-bar span { display: block; height: 100%; border-radius: 999px; background: var(--name); }
+.ach-rank .ach-bar { margin: 4px 0 6px; background: rgba(0, 0, 0, 0.22); }
+.ach-rank .ach-bar span { background: currentColor; }
+.ach-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 20px; }
+.ach-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 0; }
+.ach-legend span { display: inline-flex; align-items: center; }
+.info-page .panel .ach-list { list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; }
+.ach { display: flex; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; scroll-margin-top: 12px; }
+.ach > img { flex: none; image-rendering: pixelated; }
+.ach:target { outline: 2px solid var(--name); }
+.ach-body { flex: 1; min-width: 0; }
+.panel .ach h3 { margin: 0; font-size: 1rem; }
+.info-page .panel .ach p { margin: 2px 0 4px; font-size: 0.9rem; line-height: 1.4; }
+.ach.got { background: #e3f5e8; border-color: #b9e2c4; }
+.ach.open h3, .ach.open p { color: var(--muted); }
+.ach.open > img { opacity: 0.55; }
+.ach-earned { font-size: 0.85rem; font-weight: 600; color: #1d6b35; }
+.ach-earned span { font-weight: 400; }
+.ach-progress { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.ach-earned .nowrap { white-space: nowrap; }
+.ach-line { margin: 12px 0 0; }
+.ach-body > a, .ach-note a, .ach-line a { color: var(--name); }

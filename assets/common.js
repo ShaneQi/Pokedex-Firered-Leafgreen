@@ -172,6 +172,12 @@ const Dex = {
         name: a.name, url: `area.html?id=${a.id}`, sub: a.island || a.region,
       }))),
     },
+    {
+      label: "Achievements",
+      load: () => Dex.json("data/achievements.json").then((d) => d.achievements.map((a) => ({
+        name: a.name, url: `achievements.html#${a.id}`, img: Dex.itemIcon(`${a.ball}-ball`), sub: a.how,
+      }))),
+    },
   ],
   // Status conditions (data/statuses.json, a list), loaded once.
   statuses: () => (Dex._statuses ??= Dex.json("data/statuses.json")),
@@ -521,6 +527,8 @@ Dex.importSave = async (file) => {
   parsed.file = file.name;
   parsed.imported = new Date().toISOString();
   localStorage.setItem("dexSave", JSON.stringify(parsed));
+  // Note the achievements it has earned; if that fails, the pages that show them try again.
+  try { await Dex.achievements.record(parsed, { upload: true }); } catch (e) { console.warn("Achievements not checked", e); }
   location.reload();
 };
 
@@ -627,7 +635,7 @@ Dex.importSave = async (file) => {
   const foot = document.querySelector(".foot");
   if (!foot) return;
   const LOCAL = ["dexThreatFilters", "dexSaveHidden", "dexTmFirst", "dexLvOnly"];
-  const SESSION = ["grid", "gridScroll", "areasMap", "areasQ", "movesFilters", "itemsFilters"];
+  const SESSION = ["grid", "gridScroll", "areasMap", "areasQ", "movesFilters", "itemsFilters", "achievementsFilter"];
   const b = document.createElement("button");
   b.type = "button";
   b.className = "link-btn foot-reset";

@@ -52,6 +52,9 @@ no framework. All game data is pre-extracted and committed.
 | `catching.html`, `assets/catching.js` | Catching page (`catching.html?id=N`): how to catch, catch chance calculator for every ball (pret `Cmd_handleballthrow` integer maths), shake checks, ball table, Safari Zone Rock/Bait odds. Linked from each Pokémon's catch rate |
 | `natures.html`, `assets/natures.js` | Natures page: all 25 natures, the grid, berries, your save's Pokémon by nature |
 | `badges.html`, `assets/badges.js` | Badges page: the eight Gym badges and leaders from `data/badges.json` |
+| `achievements.html`, `assets/achievements.js` | Achievements tab: rank card, what the last upload added, the three closest to done, and all 50 in five groups with All / Earned / To do |
+| `assets/achievement-checks.js` | `Dex.achievements`: checks a save against each achievement's `check` and remembers what was earned. Loaded on every page, since a save can be uploaded from any |
+| `data/achievements.json` | The 50 achievements (name, condition, difficulty ball, check, link), their groups and ranks. Written by hand |
 | `data/save-meta.json` | Game numbers (species, items, moves), flags and EXP tables for reading saves (generated) |
 | `data/base-stats.json` | Base stats (HP, Atk, Def, SpA, SpD, Spe) and abilities, for a saved Pokémon's stats (generated) |
 | `scripts/json_out.py` | Writes the big `data/*.json` files one entry per line (short plain lists and objects stay on one line), so data changes show as small diffs |
@@ -243,6 +246,12 @@ Save files (`assets/save.js`, `scripts/save_meta.py`):
 - Weaknesses with a save: `renderMatchups` lists only the save's Pokémon, one card per usable damaging move, all ranked by score (score × the level factor 2L/5+2, with real Atk/Sp. Atk from `Dex.calcStats` or the party's stored stats), scoring each move it
   knows, level-up moves up to its level and TMs/HMs in the bag or PC (`move-learners.json`),
   using `moves.json`'s `rank` (the same `ranking_power` as `best_moves_by_type`).
+- Hall of Fame: sectors 28 and 29 (outside the two slots) join into up to 50 teams of 6 × 20 bytes. Their
+  checksum sits at 0xFF4, where other sectors keep their id. `hof` is `[]` before the first win and null when
+  it can't be read, which the Achievements tab shows as unknown rather than not earned.
+- `localStorage.achievementsEarned` keeps what each trainer (`<trainerId>:<name>`) has earned, and is only ever
+  added to: it survives a new upload, "Reset preferences" and removing the save. A stored save older than
+  `version` 4 lacks the counters and Hall of Fame, so those achievements ask for the save again.
 - Rival variants share a fight: `Dex.trainerKey` drops the starter suffix when counting.
 
 Header search:
