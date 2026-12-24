@@ -39,6 +39,7 @@
           ${inflicts.length ? row("Causes", `<div class="st-list">${inflicts.map((x) =>
             Dex.statusChip(x.status, Dex.chanceText(x.chance))).join("")}</div>${[...new Set(inflicts.map((x) => x.note).filter(Boolean))]
             .map((n) => `<div class="muted small">${esc(n)}</div>`).join("")}`) : ""}
+          ${m.field ? row("Outside battle", esc(m.field)) : ""}
           ${row("Priority", priority)}
           ${row("Target", esc(m.target))}
           ${row(flag("Makes contact", "FLAG_MAKES_CONTACT"), yes(m.contact))}

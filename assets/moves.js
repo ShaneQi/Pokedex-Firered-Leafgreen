@@ -25,8 +25,8 @@
 
   // Filters, kept for the visit: picked types and categories (none picked means all).
   const CATS = ["Physical", "Special", "Status"];
-  let f = { types: [], cats: [] };
-  try { const s = JSON.parse(sessionStorage.getItem("movesFilters") || "{}"); f = { types: s.types || [], cats: s.cats || [] }; search.value = s.q || ""; } catch {}
+  let f = { types: [], cats: [], field: false };
+  try { const s = JSON.parse(sessionStorage.getItem("movesFilters") || "{}"); f = { types: s.types || [], cats: s.cats || [], field: !!s.field }; search.value = s.q || ""; } catch {}
   let dex = Dex.getDex();
 
   const chip = (group, value, text, cls = "", style = "") =>
@@ -39,8 +39,9 @@
       <div class="frow${f.cats.length ? " picking" : ""}"><span class="flabel">Category</span>
         ${CATS.map((c) => chip("cats", c, c)).join("")}
       </div>
+      <div class="frow"><button type="button" class="only-switch" id="moves-field" aria-pressed="${f.field}"><span class="sw" aria-hidden="true"></span>Usable outside battle</button></div>
       <div class="frow fcount"><span id="moves-count" class="muted"></span>
-        <button type="button" class="link-btn" id="moves-reset"${f.types.length || f.cats.length ? "" : " hidden"}>Clear filters</button></div>`;
+        <button type="button" class="link-btn" id="moves-reset"${f.types.length || f.cats.length || f.field ? "" : " hidden"}>Clear filters</button></div>`;
   }
   filters.addEventListener("click", (e) => {
     const b = e.target.closest(".fchip");
@@ -48,7 +49,12 @@
       const { group, value } = b.dataset;
       f[group] = f[group].includes(value) ? f[group].filter((v) => v !== value) : [...f[group], value];
     } else if (e.target.id === "moves-reset") {
-      f = { types: [], cats: [] };
+      f = { types: [], cats: [], field: false };
+    } else if (e.target.closest("#moves-field")) {
+      f.field = !f.field;
+      e.target.closest("#moves-field").setAttribute("aria-pressed", f.field); // not redrawn, so the switch keeps focus and slides
+      document.getElementById("moves-reset").hidden = !(f.types.length || f.cats.length || f.field);
+      return render();
     } else return;
     drawFilters(); render();
   });
@@ -61,13 +67,13 @@
     const rows = moves
       .filter((m) => (dex === "national" || m.kanto)
         && (!f.types.length || f.types.includes(m.type)) && (!f.cats.length || f.cats.includes(m.category))
-        && (!q || m.name.toLowerCase().includes(q)))
+        && (!f.field || m.field) && (!q || m.name.toLowerCase().includes(q)))
       .sort((a, b) => {
         const x = a[sortKey], y = b[sortKey];
         return (typeof x === "number" ? x - y : String(x).localeCompare(y)) * dir || a.name.localeCompare(b.name);
       });
     tbody.innerHTML = rows.map((m) => `<tr>
-      <td class="mv-name"><a href="move.html?id=${m.id}">${esc(m.name)}</a></td>
+      <td class="mv-name"><a href="move.html?id=${m.id}">${esc(m.name)}</a>${f.field ? `<div class="mv-field muted small">${esc(m.field)}</div>` : ""}</td>
       <td>${Dex.typePill(m.type)}</td>
       <td>${Dex.category(m.category)}</td>
       <td class="num">${Dex.power(m)}</td>

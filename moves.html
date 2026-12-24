@@ -31,14 +31,15 @@
   <header class="top">
     <h1>Moves</h1>
     <div class="controls">
-      <select id="type" aria-label="Filter by type"><option value="">All types</option></select>
-      <select id="cat" aria-label="Filter by category">
-        <option value="">All categories</option><option>Physical</option><option>Special</option><option>Status</option>
-      </select>
+      <div class="dex-toggle" role="group" aria-label="Which moves to list">
+        <button type="button" data-dex="kanto">Kanto</button>
+        <button type="button" data-dex="national">National</button>
+      </div>
       <input id="search" type="search" placeholder="Filter moves" aria-label="Filter moves" autocomplete="off">
     </div>
   </header>
   <main>
+    <div id="move-filters" class="threat-filters move-filters"></div>
     <div class="scroll">
       <table class="moves-table sortable" id="moves">
         <thead><tr>

@@ -121,6 +121,15 @@ def clean_text(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def field_moves(src: Path) -> dict[str, str]:
+    """Moves you can use outside battle, from the party menu: {"CUT": "Cut a tree or grass."}."""
+    menu, strings = read(src, "src/data/party_menu.h"), c_strings(read(src, "src/strings.c"))
+    usable = re.findall(r"\bMOVE_(\w+)", re.search(r"sFieldMoves\[\] =\s*\{(.*?)\};", menu, re.S)[1])
+    text = dict(re.findall(r"\[FIELD_MOVE_(\w+)\]\s*=\s*(gText_\w+)",
+                           re.search(r"sFieldMoveDescriptionTable\[\] =\s*\{(.*?)\};", menu, re.S)[1]))
+    return {mv: clean_text(strings[text[mv]]) for mv in usable if mv in text}
+
+
 def title(raw: str) -> str:
     """'MR. MIME' -> 'Mr. Mime', 'HO-OH' -> 'Ho-Oh', "FARFETCH'D" -> "Farfetch'd"."""
     return re.sub(r"[A-Z][A-Z']*", lambda m: m.group(0)[0] + m.group(0)[1:].lower(), raw)
@@ -1232,8 +1241,11 @@ def main() -> None:
     out = ROOT / "data/moves.json"
     # rank: the power the Weaknesses section ranks a move by (null: left out), as in best_moves_by_type.
     # hits: average number of hits for multi-hit moves (Triple Kick: 10+20+30 = 6 × its power).
+    # field: what the move does outside battle, only on the moves that can be used there.
+    field_use = {slug(mv): text for mv, text in field_moves(src).items()}
     public = {m["id"]: {**{k: v for k, v in m.items() if not k.startswith("_")}, "rank": ranking_power(m),
-                        **({"hits": HITS[m["_effect"]]} if m["_effect"] in HITS else {})}
+                        **({"hits": HITS[m["_effect"]]} if m["_effect"] in HITS else {}),
+                        **({"field": field_use[m["id"]]} if m["id"] in field_use else {})}
               for m in move_data.values()}
     json_out.write(out, public)
     out = ROOT / "data/move-learners.json"

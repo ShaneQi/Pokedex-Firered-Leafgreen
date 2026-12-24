@@ -13,7 +13,7 @@ no framework. All game data is pre-extracted and committed.
 | `scripts/search_data.py` | Builds `data/search.json` from `data/pokemon/*.json` (`python3 scripts/search_data.py`, after `build_data.py`) |
 | `pokemon.html`, `assets/pokemon.js` | Pokémon page, `pokemon.html?id=N` |
 | `compare.html`, `assets/compare.js` | Compare two Pokémon, `compare.html?a=6&b=9`: pickers, mirrored base stats, best move against each other, weaknesses, profile/training, where to find, shared and exclusive moves. Opened from the Pokémon page's Compare button (the other side defaults to the last Pokémon viewed) |
-| `moves.html`, `assets/moves.js` | Moves index: search, Kanto/National, type and category filter chips, sorting |
+| `moves.html`, `assets/moves.js` | Moves index: search, Kanto/National, type and category filter chips, a "Usable outside battle" switch (`field` in `moves.json`), sorting |
 | `move.html`, `assets/move.js` | Move page, `move.html?id=<slug>` (e.g. `thunder-punch`) |
 | `items.html`, `assets/items.js` | Items tab: every item (only those in your bag and PC or held by your Pokémon, with how many, while save progress is on; a switch lists the bag, PC and held items apart), filter chips by kind, search, sorting |
 | `item.html`, `assets/item.js` | Item page, `item.html?id=<slug>` (e.g. `thunder-stone`, `tm26`): price, held effect, where to get it, what it evolves. Tapping any `item.html?id=` link or `[data-item]` element opens the item popover (common.js) |
@@ -141,6 +141,8 @@ Special cases handled by the script:
 Moves:
 
 - Category is Physical/Special by the move's type (Gen III rule), Status if power is 0.
+- `field` is what a move does outside battle, on the 12 moves the party menu offers there
+  (`sFieldMoves` and `sFieldMoveDescriptionTable` in `src/data/party_menu.h`).
 - Power 1 in the game data means variable or fixed damage (Seismic Toss, Low Kick…) and
   is shown as "—".
 

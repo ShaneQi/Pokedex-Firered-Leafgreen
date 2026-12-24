@@ -299,7 +299,8 @@
   "mirrorMove":true,
   "kingsRock":true,
   "description":"A basic attack. It can be used to cut down thin trees and grass.",
-  "rank":50
+  "rank":50,
+  "field":"Cut a tree or grass."
  },
  "gust":{
   "id":"gust",
@@ -379,7 +380,8 @@
   "mirrorMove":true,
   "kingsRock":true,
   "description":"A 2-turn move that hits on the 2nd turn. Use it to fly to any known town.",
-  "rank":35.0
+  "rank":35.0,
+  "field":"Fly to a known town."
  },
  "bind":{
   "id":"bind",
@@ -1143,7 +1145,8 @@
   "mirrorMove":true,
   "kingsRock":true,
   "description":"A big wave crashes down on the foe. Can also be used for crossing water.",
-  "rank":95
+  "rank":95,
+  "field":"Travel on water."
  },
  "ice-beam":{
   "id":"ice-beam",
@@ -1403,7 +1406,8 @@
   "mirrorMove":true,
   "kingsRock":true,
   "description":"The foe is slugged at maximum power. Can also be used to move boulders.",
-  "rank":80
+  "rank":80,
+  "field":"Move heavy boulders."
  },
  "absorb":{
   "id":"absorb",
@@ -1823,7 +1827,8 @@
   "mirrorMove":true,
   "kingsRock":true,
   "description":"An attack that hits on the 2nd turn. Can also be used to exit dungeons.",
-  "rank":30.0
+  "rank":30.0,
+  "field":"Escape from here."
  },
  "toxic":{
   "id":"toxic",
@@ -2003,7 +2008,8 @@
   "mirrorMove":false,
   "kingsRock":false,
   "description":"Use it to flee from any wild Pokémon. Also warps to the last Poké Center.",
-  "rank":null
+  "rank":null,
+  "field":"Return to a healing spot."
  },
  "night-shade":{
   "id":"night-shade",
@@ -2543,7 +2549,8 @@
   "mirrorMove":true,
   "kingsRock":true,
   "description":"A powerful charge attack. It can also be used to climb a waterfall.",
-  "rank":80
+  "rank":80,
+  "field":"Climb a waterfall."
  },
  "clamp":{
   "id":"clamp",
@@ -2704,7 +2711,8 @@
   "mirrorMove":true,
   "kingsRock":false,
   "description":"Heals the user by up to half its full HP. It can be used to heal an ally.",
-  "rank":null
+  "rank":null,
+  "field":"Share HP."
  },
  "hi-jump-kick":{
   "id":"hi-jump-kick",
@@ -2965,7 +2973,8 @@
   "mirrorMove":true,
   "kingsRock":false,
   "description":"A blast of light that cuts the foe's accuracy. It also illuminates caves.",
-  "rank":null
+  "rank":null,
+  "field":"Light up darkness."
  },
  "psywave":{
   "id":"psywave",
@@ -4169,7 +4178,8 @@
   "mirrorMove":false,
   "kingsRock":false,
   "description":"Heals the user by up to half its full HP. It can be used to heal an ally.",
-  "rank":null
+  "rank":null,
+  "field":"Share HP."
  },
  "spark":{
   "id":"spark",
@@ -4609,7 +4619,8 @@
   "mirrorMove":true,
   "kingsRock":false,
   "description":"Allures the foe to reduce evasiveness. It also attracts wild Pokémon.",
-  "rank":null
+  "rank":null,
+  "field":"Lure wild Pokémon."
  },
  "iron-tail":{
   "id":"iron-tail",
@@ -4989,7 +5000,8 @@
   "mirrorMove":true,
   "kingsRock":false,
   "description":"An attack that may also cut Defense. It can also smash cracked boulders.",
-  "rank":20
+  "rank":20,
+  "field":"Shatter a cracked rock."
  },
  "whirlpool":{
   "id":"whirlpool",

@@ -893,6 +893,7 @@ a.st:hover, .where-table a.st:hover { text-decoration: none; }
 .only-switch:disabled { opacity: 0.45; cursor: default; }
 .frow[hidden] { display: none; }
 .card .ver { margin: 4px 0 0; }
+.mv-field { font-weight: 400; white-space: normal; }
 .move-filters .fchip.ftype { text-decoration: none; }
 .move-filters .frow.picking .fchip[aria-pressed="false"] { opacity: 0.45; }
 .move-filters .frow:not(.picking) .fchip:not(.ftype) { background: #fff; color: var(--text); border-color: var(--border); }
