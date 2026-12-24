@@ -13,8 +13,8 @@ const DexSaveFile = (() => {
   const SECTOR = 0x1000, DATA = 3968, PER_SLOT = 14, SIGNATURE = 0x08012025;
   const SB1_SIZE = 0x3D68, STORAGE_SIZE = 0x83D0;
   const HOF_SECTOR = 28, HOF_TEAMS = 50, HOF_MON = 20, FLAG_GAME_CLEAR = 0x82C;
-  // The bag's pockets, as [offset in SaveBlock1, slots] (global.h).
-  const POCKETS = { items: [0x310, 42], keyItems: [0x3B8, 30], balls: [0x430, 13], tms: [0x464, 58], berries: [0x54C, 43] };
+  // The bag's pockets and the PC's item storage, as [offset in SaveBlock1, slots] (global.h).
+  const POCKETS = { items: [0x310, 42], keyItems: [0x3B8, 30], balls: [0x430, 13], tms: [0x464, 58], berries: [0x54C, 43], pc: [0x298, 30] };
   const FLAGS_AT = 0xEE0, FLAG_BERRY_POUCH = 0x847, ITEM_BERRY_POUCH = 365;
   // Where the running game keeps things: the same in English FireRed and LeafGreen, 1.0 and 1.1 (pret's symbol files).
   // The save blocks sit up to 124 bytes past these addresses, moved now and then; three pointers in IWRAM say where.
@@ -341,23 +341,24 @@ const DexSaveFile = (() => {
     return out;
   }
 
-  // The bag from a plain save: {items: [{id, qty}], …} in bag order, without the empty slots.
+  // Quantities are XORed with the save's key in the bag, and kept as they are in the PC (GetPcItemQuantity).
+  const quantityKey = (view, sectors, name) => (name === "pc" ? 0 : view.getUint16(sectors[0] + 0xF20, true));
+
+  // The bag and PC items from a plain save: {items: [{id, qty}], …} in bag order, without the empty slots.
   function readBag(bytes) {
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), sectors = newestSlot(view);
-    const key = view.getUint16(sectors[0] + 0xF20, true);
     return Object.fromEntries(Object.entries(POCKETS).map(([name, [at, count]]) => [name,
       Array.from({ length: count }, (_, i) => ({ id: view.getUint16(sectors[1] + at + 4 * i, true),
-        qty: view.getUint16(sectors[1] + at + 4 * i + 2, true) ^ key })).filter((s) => s.id && s.qty)]));
+        qty: view.getUint16(sectors[1] + at + 4 * i + 2, true) ^ quantityKey(view, sectors, name) })).filter((s) => s.id && s.qty)]));
   }
 
   // A copy of a plain save with those pockets replaced. Pockets not in `bag` stay as they are, and so does the older
   // save slot. Every pocket is in the first sector of SaveBlock1.
   function writeBag(bytes, bag) {
     const out = bytes.slice(), view = new DataView(out.buffer), sectors = newestSlot(view);
-    const key = view.getUint16(sectors[0] + 0xF20, true);
     const seal = (id) => view.setUint16(sectors[id] + 0xFF6, sectorChecksum(view, sectors[id], DATA), true);
     for (const [name, slots] of Object.entries(bag)) {
-      const [at, count] = POCKETS[name];
+      const [at, count] = POCKETS[name], key = quantityKey(view, sectors, name);
       if (slots.length > count || slots.some((s) => !(s.id > 0 && Number.isInteger(s.qty) && s.qty > 0 && s.qty <= 0xFFFF))) {
         throw new Error("That bag doesn't fit in the save, so nothing was changed.");
       }

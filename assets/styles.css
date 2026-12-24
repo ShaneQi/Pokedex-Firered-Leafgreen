@@ -1407,13 +1407,17 @@ tr.ball-off .chance-bar span { background: #aaa; }
 .editor-page button.bag-remove:hover { color: #b0002a; }
 .editor-page .bag-add { padding: 4px 10px; }
 .editor-page .bag-add:disabled { opacity: 0.5; cursor: default; }
-.editor-page .bag-note { margin: 0 0 8px; }
+.editor-toast { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 60; width: max-content; max-width: calc(100vw - 32px);
+  padding: 9px 16px; border-radius: 8px; background: #263043; color: #fff; font-size: 0.9rem; box-shadow: 0 4px 16px rgb(0 0 0 / 0.25); }
+.editor-toast[hidden] { display: none; }
+@media (max-width: 600px) { .editor-page .bag-list li { gap: 6px; } .editor-page .bag-list .bag-qty { width: 46px; } .editor-page .bag-remove { width: 24px; }
+  .editor-page .bag-list .bag-name { font-size: 0.9rem; overflow-wrap: anywhere; } .editor-page .bag-list .to-first, .editor-page .bag-list .to-other { padding: 4px 6px; } }
 .editor-page .add-box { margin-bottom: 12px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; }
 .editor-page .add-box input { font: inherit; font-size: 16px; width: 100%; padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; }
 .editor-page .add-list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 264px; overflow-y: auto; }
 .editor-page .add-list button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 4px 6px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .editor-page .add-list button:hover { background: #f4f8ff; }
 .editor-page .add-list .bag-name { flex: 1; min-width: 0; }
-.editor-page .to-first { font: inherit; font-size: 0.75rem; padding: 4px 9px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--muted); cursor: pointer; }
-.editor-page .to-first:hover { border-color: var(--name); color: var(--name); }
+.editor-page .to-first, .editor-page .to-other { font: inherit; font-size: 0.75rem; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.editor-page .to-first:hover, .editor-page .to-other:hover { border-color: var(--name); color: var(--name); }
 .editor-page .to-first:disabled { visibility: hidden; }

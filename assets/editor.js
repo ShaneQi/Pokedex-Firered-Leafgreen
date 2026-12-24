@@ -1,5 +1,5 @@
 // Save editor: changes the imported save file and downloads the result. Nothing is uploaded, and the file you picked
-// isn't touched. So far it edits the bag.
+// isn't touched. So far it edits the bag and the PC's items.
 (async function () {
   const { esc } = Dex;
   const root = document.getElementById("editor");
@@ -48,17 +48,34 @@
   };
   // Pocket, label, slots, ways to sort. The game keeps TMs (HMs first) and berries sorted itself.
   const POCKETS = [["items", "Items", 42, ["kind", "name", "amount", "game"]], ["balls", "Poké Balls", 13, ["name", "amount", "game"]],
-    ["tms", "TMs & HMs", 58, []], ["berries", "Berries", 43, []], ["keyItems", "Key Items", 30, ["name", "game"]]];
+    ["tms", "TMs & HMs", 58, []], ["berries", "Berries", 43, []], ["keyItems", "Key Items", 30, ["name", "game"]],
+    ["pc", "PC items", 30, ["kind", "name", "amount", "game"]]];
   const LABEL = Object.fromEntries(POCKETS.map(([k, label]) => [k, label])), CAP = Object.fromEntries(POCKETS.map(([k, , cap]) => [k, cap]));
   const CASES = { tms: TM_CASE, berries: BERRY_POUCH };
   const gameOrder = (a, b) => isHM(b.id) - isHM(a.id) || a.id - b.id;
   const sorted = {}; // pocket -> {by, dir} it was last sorted by, until something else changes its order
-  const notes = {}; // pocket -> a message under its heading
+  // The bag pocket an item belongs in.
+  const pocketOf = (id) => POCKETS.find(([k, name]) => k !== "pc" && name === itemOf[id]?.pocket)?.[0];
 
   const changed = () => POCKETS.filter(([k]) => bag[k].length !== original[k].length
     || bag[k].some((slot, i) => slot.id !== original[k][i].id || slot.qty !== original[k][i].qty));
   // Key Items and the HMs you had stay, so an edit can't leave the story stuck.
-  const removable = (k, id) => k !== "keyItems" && !(isHM(id) && original[k].some((s) => s.id === id));
+  const isKey = (id) => pocketOf(id) === "keyItems";
+  const removable = (id) => !isKey(id) && !(isHM(id) && Object.values(original).flat().some((s) => s.id === id));
+  const movable = (k, id) => (k === "pc" ? !!pocketOf(id) : !isKey(id) && !isHM(id));
+
+  const pocketHtml = ([k, label, , ways]) => `
+        <div data-pocket="${k}">
+          <div class="bag-head"><h3>${label} <span class="muted small bag-count"></span></h3>
+            ${k === "keyItems" ? "" : `<button type="button" class="button bag-add" aria-expanded="false">+ Add item</button>`}</div>
+          <div class="add-box" hidden>
+            <input type="search" placeholder="Find an item to add" aria-label="Find an item to add to ${esc(label)}" autocomplete="off">
+            <ul class="add-list"></ul>
+          </div>
+          ${ways.length ? `<div class="frow bag-sort" role="group" aria-label="Sort ${esc(label)} by"><span class="flabel">Sort by</span>${ways.map((w) =>
+            `<button type="button" class="fchip" data-sort="${w}"></button>`).join("")}</div>` : ""}
+          <ol class="bag-list"></ol>
+        </div>`;
 
   root.innerHTML = `
     <section class="save-hero">
@@ -78,27 +95,32 @@
       <p class="muted small">Change an amount by typing it (up to ${MAX}). Tap a sort again to reverse it; <b>Top</b> puts one
         item first. TMs and berries have no sorts because the game sorts them itself every time you open them. Key Items
         can only be sorted, so your story can't get stuck.</p>
-      <div class="bag-lists">${POCKETS.map(([k, label, , ways]) => `
-        <div data-pocket="${k}">
-          <div class="bag-head"><h3>${label} <span class="muted small bag-count"></span></h3>
-            ${k === "keyItems" ? "" : `<button type="button" class="button bag-add" aria-expanded="false">+ Add item</button>`}</div>
-          <p class="small bag-note" role="status" hidden></p>
-          <div class="add-box" hidden>
-            <input type="search" placeholder="Find an item to add" aria-label="Find an item to add to ${esc(label)}" autocomplete="off">
-            <ul class="add-list"></ul>
-          </div>
-          ${ways.length ? `<div class="frow bag-sort" role="group" aria-label="Sort ${esc(label)} by"><span class="flabel">Sort by</span>${ways.map((w) =>
-            `<button type="button" class="fchip" data-sort="${w}"></button>`).join("")}</div>` : ""}
-          <ol class="bag-list"></ol>
-        </div>`).join("")}</div>
+      <div class="bag-lists">${POCKETS.filter(([k]) => k !== "pc").map(pocketHtml).join("")}</div>
+    </section>
+    <section class="panel area-part">
+      <h2>Edit your PC</h2>
+      <p class="muted small">The items stored in your PC. <b>→&nbsp;PC</b> and <b>→&nbsp;Bag</b> move all you have of an item. To move only
+        some, move it, then add it back on the other side and set both amounts.</p>
+      <div class="bag-lists">${pocketHtml(POCKETS.find(([k]) => k === "pc"))}</div>
     </section>
     <section class="panel area-part">
       <h2>Using the edited save</h2>
       <p>Keep your original file as a backup, then load the edited one in your emulator or flash cart in its place and choose
         Continue. Don't load an older save state afterwards: it brings the old bag back.</p>
-      <p class="muted small">The download is a copy with only the bag changed. If you've played since you imported
+      <p class="muted small">The download is a copy with only your items changed. If you've played since you imported
         this save, re-upload the newer file first, or you'll lose that progress.</p>
-    </section>`;
+    </section>
+    <div class="editor-toast" role="status" hidden></div>`;
+
+  // A short message at the top of the screen, since the two ends of a move are far apart on the page.
+  const toastBox = root.querySelector(".editor-toast");
+  let toastTimer;
+  function toast(text) {
+    toastBox.textContent = text;
+    toastBox.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastBox.hidden = true; }, 4000);
+  }
 
   const pocketBox = (k) => root.querySelector(`[data-pocket="${k}"]`);
   const label = (id) => { const it = itemOf[id]; return `${it ? Dex.itemLink(it) : esc(nameOf(id))}${it?.moveName ? ` <span class="muted small">${esc(it.moveName)}</span>` : ""}`; };
@@ -119,23 +141,22 @@
   }
   function draw() {
     for (const [k, , cap, ways] of POCKETS) {
-      const box = pocketBox(k), note = box.querySelector(".bag-note"), add = box.querySelector(".bag-add");
+      const box = pocketBox(k), add = box.querySelector(".bag-add");
       const full = bag[k].length >= cap;
       box.querySelector(".bag-count").textContent = `${bag[k].length}/${cap} slots`;
-      note.textContent = notes[k] || "";
-      note.hidden = !notes[k];
       if (add) {
         add.disabled = full;
-        add.textContent = full ? "Pocket full" : "+ Add item";
+        add.textContent = full ? (k === "pc" ? "PC full" : "Pocket full") : "+ Add item";
         if (full) openAdd(k, false);
       }
       drawSorts(k);
       box.querySelector(".bag-list").innerHTML = bag[k].map(({ id, qty }, i) => `<li data-id="${id}">
         ${icon(id)}<span class="bag-name">${label(id)}</span>
-        ${k === "keyItems" ? "" : isHM(id) ? `<span class="muted">×${qty}</span>`
+        ${isKey(id) ? "" : isHM(id) ? `<span class="muted">×${qty}</span>`
           : `<input class="bag-qty" type="text" inputmode="numeric" maxlength="3" value="${qty}" aria-label="How many ${esc(nameOf(id))}">`}
         ${ways.length ? `<button type="button" class="to-first"${i ? "" : " disabled"} aria-label="Move ${esc(nameOf(id))} to the top">Top</button>` : ""}
-        ${removable(k, id) ? `<button type="button" class="bag-remove" aria-label="Remove ${esc(nameOf(id))}">×</button>` : k === "keyItems" ? "" : '<span class="bag-remove"></span>'}</li>`).join("")
+        ${movable(k, id) ? `<button type="button" class="to-other" aria-label="Move ${esc(nameOf(id))} to your ${k === "pc" ? "bag" : "PC"}">→ ${k === "pc" ? "Bag" : "PC"}</button>` : ""}
+        ${removable(id) ? `<button type="button" class="bag-remove" aria-label="Remove ${esc(nameOf(id))}">×</button>` : isKey(id) ? "" : '<span class="bag-remove"></span>'}</li>`).join("")
         || `<li class="muted small">Empty</li>`;
     }
     drawStatus();
@@ -143,9 +164,9 @@
 
   // ----- Adding -----
   // What can go in each pocket: items you can get in the game first, then the ones only other games have.
-  const LISTS = Object.fromEntries(["items", "balls", "tms", "berries"].map((k) => [k, itemOf
+  const LISTS = Object.fromEntries(["items", "balls", "tms", "berries", "pc"].map((k) => [k, itemOf
     .map((it, id) => ({ it, id }))
-    .filter(({ it, id }) => it && it.pocket === LABEL[k] && id !== ENIGMA_BERRY) // the Enigma Berry needs e-Reader data
+    .filter(({ it, id }) => it && (k === "pc" ? !isKey(id) && !isHM(id) : it.pocket === LABEL[k]) && id !== ENIGMA_BERRY) // the Enigma Berry needs e-Reader data
     .sort((a, b) => b.it.obtainable - a.it.obtainable || a.id - b.id)]));
   function drawAdd(k) {
     const box = pocketBox(k).querySelector(".add-box"), q = Dex.norm(box.querySelector("input").value);
@@ -165,18 +186,29 @@
     drawAdd(k);
     box.querySelector("input").focus();
   }
-  function add(k, id) {
-    if (!bag[k].some((s) => s.id === id)) {
-      // The first TM or berry comes with the case it goes in, as in the game.
-      const holder = CASES[k];
-      if (holder && !bag.keyItems.some((s) => s.id === holder)) {
-        if (bag.keyItems.length >= CAP.keyItems) { notes[k] = `You need a free Key Items slot for the ${nameOf(holder)}.`; return draw(); }
-        bag.keyItems.push({ id: holder, qty: 1 });
-        notes[k] = `The ${nameOf(holder)} was added to your Key Items too, to hold ${k === "tms" ? "TMs" : "berries"}.`;
-      }
-      bag[k].push({ id, qty: 1 });
-      if (holder) bag[k].sort(gameOrder); else delete sorted[k];
+  // Puts some of an item in a pocket or the PC, as the game does (AddBagItem, AddPCItem), and gives back how many fit.
+  function put(k, id, qty) {
+    const have = bag[k].find((s) => s.id === id);
+    if (have) {
+      const fits = Math.max(0, Math.min(qty, MAX - have.qty));
+      have.qty += fits;
+      if (!fits) toast(`${k === "pc" ? "Your PC" : "Your bag"} already has ${MAX} ${nameOf(id)}, the most it can hold.`);
+      return fits;
     }
+    if (bag[k].length >= CAP[k]) { toast(k === "pc" ? "Your PC is full." : `Your ${LABEL[k]} pocket is full.`); return 0; }
+    // The first TM or berry comes with the case it goes in.
+    const holder = CASES[k];
+    if (holder && !bag.keyItems.some((s) => s.id === holder)) {
+      if (bag.keyItems.length >= CAP.keyItems) { toast(`You need a free Key Items slot for the ${nameOf(holder)}.`); return 0; }
+      bag.keyItems.push({ id: holder, qty: 1 });
+      toast(`The ${nameOf(holder)} was added to your Key Items too, to hold ${k === "tms" ? "TMs" : "berries"}.`);
+    }
+    bag[k].push({ id, qty });
+    if (holder) bag[k].sort(gameOrder); else delete sorted[k];
+    return qty;
+  }
+  function add(k, id) {
+    if (!bag[k].some((s) => s.id === id) && !put(k, id, 1)) return;
     openAdd(k, false);
     draw();
     // On to its amount.
@@ -187,6 +219,19 @@
     qty?.focus({ preventScroll: true });
     qty?.select();
   }
+  // Moves all of an item between the bag and the PC, or as many as fit.
+  function move(k, at) {
+    const slot = bag[k][at], to = k === "pc" ? pocketOf(slot.id) : "pc", keys = bag.keyItems.length;
+    const n = put(to, slot.id, slot.qty);
+    if (!n) return;
+    slot.qty -= n;
+    if (!slot.qty) bag[k].splice(at, 1);
+    [k, to].forEach((p) => { if (sorted[p]?.by === "amount") delete sorted[p]; });
+    const where = to === "pc" ? "your PC" : "your bag";
+    if (bag.keyItems.length === keys || to === "keyItems") toast(`Moved ${nameOf(slot.id)} ×${n} to ${where}.${slot.qty ? ` ${slot.qty} didn't fit.` : ""}`);
+    draw();
+    pocketBox(to).querySelector(`li[data-id="${slot.id}"]`).classList.add("just-added");
+  }
 
   root.addEventListener("click", (e) => {
     const k = e.target.closest("[data-pocket]")?.dataset.pocket, id = Number(e.target.closest("li[data-id]")?.dataset.id);
@@ -194,7 +239,12 @@
     const sort = e.target.closest("[data-sort]"), pick = e.target.closest("[data-add]");
     if (e.target.id === "download") return download();
     if (e.target.closest(".bag-add")) return openAdd(k, pocketBox(k).querySelector(".add-box").hidden);
-    if (pick) { delete notes[k]; return add(k, Number(pick.dataset.add)); }
+    if (pick) return add(k, Number(pick.dataset.add));
+    if (e.target.closest(".to-other")) {
+      move(k, at);
+      POCKETS.forEach(([p]) => { if (pocketBox(p).querySelector(".add-box").hidden === false) drawAdd(p); });
+      return;
+    }
     if (sort) {
       const by = sort.dataset.sort, dir = sorted[k]?.by === by ? -sorted[k].dir : 1;
       sorted[k] = { by, dir };
@@ -204,10 +254,9 @@
       delete sorted[k];
     } else if (e.target.closest("button.bag-remove")) {
       bag[k].splice(at, 1);
-      delete notes[k];
     } else if (e.target.id === "undo") {
       reset();
-      [sorted, notes].forEach((o) => Object.keys(o).forEach((p) => delete o[p]));
+      Object.keys(sorted).forEach((p) => delete sorted[p]);
     } else return;
     draw();
     if (k && !pocketBox(k).querySelector(".add-box")?.hidden) drawAdd(k);
