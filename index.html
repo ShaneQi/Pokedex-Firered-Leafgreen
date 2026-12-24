@@ -11,6 +11,7 @@
     <a class="brand" href="./">FireRed &amp; LeafGreen Pokédex</a>
     <nav class="site-nav">
       <a href="./" data-nav="pokemon" aria-current="page">Pokémon</a>
+      <a href="search.html" data-nav="search">Advanced search</a>
       <a href="moves.html" data-nav="moves">Moves</a>
       <a href="items.html" data-nav="items">Items</a>
       <a href="areas.html" data-nav="areas">Areas</a>
@@ -28,41 +29,9 @@
   </header>
   <header class="top">
     <h1>Pokémon <span id="dex-progress" class="dex-progress" hidden></span></h1>
-    <div class="controls">
-      <div class="dex-toggle" role="group" aria-label="Pokédex">
-        <button type="button" data-dex="kanto" aria-pressed="true">Kanto</button>
-        <button type="button" data-dex="national" aria-pressed="false">National</button>
-      </div>
-      <div class="dex-toggle view-toggle" role="group" aria-label="View">
-        <button type="button" data-view="grid" aria-pressed="true">Grid</button>
-        <button type="button" data-view="list" aria-pressed="false">Stats list</button>
-      </div>
-      <input id="search" type="search" placeholder="Filter by name or number" aria-label="Filter Pokémon by name or number" autocomplete="off">
-    </div>
   </header>
   <main>
-    <div id="from-filters" class="threat-filters move-filters"></div>
-    <ul id="grid" class="grid" aria-live="polite"></ul>
-    <div id="list-wrap" class="scroll stats-list-wrap" hidden>
-      <table id="list" class="stats-list sortable">
-        <thead>
-          <tr>
-            <th data-sort="id" class="num">#</th>
-            <th data-sort="name" class="mon-col">Pokémon</th>
-            <th class="types-col">Types</th>
-            <th data-sort="s0" class="num">HP</th>
-            <th data-sort="s1" class="num">Atk</th>
-            <th data-sort="s2" class="num">Def</th>
-            <th data-sort="s3" class="num">SpA</th>
-            <th data-sort="s4" class="num">SpD</th>
-            <th data-sort="s5" class="num">Spe</th>
-            <th data-sort="total" class="num">Total</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p id="empty" class="empty" hidden>No Pokémon match.</p>
+    <ul id="grid" class="grid"></ul>
   </main>
   <footer class="foot">
     Data and sprites extracted from <a href="https://github.com/pret/pokefirered">pret/pokefirered</a>.

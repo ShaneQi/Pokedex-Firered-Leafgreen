@@ -7,7 +7,7 @@ const Dex = {
   DATA_VERSION: "",
   json: (url) => fetch(Dex.DATA_VERSION ? `${url}?v=${Dex.DATA_VERSION}` : url).then((r) => r.json()),
 
-  // Kanto/National choice, shared by every page.
+  // Kanto/National choice, shared by the pages that have the toggle.
   getDex() {
     try { return JSON.parse(sessionStorage.getItem("grid") || "{}").dex === "national" ? "national" : "kanto"; }
     catch { return "kanto"; }
@@ -29,6 +29,24 @@ const Dex = {
   typeLink: (t, label = t) => `<a class="pill type-bg-${t.toLowerCase()}" href="${Dex.typeUrl(t)}" title="${t} type">${label}</a>`,
   // How much `attack` does to a Pokémon of the `defend` types (a type or a list), from matchups.json's typeChart.
   effectiveness: (chart, attack, defend) => [].concat(defend).reduce((m, d) => m * (chart[attack]?.[d] ?? 1), 1),
+  // Gen III abilities that change what hurts a Pokémon.
+  ABILITY_DEFENSE: {
+    "Levitate": (t, m) => (t === "Ground" ? 0 : m),
+    "Flash Fire": (t, m) => (t === "Fire" ? 0 : m),
+    "Volt Absorb": (t, m) => (t === "Electric" ? 0 : m),
+    "Water Absorb": (t, m) => (t === "Water" ? 0 : m),
+    "Thick Fat": (t, m) => (t === "Fire" || t === "Ice" ? m / 2 : m),
+    "Wonder Guard": (t, m) => (m > 1 ? m : 0),
+  },
+  // Damage a species takes from each attacking type: {type: multiplier}. `abilities` are names; one counts only when
+  // it's the species' only ability.
+  typeDefense(chart, types, abilities) {
+    const fx = abilities.length === 1 ? Dex.ABILITY_DEFENSE[abilities[0]] : null;
+    return Object.fromEntries(Dex.TYPES.map((t) => {
+      const m = Dex.effectiveness(chart, t, types);
+      return [t, fx ? fx(t, m) : m];
+    }));
+  },
   multText: (m) => ({ 4: "×4", 2: "×2", 1: "×1", 0.5: "×½", 0.25: "×¼", 0: "×0" })[m] ?? `×${m}`,
 
   // The full type chart: attacking types as rows and defending types as columns, or the other way round when
@@ -90,6 +108,23 @@ const Dex = {
       <span class="t-name">${Dex.esc(p.name)}</span>
       ${note ? `<span class="t-how muted">${note}</span>` : ""}
     </a></li>`;
+  },
+
+  // A Pokémon in the big grid (the Pokémon tab and Advanced search): sprite, number, name, types, and its state in the
+  // save; `note` is an extra line, like the value the list is sorted by.
+  dexCard(p, note = "") {
+    const li = document.createElement("li");
+    li.className = "card";
+    const st = Dex.saveDex(p.id); // from the imported save, if any
+    if (st) li.classList.add(`save-${st}`);
+    li.innerHTML = `
+      <a href="pokemon.html?id=${p.id}">
+        <img src="sprites/front/${Dex.pad(p.id)}.png" alt="" width="64" height="64" loading="lazy">
+        <div class="num">#${Dex.pad(p.id)}${Dex.saveTag(p.id)}</div>
+        <span class="name">${p.name}</span>
+      </a>
+      <div class="types">${p.types.map(Dex.typeText).join('<span class="sep">·</span>')}</div>${Dex.monVer(p)}${note}`;
+    return li;
   },
 
   // The in-game region map (images/maps/<key>.png, 192×144) with clickable places.
@@ -635,7 +670,7 @@ Dex.importSave = async (file) => {
   const foot = document.querySelector(".foot");
   if (!foot) return;
   const LOCAL = ["dexThreatFilters", "dexSaveHidden", "dexTmFirst", "dexLvOnly"];
-  const SESSION = ["grid", "gridScroll", "areasMap", "areasQ", "movesFilters", "itemsFilters", "achievementsFilter", "leaguePicks"];
+  const SESSION = ["grid", "gridScroll", "searchFilters", "searchScroll", "areasMap", "areasQ", "movesFilters", "itemsFilters", "achievementsFilter", "leaguePicks"];
   const b = document.createElement("button");
   b.type = "button";
   b.className = "link-btn foot-reset";
@@ -644,6 +679,7 @@ Dex.importSave = async (file) => {
   b.addEventListener("click", () => {
     if (!confirm("Reset preferences? Filters, Kanto/National, searches and the Save progress switch go back to their defaults. Your imported save is kept.")) return;
     try { LOCAL.forEach((k) => localStorage.removeItem(k)); SESSION.forEach((k) => sessionStorage.removeItem(k)); } catch {}
+    Dex.onReset?.(); // Advanced search also keeps its filters in the address
     location.reload();
   });
   foot.append(" · ", b);

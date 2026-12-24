@@ -7,14 +7,15 @@ you see here is exactly what's in the cartridge.
 
 ## Features
 
-- All 386 Pokémon the games know about, with their in-game front sprites
-- Switch between the **Kanto** Pokédex (#001–151) and the **National** Pokédex (#001–386)
-- Search by name or number
-- Show only what you can get in FireRed or in LeafGreen; Pokémon only one of them has are tagged
-- Filter by where a Pokémon comes from: caught in Kanto, caught on the Sevii Islands, a gift,
-  in-game trade or prize, evolving, evolving by trading, breeding, a legendary encounter,
-  a trade from Ruby, Sapphire or Emerald, or events only. Turn on **Only** to leave out those that also come another way
-- With a save imported, use the **Visibility** toggles to show or hide Unknown, Seen (not yet caught) and Caught Pokémon
+- All 386 Pokémon the games know about in one grid, with their in-game front sprites; Pokémon only one version has are tagged
+- An **Advanced search** tab that finds Pokémon by any mix of filters: name, number or category; region; types
+  (any or all of them, one or two types, types to leave out); weaknesses and resistances; moves it can learn (a move, any
+  damaging move of a type, or any move that causes a status, by level up, TM/HM, tutor or egg, and by which level);
+  ability; base stats, their total and the highest one; version, how you get it, place, encounter method and wild held
+  item; evolution stage, method and level; egg group, gender and egg cycles; EV yield, growth rate, catch rate, EXP yield,
+  friendship, height and weight. Sort by number, name, any stat, size, catch rate or EXP yield, as a grid or a stats list.
+  With a save imported, filter by Caught, Seen or Unknown, or to what's in your party and boxes. The address keeps the
+  search, so it can be bookmarked or shared
 - Tap any Pokémon for its page: FireRed and LeafGreen Pokédex entries, height and
   weight, abilities, base stats, gender ratio, wild held items, training and breeding
   info, and a shiny sprite toggle
