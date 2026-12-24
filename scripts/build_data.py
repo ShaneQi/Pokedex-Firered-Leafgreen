@@ -788,17 +788,21 @@ def other_ways(order, wild, special, evos, pre, egg_groups) -> dict[str, dict]:
     return out
 
 
-def sources(details: dict[int, dict], regions: dict[str, str], obtainable: set[int]) -> dict[int, list[str]]:
-    """Every way to get each species into FireRed/LeafGreen, for the Pokémon tab's "Comes from" filter:
-    "kanto" / "sevii" (caught there, one-off battles included), "gift" (gift, egg, sale, prize or in-game
-    trade), "evolve", "breed" and "legendary" (battled, roaming or at an event). A species with none of
-    these is "rse" (traded in from Ruby, Sapphire or Emerald) or "event" (EVENT_ONLY)."""
+def sources(details: dict[int, dict], regions: dict[str, str], version: str) -> dict[int, list[str]]:
+    """Every way to get each species within one version ("FR" or "LG"), trading with no other game, for the
+    Pokémon tab's "Comes from" filter: "kanto" / "sevii" (caught there, one-off battles included), "gift"
+    (gift, egg, sale, prize or in-game trade), "evolve", "breed" and "legendary" (battled, roaming or at an
+    event). Empty when that version doesn't have it."""
     out = {n: set() for n in details}
     region_key = {"Kanto": "kanto", "Sevii Islands": "sevii"}
+    evolutions, eggs = [], []  # (from, to), (egg, its possible parents)
     for n, d in details.items():
         for r in d["where"]["wild"]:
-            out[n].add(region_key[regions[r["area"]]])
+            if version in r["versions"]:
+                out[n].add(region_key[regions[r["area"]]])
         for e in d["where"]["special"]:
+            if version not in e["versions"]:
+                continue
             if e["kind"] in ("Gift", "Egg", "Buy", "Prize", "Trade"):
                 out[n].add("gift")
             elif n in LEGENDARIES:
@@ -807,28 +811,31 @@ def sources(details: dict[int, dict], regions: dict[str, str], obtainable: set[i
                 out[n].add(region_key[regions[e["area"]]])
 
         def walk(node):
+            """The family's species; collects its evolutions that can happen."""
+            ids = [node["id"]]
             for nxt in node["next"]:
-                if node["id"] in obtainable and not nxt.get("note", "").startswith("Not possible"):
-                    out[nxt["id"]].add("evolve")
-                walk(nxt)
-
-        def family(node):
-            return [node["id"], *(i for nxt in node["next"] for i in family(nxt))]
+                if not nxt.get("note", "").startswith("Not possible"):
+                    evolutions.append((node["id"], nxt["id"]))
+                ids += walk(nxt)
+            return ids
 
         tree = d["evolution"]
         if tree["id"] != n:
             continue  # each family once, from its first stage
-        walk(tree)
+        family = walk(tree)
         # An egg holds the family's first stage, or the second without the incense (see INCENSE_BABIES).
         egg = tree["next"][0]["id"] if d["name"].upper() in INCENSE_BABIES else n
-        if any(i in obtainable and not {"Undiscovered", "Ditto"} & set(details[i]["eggGroups"]) for i in family(tree)):
-            out[egg].add("breed")
-    for n, ks in out.items():
-        if bool(ks) != (n in obtainable):
-            raise ValueError(f"{details[n]['name']}: sources {ks} don't match obtainable")
-        if not ks:
-            ks.add("event" if n in EVENT_ONLY else "rse")
-    order = ["kanto", "sevii", "gift", "evolve", "breed", "legendary", "rse", "event"]
+        eggs.append((egg, [i for i in family if not {"Undiscovered", "Ditto"} & set(details[i]["eggGroups"])]))
+    # Evolving and breeding need a Pokémon this version has, so repeat until nothing new turns up.
+    size = -1
+    while size != (size := sum(map(len, out.values()))):
+        for a, b in evolutions:
+            if out[a]:
+                out[b].add("evolve")
+        for egg, parents in eggs:
+            if any(out[i] for i in parents):
+                out[egg].add("breed")
+    order = ["kanto", "sevii", "gift", "evolve", "breed", "legendary"]
     return {n: [k for k in order if k in ks] for n, ks in out.items()}
 
 
@@ -1210,9 +1217,15 @@ def main() -> None:
         obtainable |= more
     for s in matchups["species"]:
         s["obtainable"] = s["id"] in obtainable
-    from_ = sources(details, {a["id"]: a["region"] for a in areas["areas"]}, obtainable)
+    regions = {a["id"]: a["region"] for a in areas["areas"]}
+    ways_in = {v: sources(details, regions, v) for v in BOTH}
     for g in grid:
-        g["from"] = from_[g["id"]]
+        n = g["id"]
+        g["from"] = {v: ways_in[v][n] for v in BOTH if ways_in[v][n]}
+        if bool(g["from"]) != (n in obtainable):
+            raise ValueError(f"{g['name']}: sources {g['from']} don't match obtainable")
+        if not g["from"]:
+            g["from"] = {"other": ["event" if n in EVENT_ONLY else "rse"]}
 
     out = ROOT / "data/pokemon.json"
     json_out.write(out, grid)

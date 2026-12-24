@@ -12,6 +12,9 @@
   let dex = saved.dex === "national" ? "national" : "kanto";
   search.value = saved.q || "";
 
+  // Which version has it: "" shows every Pokémon, "FR"/"LG" those you can get in that version without
+  // trading with another game. Shared with area pages and Trades & gifts.
+  let version = localStorage.getItem("areaVersion") || "";
   // Where a Pokémon comes from, every way that works; each has at least one. None picked means all;
   // several picked shows Pokémon that come from any of them.
   const FROM = [
@@ -19,15 +22,22 @@
     ["evolve", "Evolve"], ["breed", "Breed"], ["legendary", "Legendary encounter"],
     ["rse", "Trade from Ruby, Sapphire or Emerald"], ["event", "Event only"],
   ];
+  const OUTSIDE = ["rse", "event"]; // in neither version, so left out while one is picked
   let from = FROM.map(([k]) => k).filter((k) => (saved.from || []).includes(k));
   const filters = document.getElementById("from-filters");
   filters.innerHTML = `
-    <div class="frow" role="group" aria-label="Comes from"><span class="flabel">Comes from</span>
+    <div class="frow"><span class="flabel">Version</span>
+      <div class="dex-toggle" role="group" aria-label="Version">
+        ${[["", "Both"], ["FR", "FireRed"], ["LG", "LeafGreen"]].map(([v, text]) => `<button type="button" data-ver="${v}">${text}</button>`).join("")}
+      </div>
+    </div>
+    <div class="frow" id="from-row" role="group" aria-label="Comes from"><span class="flabel">Comes from</span>
       ${FROM.map(([k, text]) => `<button type="button" class="fchip" data-from="${k}" aria-pressed="false">${text}</button>`).join("")}
     </div>
     <div class="frow fcount"><span id="mon-count" class="muted"></span>
       <button type="button" class="link-btn" id="from-reset" hidden>Clear filters</button></div>`;
-  const fromRow = filters.querySelector(".frow");
+  const verButtons = filters.querySelectorAll("[data-ver]");
+  const fromRow = document.getElementById("from-row");
   const fromChips = filters.querySelectorAll(".fchip");
   const fromReset = document.getElementById("from-reset");
   const count = document.getElementById("mon-count");
@@ -61,7 +71,7 @@
         <div class="num">#${pad(p.id)}${tag}</div>
         <span class="name">${p.name}</span>
       </a>
-      <div class="types">${types}</div>`;
+      <div class="types">${types}</div>${Dex.monVer(p)}`;
     return li;
   }
 
@@ -78,7 +88,7 @@
       <td class="num lead">${pad(p.id)}</td>
       <td class="mon-col"><a href="pokemon.html?id=${p.id}">
         <img src="sprites/front/${pad(p.id)}.png" alt="" width="40" height="40" loading="lazy">
-        <span class="mon-text"><span class="name">${p.name}</span>${Dex.saveTag(p.id)}<span class="types mobile-types"><span class="muted">#${pad(p.id)}</span> ${types}</span></span>
+        <span class="mon-text"><span class="name">${p.name}</span>${Dex.monVer(p)}${Dex.saveTag(p.id)}<span class="types mobile-types"><span class="muted">#${pad(p.id)}</span> ${types}</span></span>
       </a></td>
       <td class="types types-col">${types}</td>
       ${stats.map((v) => `<td class="num stat"><span class="sv">${v}</span><span class="sb" style="width:${Math.min(100, (v / 180) * 100)}%;background:${statColor(v)}"></span></td>`).join("")}
@@ -120,10 +130,12 @@
 
   function render() {
     const q = search.value.trim().toLowerCase().replace(/^#/, "");
+    if (version) from = from.filter((k) => !OUTSIDE.includes(k));
     let shown = 0;
     for (const { p, el, tr, key } of cards) {
       const visible = (dex === "national" || p.kanto) && (!q || key.includes(q))
-        && (!from.length || from.some((k) => p.from?.includes(k)));
+        && (!version || Dex.monFrom(p, version).length > 0)
+        && (!from.length || from.some((k) => Dex.monFrom(p, version).includes(k)));
       el.hidden = !visible;
       tr.hidden = !visible;
       if (visible) shown++;
@@ -132,7 +144,9 @@
     count.textContent = `${shown} of ${pokemon.filter((p) => dex === "national" || p.kanto).length} Pokémon`;
     fromRow.classList.toggle("picking", from.length > 0);
     fromChips.forEach((b) => b.setAttribute("aria-pressed", String(from.includes(b.dataset.from))));
-    fromReset.hidden = !from.length;
+    fromChips.forEach((b) => { b.hidden = !!version && OUTSIDE.includes(b.dataset.from); });
+    verButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ver === version)));
+    fromReset.hidden = !from.length && !version;
     grid.hidden = view !== "grid";
     listWrap.hidden = view !== "list" || shown === 0;
     viewButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
@@ -169,8 +183,19 @@
       render();
     })
   );
+  const setVersion = (v) => {
+    version = v;
+    version ? localStorage.setItem("areaVersion", version) : localStorage.removeItem("areaVersion");
+  };
+  verButtons.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      setVersion(btn.dataset.ver);
+      render();
+    })
+  );
   fromReset.addEventListener("click", () => {
     from = [];
+    setVersion("");
     render();
   });
   search.addEventListener("input", render);

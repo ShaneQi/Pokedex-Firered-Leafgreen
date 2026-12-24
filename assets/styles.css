@@ -883,6 +883,9 @@ a.st:hover, .where-table a.st:hover { text-decoration: none; }
 @media (max-width: 600px) { .toc-label { flex-basis: 100%; } }
 /* Moves tab filters: no chip pressed means all; once some are, the rest fade. */
 .move-filters { margin: 0 0 12px; }
+#from-filters .dex-toggle button { font-size: 0.85rem; padding: 4px 12px; }
+#from-filters .fchip[hidden] { display: none; }
+.card .ver { margin: 4px 0 0; }
 .move-filters .fchip.ftype { text-decoration: none; }
 .move-filters .frow.picking .fchip[aria-pressed="false"] { opacity: 0.45; }
 .move-filters .frow:not(.picking) .fchip:not(.ftype) { background: #fff; color: var(--text); border-color: var(--border); }

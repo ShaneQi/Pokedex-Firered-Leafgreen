@@ -182,6 +182,7 @@ ${trades.length ? `
 
     <section class="panel where" id="where">
       <h2>Where to find</h2>
+      ${obtainableIn(list.find((s) => s.id === p.id))}
       ${whereToFind(p.where)}
     </section>
 
@@ -326,6 +327,14 @@ ${trades.length ? `
     }).join("");
     return `<div class="trade-list">${rows}</div>
       <p class="muted note">Trades with people in the game. The Pokémon you get keeps its nickname and its original trainer (OT), so it gets 1.5× Exp. but may not obey you at high levels without enough badges.</p>`;
+  }
+
+  // Whether both versions have it, or just one (nothing for Pokémon from other games: the section says so).
+  function obtainableIn(s) {
+    if (!s.from || s.from.other) return "";
+    const v = Object.keys(s.from);
+    return `<p class="obtain-in"><b>Obtainable in:</b> ${v.length === 2 ? "both FireRed and LeafGreen"
+      : v[0] === "FR" ? "FireRed only. In LeafGreen it has to be traded in." : "LeafGreen only. In FireRed it has to be traded in."}</p>`;
   }
 
   function whereToFind(w) {

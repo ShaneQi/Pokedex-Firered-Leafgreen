@@ -72,6 +72,11 @@ const Dex = {
       <th class="num">Power</th><th class="num">Acc.</th><th class="num">PP</th></tr></thead>`;
   },
 
+  // Every way to get a Pokémon (`from` in data/pokemon.json), in one version ("FR"/"LG") or, with none, in any.
+  // Its keys are the versions that have it, or "other" when neither does.
+  monFrom: (p, version) => version ? p.from?.[version] || [] : Object.values(p.from || {}).flat(),
+  // The FireRed/LeafGreen tag of a Pokémon only one version has.
+  monVer: (p) => p.from && !p.from.other ? Dex.ver(Object.keys(p.from)) : "",
   // A FireRed/LeafGreen tag for things only in one version; nothing when in both.
   ver: (v) => v.length === 2 ? "" : v[0] === "FR"
     ? ' <span class="ver fr" title="FireRed only">FireRed</span>'

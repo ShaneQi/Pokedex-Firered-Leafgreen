@@ -10,6 +10,7 @@ you see here is exactly what's in the cartridge.
 - All 386 Pokémon the games know about, with their in-game front sprites
 - Switch between the **Kanto** Pokédex (#001–151) and the **National** Pokédex (#001–386)
 - Search by name or number
+- Show only what you can get in FireRed or in LeafGreen; Pokémon only one of them has are tagged
 - Filter by where a Pokémon comes from: caught in Kanto, caught on the Sevii Islands, a gift,
   in-game trade or prize, evolving, breeding, a legendary encounter,
   a trade from Ruby, Sapphire or Emerald, or events only
