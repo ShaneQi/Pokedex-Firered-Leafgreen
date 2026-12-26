@@ -510,6 +510,49 @@ SPECIAL = [
     ("SEEL", "Trade", "Cinnabar Island, Pokémon Lab", None, BOTH, "For a Ponyta"),
 ]
 
+# Where each SPECIAL Pokémon is on the maps: (place as in SPECIAL, species or None for everything there, map,
+# the person, ball or Pokémon in its map.json, the flag set once it's received, traded or fought there).
+# The person or thing is named by its script's end (EventScript_<name>), or by its graphics when it has no
+# script. Prizes have no flag: you can buy them again and again. Only the roaming beasts have no spot.
+SPOTS = [
+    ("Pallet Town, Professor Oak's Lab", "BULBASAUR", "PalletTown_ProfessorOaksLab", "BulbasaurBall", "FLAG_SYS_POKEMON_GET"),
+    ("Pallet Town, Professor Oak's Lab", "CHARMANDER", "PalletTown_ProfessorOaksLab", "CharmanderBall", "FLAG_SYS_POKEMON_GET"),
+    ("Pallet Town, Professor Oak's Lab", "SQUIRTLE", "PalletTown_ProfessorOaksLab", "SquirtleBall", "FLAG_SYS_POKEMON_GET"),
+    ("Route 4, Pokémon Center", None, "Route4_PokemonCenter_1F", "MagikarpSalesman", "FLAG_BOUGHT_MAGIKARP"),
+    ("Celadon City, Condominiums roof", None, "CeladonCity_Condominiums_RoofRoom", "EeveeBall", "FLAG_GOT_EEVEE"),
+    ("Celadon City, Game Corner", None, "CeladonCity_GameCorner_PrizeRoom", "PrizeClerkMons", None),
+    ("Saffron City, Fighting Dojo", "HITMONLEE", "SaffronCity_Dojo", "HitmonleeBall", "FLAG_GOT_HITMON_FROM_DOJO"),
+    ("Saffron City, Fighting Dojo", "HITMONCHAN", "SaffronCity_Dojo", "HitmonchanBall", "FLAG_GOT_HITMON_FROM_DOJO"),
+    ("Silph Co. 7F", None, "SilphCo_7F", "LaprasGuy", "FLAG_GOT_LAPRAS_FROM_SILPH"),
+    ("Cinnabar Island, Pokémon Lab", "OMANYTE", "CinnabarIsland_PokemonLab_ExperimentRoom", "FossilScientist", "FLAG_REVIVED_HELIX"),
+    ("Cinnabar Island, Pokémon Lab", "KABUTO", "CinnabarIsland_PokemonLab_ExperimentRoom", "FossilScientist", "FLAG_REVIVED_DOME"),
+    ("Cinnabar Island, Pokémon Lab", "AERODACTYL", "CinnabarIsland_PokemonLab_ExperimentRoom", "FossilScientist", "FLAG_REVIVED_AMBER"),
+    ("Cinnabar Island, Pokémon Lab", "SEEL", "CinnabarIsland_PokemonLab_ExperimentRoom", "Garett", "FLAG_DID_SEELOR_TRADE"),
+    ("Cinnabar Island, Pokémon Lab", "ELECTRODE", "CinnabarIsland_PokemonLab_Lounge", "Clifton", "FLAG_DID_ESPHERE_TRADE"),
+    ("Cinnabar Island, Pokémon Lab", "TANGELA", "CinnabarIsland_PokemonLab_Lounge", "Norma", "FLAG_DID_TANGENY_TRADE"),
+    ("Five Island, Water Labyrinth", None, "FiveIsland_WaterLabyrinth", "EggGentleman", "FLAG_GOT_TOGEPI_EGG"),
+    ("Route 12", None, "Route12", "Snorlax", "FLAG_HIDE_ROUTE_12_SNORLAX"),
+    ("Route 16", None, "Route16", "Snorlax", "FLAG_HIDE_ROUTE_16_SNORLAX"),
+    ("Power Plant", "ELECTRODE", "PowerPlant", "Electrode1", "FLAG_FOUGHT_POWER_PLANT_ELECTRODE_1"),
+    ("Power Plant", "ELECTRODE", "PowerPlant", "Electrode2", "FLAG_FOUGHT_POWER_PLANT_ELECTRODE_2"),
+    ("Power Plant", "ZAPDOS", "PowerPlant", "Zapdos", "FLAG_FOUGHT_ZAPDOS"),
+    ("Seafoam Islands B4F", None, "SeafoamIslands_B4F", "Articuno", "FLAG_FOUGHT_ARTICUNO"),
+    ("Mt. Ember, summit", None, "MtEmber_Summit", "Moltres", "FLAG_FOUGHT_MOLTRES"),
+    ("Cerulean Cave B1F", None, "CeruleanCave_B1F", "Mewtwo", "FLAG_FOUGHT_MEWTWO"),
+    ("Three Island, Berry Forest", None, "ThreeIsland_BerryForest", "Lostelle", "FLAG_RESCUED_LOSTELLE"),  # it attacks when you talk to her
+    ("Navel Rock", "LUGIA", "NavelRock_Base", "Lugia", "FLAG_FOUGHT_LUGIA"),
+    ("Navel Rock", "HO_OH", "NavelRock_Summit", "OBJ_EVENT_GFX_HO_OH", "FLAG_FOUGHT_HO_OH"),
+    ("Birth Island", None, "BirthIsland_Exterior", "Triangle", "FLAG_FOUGHT_DEOXYS"),  # it comes out of the triangle
+    ("Route 2, house", None, "Route2_House", "Reyley", "FLAG_DID_MIMIEN_TRADE"),
+    ("Cerulean City, house", None, "CeruleanCity_House3", "Dontae", "FLAG_DID_ZYNX_TRADE"),
+    ("Underground Path, Route 5 entrance", None, "UndergroundPath_NorthEntrance", "Saige", "FLAG_DID_MS_NIDO_TRADE"),
+    ("Vermilion City, house", None, "VermilionCity_House2", "Elyssa", "FLAG_DID_CH_DING_TRADE"),
+    ("Route 11 gate, 2F", None, "Route11_EastEntrance_2F", "Turner", "FLAG_DID_NINA_TRADE"),
+    ("Route 18 gate, 2F", None, "Route18_EastEntrance_2F", "Haden", "FLAG_DID_MARC_TRADE"),
+]
+# Maps drawn for these spots though nothing else is there: theirs, and the lab's hallway, which joins its rooms.
+SPOT_MAPS = {m for _, _, m, _, _ in SPOTS} | {"CinnabarIsland_PokemonLab_Entrance"}
+
 # Breeding these gives the second stage: Azurill and Wynaut need the Sea/Lax Incense,
 # which can't be found in FireRed/LeafGreen.
 INCENSE_BABIES = {"AZURILL", "WYNAUT"}
@@ -696,9 +739,27 @@ def region_maps(src: Path) -> dict[str, tuple[str, list]]:
     return cells
 
 
-def areas_data(rows, order, island, special, dex_num, map_cells, floors) -> list[dict]:
+def special_spots(src: Path, flags: dict) -> dict[tuple, list[dict]]:
+    """(place, species or None) -> where SPOTS puts it: [{map, x, y, flag?}], with the tile from the map's
+    map.json and the flag's number. Fails if the map has no such object or its scripts never set the flag."""
+    out: dict[tuple, list[dict]] = {}
+    for place, sp, map_name, who, flag in SPOTS:
+        d = src / "data/maps" / map_name
+        objects = json.loads((d / "map.json").read_text(encoding="utf-8"))["object_events"]
+        hits = [o for o in objects if o.get("graphics_id") == who or str(o.get("script")).endswith(f"_EventScript_{who}")]
+        if len(hits) != 1:
+            raise ValueError(f"{map_name}: {len(hits)} objects for {who}")
+        if flag and not re.search(rf"^\s*setflag\s+{flag}\b", (d / "scripts.inc").read_text(encoding="utf-8"), re.M):
+            raise ValueError(f"{map_name} never sets {flag}")
+        out.setdefault((place, sp), []).append(
+            {"map": map_name, "x": hits[0]["x"], "y": hits[0]["y"], **({"flag": flags[flag]} if flag else {})})
+    return out
+
+
+def areas_data(rows, order, island, special, dex_num, map_cells, floors, spots) -> list[dict]:
     """Every location with wild Pokémon, a special encounter or a map worth showing, in story
-    order (STORY), with where it is on the region map. `floors` is location -> its maps."""
+    order (STORY), with where it is on the region map. `floors` is location -> its maps,
+    `spots` is special_spots()."""
     locs: dict[str, dict] = {}
 
     def loc(name):
@@ -726,7 +787,10 @@ def areas_data(rows, order, island, special, dex_num, map_cells, floors) -> list
             name = special_area(e["place"], names)
             e["area"] = area_slug(name) if name else None
             if name:
-                loc(name)["special"].append({"id": dex_num[sp], **{k: v for k, v in e.items() if k != "area"}})
+                at = spots.get((e["place"], sp)) or spots.get((e["place"], None))
+                if not at:
+                    raise ValueError(f"add {sp} at {e['place']} to SPOTS")
+                loc(name)["special"].append({"id": dex_num[sp], **{k: v for k, v in e.items() if k != "area"}, "spots": at})
 
     out = []
     story = [(chapter, name) for chapter, names in STORY for name in names]
@@ -1009,7 +1073,7 @@ def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
     """Render every map worth showing to images/areas/<Map>.png and list what's on it.
 
     Kept: every outdoor map and cave, and indoor maps with wild Pokémon, items, trainers,
-    shops, Game Corner prize counters, gifts or tutors. Returns {"floors": location -> [floor], "trainers": id -> info}."""
+    shops, Game Corner prize counters, gifts, tutors or a Pokémon from SPECIAL. Returns {"floors": location -> [floor], "trainers": id -> info}."""
     places, order, _ = place_names(src)
     group = json.loads(read(src, "src/data/wild_encounters.json"))["wild_encounter_groups"][0]
     wild_maps = {e["map"] for e in group["encounters"]}
@@ -1034,7 +1098,7 @@ def map_floors(src: Path, items: dict, move_data: dict, dex_num: dict) -> dict:
         if mj["name"].endswith("_Connection"):
             continue  # a stand-in the routes show at their edges (SaffronCity_Connection); nobody walks on it
         c = map_contents(src, mj, labels, all_trainers, shown_items, tutor_moves)
-        if mj.get("map_type") == "MAP_TYPE_INDOOR" and mj["id"] not in wild_maps and not any(c.values()):
+        if mj.get("map_type") == "MAP_TYPE_INDOOR" and mj["id"] not in wild_maps and mj["name"] not in SPOT_MAPS and not any(c.values()):
             continue
         img = renderer.render(mj)
         # Lossless: most maps use under 256 colours, which a palette PNG stores in a third of the size.
@@ -1121,7 +1185,8 @@ def main() -> None:
                         "Tanoby Key": ["Sevault Canyon"]}.items():
         map_cells[name] = {"key": map_cells[hosts[0]]["key"], "cells": [c for h in hosts for c in map_cells[h]["cells"]]}
     areas = {"maps": [{"key": k, "name": v} for k, v in REGION_MAPS.items()],
-             "areas": areas_data(wild_rows, place_order, island, special, dex_num, map_cells, floors["floors"]),
+             "areas": areas_data(wild_rows, place_order, island, special, dex_num, map_cells, floors["floors"],
+                                special_spots(src, flag_ids)),
              "trainers": floors["trainers"],
              "places": places}  # also adds "area" to special entries
     egg_groups = {sp: [EGG_GROUPS[e] for e in re.findall(r"EGG_GROUP_(\w+)", field(info[sp], "eggGroups"))]

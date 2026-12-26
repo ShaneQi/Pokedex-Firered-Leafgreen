@@ -266,6 +266,42 @@
       style="left:${((x + 0.5) / f.w) * 100}%;top:${((y + 0.5) / f.h) * 100}%">${switchIcon}</button>`).join("");
   const switchState = (on) => on ? "Shown: switch on (the statues' eyes turn red)." : "Shown: switch off, as you first find the mansion.";
 
+  // Other Pokémon (gifts, trades, one-time battles): each spot shows the Pokémon's sprite, or the first one's and
+  // how many more. Tapping it opens a card. With a save, a spot fades once everything there is done.
+  const spotDone = (s) => !!Dex.save && s.flag != null && Dex.saveFlag(s.flag);
+  const isPick = (r) => /\bpick (one|it)\b/i.test(r.note || ""); // one of several: taking one rules out the rest
+  const taken = (r, s) => spotDone(s) || (isPick(r) && a.special.some((o) => isPick(o) && o.spots.some(spotDone)));
+  const TAKEN = { Trade: "Traded", Buy: "Bought", Battle: "Battled", Event: "Battled" };
+  const takenTag = (r, s) => taken(r, s) ? ` <span class="save-tag">${isPick(r) ? "Picked one" : TAKEN[r.kind] || "Received"}</span>` : "";
+  const monSpots = (f) => {
+    const spots = new Map();
+    for (const r of a.special) {
+      for (const s of shows(r) ? r.spots.filter((x) => x.map === f.map) : []) {
+        const k = `${s.x},${s.y}`;
+        spots.set(k, spots.get(k) || { x: s.x, y: s.y, here: [] });
+        spots.get(k).here.push({ r, s });
+      }
+    }
+    return [...spots.values()];
+  };
+  const hasMons = (f) => a.special.some((r) => r.spots.some((s) => s.map === f.map));
+  const monIcon = (id) => `<img src="sprites/front/${pad(id)}.png" alt="" width="28" height="28">`;
+  // Kept inside the map when the spot is right on its edge.
+  const inside = (pct) => `clamp(13px, ${pct}%, calc(100% - 13px))`;
+  const monMarkers = (f, fi) => monSpots(f).map(({ x, y, here }) => {
+    const ids = [...new Set(here.map((h) => h.r.id))];
+    const label = ids.map((n) => mons[n].name).join(", ");
+    const lifted = f.items.some((it) => it.hidden && it.x === x && it.y === y);
+    return `<button type="button" class="mk-mon${here.every((h) => taken(h.r, h.s)) ? " mk-done" : ""}${lifted ? " lifted" : ""}" data-mon="${fi}" data-x="${x}" data-y="${y}" title="${esc(label)}" aria-label="${esc(label)}"
+      style="left:${inside(((x + 0.5) / f.w) * 100)};top:${inside(((y + 0.5) / f.h) * 100)}"><span class="mk-face">${monIcon(ids[0])}</span>${ids.length > 1 ? `<b>+${ids.length - 1}</b>` : ""}</button>`;
+  }).join("");
+  const monLevel = (r) => r.level ? `Lv. ${r.level}` : r.kind === "Trade" ? "Same level as yours" : "";
+  const monCard = (here) => `<div class="mp-head"><b class="mp-name">Other Pokémon</b>
+      <button type="button" class="mp-close" aria-label="Close">×</button></div>
+    <div class="mp-mons">${here.map(({ r, s }) => `<div class="mp-mon">${mon(r.id, r.versions)}
+      <div class="small"><span class="kind kind-${r.kind.toLowerCase()}">${esc(r.kind)}</span>${takenTag(r, s)}
+        <span class="muted">${esc([monLevel(r), r.note].filter(Boolean).join(" · "))}</span></div></div>`).join("")}</div>`;
+
   // Ways out to other places: doors and cave mouths (a door icon) and map edges (an arrow and
   // the neighbour's name). Tapping one opens a card with where it leads and a link to that page.
   const door = '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 11V1.5h7V11M1 11h10" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.6" cy="6.6" r="0.9" fill="currentColor"/></svg>';
@@ -297,7 +333,7 @@
   const floors = a.areas.map((f, fi) => `
     <section class="panel area-part floor" id="map-${esc(f.map)}">
       ${(() => {
-        const toggle = f.walls?.length || /class="mk/.test(markers(f) + linkMarkers(f) + padMarkers(f, fi) + gateMarkers(f, fi) + exitMarkers(f, fi))
+        const toggle = f.walls?.length || /class="mk/.test(markers(f) + linkMarkers(f) + padMarkers(f, fi) + gateMarkers(f, fi) + exitMarkers(f, fi)) || hasMons(f)
           ? `<button type="button" class="fmap-toggle" aria-pressed="true" title="Show or hide the markers on this map">Markers: on</button>` : "";
         const title = floorTitle(f) ? `<h2>${esc(floorTitle(f))}${hereTag(f)}</h2>` : "";
         return toggle ? `<div class="floor-head">${title || "<span></span>"}${toggle}</div>` : title;
@@ -306,8 +342,9 @@
         <figure class="fmap">
           <div class="fmap-scroll" style="width:min(100%, ${f.w * 32}px);aspect-ratio:${f.w}/${f.h}"><div class="fmap-inner">
             <img src="images/areas/${f.map}.png" alt="Map of ${esc(f.name || a.name)}" width="${f.w * 16}" height="${f.h * 16}" loading="lazy">
-            ${wallLayer(f, fi)}${gateMarkers(f, fi)}${markers(f)}${linkMarkers(f)}${padMarkers(f, fi)}${exitMarkers(f, fi)}
+            ${wallLayer(f, fi)}${gateMarkers(f, fi)}${markers(f)}${linkMarkers(f)}${padMarkers(f, fi)}${exitMarkers(f, fi)}${hasMons(f) ? `<div class="mk-mons" data-f="${fi}"></div>` : ""}
           </div></div>
+          ${hasMons(f) ? `<figcaption class="muted small"><span class="mk-mon key"><span class="mk-face">${monIcon(monSpots(f)[0]?.here[0].r.id ?? a.special[0].id)}</span></span> Gift, trade or one-time Pokémon: tap one for details.</figcaption>` : ""}
           ${f.walls?.length ? `<figcaption class="muted small"><span class="wall-key"></span> Invisible wall: looks like floor in the game, but you can't walk through it.</figcaption>` : ""}
           ${f.gates?.length ? `<figcaption class="muted small switch-key"><span><span class="mk-switch key">${switchIcon}</span> Statue switch: all the mansion's statues work one switch.
             Press any of them and every <span class="gate-key start-closed"></span> closed gate opens and every <span class="gate-key start-open"></span> open one closes, on every floor.
@@ -323,7 +360,8 @@
           ${(f.methods || []).map((m) => `<div class="list list-wide">${methodTable(m)}</div>`).join("")}
           ${pickups(f)}${trainerTable(f)}${giftTable(f)}${shopTable(f)}${prizeTable(f)}${tutorTable(f)}
           ${!f.methods?.length && !f.items.length && !f.trainers.length && !f.gifts.length && !f.shops.length && !f.prizes?.length && !f.tutors.length
-            ? `<p class="muted">Nothing to pick up or battle here.</p>` : ""}
+            ? `<p class="muted">${hasMons(f) ? `Just the Pokémon on the map, listed under <a href="#other-pokemon">Other Pokémon here</a>.`
+              : f.links?.length > 1 ? "Just a way through to the other maps." : "Nothing to pick up or battle here."}</p>` : ""}
         </div>
       </div>
     </section>`).join("");
@@ -337,7 +375,8 @@
           <tr${rowAttrs(r)}>
             <td>${mon(r.id, r.versions)}</td>
             <td><span class="kind kind-${r.kind.toLowerCase()}">${esc(r.kind)}</span>
-              <div class="muted small">${esc(r.place)}${r.note ? ` · ${esc(r.note)}` : ""}</div></td>
+              <div class="muted small">${esc(r.place)}${r.note ? ` · ${esc(r.note)}` : ""}</div>
+              <button type="button" class="mp-link small show-spot" data-id="${r.id}" data-spots="${r.spots.map((s) => `${s.map},${s.x},${s.y}`).join(" ")}">Show on map ↑</button></td>
             <td class="num">${r.level ?? (r.kind === "Trade" ? "Same as yours" : "")}</td>
           </tr>`).join("")}</tbody>
       </table></div>
@@ -403,6 +442,7 @@
       d.querySelector(".method-count").textContent = countText(m.mons);
       d.closest(".list").hidden = !m.mons.some(shows);
     });
+    root.querySelectorAll(".mk-mons").forEach((el) => { el.innerHTML = monMarkers(a.areas[el.dataset.f], el.dataset.f); });
     const sum = root.querySelector("#area-summary");
     if (sum) sum.textContent = summaryText();
     const sv = root.querySelector("#area-save");
@@ -491,6 +531,26 @@
       const sw = [...root.querySelectorAll(`.mk-switch[data-switch="${g.dataset.gate}"]`)];
       sw[0]?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
       flash(sw);
+    }
+  });
+
+  // A Pokémon's mark opens its card; "Show on map" in the list below scrolls up to its mark(s) and flashes them.
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest(".mk-mon[data-mon]"), show = e.target.closest(".show-spot");
+    if (b) {
+      const at = monSpots(a.areas[b.dataset.mon]).find((s) => s.x === +b.dataset.x && s.y === +b.dataset.y);
+      if (Dex.popover) Dex.popover(b, b.title, monCard(at.here));
+      else location.href = `pokemon.html?id=${at.here[0].r.id}`;
+    } else if (show) {
+      const marks = show.dataset.spots.split(" ").map((s) => {
+        const [map, x, y] = s.split(",");
+        return document.getElementById(`map-${map}`)?.querySelector(`.mk-mon[data-x="${x}"][data-y="${y}"]`);
+      }).filter(Boolean);
+      if (!marks.length) return;
+      const fl = marks[0].closest(".floor");
+      if (fl.querySelector(".fmap.bare")) fl.querySelector(".fmap-toggle").click();
+      (marks.length > 1 ? fl.querySelector(".fmap-scroll") : marks[0]).scrollIntoView({ block: "center", behavior: "smooth" });
+      flash(marks);
     }
   });
 

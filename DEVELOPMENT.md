@@ -190,8 +190,8 @@ Where to find:
 
 Area maps and what's on them (`map_render.py`, `map_data.py`):
 
-- Every outdoor map and cave is drawn; indoor maps only if they have wild Pokémon or
-  something listed below. Prototype (link-cable) maps are skipped.
+- Every outdoor map and cave is drawn; indoor maps only if they have wild Pokémon,
+  something listed below or a gift or traded Pokémon. Prototype (link-cable) maps are skipped.
 - Drawing: `data/layouts/layouts.json` gives each map's block data (`map.bin`, u16 per
   16×16 metatile, id = low 10 bits) and tilesets. Each metatile is 8 tile entries (bottom
   layer 4, top layer 4; tile = low 10 bits, h/v flip bits 10/11, palette = top 4 bits).
@@ -225,6 +225,11 @@ Area maps and what's on them (`map_render.py`, `map_data.py`):
   teleporters, the pads on Silph Co. 3F and 8F) goes in the floor's `pads` as
   `{a: [x, y], b: [x, y], oneway?}`, each pair once (`link_floors`). `area.js` letters each
   pair, top to bottom, and tapping one lights up both ends.
+- Other Pokémon (`SPECIAL`): `SPOTS` in `build_data.py` names the person, ball or Pokémon in a map's
+  `map.json` each one comes from and the flag set once it's done; `special_spots` looks up the tile and the
+  flag's number, so each `special` entry in `areas.json` gets `spots: [{map, x, y, flag?}]`. The build fails
+  if an entry has no spot. Their rooms (`SPOT_MAPS`) are drawn even with nothing else in them. `area.js`
+  marks each spot with the Pokémon's sprite; tapping it opens a card.
 - Places with no region-map cell are drawn on their host's cells (S.S. Anne → Vermilion
   City, Silph Co. → Saffron City, Rocket Hideout → Celadon City, and so on; see
   `main()` in the script).

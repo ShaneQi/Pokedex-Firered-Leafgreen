@@ -499,6 +499,29 @@ main > .scroll { margin-top: 8px; }
 .mk-switch.key { position: static; transform: none; vertical-align: -4px; cursor: default; box-shadow: none; }
 .switch-key > span { display: block; }
 
+/* Gift, trade and one-time Pokémon: the sprite in a circle, with +N when more share the spot */
+.mk-mons { display: contents; }
+.mk-mon { --dy: -50%; position: absolute; transform: translate(-50%, var(--dy)); z-index: 2; width: 26px; height: 26px; padding: 0; box-sizing: border-box;
+  border-radius: 50%; border: 2px solid #7048e8; background: #fff; cursor: pointer; box-shadow: 0 0 0 1.5px #fff, 0 1px 4px rgba(0,0,0,.6); }
+.mk-face { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+.fmap-inner .mk-mon img, .mk-mon.key img { display: block; width: 28px; height: 28px; max-width: none; margin: -3px; image-rendering: auto; }
+/* A hidden item is on the same tile (the Leftovers under each Snorlax): sit just above its ring */
+.mk-mon.lifted { --dy: calc(-100% - 10px); }
+.mk-mon b { position: absolute; left: 65%; top: -7px; padding: 0 3px; border-radius: 7px; background: #7048e8; color: #fff; font: 700 9px/13px system-ui, sans-serif; }
+.mk-mon:hover, .mk-mon[aria-expanded="true"], .mk-mon.flash { border-color: #000; background: #ffd400; z-index: 3; }
+.mk-mon.flash { animation: mon-flash 0.5s 3; }
+@keyframes mon-flash { 50% { transform: translate(-50%, var(--dy)) scale(1.6); } }
+.mk-mon.key { position: relative; transform: none; flex: none; display: inline-block; z-index: auto; cursor: default; box-shadow: none; }
+.mp-mons { max-height: 50vh; overflow-y: auto; }
+.mp-mon { padding: 6px 0; }
+.mp-mon + .mp-mon { border-top: 1px solid var(--border); }
+.show-spot { margin-top: 4px; }
+@media (max-width: 600px) {
+  #other-pokemon .area-table th:nth-child(2) { width: 42%; }
+  #other-pokemon .area-table th:nth-child(3) { width: 4.5em; }
+  #other-pokemon .types .sep::after { content: "\200b"; } /* two types can wrap */
+}
+
 /* Ways out to other places (area.js): doors, and map edges with the neighbour's name */
 .mk-exit { position: absolute; transform: translate(-50%, -50%); z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
   min-width: 18px; height: 18px; padding: 0 3px; box-sizing: border-box; border-radius: 5px; border: 1.5px solid #fff;
