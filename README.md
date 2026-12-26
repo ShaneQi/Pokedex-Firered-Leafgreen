@@ -37,7 +37,8 @@ you see here is exactly what's in the cartridge.
   Below each map: the items on the ground (and hidden ones, with how to pick them up),
   every trainer with their Pokémon, levels and prize money, items people give you, shop
   stock with prices, the Celadon Game Corner prize counters (Pokémon, TMs and items, with coin
-  prices for each version), and move tutors. Hover a row to ring its spot on the map; click it
+  prices for each version), and move tutors. Gift, traded and one-time Pokémon (Snorlax, the
+  Power Plant's Electrode, the legendaries) are marked on the map too: tap one for its details. Hover a row to ring its spot on the map; click it
   to jump there. The areas list can be filtered by item too
 - **My save**: import your FireRed or LeafGreen save file (`.sav`, a cartridge backup, or an NX2Apple `.dmsync`) or a save state
   from Delta or VisualBoyAdvance-M (English games), which is as new as the moment you made it, and

@@ -244,7 +244,10 @@
      "place":"Pallet Town, Professor Oak's Lab",
      "level":5,
      "versions":["FR","LG"],
-     "note":"Pick one of Bulbasaur, Charmander and Squirtle"
+     "note":"Pick one of Bulbasaur, Charmander and Squirtle",
+     "spots":[
+      {"map":"PalletTown_ProfessorOaksLab","x":8,"y":4,"flag":2088}
+     ]
     },
     {
      "id":4,
@@ -252,7 +255,10 @@
      "place":"Pallet Town, Professor Oak's Lab",
      "level":5,
      "versions":["FR","LG"],
-     "note":"Pick one of Bulbasaur, Charmander and Squirtle"
+     "note":"Pick one of Bulbasaur, Charmander and Squirtle",
+     "spots":[
+      {"map":"PalletTown_ProfessorOaksLab","x":10,"y":4,"flag":2088}
+     ]
     },
     {
      "id":7,
@@ -260,7 +266,10 @@
      "place":"Pallet Town, Professor Oak's Lab",
      "level":5,
      "versions":["FR","LG"],
-     "note":"Pick one of Bulbasaur, Charmander and Squirtle"
+     "note":"Pick one of Bulbasaur, Charmander and Squirtle",
+     "spots":[
+      {"map":"PalletTown_ProfessorOaksLab","x":9,"y":4,"flag":2088}
+     ]
     }
    ],
    "mons":[72,129,116,98,90,120,130,117,99,54,79,1,4,7],
@@ -742,27 +751,33 @@
      "tutors":[],
      "links":[
       {
-       "x":18,
-       "y":46,
+       "x":17,
+       "y":22,
        "n":1,
-       "to":["East Building"]
-      },
-      {
-       "x":19,
-       "y":46,
-       "n":1,
-       "to":["East Building"]
+       "to":["House"]
       },
       {
        "x":18,
-       "y":41,
+       "y":46,
        "n":2,
        "to":["East Building"]
       },
       {
        "x":19,
-       "y":41,
+       "y":46,
        "n":2,
+       "to":["East Building"]
+      },
+      {
+       "x":18,
+       "y":41,
+       "n":3,
+       "to":["East Building"]
+      },
+      {
+       "x":19,
+       "y":41,
+       "n":3,
        "to":["East Building"]
       }
      ],
@@ -842,25 +857,59 @@
       {
        "x":7,
        "y":10,
-       "n":1,
+       "n":2,
        "to":["Route2"]
       },
       {
        "x":6,
        "y":10,
-       "n":1,
+       "n":2,
        "to":["Route2"]
       },
       {
        "x":8,
        "y":10,
-       "n":1,
+       "n":2,
        "to":["Route2"]
       },
       {
        "x":7,
        "y":1,
-       "n":2,
+       "n":3,
+       "to":["Route2"]
+      }
+     ],
+     "methods":[],
+     "exits":[]
+    },
+    {
+     "map":"Route2_House",
+     "name":"House",
+     "w":11,
+     "h":9,
+     "items":[],
+     "trainers":[],
+     "shops":[],
+     "prizes":[],
+     "gifts":[],
+     "tutors":[],
+     "links":[
+      {
+       "x":4,
+       "y":7,
+       "n":1,
+       "to":["Route2"]
+      },
+      {
+       "x":3,
+       "y":7,
+       "n":1,
+       "to":["Route2"]
+      },
+      {
+       "x":5,
+       "y":7,
+       "n":1,
        "to":["Route2"]
       }
      ],
@@ -875,7 +924,10 @@
      "place":"Route 2, house",
      "level":null,
      "versions":["FR","LG"],
-     "note":"For an Abra"
+     "note":"For an Abra",
+     "spots":[
+      {"map":"Route2_House","x":7,"y":2,"flag":584}
+     ]
     }
    ],
    "mons":[16,19,10,13,122],
@@ -1592,7 +1644,14 @@
       {"move":"mega-punch","who":"Mega Punch Tutor","x":47,"y":3},
       {"move":"mega-kick","who":"Mega Kick Tutor","x":50,"y":3}
      ],
-     "links":[],
+     "links":[
+      {
+       "x":12,
+       "y":5,
+       "n":1,
+       "to":["Pokemon Center 1F"]
+      }
+     ],
      "methods":[
       {
        "method":"Walking",
@@ -1728,6 +1787,40 @@
       {"x":11,"y":19,"to":"Route 3","area":"route-3","map":"Route3","edge":"down"},
       {"x":107,"y":9,"to":"Cerulean City","area":"cerulean-city","map":"CeruleanCity","edge":"right"}
      ]
+    },
+    {
+     "map":"Route4_PokemonCenter_1F",
+     "name":"Pokemon Center 1F",
+     "w":15,
+     "h":10,
+     "items":[],
+     "trainers":[],
+     "shops":[],
+     "prizes":[],
+     "gifts":[],
+     "tutors":[],
+     "links":[
+      {
+       "x":7,
+       "y":8,
+       "n":1,
+       "to":["Route4"]
+      },
+      {
+       "x":6,
+       "y":8,
+       "n":1,
+       "to":["Route4"]
+      },
+      {
+       "x":8,
+       "y":8,
+       "n":1,
+       "to":["Route4"]
+      }
+     ],
+     "methods":[],
+     "exits":[]
     }
    ],
    "special":[
@@ -1737,7 +1830,10 @@
      "place":"Route 4, Pokémon Center",
      "level":5,
      "versions":["FR","LG"],
-     "note":"A man sells it for ₽500"
+     "note":"A man sells it for ₽500",
+     "spots":[
+      {"map":"Route4_PokemonCenter_1F","x":1,"y":3,"flag":585}
+     ]
     }
    ],
    "mons":[19,21,23,27,56,72,129,116,98,130,54,79],
@@ -1783,33 +1879,39 @@
      "tutors":[],
      "links":[
       {
+       "x":15,
+       "y":17,
+       "n":1,
+       "to":["House 3"]
+      },
+      {
        "x":31,
        "y":21,
-       "n":1,
+       "n":2,
        "to":["Gym"]
       },
       {
        "x":13,
        "y":28,
-       "n":2,
+       "n":3,
        "to":["Bike Shop"]
       },
       {
        "x":14,
        "y":28,
-       "n":2,
+       "n":3,
        "to":["Bike Shop"]
       },
       {
        "x":29,
        "y":28,
-       "n":3,
+       "n":4,
        "to":["Mart"]
       },
       {
        "x":17,
        "y":11,
-       "n":4,
+       "n":5,
        "to":["House 5"]
       }
      ],
@@ -1932,19 +2034,19 @@
       {
        "x":5,
        "y":8,
-       "n":2,
+       "n":3,
        "to":["CeruleanCity"]
       },
       {
        "x":4,
        "y":9,
-       "n":2,
+       "n":3,
        "to":["CeruleanCity"]
       },
       {
        "x":6,
        "y":9,
-       "n":2,
+       "n":3,
        "to":["CeruleanCity"]
       }
      ],
@@ -1972,18 +2074,52 @@
       {
        "x":8,
        "y":18,
-       "n":1,
+       "n":2,
        "to":["CeruleanCity"]
       },
       {
        "x":7,
        "y":18,
-       "n":1,
+       "n":2,
        "to":["CeruleanCity"]
       },
       {
        "x":9,
        "y":18,
+       "n":2,
+       "to":["CeruleanCity"]
+      }
+     ],
+     "methods":[],
+     "exits":[]
+    },
+    {
+     "map":"CeruleanCity_House3",
+     "name":"House 3",
+     "w":11,
+     "h":9,
+     "items":[],
+     "trainers":[],
+     "shops":[],
+     "prizes":[],
+     "gifts":[],
+     "tutors":[],
+     "links":[
+      {
+       "x":4,
+       "y":7,
+       "n":1,
+       "to":["CeruleanCity"]
+      },
+      {
+       "x":3,
+       "y":7,
+       "n":1,
+       "to":["CeruleanCity"]
+      },
+      {
+       "x":5,
+       "y":7,
        "n":1,
        "to":["CeruleanCity"]
       }
@@ -2008,7 +2144,7 @@
       {
        "x":4,
        "y":7,
-       "n":4,
+       "n":5,
        "to":["CeruleanCity"]
       }
      ],
@@ -2047,19 +2183,19 @@
       {
        "x":4,
        "y":7,
-       "n":3,
+       "n":4,
        "to":["CeruleanCity"]
       },
       {
        "x":3,
        "y":7,
-       "n":3,
+       "n":4,
        "to":["CeruleanCity"]
       },
       {
        "x":5,
        "y":7,
-       "n":3,
+       "n":4,
        "to":["CeruleanCity"]
       }
      ],
@@ -2074,7 +2210,10 @@
      "place":"Cerulean City, house",
      "level":null,
      "versions":["FR","LG"],
-     "note":"For a Poliwhirl"
+     "note":"For a Poliwhirl",
+     "spots":[
+      {"map":"CeruleanCity_House3","x":2,"y":2,"flag":586}
+     ]
     }
    ],
    "mons":[72,129,116,98,130,54,79,124],
@@ -2592,10 +2731,9 @@
       {
        "x":31,
        "y":31,
-       "to":"Underground Path · North South Tunnel",
+       "to":"Underground Path · North Entrance",
        "area":"underground-path",
-       "map":"UndergroundPath_NorthSouthTunnel",
-       "via":"Underground Path North Entrance"
+       "map":"UndergroundPath_NorthEntrance"
       },
       {"x":25,"y":32,"to":"Saffron City","area":"saffron-city","map":"SaffronCity","via":"South Entrance"},
       {"x":23,"y":0,"to":"Cerulean City","area":"cerulean-city","map":"CeruleanCity","edge":"up"},
@@ -2647,6 +2785,30 @@
      ]
     },
     {
+     "map":"UndergroundPath_NorthEntrance",
+     "name":"North Entrance",
+     "w":13,
+     "h":10,
+     "items":[],
+     "trainers":[],
+     "shops":[],
+     "prizes":[],
+     "gifts":[],
+     "tutors":[],
+     "links":[
+      {
+       "x":7,
+       "y":4,
+       "n":1,
+       "to":["North South Tunnel"]
+      }
+     ],
+     "methods":[],
+     "exits":[
+      {"x":6,"y":8,"to":"Route 5","area":"route-5","map":"Route5"}
+     ]
+    },
+    {
      "map":"UndergroundPath_NorthSouthTunnel",
      "name":"North South Tunnel",
      "w":8,
@@ -2665,10 +2827,16 @@
      "prizes":[],
      "gifts":[],
      "tutors":[],
-     "links":[],
+     "links":[
+      {
+       "x":4,
+       "y":3,
+       "n":1,
+       "to":["North Entrance"]
+      }
+     ],
      "methods":[],
      "exits":[
-      {"x":4,"y":3,"to":"Route 5","area":"route-5","map":"Route5","via":"North Entrance"},
       {"x":3,"y":60,"to":"Route 6","area":"route-6","map":"Route6","via":"South Entrance"}
      ]
     }
@@ -2680,7 +2848,10 @@
      "place":"Underground Path, Route 5 entrance",
      "level":null,
      "versions":["FR"],
-     "note":"For a Nidoran♂"
+     "note":"For a Nidoran♂",
+     "spots":[
+      {"map":"UndergroundPath_NorthEntrance","x":5,"y":6,"flag":587}
+     ]
     },
     {
      "id":32,
@@ -2688,7 +2859,10 @@
      "place":"Underground Path, Route 5 entrance",
      "level":null,
      "versions":["LG"],
-     "note":"For a Nidoran♀"
+     "note":"For a Nidoran♀",
+     "spots":[
+      {"map":"UndergroundPath_NorthEntrance","x":5,"y":6,"flag":587}
+     ]
     }
    ],
    "mons":[29,32],
@@ -2907,15 +3081,21 @@
        "to":["Pokemon Fan Club"]
       },
       {
-       "x":29,
+       "x":19,
        "y":17,
        "n":3,
+       "to":["House 2"]
+      },
+      {
+       "x":29,
+       "y":17,
+       "n":4,
        "to":["Mart"]
       },
       {
        "x":14,
        "y":25,
-       "n":4,
+       "n":5,
        "to":["Gym"]
       }
      ],
@@ -3059,19 +3239,19 @@
       {
        "x":5,
        "y":19,
-       "n":4,
+       "n":5,
        "to":["VermilionCity"]
       },
       {
        "x":4,
        "y":19,
-       "n":4,
+       "n":5,
        "to":["VermilionCity"]
       },
       {
        "x":6,
        "y":19,
-       "n":4,
+       "n":5,
        "to":["VermilionCity"]
       }
      ],
@@ -3115,6 +3295,40 @@
      "exits":[]
     },
     {
+     "map":"VermilionCity_House2",
+     "name":"House 2",
+     "w":11,
+     "h":9,
+     "items":[],
+     "trainers":[],
+     "shops":[],
+     "prizes":[],
+     "gifts":[],
+     "tutors":[],
+     "links":[
+      {
+       "x":4,
+       "y":7,
+       "n":3,
+       "to":["VermilionCity"]
+      },
+      {
+       "x":3,
+       "y":7,
+       "n":3,
+       "to":["VermilionCity"]
+      },
+      {
+       "x":5,
+       "y":7,
+       "n":3,
+       "to":["VermilionCity"]
+      }
+     ],
+     "methods":[],
+     "exits":[]
+    },
+    {
      "map":"VermilionCity_Mart",
      "name":"Mart",
      "w":11,
@@ -3144,19 +3358,19 @@
       {
        "x":4,
        "y":7,
-       "n":3,
+       "n":4,
        "to":["VermilionCity"]
       },
       {
        "x":3,
        "y":7,
-       "n":3,
+       "n":4,
        "to":["VermilionCity"]
       },
       {
        "x":5,
        "y":7,
-       "n":3,
+       "n":4,
        "to":["VermilionCity"]
       }
      ],
@@ -3207,7 +3421,10 @@
      "place":"Vermilion City, house",
      "level":null,
      "versions":["FR","LG"],
-     "note":"For a Spearow"
+     "note":"For a Spearow",
+     "spots":[
+      {"map":"VermilionCity_House2","x":4,"y":4,"flag":589}
+     ]
     }
    ],
    "mons":[72,129,116,98,90,120,130,54,79,83],
@@ -3944,7 +4161,10 @@
      "place":"Route 11 gate, 2F",
      "level":null,
      "versions":["FR"],
-     "note":"For a Nidorino"
+     "note":"For a Nidorino",
+     "spots":[
+      {"map":"Route11_EastEntrance_2F","x":7,"y":3,"flag":593}
+     ]
     },
     {
      "id":33,
@@ -3952,7 +4172,10 @@
      "place":"Route 11 gate, 2F",
      "level":null,
      "versions":["LG"],
-     "note":"For a Nidorina"
+     "note":"For a Nidorina",
+     "spots":[
+      {"map":"Route11_EastEntrance_2F","x":7,"y":3,"flag":593}
+     ]
     }
    ],
    "mons":[23,27,21,96,72,129,116,98,130,54,79,30,33],
@@ -5131,6 +5354,21 @@
      "exits":[]
     },
     {
+     "map":"CeladonCity_Condominiums_RoofRoom",
+     "name":"Condominiums Roof Room",
+     "w":10,
+     "h":9,
+     "items":[],
+     "trainers":[],
+     "shops":[],
+     "prizes":[],
+     "gifts":[],
+     "tutors":[],
+     "links":[],
+     "methods":[],
+     "exits":[]
+    },
+    {
      "map":"CeladonCity_DepartmentStore_2F",
      "name":"Department Store 2F",
      "w":13,
@@ -5612,7 +5850,10 @@
      "place":"Celadon City, Condominiums roof",
      "level":25,
      "versions":["FR","LG"],
-     "note":null
+     "note":null,
+     "spots":[
+      {"map":"CeladonCity_Condominiums_RoofRoom","x":7,"y":3,"flag":611}
+     ]
     },
     {
      "id":63,
@@ -5620,7 +5861,10 @@
      "place":"Celadon City, Game Corner",
      "level":9,
      "versions":["FR"],
-     "note":"180 coins"
+     "note":"180 coins",
+     "spots":[
+      {"map":"CeladonCity_GameCorner_PrizeRoom","x":4,"y":2}
+     ]
     },
     {
      "id":63,
@@ -5628,7 +5872,10 @@
      "place":"Celadon City, Game Corner",
      "level":7,
      "versions":["LG"],
-     "note":"120 coins"
+     "note":"120 coins",
+     "spots":[
+      {"map":"CeladonCity_GameCorner_PrizeRoom","x":4,"y":2}
+     ]
     },
     {
      "id":35,
@@ -5636,7 +5883,10 @@
      "place":"Celadon City, Game Corner",
      "level":8,
      "versions":["FR"],
-     "note":"500 coins"
+     "note":"500 coins",
+     "spots":[
+      {"map":"CeladonCity_GameCorner_PrizeRoom","x":4,"y":2}
+     ]
     },
     {
      "id":35,
@@ -5644,7 +5894,10 @@
      "place":"Celadon City, Game Corner",
      "level":12,
      "versions":["LG"],
-     "note":"750 coins"
+     "note":"750 coins",
+     "spots":[
+      {"map":"CeladonCity_GameCorner_PrizeRoom","x":4,"y":2}
+     ]
     },
     {
      "id":147,
@@ -5652,7 +5905,10 @@
      "place":"Celadon City, Game Corner",
      "level":18,
      "versions":["FR"],
-     "note":"2,800 coins"
+     "note":"2,800 coins",
+     "spots":[
+      {"map":"CeladonCity_GameCorner_PrizeRoom","x":4,"y":2}
+     ]
     },
     {
      "id":147,
@@ -5660,7 +5916,10 @@
      "place":"Celadon City, Game Corner",
      "level":24,
      "versions":["LG"],
-     "note":"4,600 coins"
+     "note":"4,600 coins",
+     "spots":[
+      {"map":"CeladonCity_GameCorner_PrizeRoom","x":4,"y":2}
+     ]
     },
     {
      "id":123,
@@ -5668,7 +5927,10 @@
      "place":"Celadon City, Game Corner",
      "level":25,
      "versions":["FR"],
-     "note":"5,500 coins"
+     "note":"5,500 coins",
+     "spots":[
+      {"map":"CeladonCity_GameCorner_PrizeRoom","x":4,"y":2}
+     ]
     },
     {
      "id":127,
@@ -5676,7 +5938,10 @@
      "place":"Celadon City, Game Corner",
      "level":18,
      "versions":["LG"],
-     "note":"2,500 coins"
+     "note":"2,500 coins",
+     "spots":[
+      {"map":"CeladonCity_GameCorner_PrizeRoom","x":4,"y":2}
+     ]
     },
     {
      "id":137,
@@ -5684,7 +5949,10 @@
      "place":"Celadon City, Game Corner",
      "level":26,
      "versions":["FR"],
-     "note":"9,999 coins"
+     "note":"9,999 coins",
+     "spots":[
+      {"map":"CeladonCity_GameCorner_PrizeRoom","x":4,"y":2}
+     ]
     },
     {
      "id":137,
@@ -5692,7 +5960,10 @@
      "place":"Celadon City, Game Corner",
      "level":18,
      "versions":["LG"],
-     "note":"6,500 coins"
+     "note":"6,500 coins",
+     "spots":[
+      {"map":"CeladonCity_GameCorner_PrizeRoom","x":4,"y":2}
+     ]
     }
    ],
    "mons":[54,79,109,129,88,133,63,35,147,123,127,137],
@@ -6462,7 +6733,10 @@
      "place":"Route 12",
      "level":30,
      "versions":["FR","LG"],
-     "note":"Asleep on the road: wake it with the Poké Flute"
+     "note":"Asleep on the road: wake it with the Poké Flute",
+     "spots":[
+      {"map":"Route12","x":14,"y":70,"flag":84}
+     ]
     }
    ],
    "mons":[43,69,16,48,44,70,72,129,116,98,130,54,79,143],
@@ -7041,7 +7315,10 @@
      "place":"Route 16",
      "level":30,
      "versions":["FR","LG"],
-     "note":"Asleep on the road: wake it with the Poké Flute"
+     "note":"Asleep on the road: wake it with the Poké Flute",
+     "spots":[
+      {"map":"Route16","x":31,"y":13,"flag":128}
+     ]
     }
    ],
    "mons":[84,19,21,20,143],
@@ -7208,8 +7485,27 @@
       }
      ],
      "exits":[
+      {"x":41,"y":9,"to":"East Entrance 2F","map":"Route18_EastEntrance_2F","via":"East Entrance 1F"},
+      {"x":48,"y":9,"to":"East Entrance 2F","map":"Route18_EastEntrance_2F","via":"East Entrance 1F"},
       {"x":11,"y":0,"to":"Route 17","area":"route-17","map":"Route17","edge":"up"},
       {"x":59,"y":9,"to":"Fuchsia City","area":"fuchsia-city","map":"FuchsiaCity","edge":"right"}
+     ]
+    },
+    {
+     "map":"Route18_EastEntrance_2F",
+     "name":"East Entrance 2F",
+     "w":13,
+     "h":11,
+     "items":[],
+     "trainers":[],
+     "shops":[],
+     "prizes":[],
+     "gifts":[],
+     "tutors":[],
+     "links":[],
+     "methods":[],
+     "exits":[
+      {"x":10,"y":9,"to":"Route 18","map":"Route18","via":"East Entrance 1F"}
      ]
     }
    ],
@@ -7220,7 +7516,10 @@
      "place":"Route 18 gate, 2F",
      "level":null,
      "versions":["FR"],
-     "note":"For a Golduck"
+     "note":"For a Golduck",
+     "spots":[
+      {"map":"Route18_EastEntrance_2F","x":5,"y":3,"flag":599}
+     ]
     },
     {
      "id":108,
@@ -7228,7 +7527,10 @@
      "place":"Route 18 gate, 2F",
      "level":null,
      "versions":["LG"],
-     "note":"For a Slowbro"
+     "note":"For a Slowbro",
+     "spots":[
+      {"map":"Route18_EastEntrance_2F","x":5,"y":3,"flag":599}
+     ]
     }
    ],
    "mons":[84,21,20,22,19,108],
@@ -9025,7 +9327,10 @@
      "place":"Saffron City, Fighting Dojo",
      "level":25,
      "versions":["FR","LG"],
-     "note":"Pick one of Hitmonlee and Hitmonchan"
+     "note":"Pick one of Hitmonlee and Hitmonchan",
+     "spots":[
+      {"map":"SaffronCity_Dojo","x":5,"y":3,"flag":632}
+     ]
     },
     {
      "id":107,
@@ -9033,7 +9338,10 @@
      "place":"Saffron City, Fighting Dojo",
      "level":25,
      "versions":["FR","LG"],
-     "note":"Pick one of Hitmonlee and Hitmonchan"
+     "note":"Pick one of Hitmonlee and Hitmonchan",
+     "spots":[
+      {"map":"SaffronCity_Dojo","x":7,"y":3,"flag":632}
+     ]
     }
    ],
    "mons":[106,107],
@@ -9608,7 +9916,10 @@
      "place":"Silph Co. 7F",
      "level":25,
      "versions":["FR","LG"],
-     "note":null
+     "note":null,
+     "spots":[
+      {"map":"SilphCo_7F","x":0,"y":7,"flag":582}
+     ]
     }
    ],
    "mons":[131],
@@ -9703,7 +10014,11 @@
      "place":"Power Plant",
      "level":34,
      "versions":["FR","LG"],
-     "note":"Two of them, posing as items"
+     "note":"Two of them, posing as items",
+     "spots":[
+      {"map":"PowerPlant","x":30,"y":38,"flag":720},
+      {"map":"PowerPlant","x":36,"y":5,"flag":721}
+     ]
     },
     {
      "id":145,
@@ -9711,7 +10026,10 @@
      "place":"Power Plant",
      "level":50,
      "versions":["FR","LG"],
-     "note":null
+     "note":null,
+     "spots":[
+      {"map":"PowerPlant","x":5,"y":11,"flag":703}
+     ]
     }
    ],
    "mons":[81,100,25,82,125,101,145],
@@ -10882,7 +11200,10 @@
      "place":"Seafoam Islands B4F",
      "level":50,
      "versions":["FR","LG"],
-     "note":null
+     "note":null,
+     "spots":[
+      {"map":"SeafoamIslands_B4F","x":9,"y":2,"flag":702}
+     ]
     }
    ],
    "mons":[54,79,41,42,86,55,80,87,116,98,129,130,144],
@@ -11218,9 +11539,15 @@
        "to":["Gym"]
       },
       {
+       "x":8,
+       "y":9,
+       "n":2,
+       "to":["Pokemon Lab Entrance"]
+      },
+      {
        "x":19,
        "y":11,
-       "n":2,
+       "n":3,
        "to":["Mart"]
       }
      ],
@@ -11344,13 +11671,6 @@
      ],
      "exits":[
       {"x":8,"y":3,"to":"Pokémon Mansion · 1F","area":"pokemon-mansion","map":"PokemonMansion_1F"},
-      {
-       "x":8,
-       "y":9,
-       "to":"Pokémon Lab Research Room",
-       "map":"CinnabarIsland_PokemonLab_ResearchRoom",
-       "via":"Pokémon Lab Entrance"
-      },
       {"x":11,"y":0,"to":"Route 21 · South","area":"route-21","map":"Route21_South","edge":"up"},
       {"x":23,"y":9,"to":"Route 20","area":"route-20","map":"Route20","edge":"right"}
      ]
@@ -11430,20 +11750,116 @@
       {
        "x":4,
        "y":7,
-       "n":2,
+       "n":3,
        "to":["CinnabarIsland"]
       },
       {
        "x":3,
        "y":7,
-       "n":2,
+       "n":3,
        "to":["CinnabarIsland"]
       },
       {
        "x":5,
        "y":7,
+       "n":3,
+       "to":["CinnabarIsland"]
+      }
+     ],
+     "methods":[],
+     "exits":[]
+    },
+    {
+     "map":"CinnabarIsland_PokemonLab_Entrance",
+     "name":"Pokemon Lab Entrance",
+     "w":28,
+     "h":11,
+     "items":[],
+     "trainers":[],
+     "shops":[],
+     "prizes":[],
+     "gifts":[],
+     "tutors":[],
+     "links":[
+      {
+       "x":4,
+       "y":9,
        "n":2,
        "to":["CinnabarIsland"]
+      },
+      {
+       "x":3,
+       "y":9,
+       "n":2,
+       "to":["CinnabarIsland"]
+      },
+      {
+       "x":5,
+       "y":9,
+       "n":2,
+       "to":["CinnabarIsland"]
+      },
+      {
+       "x":13,
+       "y":5,
+       "n":4,
+       "to":["Pokemon Lab Lounge"]
+      },
+      {
+       "x":19,
+       "y":5,
+       "n":5,
+       "to":["Pokemon Lab Research Room"]
+      },
+      {
+       "x":25,
+       "y":5,
+       "n":6,
+       "to":["Pokemon Lab Experiment Room"]
+      }
+     ],
+     "methods":[],
+     "exits":[]
+    },
+    {
+     "map":"CinnabarIsland_PokemonLab_ExperimentRoom",
+     "name":"Pokemon Lab Experiment Room",
+     "w":15,
+     "h":11,
+     "items":[],
+     "trainers":[],
+     "shops":[],
+     "prizes":[],
+     "gifts":[],
+     "tutors":[],
+     "links":[
+      {
+       "x":7,
+       "y":9,
+       "n":6,
+       "to":["Pokemon Lab Entrance"]
+      }
+     ],
+     "methods":[],
+     "exits":[]
+    },
+    {
+     "map":"CinnabarIsland_PokemonLab_Lounge",
+     "name":"Pokemon Lab Lounge",
+     "w":15,
+     "h":11,
+     "items":[],
+     "trainers":[],
+     "shops":[],
+     "prizes":[],
+     "gifts":[],
+     "tutors":[],
+     "links":[
+      {
+       "x":7,
+       "y":9,
+       "n":4,
+       "to":["Pokemon Lab Entrance"]
       }
      ],
      "methods":[],
@@ -11462,11 +11878,16 @@
      "tutors":[
       {"move":"metronome","who":"Metronome Tutor","x":5,"y":4}
      ],
-     "links":[],
+     "links":[
+      {
+       "x":7,
+       "y":9,
+       "n":5,
+       "to":["Pokemon Lab Entrance"]
+      }
+     ],
      "methods":[],
-     "exits":[
-      {"x":7,"y":9,"to":"Cinnabar Island","map":"CinnabarIsland","via":"Pokémon Lab Entrance"}
-     ]
+     "exits":[]
     }
    ],
    "special":[
@@ -11476,7 +11897,10 @@
      "place":"Cinnabar Island, Pokémon Lab",
      "level":5,
      "versions":["FR","LG"],
-     "note":"Revived from the Helix Fossil (Mt. Moon: pick it or the Dome Fossil)"
+     "note":"Revived from the Helix Fossil (Mt. Moon: pick it or the Dome Fossil)",
+     "spots":[
+      {"map":"CinnabarIsland_PokemonLab_ExperimentRoom","x":12,"y":3,"flag":749}
+     ]
     },
     {
      "id":140,
@@ -11484,7 +11908,10 @@
      "place":"Cinnabar Island, Pokémon Lab",
      "level":5,
      "versions":["FR","LG"],
-     "note":"Revived from the Dome Fossil (Mt. Moon: pick it or the Helix Fossil)"
+     "note":"Revived from the Dome Fossil (Mt. Moon: pick it or the Helix Fossil)",
+     "spots":[
+      {"map":"CinnabarIsland_PokemonLab_ExperimentRoom","x":12,"y":3,"flag":748}
+     ]
     },
     {
      "id":142,
@@ -11492,7 +11919,10 @@
      "place":"Cinnabar Island, Pokémon Lab",
      "level":5,
      "versions":["FR","LG"],
-     "note":"Revived from the Old Amber (Pewter City Museum)"
+     "note":"Revived from the Old Amber (Pewter City Museum)",
+     "spots":[
+      {"map":"CinnabarIsland_PokemonLab_ExperimentRoom","x":12,"y":3,"flag":750}
+     ]
     },
     {
      "id":101,
@@ -11500,7 +11930,10 @@
      "place":"Cinnabar Island, Pokémon Lab",
      "level":null,
      "versions":["FR","LG"],
-     "note":"For a Raichu"
+     "note":"For a Raichu",
+     "spots":[
+      {"map":"CinnabarIsland_PokemonLab_Lounge","x":4,"y":6,"flag":628}
+     ]
     },
     {
      "id":114,
@@ -11508,7 +11941,10 @@
      "place":"Cinnabar Island, Pokémon Lab",
      "level":null,
      "versions":["FR","LG"],
-     "note":"For a Venonat"
+     "note":"For a Venonat",
+     "spots":[
+      {"map":"CinnabarIsland_PokemonLab_Lounge","x":10,"y":5,"flag":629}
+     ]
     },
     {
      "id":86,
@@ -11516,7 +11952,10 @@
      "place":"Cinnabar Island, Pokémon Lab",
      "level":null,
      "versions":["FR","LG"],
-     "note":"For a Ponyta"
+     "note":"For a Ponyta",
+     "spots":[
+      {"map":"CinnabarIsland_PokemonLab_ExperimentRoom","x":11,"y":8,"flag":630}
+     ]
     }
    ],
    "mons":[72,129,116,98,90,120,130,117,80,54,79,138,140,142,101,114,86],
@@ -13481,7 +13920,10 @@
      "place":"Mt. Ember, summit",
      "level":50,
      "versions":["FR","LG"],
-     "note":null
+     "note":null,
+     "spots":[
+      {"map":"MtEmber_Summit","x":9,"y":6,"flag":701}
+     ]
     }
    ],
    "mons":[77,22,21,66,74,78,126,75,67,218,219,146],
@@ -14418,7 +14860,10 @@
      "place":"Three Island, Berry Forest",
      "level":30,
      "versions":["FR","LG"],
-     "note":"After it kidnaps Lostelle"
+     "note":"After it kidnaps Lostelle",
+     "spots":[
+      {"map":"ThreeIsland_BerryForest","x":4,"y":8,"flag":675}
+     ]
     }
    ],
    "mons":[44,17,70,43,16,48,96,69,54,49,97,102,79,55,80,129,118,60,119,130],
@@ -16746,7 +17191,10 @@
      "place":"Five Island, Water Labyrinth",
      "level":5,
      "versions":["FR","LG"],
-     "note":"An egg from the Day Care man's friend; hatches at Lv. 5"
+     "note":"An egg from the Day Care man's friend; hatches at Lv. 5",
+     "spots":[
+      {"map":"FiveIsland_WaterLabyrinth","x":14,"y":11,"flag":730}
+     ]
     }
    ],
    "mons":[72,187,73,129,116,98,211,223,130,117,99,54,79,175],
@@ -21209,7 +21657,10 @@
      "place":"Cerulean Cave B1F",
      "level":70,
      "versions":["FR","LG"],
-     "note":null
+     "note":null,
+     "spots":[
+      {"map":"CeruleanCave_B1F","x":7,"y":12,"flag":700}
+     ]
     }
    ],
    "mons":[47,82,42,57,132,67,101,202,54,79,55,80,74,75,129,60,118,61,130,64,150],
@@ -21813,7 +22264,10 @@
      "place":"Navel Rock",
      "level":70,
      "versions":["FR","LG"],
-     "note":"Needs the MysticTicket, which was only given at events"
+     "note":"Needs the MysticTicket, which was only given at events",
+     "spots":[
+      {"map":"NavelRock_Base","x":10,"y":15,"flag":754}
+     ]
     },
     {
      "id":250,
@@ -21821,7 +22275,10 @@
      "place":"Navel Rock",
      "level":70,
      "versions":["FR","LG"],
-     "note":"Needs the MysticTicket, which was only given at events"
+     "note":"Needs the MysticTicket, which was only given at events",
+     "spots":[
+      {"map":"NavelRock_Summit","x":9,"y":6,"flag":755}
+     ]
     }
    ],
    "mons":[249,250],
@@ -21862,7 +22319,10 @@
      "place":"Birth Island",
      "level":30,
      "versions":["FR","LG"],
-     "note":"Needs the AuroraTicket, which was only given at events"
+     "note":"Needs the AuroraTicket, which was only given at events",
+     "spots":[
+      {"map":"BirthIsland_Exterior","x":15,"y":12,"flag":740}
+     ]
     }
    ],
    "mons":[386],
